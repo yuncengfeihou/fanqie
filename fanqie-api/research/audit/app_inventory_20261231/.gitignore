@@ -1,0 +1,5 @@
+shots/
+*.log
+*.pid
+*.xml
+capture.flows
