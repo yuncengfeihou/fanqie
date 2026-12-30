@@ -1,0 +1,5 @@
+Lcom/dragon/read/component/audio/impl/ui/page/detail/g2;	onChanged	classes3.dex	最近更新 | 最近更新 今天  | 最近更新 昨天 
+Lcom/dragon/read/pages/detail/BookDetailHelper;	g	classes8.dex	更新时间超过一年，不显示
+Lcom/dragon/read/reader/utils/q;	a	classes9.dex	更新时间超过一年，不显示
+Lew6/i;	a	classes9.dex	最近更新 
+Lcom/dragon/read/util/BookUtils;	getLastChapterUpdateTime	classes13.dex	更新时间超过一年，不显示

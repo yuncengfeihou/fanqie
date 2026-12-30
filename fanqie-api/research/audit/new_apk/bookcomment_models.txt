@@ -1,0 +1,602 @@
+### classes10.dex Lcom/dragon/read/rpc/model/ReferralBookComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/ReferralBookComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=5368768
+    STR 'com.dragon.read.rpc.model.ReferralBookComment'
+    STR 'comment_id'
+    STR 'content'
+    STR 'digg_count'
+    STR 'user_name'
+    STR 'user_avatar'
+  METHOD <init>() -> V code=5368872
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=5368896
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=5368992
+    STR '$GET /reading/ugc/activity/get_rank/v:version/'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=5369388
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=5369412
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=5369664
+### classes10.dex Lcom/dragon/read/rpc/model/ReferralBookComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=5369692
+  METHOD <init>() -> V code=5369724
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=5369748
+### classes10.dex Lcom/dragon/read/rpc/model/ReferralBookComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/ReferralBookComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Ljava/lang/String; content
+  FIELD inst J diggCount
+  FIELD inst Ljava/lang/String; userAvatar
+  FIELD inst Ljava/lang/String; userName
+  METHOD <clinit>() -> V code=5369772
+  METHOD <init>() -> V code=5369816
+  METHOD <init>(I, Ljava/lang/String;, Ljava/lang/String;, J, Ljava/lang/String;, Ljava/lang/String;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=5369860
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, J, Ljava/lang/String;, Ljava/lang/String;) -> V code=5370008
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, J, Ljava/lang/String;, Ljava/lang/String;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=5370052
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/BookComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=8763408
+    STR 'com.dragon.read.rpc.xianning.model.BookComment'
+    STR 'user_comment'
+    STR 'comment'
+    STR 'score_cnt'
+    STR 'comment_cnt'
+    STR 'has_more'
+    STR 'next_offset'
+    STR 'novel_topics'
+    STR 'next_page_type'
+    STR 'context'
+    STR 'style'
+    STR 'filter_count'
+    STR 'scroll_bar'
+    STR 'session_id'
+    STR 'highlight_tags'
+    STR 'show_style'
+    STR 'book_name_limit_width'
+    STR 'book_info'
+    STR 'second_highlight_tags'
+    STR 'ignore_reader_info'
+  METHOD <init>() -> V code=8763656
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=8763680
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=8764008
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=8765792
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=8765816
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=8766600
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/BookComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8766628
+  METHOD <init>() -> V code=8766660
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8766684
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/BookComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ApiBookInfo; bookInfo
+  FIELD inst Z bookNameLimitWidth
+  FIELD inst Ljava/util/List; comment
+  FIELD inst J commentCnt
+  FIELD inst Ljava/lang/String; context
+  FIELD inst J filterCount
+  FIELD inst Z hasMore
+  FIELD inst Ljava/util/List; highlightTags
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ReaderInfo; ignoreReaderInfo
+  FIELD inst J nextOffset
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/CommentQueryType; nextPageType
+  FIELD inst Ljava/util/List; novelTopics
+  FIELD inst J scoreCnt
+  FIELD inst Ljava/util/List; scrollBar
+  FIELD inst Ljava/util/List; secondHighlightTags
+  FIELD inst Ljava/lang/String; sessionId
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ShowStyle; showStyle
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; style
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/NovelComment; userComment
+  METHOD <clinit>() -> V code=8766708
+  METHOD <init>() -> V code=8766968
+    STR '$GET /reading/ugc/activity/get_rank/v:version/'
+  METHOD <init>(I, Lcom/dragon/read/rpc/xianning/model/NovelComment;, Ljava/util/List;, J, J, Z, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/CommentQueryType;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/BookCommentStyle;, J, Ljava/util/List;, Ljava/lang/String;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ShowStyle;, Z, Lcom/dragon/read/rpc/xianning/model/ApiBookInfo;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ReaderInfo;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=8767068
+    STR '$POST /reading/bookapi/permission/read_end/v:version/'
+  METHOD <init>(Lcom/dragon/read/rpc/xianning/model/NovelComment;, Ljava/util/List;, J, J, Z, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/CommentQueryType;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/BookCommentStyle;, J, Ljava/util/List;, Ljava/lang/String;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ShowStyle;, Z, Lcom/dragon/read/rpc/xianning/model/ApiBookInfo;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ReaderInfo;) -> V code=8767548
+    STR '$GET /reading/ugc/postdata/message/v:version/'
+  METHOD <init>(Lcom/dragon/read/rpc/xianning/model/NovelComment;, Ljava/util/List;, J, J, Z, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/CommentQueryType;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/BookCommentStyle;, J, Ljava/util/List;, Ljava/lang/String;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ShowStyle;, Z, Lcom/dragon/read/rpc/xianning/model/ApiBookInfo;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ReaderInfo;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=8767708
+    STR '10101'
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/BookCommentStyle$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=8768160
+  METHOD <init>() -> V code=8768192
+  METHOD invoke() -> Ljava/lang/Object; code=8768220
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/BookCommentStyle$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8768244
+  METHOD <init>() -> V code=8768276
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8768300
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle$a; Companion
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; Fade
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; Highlight
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; OutShowComment
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; OutShowCommentWithDetail
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; ShowBookCover
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; ShowCommentText
+  FIELD static Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; Weak
+  FIELD inst I value
+  METHOD <clinit>() -> V code=8768336
+    STR 'Highlight'
+    STR 'Fade'
+    STR 'OutShowComment'
+    STR 'OutShowCommentWithDetail'
+    STR 'Weak'
+    STR 'ShowBookCover'
+    STR 'ShowCommentText'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=8768580
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; code=8768632
+  METHOD values() -> [Lcom/dragon/read/rpc/xianning/model/BookCommentStyle; code=8768668
+  METHOD getValue() -> I code=8768608
+### classes19.dex Lcom/dragon/read/rpc/model/BookComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/BookComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=8618968
+    STR 'com.dragon.read.rpc.model.BookComment'
+    STR 'user_comment'
+    STR 'comment'
+    STR 'score_cnt'
+    STR 'comment_cnt'
+    STR 'has_more'
+    STR 'next_offset'
+    STR 'novel_topics'
+    STR 'next_page_type'
+    STR 'context'
+    STR 'style'
+    STR 'filter_count'
+    STR 'scroll_bar'
+    STR 'session_id'
+    STR 'highlight_tags'
+    STR 'show_style'
+    STR 'book_name_limit_width'
+    STR 'book_info'
+    STR 'second_highlight_tags'
+    STR 'ignore_reader_info'
+  METHOD <init>() -> V code=8619216
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=8619240
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=8619568
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=8621352
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=8621376
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=8622160
+### classes19.dex Lcom/dragon/read/rpc/model/BookComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8622188
+  METHOD <init>() -> V code=8622220
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8622244
+### classes19.dex Lcom/dragon/read/rpc/model/BookComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/BookComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/ApiBookInfo; bookInfo
+  FIELD inst Z bookNameLimitWidth
+  FIELD inst Ljava/util/List; comment
+  FIELD inst J commentCnt
+  FIELD inst Ljava/lang/String; context
+  FIELD inst J filterCount
+  FIELD inst Z hasMore
+  FIELD inst Ljava/util/List; highlightTags
+  FIELD inst Lcom/dragon/read/rpc/model/ReaderInfo; ignoreReaderInfo
+  FIELD inst J nextOffset
+  FIELD inst Lcom/dragon/read/rpc/model/CommentQueryType; nextPageType
+  FIELD inst Ljava/util/List; novelTopics
+  FIELD inst J scoreCnt
+  FIELD inst Ljava/util/List; scrollBar
+  FIELD inst Ljava/util/List; secondHighlightTags
+  FIELD inst Ljava/lang/String; sessionId
+  FIELD inst Lcom/dragon/read/rpc/model/ShowStyle; showStyle
+  FIELD inst Lcom/dragon/read/rpc/model/BookCommentStyle; style
+  FIELD inst Lcom/dragon/read/rpc/model/NovelComment; userComment
+  METHOD <clinit>() -> V code=8622268
+  METHOD <init>() -> V code=8622528
+    STR '1070042'
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/NovelComment;, Ljava/util/List;, J, J, Z, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/CommentQueryType;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/BookCommentStyle;, J, Ljava/util/List;, Ljava/lang/String;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ShowStyle;, Z, Lcom/dragon/read/rpc/model/ApiBookInfo;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ReaderInfo;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=8622628
+    STR '414'
+  METHOD <init>(Lcom/dragon/read/rpc/model/NovelComment;, Ljava/util/List;, J, J, Z, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/CommentQueryType;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/BookCommentStyle;, J, Ljava/util/List;, Ljava/lang/String;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ShowStyle;, Z, Lcom/dragon/read/rpc/model/ApiBookInfo;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ReaderInfo;) -> V code=8623108
+    STR '125'
+  METHOD <init>(Lcom/dragon/read/rpc/model/NovelComment;, Ljava/util/List;, J, J, Z, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/CommentQueryType;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/BookCommentStyle;, J, Ljava/util/List;, Ljava/lang/String;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ShowStyle;, Z, Lcom/dragon/read/rpc/model/ApiBookInfo;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ReaderInfo;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=8623268
+    STR 'BookPraiseRank'
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteActionType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteActionType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=8623720
+  METHOD <init>() -> V code=8623752
+  METHOD invoke() -> Ljava/lang/Object; code=8623780
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteActionType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8623804
+  METHOD <init>() -> V code=8623836
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8623860
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteActionType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/model/BookCommentInviteActionType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteActionType; Click
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteActionType$a; Companion
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteActionType; Show
+  FIELD inst I value
+  METHOD <clinit>() -> V code=8623896
+    STR 'Show'
+    STR 'Click'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=8624020
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/model/BookCommentInviteActionType; code=8624048
+  METHOD values() -> [Lcom/dragon/read/rpc/model/BookCommentInviteActionType; code=8624084
+  METHOD getValue() -> I code=8624120
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteEvent$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteEvent$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=8624144
+    STR 'com.dragon.read.rpc.model.BookCommentInviteEvent'
+    STR 'book_id'
+    STR 'invite_type'
+    STR 'action'
+  METHOD <init>() -> V code=8624228
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=8624252
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=8624324
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=8624588
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=8624612
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=8624664
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteEvent$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8624692
+  METHOD <init>() -> V code=8624724
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8624748
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteEvent; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteEvent$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/BookCommentInviteActionType; action
+  FIELD inst J bookId
+  FIELD inst Lcom/dragon/read/rpc/model/BookCommentInviteType; inviteType
+  METHOD <clinit>() -> V code=8624772
+    STR '(II'
+  METHOD <init>() -> V code=8624816
+  METHOD <init>(I, J, Lcom/dragon/read/rpc/model/BookCommentInviteType;, Lcom/dragon/read/rpc/model/BookCommentInviteActionType;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=8624856
+  METHOD <init>(J, Lcom/dragon/read/rpc/model/BookCommentInviteType;, Lcom/dragon/read/rpc/model/BookCommentInviteActionType;) -> V code=8624964
+  METHOD <init>(J, Lcom/dragon/read/rpc/model/BookCommentInviteType;, Lcom/dragon/read/rpc/model/BookCommentInviteActionType;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=8625000
+  METHOD getAction$annotations() -> V code=8625060
+  METHOD getBookId$annotations() -> V code=8625080
+  METHOD getInviteType$annotations() -> V code=8625100
+  METHOD write$Self(Lcom/dragon/read/rpc/model/BookCommentInviteEvent;, Lkotlinx/serialization/encoding/CompositeEncoder;, Lkotlinx/serialization/descriptors/SerialDescriptor;) -> V code=8625120
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=8625244
+  METHOD <init>() -> V code=8625276
+  METHOD invoke() -> Ljava/lang/Object; code=8625304
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8625328
+  METHOD <init>() -> V code=8625360
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8625384
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentInviteType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/model/BookCommentInviteType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteType; BookEndInvite
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteType; ChapterInvite
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentInviteType$a; Companion
+  FIELD inst I value
+  METHOD <clinit>() -> V code=8625420
+    STR 'ChapterInvite'
+    STR 'BookEndInvite'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=8625544
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/model/BookCommentInviteType; code=8625572
+  METHOD values() -> [Lcom/dragon/read/rpc/model/BookCommentInviteType; code=8625608
+  METHOD getValue() -> I code=8625644
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentStyle$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=8625668
+  METHOD <init>() -> V code=8625700
+  METHOD invoke() -> Ljava/lang/Object; code=8625728
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentStyle$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8625752
+  METHOD <init>() -> V code=8625784
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8625808
+### classes19.dex Lcom/dragon/read/rpc/model/BookCommentStyle; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/model/BookCommentStyle; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle$a; Companion
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; Fade
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; Highlight
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; OutShowComment
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; OutShowCommentWithDetail
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; ShowBookCover
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; ShowCommentText
+  FIELD static Lcom/dragon/read/rpc/model/BookCommentStyle; Weak
+  FIELD inst I value
+  METHOD <clinit>() -> V code=8625844
+    STR 'Highlight'
+    STR 'Fade'
+    STR 'OutShowComment'
+    STR 'OutShowCommentWithDetail'
+    STR 'Weak'
+    STR 'ShowBookCover'
+    STR 'ShowCommentText'
+  METHOD <init>() -> V code=8626088
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=8626112
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/model/BookCommentStyle; code=8626140
+  METHOD values() -> [Lcom/dragon/read/rpc/model/BookCommentStyle; code=8626176
+  METHOD getValue() -> I code=8626212
+### classes19.dex Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10425828
+    STR 'com.dragon.read.rpc.model.GetAudiobookCommentByItemIdRequest'
+    STR 'book_id'
+    STR 'item_id'
+    STR 'sort'
+    STR 'offset'
+    STR 'count'
+    STR 'source_page_type'
+    STR 'query_type'
+  METHOD <init>() -> V code=10425952
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10425976
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10426100
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10426600
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10426624
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10426936
+### classes19.dex Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10426964
+  METHOD <init>() -> V code=10426996
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10427020
+### classes19.dex Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst J count
+  FIELD inst Ljava/lang/String; itemId
+  FIELD inst J offset
+  FIELD inst Lcom/dragon/read/rpc/model/CommentQueryType; queryType
+  FIELD inst Ljava/lang/String; sort
+  FIELD inst Lcom/dragon/read/rpc/model/SourcePageType; sourcePageType
+  METHOD <clinit>() -> V code=10427044
+  METHOD <init>() -> V code=10427088
+  METHOD <init>(I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/SourcePageType;, Lcom/dragon/read/rpc/model/CommentQueryType;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10427140
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/SourcePageType;, Lcom/dragon/read/rpc/model/CommentQueryType;) -> V code=10427324
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/SourcePageType;, Lcom/dragon/read/rpc/model/CommentQueryType;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10427376
+### classes19.dex Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10427528
+    STR 'com.dragon.read.rpc.model.GetAudiobookCommentByItemIdResponse'
+    STR 'code'
+    STR 'message'
+    STR 'data'
+  METHOD <init>() -> V code=10427612
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10427636
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10427716
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10427984
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10428008
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10428200
+### classes19.dex Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10428228
+  METHOD <init>() -> V code=10428260
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10428284
+### classes19.dex Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetAudiobookCommentByItemIdResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/UgcApiERR; code
+  FIELD inst Lcom/dragon/read/rpc/model/AudiobookItemComment; data
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=10428308
+  METHOD <init>() -> V code=10428352
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/AudiobookItemComment;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10428388
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/AudiobookItemComment;) -> V code=10428496
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/AudiobookItemComment;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10428532
+### classes19.dex Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11087612
+    STR '1070076'
+    STR 'com.dragon.read.rpc.model.GetMessageBookCommentReplyRequest'
+    STR 'comment_id'
+    STR 'reply_id'
+    STR 'book_id'
+    STR 'service_id'
+  METHOD <init>() -> V code=11087708
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11087732
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11087820
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11088144
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11088168
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11088408
+### classes19.dex Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11088436
+  METHOD <init>() -> V code=11088468
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11088492
+    STR '(IZZ'
+### classes19.dex Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Ljava/lang/String; replyId
+  FIELD inst Lcom/dragon/read/rpc/model/UgcCommentGroupType; serviceId
+  METHOD <clinit>() -> V code=11088516
+  METHOD <init>() -> V code=11088560
+  METHOD <init>(I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcCommentGroupType;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11088600
+    STR 'La27/yj$a;'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcCommentGroupType;) -> V code=11088728
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcCommentGroupType;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11088768
+### classes19.dex Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11088836
+    STR 'com.dragon.read.rpc.model.GetMessageBookCommentReplyResponse'
+    STR 'code'
+    STR 'message'
+    STR 'data'
+  METHOD <init>() -> V code=11088920
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11088944
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11089024
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11089292
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11089316
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11089508
+### classes19.dex Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11089536
+  METHOD <init>() -> V code=11089568
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11089592
+### classes19.dex Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetMessageBookCommentReplyResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/UgcApiERR; code
+  FIELD inst Lcom/dragon/read/rpc/model/CommentReplyMessage; data
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=11089616
+  METHOD <init>() -> V code=11089660
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/CommentReplyMessage;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11089696
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/CommentReplyMessage;) -> V code=11089804
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/CommentReplyMessage;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11089840
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11559908
+    STR 'com.dragon.read.rpc.model.GetTopicHotBookCommentsData'
+    STR 'topic'
+    STR 'recommend_book'
+    STR 'recommend_list'
+    STR 'total'
+    STR 'session_id'
+    STR 'next_offset'
+    STR 'has_more'
+  METHOD <init>() -> V code=11560032
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11560056
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11560184
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11560708
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11560732
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11561012
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11561040
+  METHOD <init>() -> V code=11561072
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11561096
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Z hasMore
+  FIELD inst I nextOffset
+  FIELD inst Lcom/dragon/read/rpc/model/ApiBookInfo; recommendBook
+  FIELD inst Ljava/util/List; recommendList
+  FIELD inst Ljava/lang/String; sessionId
+  FIELD inst Lcom/dragon/read/rpc/model/TopicDesc; topic
+  FIELD inst I total
+  METHOD <clinit>() -> V code=11561120
+  METHOD <init>() -> V code=11561232
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/TopicDesc;, Lcom/dragon/read/rpc/model/ApiBookInfo;, Ljava/util/List;, I, Ljava/lang/String;, I, Z, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11561280
+  METHOD <init>(Lcom/dragon/read/rpc/model/TopicDesc;, Lcom/dragon/read/rpc/model/ApiBookInfo;, Ljava/util/List;, I, Ljava/lang/String;, I, Z) -> V code=11561460
+  METHOD <init>(Lcom/dragon/read/rpc/model/TopicDesc;, Lcom/dragon/read/rpc/model/ApiBookInfo;, Ljava/util/List;, I, Ljava/lang/String;, I, Z, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11561512
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11561652
+    STR 'com.dragon.read.rpc.model.GetTopicHotBookCommentsRequest'
+    STR 'topic_id'
+    STR 'book_id'
+    STR 'limit'
+    STR 'offset'
+    STR 'session_id'
+  METHOD <init>() -> V code=11561756
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11561780
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11561872
+    STR '1070042'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11562256
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11562280
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11562496
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11562524
+  METHOD <init>() -> V code=11562556
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11562580
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst J limit
+  FIELD inst I offset
+  FIELD inst Ljava/lang/String; sessionId
+  FIELD inst Ljava/lang/String; topicId
+  METHOD <clinit>() -> V code=11562604
+  METHOD <init>() -> V code=11562648
+  METHOD <init>(I, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11562692
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;) -> V code=11562840
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11562884
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11562992
+    STR 'com.dragon.read.rpc.model.GetTopicHotBookCommentsResponse'
+    STR 'code'
+    STR 'message'
+    STR 'data'
+  METHOD <init>() -> V code=11563076
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11563100
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11563180
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11563448
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11563472
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11563664
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11563692
+  METHOD <init>() -> V code=11563724
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11563748
+### classes19.dex Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/UgcApiERR; code
+  FIELD inst Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData; data
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=11563772
+  METHOD <init>() -> V code=11563816
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11563852
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData;) -> V code=11563960
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetTopicHotBookCommentsData;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11563996
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserBookCommentRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetUserBookCommentRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11633584
+    STR 'com.dragon.read.rpc.model.GetUserBookCommentRequest'
+    STR 'user_id'
+    STR 'offset'
+    STR 'count'
+  METHOD <init>() -> V code=11633668
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11633692
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11633752
+    STR 'bookHotContentData'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11633996
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11634020
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11634144
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserBookCommentRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11634172
+  METHOD <init>() -> V code=11634204
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11634228
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserBookCommentRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetUserBookCommentRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst J count
+  FIELD inst J offset
+  FIELD inst Ljava/lang/String; userId
+  METHOD <clinit>() -> V code=11634252
+  METHOD <init>() -> V code=11634296
+  METHOD <init>(I, Ljava/lang/String;, J, J, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11634336
+  METHOD <init>(Ljava/lang/String;, J, J) -> V code=11634444
+  METHOD <init>(Ljava/lang/String;, J, J, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11634480
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserBookCommentResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetUserBookCommentResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11634552
+    STR 'com.dragon.read.rpc.model.GetUserBookCommentResponse'
+    STR 'code'
+    STR 'message'
+    STR 'data'
+  METHOD <init>() -> V code=11634636
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11634660
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11634740
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11635008
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11635032
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11635224
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserBookCommentResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=11635252
+  METHOD <init>() -> V code=11635284
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=11635308
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserBookCommentResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetUserBookCommentResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/UgcApiERR; code
+  FIELD inst Lcom/dragon/read/rpc/model/BookComment; data
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=11635332
+  METHOD <init>() -> V code=11635376
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/BookComment;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11635412
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/BookComment;) -> V code=11635520
+  METHOD <init>(Lcom/dragon/read/rpc/model/UgcApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/BookComment;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11635556

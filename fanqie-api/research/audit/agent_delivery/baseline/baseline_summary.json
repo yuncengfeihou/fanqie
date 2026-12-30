@@ -1,0 +1,25 @@
+{
+  "initialized": {
+    "name": "fanqie-api",
+    "version": "0.2.0"
+  },
+  "tool_count": 12,
+  "tool_names": [
+    "catalog",
+    "app_rank",
+    "web_rank",
+    "categories",
+    "app_category_books",
+    "web_category_books",
+    "recommend",
+    "search",
+    "book_detail",
+    "book_comments",
+    "local_bookshelf",
+    "download_book"
+  ],
+  "catalog_version": "0.2.0",
+  "app_groups": 10,
+  "app_rank_keys": 65,
+  "stderr": ""
+}

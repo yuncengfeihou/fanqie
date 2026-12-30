@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-25T18:37:57+08:00",
+  "seconds": 62.923,
+  "exit": 1,
+  "tests": 23,
+  "skips": 0,
+  "cases": [
+    "test_A01_reproducible_build_with_caches_present",
+    "test_A02_check_rejects_tampering_and_keeps_formal_dist",
+    "test_A03_standard_package_extracted_chinese_space_self_contained",
+    "test_A04_tool_contract_and_catalog_variants",
+    "test_A05_error_layering_and_stdout_clean",
+    "test_A06_standard_skill_contract",
+    "test_A07_catalog_and_app_rank_pagination_live",
+    "test_A08_search_pagination_and_new_category_live",
+    "test_A09_detail_reviews_metrics_and_null_latest_live",
+    "test_A10_compat_cli_package_clean_env_json_csv_input_json",
+    "test_A11_priority_legacy_fixture_and_defaults",
+    "test_A11_shared_bookshelf_cli_mcp_web_sequence",
+    "test_A12_atomic_txt_write_preserves_previous_success",
+    "test_A12_directory_priority_overwrite_and_failure_branches",
+    "test_A12_recheck_appendix_against_release",
+    "test_A14_migration_rollback_isolated",
+    "test_A16_docs_and_versions_consistent",
+    "test_A16_public_errors_redact_absolute_paths_recursively",
+    "test_A16_recheck_103_appendix_against_release",
+    "test_A16_recheck_appendix_against_release",
+    "test_R1_appendix_reproduction_against_release",
+    "test_R1_offline_retry_preserves_last_success",
+    "test_R2_directory_hints_docs_and_redaction"
+  ],
+  "summary": [
+    "FAIL: test_A11_shared_bookshelf_cli_mcp_web_sequence",
+    "FAILED (failures=1)"
+  ],
+  "same_dist": true
+}

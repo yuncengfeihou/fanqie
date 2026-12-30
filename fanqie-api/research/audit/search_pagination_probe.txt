@@ -1,0 +1,18 @@
+top keys ['code', 'log_id', 'message', 'search_tabs', 'selected_tab_idx', 'server_ab_params']
+selected tab idx 6
+tab0 keys ['data', 'has_more', 'next_offset', 'passback', 'plan_id', 'query', 'search_id', 'search_scene', 'search_tab_view_style', 'search_target_channel', 'tab_type', 'title']
+ tab0 search_id '####3@202612160309360595A23D15BD1759ECFA'
+ tab0 passback '10'
+ tab0 plan_id 7154279908435296269
+ tab0 query '斗破'
+ tab0 next_offset 10
+ tab0 has_more True
+ tab0 search_scene 0
+ tab0 search_target_channel 'xs_novel'
+books0 ['7674207139182677016', '7628179050665610265'] 10
+offset_only next 20 more True n 10 overlap 10 first ['7674207139182677016', '7628179050665610265']
+snake_ids next 20 more True n 10 overlap 0 first ['7199096476314635264', '7689613437550218302']
+camel_ids next 20 more True n 10 overlap 0 first ['7689613437550218302', '7199096476314635264']
+snake_count next 20 more True n 10 overlap 0 first ['7199096476314635264', '7689613437550218302']
+snake_source0 next 20 more True n 10 overlap 0 first ['7199096476314635264', '7689613437550218302']
+snake_source1 next 20 more True n 10 overlap 0 first ['7199096476314635264', '7689613437550218302']

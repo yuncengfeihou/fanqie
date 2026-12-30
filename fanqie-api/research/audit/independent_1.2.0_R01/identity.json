@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-25T16:41:04+08:00",
+  "link": true,
+  "installed_static": {
+    "agent_exports.py": true,
+    "bookshelf_store.py": true,
+    "cordis.patch.yml": true,
+    "detail_projection.py": true,
+    "download_jobs.py": true,
+    "fanqie_api.py": true,
+    "fanqie_mcp.py": true,
+    "fanqie_paths.py": true,
+    "icon.svg": true,
+    "official_api.py": true,
+    "package.json": true,
+    "pua_tables.json": true,
+    "THIRD_PARTY_NOTICES.md": true,
+    "docs/DETAIL.md": true,
+    "licenses/GPL-3.0.txt": true,
+    "locale/en.json": true,
+    "locale/zh.json": true
+  },
+  "skill": true,
+  "mcp_files": {
+    "agent_exports.py": true,
+    "bookshelf_store.py": true,
+    "detail_projection.py": true,
+    "download_jobs.py": true,
+    "fanqie_api.py": true,
+    "fanqie_mcp.py": true,
+    "fanqie_paths.py": true,
+    "official_api.py": true,
+    "pua_tables.json": true
+  },
+  "original_unchanged": true
+}

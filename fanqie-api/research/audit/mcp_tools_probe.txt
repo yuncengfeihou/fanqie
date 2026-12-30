@@ -1,0 +1,19 @@
+2025-06-18
+OK  catalog {} => {}
+OK  web_rank {"category": 1140, "gender": "male", "rank_type": "reading", "limit": 2} => {"source": "web_rank", "rank_type": "reading", "count": 2, "total": 100, "pagination": 2}
+OK  categories {"source": "web", "gender": "male", "label": "主分类"} => {"source": "web_category_tree", "label_filter": "主分类", "count": 19}
+OK  categories {"source": "app_new", "tab": "女生"} => {"source": "app_category_front_715", "selected_tab": 3, "tabs": 8, "dimensions": 9}
+OK  categories {"source": "app_new", "tab": 0, "dimension": "热门"} => {"source": "app_category_front_715", "selected_tab": 3, "tabs": 8, "dimensions": 1}
+OK  app_category_books {"category": 1140, "gender": "male", "limit": 2} => {"source": "app_category", "mode": "legacy", "count": 2, "pagination": 2}
+OK  app_category_books {"category": 326956014, "new_page": true, "category_type": 8, "selected_items": "326956014", "selected_item_from_front_page": "326956014", "limit": 2} => {"source": "app_category", "mode": "new_715", "count": 2, "pagination": 2}
+OK  web_category_books {"category": "东方仙侠", "gender": "male", "limit": 2} => {"source": "web_library", "count": 2, "has_more": true, "total_count": 10000, "page_index": 0}
+OK  recommend {"source": "home"} => {"source": "app_bookmall_home", "count": 52}
+OK  recommend {"source": "tab", "tab_type": "小说"} => {"source": "app_bookmall_tabs", "tabs": 1, "count": 12}
+OK  recommend {"source": "plan"} => {"source": "app_plan", "count": 30}
+OK  recommend {"source": "book", "book_id": "7297316760233970688", "limit": 3} => {"source": "app_book_recommend", "book_id": "7297316760233970688", "count": 3, "pagination": 3}
+OK  search {"query": "斗破", "mode": "suggest"} => {"source": "app_search_suggest", "count": 10}
+OK  book_detail {"book_id": "7297316760233970688", "include_recommendations": true, "rec_limit": 2} => {"source": "app_book_detail", "recommendations": 3}
+ app category legacy legacy {'query_gender': 1, 'genre_type': 0, 'category_id': '1140', 'offset': 0, 'limit': 2} {'category_id': 1140, 'name': '东方仙侠', 'description': '不走寻常路的仙侠传奇'}
+ app category new new_715 {'query_gender': 2, 'genre_type': 0, 'category_id': '326956014', 'offset': 0, 'limit': 2, 'category_new_page_715': 1, 'category_type': '8', 'selected_items': '326956014', 'selected_item_from_front_page': '326956014', 'source': 'front_category'} {'category_id': 326956014, 'name': '', 'description': ''}
+OK  download_book {"source": "download_book", "book_id": "7297316760233970688", "title": "丹经，丹道，丹圣！", "path": "<temp-dir>\\丹经，丹道，丹圣！__7297316760233970688.txt", "chapters": 1, "chars": 2037, "bytes": 7104}
+    file exists True preview 书名：丹经，丹道，丹圣！\n作者：狮驼岭老三\nbook_id=7297316760233970688\n状态：完结\n评分：9.3\n字数：1879524\n章节：1\n分

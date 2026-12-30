@@ -1,0 +1,104 @@
+{
+  "schema": "fanqie-r05-web-queue-probe-v1",
+  "spec_item": "R05",
+  "delegation_label": "R05 final frozen-source browser run",
+  "observed_at_utc": "2026-12-25T05:29:56.065Z",
+  "source": "real Chromium + frozen web_server.py",
+  "browser": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "chromium_version": "159.0.0.0"
+  },
+  "book_id": "7617740782291651646",
+  "requested_range": {"start": 1, "end": 2},
+  "submit": {
+    "at": "2026-12-25T05:28:41.794Z",
+    "stage": "submit-queue",
+    "method": "POST",
+    "path": "/api/downloads",
+    "params": {
+      "bookIds": ["7617740782291651646"],
+      "start": 1,
+      "end": 2,
+      "overwrite": false,
+      "indent": true
+    },
+    "status": 202,
+    "summary": {
+      "job": {
+        "id": "affa0ccb20894f83a49bcc435b1e3301",
+        "status": "running",
+        "progress": 0,
+        "total_books": 1,
+        "done_books": 0,
+        "failed_books": 0
+      },
+      "items": [
+        {"book_id": "7617740782291651646", "status": "running", "missing_count": 0, "file_present": false}
+      ]
+    },
+    "modal_closed_after_submit": true
+  },
+  "status_transitions": [
+    {
+      "at": "2026-12-25T05:28:41.794Z",
+      "status": "running",
+      "progress": 0,
+      "done_books": 0,
+      "failed_books": 0,
+      "items": [
+        {"book_id": "7617740782291651646", "status": "running", "chapters": null, "missing_count": 0, "file_present": false}
+      ]
+    },
+    {
+      "at": "2026-12-25T05:28:44.308Z",
+      "status": "done",
+      "progress": 100,
+      "done_books": 1,
+      "failed_books": 0,
+      "items": [
+        {"book_id": "7617740782291651646", "status": "done", "chapters": 2, "missing_count": 0, "file_present": true}
+      ]
+    }
+  ],
+  "dom": {
+    "at": "2026-12-25T05:29:10.611Z",
+    "active_nav": "downloads",
+    "job_count": 1,
+    "job_status": "done",
+    "status_text": "已完成",
+    "progress": "100%完成 1 / 1",
+    "range": "12/25 13:28 创建 · 章节 1–2",
+    "item_status": "job-item done",
+    "item_detail": "2 章",
+    "save_link": "/api/downloads/affa0ccb20894f83a49bcc435b1e3301/file/0",
+    "save_link_text": "保存 TXT"
+  },
+  "file_retrieval": {
+    "at": "2026-12-25T05:29:45.907Z",
+    "href": "/api/downloads/affa0ccb20894f83a49bcc435b1e3301/file/0",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "content_length": "16868",
+    "bytes": 16868,
+    "sha256": "e161c50733a97305da7f2c7b1d274811ab5a4f0622a0196fb6f54377bfe6e145",
+    "non_empty": true,
+    "utf8_valid": true,
+    "chars": 6044,
+    "lines": 458
+  },
+  "ui_save_link_clicked": true,
+  "browser_download_observed": {
+    "filename": "请活到天明时分__7617740782291651646.txt",
+    "bytes": 16868,
+    "sha256": "e161c50733a97305da7f2c7b1d274811ab5a4f0622a0196fb6f54377bfe6e145",
+    "matches_http_retrieval": true,
+    "body_recorded": false
+  },
+  "console": {"entries": 0, "errors": 0, "warnings": 0},
+  "queue_api_failed_requests": 0,
+  "nonblocking_external_image_failures": {
+    "reason": "net::ERR_BLOCKED_BY_ORB",
+    "host": "p6-novel.byteimg.com",
+    "impact": "cover placeholders only; queue API, DOM and TXT retrieval unaffected"
+  }
+}

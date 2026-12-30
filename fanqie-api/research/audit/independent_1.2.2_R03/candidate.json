@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-25T18:54:29+08:00",
+  "hashes": {
+    "fanqie-agent.manifest.json": "29a5ccfb09d074609d22cd8255b9b0e1bbc765a5a9870c453b0a6ead6cadfbd2",
+    "fanqie-agent.zip": "f1d087817d5ff3ca9b876856a106d109fbb07e93c09088aaae71bb5cf2cb4591",
+    "fanqie-cli-skill.manifest.json": "1af734843384d4bbc0b934fd6f577254ec8afe217a5c9dc9c30c5dc759f694b1",
+    "fanqie-cli-skill.zip": "e9b55aa525f340f98338de50ed2179db85a4638082de9942e7a453b16a49a45d",
+    "SHA256SUMS.txt": "ab5a3b97a11f1f5cfb3c8477e69831ff17c35135e60da3a1ccc4e1cfb6a6e950"
+  },
+  "byte_equal": true,
+  "size": {
+    "fanqie-agent.manifest.json": 2381,
+    "fanqie-agent.zip": 131777,
+    "fanqie-cli-skill.manifest.json": 2194,
+    "fanqie-cli-skill.zip": 100467,
+    "SHA256SUMS.txt": 360
+  }
+}

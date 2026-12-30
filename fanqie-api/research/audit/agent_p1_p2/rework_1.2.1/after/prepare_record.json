@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-25T17:39:57+08:00",
+  "zip": {
+    "file": "fanqie-agent.zip",
+    "bytes": 131352,
+    "sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359"
+  },
+  "probe_sha256": {
+    "probe.py": "ac2faea84dbfe528345ce3094569678bb27cf2ab2fc3420ab0a7a0b4c5689e0d",
+    "sources.py": "1d2ebaf95377e664551d01aadd8c8c50cef2e6dacee4d0e09618d3300b21a422"
+  },
+  "manifest": {
+    "manifest_version": 1,
+    "artifact_type": "agent-standard",
+    "release_version": "1.2.1",
+    "release_date": "2026-12-25",
+    "files": [
+      {
+        "path": ".mcp.json",
+        "bytes": 148,
+        "sha256": "055276a994dee20bb4dbdd8f50e39221165579c384200b5ecdcb87e3fce2ad78"
+      },
+      {
+        "path": "README.md",
+        "bytes": 15309,
+        "sha256": "a011ae1dc187a54f04f8c0d2cb3a8874c5ea6c49d89a14cf17e0e4c550a93630"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 930,
+        "sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709"
+      },
+      {
+        "path": "licenses/GPL-3.0.txt",
+        "bytes": 35129,
+        "sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784"
+      },
+      {
+        "path": "mcp/agent_exports.py",
+        "bytes": 26419,
+        "sha256": "d9600e4569dfda6b74347045fae124ac24f0c87de09880415c54079f3e7d2dfb"
+      },
+      {
+        "path": "mcp/bookshelf_store.py",
+        "bytes": 22999,
+        "sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e"
+      },
+      {
+        "path": "mcp/detail_projection.py",
+        "bytes": 11991,
+        "sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4"
+      },
+      {
+        "path": "mcp/download_jobs.py",
+        "bytes": 47062,
+        "sha256": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40"
+      },
+      {
+        "path": "mcp/fanqie_api.py",
+        "bytes": 87803,
+        "sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db"
+      },
+      {
+        "path": "mcp/fanqie_mcp.py",
+        "bytes": 101846,
+        "sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e"
+      },
+      {
+        "path": "mcp/fanqie_paths.py",
+        "bytes": 11832,
+        "sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5"
+      },
+      {
+        "path": "mcp/official_api.py",
+        "bytes": 59145,
+        "sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1"
+      },
+      {
+        "path": "mcp/pua_tables.json",
+        "bytes": 9818,
+        "sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05"
+      },
+      {
+        "path": "skills/fanqie-novel/SKILL.md",
+        "bytes": 16669,
+        "sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7"
+      }
+    ],
+    "mcp_version": "0.5.1",
+    "root": "fanqie-agent",
+    "file_count": 14
+  }
+}

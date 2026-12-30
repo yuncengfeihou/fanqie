@@ -1,0 +1,33 @@
+{
+  "start": "2026-12-25T18:57:37+08:00",
+  "seconds": 1.74,
+  "exit": 0,
+  "tests": 20,
+  "skips": 0,
+  "cases": [
+    "test_commit_failure_preserves_original_and_cleans_temp",
+    "test_commit_race_does_not_clobber_other_writer",
+    "test_concurrent_same_name_has_exactly_one_winner",
+    "test_dangerous_filenames_and_invalid_arguments_are_rejected",
+    "test_directory_resolution_uses_env_relative_to_cwd_and_module_default",
+    "test_empty_table_and_zero_vs_missing",
+    "test_expiry_during_temp_write_aborts_before_commit",
+    "test_expiry_eviction_and_unpredictable_ids",
+    "test_invalid_snapshot_inputs_return_safe_error_dicts",
+    "test_json_csv_round_trip_fixed_columns_and_formula_guard",
+    "test_order_and_duplicates_are_preserved",
+    "test_overwrite_false_preserves_existing_and_true_replaces",
+    "test_partial_results_require_explicit_allow_and_report_counts",
+    "test_snapshot_evicted_mid_export_never_writes",
+    "test_snapshot_is_process_local_in_real_subprocess",
+    "test_snapshot_limits_are_explicit_and_never_truncate",
+    "test_symlink_escape_is_rejected_and_outside_file_unchanged",
+    "test_symlinked_configuration_root_is_rejected_before_write",
+    "test_unknown_snapshot_never_writes",
+    "test_write_failure_preserves_original_and_cleans_temp"
+  ],
+  "summary": [
+    "OK"
+  ],
+  "same_dist": true
+}

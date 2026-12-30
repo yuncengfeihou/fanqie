@@ -1,0 +1,338 @@
+{
+  "generated_at": "2026-12-25T17:49:35+0800",
+  "zip": {
+    "name": "dist/fanqie-agent.zip",
+    "bytes": 131352,
+    "sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+    "mtime": "2026-12-25T17:39:03",
+    "crc_check": "ok",
+    "entries": [
+      {
+        "name": "fanqie-agent/.mcp.json",
+        "bytes": 148
+      },
+      {
+        "name": "fanqie-agent/README.md",
+        "bytes": 15309
+      },
+      {
+        "name": "fanqie-agent/THIRD_PARTY_NOTICES.md",
+        "bytes": 930
+      },
+      {
+        "name": "fanqie-agent/licenses/GPL-3.0.txt",
+        "bytes": 35129
+      },
+      {
+        "name": "fanqie-agent/manifest.json",
+        "bytes": 2381
+      },
+      {
+        "name": "fanqie-agent/mcp/agent_exports.py",
+        "bytes": 26419
+      },
+      {
+        "name": "fanqie-agent/mcp/bookshelf_store.py",
+        "bytes": 22999
+      },
+      {
+        "name": "fanqie-agent/mcp/detail_projection.py",
+        "bytes": 11991
+      },
+      {
+        "name": "fanqie-agent/mcp/download_jobs.py",
+        "bytes": 47062
+      },
+      {
+        "name": "fanqie-agent/mcp/fanqie_api.py",
+        "bytes": 87803
+      },
+      {
+        "name": "fanqie-agent/mcp/fanqie_mcp.py",
+        "bytes": 101846
+      },
+      {
+        "name": "fanqie-agent/mcp/fanqie_paths.py",
+        "bytes": 11832
+      },
+      {
+        "name": "fanqie-agent/mcp/official_api.py",
+        "bytes": 59145
+      },
+      {
+        "name": "fanqie-agent/mcp/pua_tables.json",
+        "bytes": 9818
+      },
+      {
+        "name": "fanqie-agent/skills/fanqie-novel/SKILL.md",
+        "bytes": 16669
+      }
+    ]
+  },
+  "manifest": {
+    "release_version": "1.2.1",
+    "mcp_version": "0.5.1",
+    "file_count": 14,
+    "manifest_equals_dist": true,
+    "root": "fanqie-agent"
+  },
+  "extracted": {
+    "path": "scratch/official_121/fanqie-agent (isolated)",
+    "files": [
+      {
+        "path": ".mcp.json",
+        "exists": true,
+        "expected_bytes": 148,
+        "expected_sha256": "055276a994dee20bb4dbdd8f50e39221165579c384200b5ecdcb87e3fce2ad78",
+        "bytes": 148,
+        "sha256": "055276a994dee20bb4dbdd8f50e39221165579c384200b5ecdcb87e3fce2ad78",
+        "match": true
+      },
+      {
+        "path": "README.md",
+        "exists": true,
+        "expected_bytes": 15309,
+        "expected_sha256": "a011ae1dc187a54f04f8c0d2cb3a8874c5ea6c49d89a14cf17e0e4c550a93630",
+        "bytes": 15309,
+        "sha256": "a011ae1dc187a54f04f8c0d2cb3a8874c5ea6c49d89a14cf17e0e4c550a93630",
+        "match": true
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "exists": true,
+        "expected_bytes": 930,
+        "expected_sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709",
+        "bytes": 930,
+        "sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709",
+        "match": true
+      },
+      {
+        "path": "licenses/GPL-3.0.txt",
+        "exists": true,
+        "expected_bytes": 35129,
+        "expected_sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784",
+        "bytes": 35129,
+        "sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784",
+        "match": true
+      },
+      {
+        "path": "mcp/agent_exports.py",
+        "exists": true,
+        "expected_bytes": 26419,
+        "expected_sha256": "d9600e4569dfda6b74347045fae124ac24f0c87de09880415c54079f3e7d2dfb",
+        "bytes": 26419,
+        "sha256": "d9600e4569dfda6b74347045fae124ac24f0c87de09880415c54079f3e7d2dfb",
+        "match": true
+      },
+      {
+        "path": "mcp/bookshelf_store.py",
+        "exists": true,
+        "expected_bytes": 22999,
+        "expected_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+        "bytes": 22999,
+        "sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+        "match": true
+      },
+      {
+        "path": "mcp/detail_projection.py",
+        "exists": true,
+        "expected_bytes": 11991,
+        "expected_sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+        "bytes": 11991,
+        "sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+        "match": true
+      },
+      {
+        "path": "mcp/download_jobs.py",
+        "exists": true,
+        "expected_bytes": 47062,
+        "expected_sha256": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40",
+        "bytes": 47062,
+        "sha256": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40",
+        "match": true
+      },
+      {
+        "path": "mcp/fanqie_api.py",
+        "exists": true,
+        "expected_bytes": 87803,
+        "expected_sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db",
+        "bytes": 87803,
+        "sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db",
+        "match": true
+      },
+      {
+        "path": "mcp/fanqie_mcp.py",
+        "exists": true,
+        "expected_bytes": 101846,
+        "expected_sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e",
+        "bytes": 101846,
+        "sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e",
+        "match": true
+      },
+      {
+        "path": "mcp/fanqie_paths.py",
+        "exists": true,
+        "expected_bytes": 11832,
+        "expected_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+        "bytes": 11832,
+        "sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+        "match": true
+      },
+      {
+        "path": "mcp/official_api.py",
+        "exists": true,
+        "expected_bytes": 59145,
+        "expected_sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+        "bytes": 59145,
+        "sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+        "match": true
+      },
+      {
+        "path": "mcp/pua_tables.json",
+        "exists": true,
+        "expected_bytes": 9818,
+        "expected_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+        "bytes": 9818,
+        "sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+        "match": true
+      },
+      {
+        "path": "skills/fanqie-novel/SKILL.md",
+        "exists": true,
+        "expected_bytes": 16669,
+        "expected_sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+        "bytes": 16669,
+        "sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+        "match": true
+      }
+    ],
+    "all_match": true,
+    "unlisted": [],
+    "missing": []
+  },
+  "installed": {
+    "bundle": {
+      "link_chain": [
+        {
+          "path_kind": "symlink",
+          "resolved_exists": true,
+          "target": "<project>/dsh-bundle/fanqie-mcp"
+        },
+        {
+          "path_kind": "dir",
+          "resolved_exists": true,
+          "target": null
+        }
+      ],
+      "mcp_version": "0.5.1",
+      "mcp_core": [
+        {
+          "name": "fanqie_mcp.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e",
+          "zip_sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e",
+          "same": true,
+          "installed_bytes": 101846
+        },
+        {
+          "name": "fanqie_api.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db",
+          "zip_sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db",
+          "same": true,
+          "installed_bytes": 87803
+        },
+        {
+          "name": "official_api.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+          "zip_sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+          "same": true,
+          "installed_bytes": 59145
+        },
+        {
+          "name": "pua_tables.json",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+          "zip_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+          "same": true,
+          "installed_bytes": 9818
+        },
+        {
+          "name": "bookshelf_store.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+          "zip_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+          "same": true,
+          "installed_bytes": 22999
+        },
+        {
+          "name": "fanqie_paths.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+          "zip_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+          "same": true,
+          "installed_bytes": 11832
+        },
+        {
+          "name": "agent_exports.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "d9600e4569dfda6b74347045fae124ac24f0c87de09880415c54079f3e7d2dfb",
+          "zip_sha256": "d9600e4569dfda6b74347045fae124ac24f0c87de09880415c54079f3e7d2dfb",
+          "same": true,
+          "installed_bytes": 26419
+        },
+        {
+          "name": "download_jobs.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40",
+          "zip_sha256": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40",
+          "same": true,
+          "installed_bytes": 47062
+        },
+        {
+          "name": "detail_projection.py",
+          "installed_exists": true,
+          "zip_exists": true,
+          "installed_sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+          "zip_sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+          "same": true,
+          "installed_bytes": 11991
+        }
+      ],
+      "mcp_core_all_same": true,
+      "cordis_patch_sha256": "71b15c13476fb49ab04723a3aae755624c8394336b271327191f30bc83778b4b",
+      "package_json_sha256": "d3cf0afb96af1e882101667f82ca4113cc6e4718c117bd00ed38e351d344cbfb",
+      "fanqie_mcp_version_header": "SERVER_VERSION = \"0.5.1\"",
+      "cordis_patch_text": "- insert:\n    - id: mcp-server-fanqie\n      name: '@deepseek-ai/dsh-mcp-manager/server'\n      config:\n        serverName: fanqie\n        transport: stdio\n        command: python\n        args:\n          - '-B'\n          - '-X'\n          - 'utf8'\n          - 'fanqie_mcp.py'\n        # DSH Host 的工作目录是 profile 根目录；bundle 会被安装（链接）到该根下的\n        # node_modules/@local/fanqie-mcp。核心代码已随包 vendored，所以这里全部相对。\n        cwd: 'node_modules/@local/fanqie-mcp'\n        startupTimeoutMs: 30000\n        toolCallTimeoutMs: 600000"
+    },
+    "skill": {
+      "installed_files": [
+        {
+          "rel": "SKILL.md",
+          "bytes": 16669,
+          "sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7"
+        }
+      ],
+      "installed_file_count": 1,
+      "zip_skill_bytes": 16669,
+      "zip_skill_sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+      "installed_skill_same_as_zip": true,
+      "skill_frontmatter_disable_model_invocation_false": true
+    }
+  },
+  "verdict": {
+    "zip_manifest_all_match": true,
+    "installed_bundle_matches_zip_mcp_core": true,
+    "installed_mcp_version": "0.5.1",
+    "installed_skill_same_as_zip_and_single_file": true
+  }
+}

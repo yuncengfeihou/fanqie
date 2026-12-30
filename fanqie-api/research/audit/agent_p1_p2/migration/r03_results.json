@@ -1,0 +1,362 @@
+{
+  "audit": "R03",
+  "started_at": "2026-12-25T13:21:31+08:00",
+  "environment": {
+    "python": "3.14.0",
+    "platform": "Windows",
+    "machine": "AMD64"
+  },
+  "source_fingerprint_before": "4843718a9f2522847c05a7e10c608c328fd0f8cddee6a5f27abcbced27cb960f",
+  "fingerprint_policy": "docs/AGENT_P1_P2_DELIVERY_REPORT.md is a non-build input and is excluded from the source fingerprint; other build-related docs, Skill files, code, tests and dist remain included.",
+  "source_fingerprint_after": "4843718a9f2522847c05a7e10c608c328fd0f8cddee6a5f27abcbced27cb960f",
+  "source_stable": true,
+  "formal_dist_hashes_before": {
+    "fanqie-agent.zip": {
+      "bytes": 128137,
+      "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+    },
+    "fanqie-cli-skill.zip": {
+      "bytes": 100006,
+      "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+    },
+    "fanqie-agent.manifest.json": {
+      "bytes": 2380,
+      "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+    },
+    "fanqie-cli-skill.manifest.json": {
+      "bytes": 2194,
+      "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 360,
+      "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+    }
+  },
+  "formal_dist_hashes_after": {
+    "fanqie-agent.zip": {
+      "bytes": 128137,
+      "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+    },
+    "fanqie-cli-skill.zip": {
+      "bytes": 100006,
+      "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+    },
+    "fanqie-agent.manifest.json": {
+      "bytes": 2380,
+      "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+    },
+    "fanqie-cli-skill.manifest.json": {
+      "bytes": 2194,
+      "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 360,
+      "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+    }
+  },
+  "formal_dist_stable": true,
+  "subitems": {
+    "reproducible_build": {
+      "summary": "两次重建字节/SHA 一致，与正式 dist 一致；合成运行数据未被构建改动；清理临时哨兵后 --check 通过；标准包无 CLI/Web/脚本副本",
+      "commands": [
+        "python -X utf8 tools/build_agent_packages.py（cwd=<TMP>/build source）",
+        "python -X utf8 tools/build_agent_packages.py --check --dist-dir <TMP>/build source/dist"
+      ],
+      "details": {
+        "build_exit_codes": [
+          0,
+          0
+        ],
+        "check_exit_code": 0,
+        "artifact_hashes": {
+          "fanqie-agent.zip": {
+            "bytes": 128137,
+            "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+          },
+          "fanqie-cli-skill.zip": {
+            "bytes": 100006,
+            "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+          },
+          "fanqie-agent.manifest.json": {
+            "bytes": 2380,
+            "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+          },
+          "fanqie-cli-skill.manifest.json": {
+            "bytes": 2194,
+            "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+          },
+          "SHA256SUMS.txt": {
+            "bytes": 360,
+            "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+          }
+        },
+        "byte_identical": true,
+        "matches_formal_dist": true,
+        "synthetic_runtime_files_unchanged": 7,
+        "synthetic_sentinels_removed_before_readonly_check": true,
+        "standard_forbidden_members": [],
+        "standard_archive_file_count": 15
+      },
+      "status": "通过",
+      "evidence": "r03_results.json#/subitems/reproducible_build"
+    },
+    "tamper_check": {
+      "summary": "7 类篡改/禁用成员均被只读 --check 拒绝并定位；正式 dist 未参与写入",
+      "commands": [
+        "python -X utf8 tools/build_agent_packages.py --check --dist-dir <TMP>/tamper/<case>"
+      ],
+      "details": {
+        "cases": [
+          {
+            "case": "missing_core",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：缺少必需文件 fanqie-agent/mcp/bookshelf_store.py",
+            "checker_left_case_unchanged": true
+          },
+          {
+            "case": "tampered_core",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：内容与权威源不一致 fanqie-agent/mcp/fanqie_api.py（请重新构建）",
+            "checker_left_case_unchanged": true
+          },
+          {
+            "case": "fake_cache",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：fanqie-agent/mcp/__pycache__/fanqie_mcp.cpython-314.pyc",
+            "checker_left_case_unchanged": true
+          },
+          {
+            "case": "fake_cli",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：fanqie-agent/fanqie_cli.py",
+            "checker_left_case_unchanged": true
+          },
+          {
+            "case": "fake_cli_manifest_rewritten",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：fanqie-agent/fanqie_cli.py",
+            "checker_left_case_unchanged": true
+          },
+          {
+            "case": "symlink",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：不允许符号链接 fanqie-agent/mcp/link.py",
+            "checker_left_case_unchanged": true
+          },
+          {
+            "case": "unsafe_path",
+            "exit_code": 1,
+            "located": "- fanqie-agent.zip：不安全路径 'fanqie-agent/../escape.py'",
+            "checker_left_case_unchanged": true
+          }
+        ],
+        "case_count": 7
+      },
+      "status": "通过",
+      "evidence": "r03_results.json#/subitems/tamper_check"
+    },
+    "isolated_standard_startup": {
+      "summary": "中文+空格目录安全解压；清空 FANQIE_*/PYTHONPATH 后按包根 .mcp.json 从包根及无关 cwd 启动；标准 Skill 仅 SKILL.md",
+      "commands": [
+        "python -X utf8 <PKG>/mcp/fanqie_mcp.py（由 <PKG>/.mcp.json 驱动，cwd=<TMP>/无关 cwd）",
+        "python -X utf8 -c <import-origin-probe> <PKG> mcp（cwd=<TMP>/无关 cwd）"
+      ],
+      "details": {
+        "package_sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+        "unsafe_zip_members": 0,
+        "mcp_version": "0.5.0",
+        "tool_count": 15,
+        "catalog_app_ranks": 65,
+        "documented_cwd_start": true,
+        "unrelated_cwd_config_root_start": true,
+        "mcp_process_exit_codes": [
+          0,
+          0
+        ],
+        "import_origins_inside_package": true,
+        "standard_skill_files": [
+          "SKILL.md"
+        ],
+        "stderr_empty": true,
+        "fanqie_and_pythonpath_cleared": true
+      },
+      "status": "通过",
+      "evidence": "r03_results.json#/subitems/isolated_standard_startup"
+    },
+    "compat_independent_startup": {
+      "summary": "兼容包在中文+空格目录独立解压；清空 FANQIE_*/PYTHONPATH 后从无关 cwd 运行 --help/ranks，导入均来自包内",
+      "commands": [
+        "python -X utf8 <COMPAT>/fanqie-novel-api/scripts/fanqie.py --help（cwd=<TMP>/无关 cwd）",
+        "python -X utf8 <COMPAT>/fanqie-novel-api/scripts/fanqie.py ranks（cwd=<TMP>/无关 cwd）",
+        "python -X utf8 -c <import-origin-probe> <COMPAT>/fanqie-novel-api/scripts ."
+      ],
+      "details": {
+        "package_sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398",
+        "unsafe_zip_members": 0,
+        "help_exit_code": 0,
+        "ranks_exit_code": 0,
+        "import_origins_inside_package": true,
+        "fanqie_and_pythonpath_cleared": true
+      },
+      "status": "通过",
+      "evidence": "r03_results.json#/subitems/compat_independent_startup"
+    },
+    "upgrade_and_rollback": {
+      "summary": "真实 1.0.4 基线包升级到 1.2.0 再回滚；旧书架/TXT 全程字节不变，新 jobs/exports/TXT 保留，旧版恢复可读，无重复 Skill/服务",
+      "commands": [
+        "python -X utf8 <TMP>/migration/fixtures/old_shelf_fixture.py <OLD>/mcp <SHARED>/shelf <SHARED>/downloads <SYNTHETIC_ID>",
+        "python -X utf8 <TMP>/migration/fixtures/new_jobs_exports_fixture.py <NEW>/mcp <SHARED>/jobs <SHARED>/exports <SHARED>/new-downloads <SYNTHETIC_ID>",
+        "python -X utf8 <ACTIVE>/mcp/fanqie_mcp.py（由 <ACTIVE>/.mcp.json 驱动）",
+        "python -X utf8 <SKILL>/scripts/fanqie.py shelf list --json"
+      ],
+      "details": {
+        "baseline_1_0_4": {
+          "artifacts": [
+            {
+              "file": "fanqie-agent.zip",
+              "bytes": 95028,
+              "sha256": "7a53163bff9d74076aa3d57a8e5ba0114e6086be03e279f81b6862f3c5e05f7d"
+            },
+            {
+              "file": "fanqie-cli-skill.zip",
+              "bytes": 98227,
+              "sha256": "61fbd9a8ec41f15ae07d4b687ca2a03ddea2b91fd641de874e8d9dc9c5a3bece"
+            }
+          ],
+          "standard": {
+            "release_version": "1.0.4",
+            "mcp_version": "0.3.4",
+            "file_count": 11,
+            "manifest_sha256": "e4b81dc228e5ceec43def1c031990409487296e61da77d86604d39eebaa64cb8"
+          },
+          "compat": {
+            "release_version": "1.0.4",
+            "mcp_version": null,
+            "file_count": 12,
+            "manifest_sha256": "e8e1fb873d1df2438d7d25e078739dfe6c8d95207945d8dfd24c30ae65c5755b"
+          }
+        },
+        "old_active_before_upgrade": {
+          "mcp_version": "0.3.4",
+          "tool_count": 12,
+          "shelf_count": 1,
+          "offline_status": "ready",
+          "process_exit_code": 0
+        },
+        "old_cli_before_upgrade": {
+          "exit_code": 0,
+          "shelf_count": 1,
+          "offline_status": "ready"
+        },
+        "new_active_after_upgrade": {
+          "mcp_version": "0.5.0",
+          "tool_count": 15,
+          "shelf_count": 1,
+          "offline_status": "ready",
+          "process_exit_code": 0
+        },
+        "new_job_status": "succeeded",
+        "new_job_query_exit_code": 0,
+        "new_export_rows": [
+          1,
+          1
+        ],
+        "new_export_bytes": [
+          433,
+          337
+        ],
+        "old_active_after_rollback": {
+          "mcp_version": "0.3.4",
+          "tool_count": 12,
+          "shelf_count": 1,
+          "offline_status": "ready",
+          "process_exit_code": 0
+        },
+        "old_cli_after_rollback": {
+          "exit_code": 0,
+          "shelf_count": 1,
+          "offline_status": "ready"
+        },
+        "old_shelf_files_byte_identical": 2,
+        "old_txt_files_byte_identical": 1,
+        "new_job_records_byte_identical": 1,
+        "job_hash_scope": "durable job-*.json records only; volatile lock files excluded",
+        "new_export_files_byte_identical": 2,
+        "new_task_txt_files_byte_identical": 1,
+        "single_skill_before_upgrade": "fanqie-novel-api",
+        "single_skill_after_upgrade": "fanqie-novel",
+        "single_skill_after_rollback": "fanqie-novel-api",
+        "single_mcp_service_config": true,
+        "old_program_interpreted_new_jobs": false,
+        "network_used": false,
+        "fixture_scope": "synthetic metadata and one-chapter synthetic body; network fetcher replaced only for new job fixture"
+      },
+      "status": "通过",
+      "evidence": "r03_results.json#/subitems/upgrade_and_rollback"
+    },
+    "source_and_dist_untouched": {
+      "status": "通过",
+      "summary": "权威源码与正式 dist 前后字节/SHA 一致",
+      "commands": [
+        "python -X utf8 research/audit/agent_p1_p2/migration/run_r03.py"
+      ],
+      "evidence": "r03_results.json#/subitems/source_and_dist_untouched",
+      "details": {
+        "source_aggregate_sha256": "4843718a9f2522847c05a7e10c608c328fd0f8cddee6a5f27abcbced27cb960f",
+        "formal_dist_hashes": {
+          "fanqie-agent.zip": {
+            "bytes": 128137,
+            "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+          },
+          "fanqie-cli-skill.zip": {
+            "bytes": 100006,
+            "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+          },
+          "fanqie-agent.manifest.json": {
+            "bytes": 2380,
+            "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+          },
+          "fanqie-cli-skill.manifest.json": {
+            "bytes": 2194,
+            "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+          },
+          "SHA256SUMS.txt": {
+            "bytes": 360,
+            "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+          }
+        }
+      }
+    },
+    "temporary_cleanup": {
+      "status": "通过",
+      "summary": "临时目录已删除且无残留 MCP 子进程",
+      "commands": [
+        "python -X utf8 research/audit/agent_p1_p2/migration/run_r03.py"
+      ],
+      "evidence": "r03_results.json#/subitems/temporary_cleanup",
+      "details": {
+        "temporary_directory_removed": true,
+        "remaining_mcp_processes": 0,
+        "temporary_path_policy": "all fixture/build/extraction paths were under a managed temporary directory"
+      }
+    },
+    "evidence_privacy": {
+      "status": "通过",
+      "summary": "脱敏证据未发现私有绝对路径/UNC/file URL",
+      "commands": [
+        "python -X utf8 research/audit/agent_p1_p2/migration/run_r03.py"
+      ],
+      "evidence": "r03_results.json#/subitems/evidence_privacy",
+      "details": {
+        "findings": []
+      }
+    }
+  },
+  "cleanup": {
+    "temporary_directory_removed": true,
+    "remaining_mcp_processes": 0,
+    "temporary_path_policy": "all fixture/build/extraction paths were under a managed temporary directory"
+  },
+  "finished_at": "2026-12-25T13:21:39+08:00",
+  "overall_status": "通过"
+}

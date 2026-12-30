@@ -1,0 +1,12 @@
+{
+  "tag": "migration",
+  "at": "2026-12-25T16:31:52+08:00",
+  "command": [
+    "adapt.py",
+    "run_r03.py"
+  ],
+  "exit": 0,
+  "seconds": 50.181,
+  "summary": [],
+  "passes": 0
+}

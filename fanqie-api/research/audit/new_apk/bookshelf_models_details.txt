@@ -1,0 +1,238 @@
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoBookData$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoBookData$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10595044
+    STR 'com.dragon.read.rpc.model.GetBookShelfInfoBookData'
+    STR 'book_id'
+    STR 'add_type'
+    STR 'last_operate_time'
+    STR 'book_type'
+    STR 'be_replaced'
+    STR 'group_id'
+    STR 'group_name'
+    STR 'modify_time'
+    STR 'add_shelf_time'
+    STR 'asterisked'
+    STR 'is_pin'
+    STR 'has_shown'
+    STR 'chase_book_state'
+    STR 'extra'
+  METHOD <init>() -> V code=10595240
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10595264
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10595440
+    STR 'Lcom/dragon/read/rpc/model/DanmakuAdAuditType$a;'
+    STR 'La27/t0$a;'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10596312
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10596336
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10596708
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoBookData$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10596736
+  METHOD <init>() -> V code=10596768
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10596792
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoBookData; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoBookData$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst J addShelfTime
+  FIELD inst S addType
+  FIELD inst Z asterisked
+  FIELD inst S beReplaced
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Lcom/dragon/read/rpc/model/ReadingBookType; bookType
+  FIELD inst Z chaseBookState
+  FIELD inst Ljava/lang/String; extra
+  FIELD inst J groupId
+  FIELD inst Ljava/lang/String; groupName
+  FIELD inst Z hasShown
+  FIELD inst Z isPin
+  FIELD inst J lastOperateTime
+  FIELD inst J modifyTime
+  METHOD <clinit>() -> V code=10596816
+  METHOD <init>() -> V code=10596860
+  METHOD <init>(I, Ljava/lang/String;, S, J, Lcom/dragon/read/rpc/model/ReadingBookType;, S, J, Ljava/lang/String;, J, J, Z, Z, Z, Z, Ljava/lang/String;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10596940
+    STR '415'
+  METHOD <init>(Ljava/lang/String;, S, J, Lcom/dragon/read/rpc/model/ReadingBookType;, S, J, Ljava/lang/String;, J, J, Z, Z, Z, Z, Ljava/lang/String;) -> V code=10597300
+  METHOD <init>(Ljava/lang/String;, S, J, Lcom/dragon/read/rpc/model/ReadingBookType;, S, J, Ljava/lang/String;, J, J, Z, Z, Z, Z, Ljava/lang/String;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10597420
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoData$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoData$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10597744
+    STR 'com.dragon.read.rpc.model.GetBookShelfInfoData'
+    STR 'book_list'
+    STR 'book_list_info'
+    STR 'book_shelf_info'
+    STR 'group_data'
+    STR 'shelf_recommend_info'
+    STR 'fold_except_recent_n_days'
+    STR 'fold_except_recent_n_books'
+  METHOD <init>() -> V code=10597868
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10597892
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10598028
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10598588
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10598612
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10598940
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoData$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10598968
+  METHOD <init>() -> V code=10599000
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10599024
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoData; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoData$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; bookList
+  FIELD inst Ljava/util/Map; bookListInfo
+  FIELD inst Ljava/util/List; bookShelfInfo
+  FIELD inst S foldExceptRecentNBooks
+  FIELD inst S foldExceptRecentNDays
+  FIELD inst Ljava/util/List; groupData
+  FIELD inst Lcom/dragon/read/rpc/model/ShelfRecommendInfo; shelfRecommendInfo
+  METHOD <clinit>() -> V code=10599048
+  METHOD <init>() -> V code=10599212
+  METHOD <init>(I, Ljava/util/List;, Ljava/util/Map;, Ljava/util/List;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ShelfRecommendInfo;, S, S, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10599260
+  METHOD <init>(Ljava/util/List;, Ljava/util/Map;, Ljava/util/List;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ShelfRecommendInfo;, S, S) -> V code=10599440
+  METHOD <init>(Ljava/util/List;, Ljava/util/Map;, Ljava/util/List;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ShelfRecommendInfo;, S, S, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10599492
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10599632
+    STR 'com.dragon.read.rpc.model.GetBookShelfInfoRequest'
+  METHOD <init>() -> V code=10599684
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10599708
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10599732
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10599836
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10599860
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10599912
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10599940
+  METHOD <init>() -> V code=10599972
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10599996
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoRequest$b; Companion
+  FIELD static J serialVersionUID
+  METHOD <clinit>() -> V code=10600020
+    STR '(II'
+  METHOD <init>() -> V code=10600064
+  METHOD <init>(I) -> V code=10600088
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10600112
+    STR 'com.dragon.read.rpc.model.GetBookShelfInfoResponse'
+    STR 'code'
+    STR 'message'
+    STR 'data'
+  METHOD <init>() -> V code=10600196
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10600220
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10600300
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10600568
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10600592
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10600784
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10600812
+  METHOD <init>() -> V code=10600844
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10600868
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfInfoResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfInfoResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/BookApiERR; code
+  FIELD inst Lcom/dragon/read/rpc/model/GetBookShelfInfoData; data
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=10600892
+  METHOD <init>() -> V code=10600936
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/BookApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetBookShelfInfoData;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10600972
+  METHOD <init>(Lcom/dragon/read/rpc/model/BookApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetBookShelfInfoData;) -> V code=10601080
+  METHOD <init>(Lcom/dragon/read/rpc/model/BookApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetBookShelfInfoData;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10601116
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListData$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfListData$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10601172
+    STR 'com.dragon.read.rpc.model.GetBookShelfListData'
+    STR 'book_shelf_info_all'
+    STR 'book_shelf_info_update'
+    STR 'is_all'
+    STR 'server_time'
+    STR 'shelf_recommend_info'
+    STR 'limit'
+    STR 'fold_except_recent_n_days'
+    STR 'fold_except_recent_n_books'
+  METHOD <init>() -> V code=10601308
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10601332
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10601460
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10602032
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10602056
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10602312
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListData$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10602340
+  METHOD <init>() -> V code=10602372
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10602396
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListData; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfListData$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; bookShelfInfoAll
+  FIELD inst Lcom/dragon/read/rpc/model/BookShelfInfoUpdate; bookShelfInfoUpdate
+  FIELD inst S foldExceptRecentNBooks
+  FIELD inst S foldExceptRecentNDays
+  FIELD inst Z isAll
+  FIELD inst S limit
+  FIELD inst J serverTime
+  FIELD inst Lcom/dragon/read/rpc/model/ShelfRecommendInfo; shelfRecommendInfo
+  METHOD <clinit>() -> V code=10602420
+  METHOD <init>() -> V code=10602540
+  METHOD <init>(I, Ljava/util/List;, Lcom/dragon/read/rpc/model/BookShelfInfoUpdate;, Z, J, Lcom/dragon/read/rpc/model/ShelfRecommendInfo;, S, S, S, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10602592
+  METHOD <init>(Ljava/util/List;, Lcom/dragon/read/rpc/model/BookShelfInfoUpdate;, Z, J, Lcom/dragon/read/rpc/model/ShelfRecommendInfo;, S, S, S) -> V code=10602796
+  METHOD <init>(Ljava/util/List;, Lcom/dragon/read/rpc/model/BookShelfInfoUpdate;, Z, J, Lcom/dragon/read/rpc/model/ShelfRecommendInfo;, S, S, S, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10602852
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfListRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10603028
+    STR 'com.dragon.read.rpc.model.GetBookShelfListRequest'
+    STR 'server_time'
+  METHOD <init>() -> V code=10603092
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10603116
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10603152
+    STR 'Lcom/dragon/read/rpc/model/EcommerceBannerData$b;'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10603292
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10603316
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10603376
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10603404
+  METHOD <init>() -> V code=10603436
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10603460
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfListRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst J serverTime
+  METHOD <clinit>() -> V code=10603484
+  METHOD <init>() -> V code=10603528
+  METHOD <init>(I, J, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10603560
+  METHOD <init>(J) -> V code=10603636
+  METHOD <init>(J, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10603664
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfListResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10603700
+    STR 'com.dragon.read.rpc.model.GetBookShelfListResponse'
+    STR 'code'
+    STR 'message'
+    STR 'data'
+  METHOD <init>() -> V code=10603784
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10603808
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10603888
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10604156
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10604180
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10604372
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10604400
+  METHOD <init>() -> V code=10604432
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10604456
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfListResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfListResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/rpc/model/BookApiERR; code
+  FIELD inst Lcom/dragon/read/rpc/model/GetBookShelfListData; data
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=10604480
+  METHOD <init>() -> V code=10604524
+  METHOD <init>(I, Lcom/dragon/read/rpc/model/BookApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetBookShelfListData;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10604560
+  METHOD <init>(Lcom/dragon/read/rpc/model/BookApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetBookShelfListData;) -> V code=10604668
+  METHOD <init>(Lcom/dragon/read/rpc/model/BookApiERR;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/GetBookShelfListData;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10604704

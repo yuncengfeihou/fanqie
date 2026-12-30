@@ -1,0 +1,233 @@
+{
+  "schema": "fanqie-agent-p1-p2-privacy-audit-v1",
+  "checked_at": "2026-12-25T13:42:23+08:00",
+  "scope": [
+    "research\\audit\\agent_p1_p2\\final",
+    "research\\audit\\agent_p1_p2\\migration",
+    "research\\audit\\agent_p1_p2\\browser",
+    "research\\audit\\agent_p1_p2\\host",
+    "research\\audit\\agent_p1_p2\\live_p1_p2",
+    "research\\audit\\agent_p1_p2\\dsh_fresh_session",
+    "docs/AGENT_P1_P2_DELIVERY_REPORT.md"
+  ],
+  "file_count": 35,
+  "finding_count": 0,
+  "all_clear": true,
+  "files": [
+    {
+      "file": "docs/AGENT_P1_P2_DELIVERY_REPORT.md",
+      "bytes": 19711,
+      "sha256": "6e0acdd13235ca8a095700ae2014186cbd4a3d041b1dc9d42124aa878bfe7bd1",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/browser/r04_browser_probe.json",
+      "bytes": 24345,
+      "sha256": "f7f4aa2f40605d1fda035e99b7da03024a4d490a6cedb395ed0590071749f264",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/browser/r04_browser_summary.json",
+      "bytes": 8759,
+      "sha256": "dbddca173ae720ef4d9f3302b326da0121e14fa3e64e338a843f6f919d1da28e",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/browser/r05_source_identity.json",
+      "bytes": 2089,
+      "sha256": "e051e8904b4faf4a898bb0dce13553d08aab5ff4008b248382ba69223db7f48b",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/browser/r05_web_queue_probe.json",
+      "bytes": 3275,
+      "sha256": "c9f0ae5722e4de16764d018f1623b23cb12b1804f7debdc3ebc6304df4ba35be",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/dsh_fresh_session/final/dsh_fresh_session_summary.json",
+      "bytes": 13295,
+      "sha256": "ae61b56fda30bd69886f398e4e9f9afae61599d5ceeb0c7134499d1462fa9c12",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/dsh_fresh_session/final/dsh_fresh_session_summary.md",
+      "bytes": 5975,
+      "sha256": "9acb87709cb5e84656351f6bd561d7c39c771597dca649edd6406e0dd8f9fbbf",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/agent_delivery.txt",
+      "bytes": 7590,
+      "sha256": "a4e87bb2ec68548d0e33d0ebdaff1d0640ac67d2c60bd11a0a9aea4976c6f234",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/agent_p1.txt",
+      "bytes": 9898,
+      "sha256": "5ff55617b235a871bf091c96b971ba17088cb0ab3097fc6c9e2bced9a960d295",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/agent_p2.txt",
+      "bytes": 5396,
+      "sha256": "e4aff5795e26f9dd9ecb84345e138f14843d1ad1249dd9273c73baf44ef70459",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/artifact_hashes.json",
+      "bytes": 930,
+      "sha256": "98adc10a4bdde8ce0fa5a45fcde20904ecee4686f72122faaa74007249ffb96a",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/build.txt",
+      "bytes": 480,
+      "sha256": "f664cfa79f2b455ba89b28612e93088fc255861676949c6d5560adedabd06606",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/build_check.txt",
+      "bytes": 826,
+      "sha256": "0d0f53889ee290d9c02b45db2c7efd346448ccf8100326f7a03628b61ff878a7",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/EVIDENCE_INDEX.md",
+      "bytes": 3651,
+      "sha256": "9c0e66920d234731f853a399d6464bfe9914344c6c7bf7e34882db76a84e4dd2",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/exports_unit.txt",
+      "bytes": 2772,
+      "sha256": "153a28f8c884a5d6e3dcefa2d9110211f785e64b2a00b0f7916c50c246adcc09",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/installed_copy_verification_1.2.0.json",
+      "bytes": 7012,
+      "sha256": "0ca1d76285184431c06bcb1d004480c242f5d7800688c157d98aab7a6b9b45ba",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/jobs_unit.txt",
+      "bytes": 4399,
+      "sha256": "dc6ac7018af292c88fe357da4d6c4c70ed3f4e31ee58a61605ae0c85cfe60630",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/live.txt",
+      "bytes": 1734,
+      "sha256": "b9b0473d427c98d5e8215ef1fe83435aa21e78eeb6d2981944c775700077c3d5",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/live_rerun_20261225.txt",
+      "bytes": 1737,
+      "sha256": "9ce9f341582ec71ffdbad1449846b02e66eda0704d26f605e84001bd9d37fd83",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/mcp.txt",
+      "bytes": 697,
+      "sha256": "e942d3c1ec67250b237df741a9eac6879f89ecb485623d2bea0a713179d369a6",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/offline.txt",
+      "bytes": 1286,
+      "sha256": "3adb90f4b71c440af95e62f4a05fbdb10d2564793c9169d6ecc7cfac0be90451",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/projection_unit.txt",
+      "bytes": 4595,
+      "sha256": "6e0af5b34f1951e9d919ee236a2e0ff7e36cf72a67b3b821bb383d894602a11f",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/suite_results.json",
+      "bytes": 5170,
+      "sha256": "fa4fff2cc8892c5a1201343c088d6fcac6c333d22cbf6f6cc1aee6138b6c65c3",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/final/web.txt",
+      "bytes": 2592,
+      "sha256": "ca0490324d64915ccc84f8fa91ed848bb529ef9c16b0a216d216a6aeb4990afd",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/host/codex_r03_host.json",
+      "bytes": 15937,
+      "sha256": "0703ae209186668782b4d2a74aeca6eddddec5d65d5b52867c3e7880f921001f",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/host/codex_r03_summary.md",
+      "bytes": 3960,
+      "sha256": "1d85ebbada5aa0d42161478a931679dd08da0d46bb3d31ef36778c5ff0ae2320",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/live_p1_p2/history/live_p1_p2_report.pre_9bb3c75d.md",
+      "bytes": 6662,
+      "sha256": "b5e42625c1e31b7865427dbe01d71567f937715c4cde09e27d8e74086e4fe042",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/live_p1_p2/history/live_p1_p2_summary.pre_9bb3c75d.json",
+      "bytes": 20704,
+      "sha256": "f54bc06e20704440e27e402455f02ad565413252c790954f3c66ab635685e398",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/live_p1_p2/history/README.md",
+      "bytes": 515,
+      "sha256": "afdc1d152ac10737a96fe4503e6098c2c9916acae268807d4ed917fb0e2f37e8",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/live_p1_p2/live_p1_p2_report.md",
+      "bytes": 11572,
+      "sha256": "b623c9d4a2b78f9a60f4288bb8107652232c314acf0de421d972f4da7a5aa1d1",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/live_p1_p2/live_p1_p2_summary.json",
+      "bytes": 21191,
+      "sha256": "885a3b77c0f9887b194a1602d34ab9f1be8432ac5f2987206f4932c47b0ca57b",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/migration/r03_console.txt",
+      "bytes": 1073,
+      "sha256": "b1751a74ff63844f35cae3f3643cf6e389b3406b8290ae0f2605273762b93f17",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/migration/r03_report.md",
+      "bytes": 4404,
+      "sha256": "77c0d46d179bce46ec596dca8ec894df3e2f587ba40e0a3aed625e538778ac32",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/migration/r03_results.json",
+      "bytes": 14470,
+      "sha256": "a218146289950ba7dceb52b157b74ce49dbd42bc085623f7f085b28a93e19de5",
+      "findings": []
+    },
+    {
+      "file": "research/audit/agent_p1_p2/migration/source_fingerprint.json",
+      "bytes": 28997,
+      "sha256": "d95ec94bfc2694590de8b9bf31d45d482def7a86ccdeec4afd0c619af02dc360",
+      "findings": []
+    }
+  ],
+  "limitations": [
+    "The audit detects private path prefixes, absolute paths, private-key markers and obvious secret/session assignments.",
+    "It does not prove that every free-form novel/review body is absent; evidence producers must continue to omit bodies by contract.",
+    "Synthetic pagination fixtures and SHA-256 digests are explicitly allowed."
+  ]
+}

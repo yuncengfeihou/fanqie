@@ -1,0 +1,29 @@
+$ python -B -X utf8 tests/test_agent_exports_unit.py
+cwd=<isolated fanqie-api>
+test_commit_failure_preserves_original_and_cleans_temp (__main__.ExportStoreTests.test_commit_failure_preserves_original_and_cleans_temp) ... ok
+test_commit_race_does_not_clobber_other_writer (__main__.ExportStoreTests.test_commit_race_does_not_clobber_other_writer) ... ok
+test_concurrent_same_name_has_exactly_one_winner (__main__.ExportStoreTests.test_concurrent_same_name_has_exactly_one_winner) ... ok
+test_dangerous_filenames_and_invalid_arguments_are_rejected (__main__.ExportStoreTests.test_dangerous_filenames_and_invalid_arguments_are_rejected) ... ok
+test_directory_resolution_uses_env_relative_to_cwd_and_module_default (__main__.ExportStoreTests.test_directory_resolution_uses_env_relative_to_cwd_and_module_default) ... ok
+test_empty_table_and_zero_vs_missing (__main__.ExportStoreTests.test_empty_table_and_zero_vs_missing) ... ok
+test_expiry_during_temp_write_aborts_before_commit (__main__.ExportStoreTests.test_expiry_during_temp_write_aborts_before_commit) ... ok
+test_expiry_eviction_and_unpredictable_ids (__main__.ExportStoreTests.test_expiry_eviction_and_unpredictable_ids) ... ok
+test_invalid_snapshot_inputs_return_safe_error_dicts (__main__.ExportStoreTests.test_invalid_snapshot_inputs_return_safe_error_dicts) ... ok
+test_json_csv_round_trip_fixed_columns_and_formula_guard (__main__.ExportStoreTests.test_json_csv_round_trip_fixed_columns_and_formula_guard) ... ok
+test_order_and_duplicates_are_preserved (__main__.ExportStoreTests.test_order_and_duplicates_are_preserved) ... ok
+test_overwrite_false_preserves_existing_and_true_replaces (__main__.ExportStoreTests.test_overwrite_false_preserves_existing_and_true_replaces) ... ok
+test_partial_results_require_explicit_allow_and_report_counts (__main__.ExportStoreTests.test_partial_results_require_explicit_allow_and_report_counts) ... ok
+test_snapshot_evicted_mid_export_never_writes (__main__.ExportStoreTests.test_snapshot_evicted_mid_export_never_writes) ... ok
+test_snapshot_is_process_local_in_real_subprocess (__main__.ExportStoreTests.test_snapshot_is_process_local_in_real_subprocess) ... ok
+test_snapshot_limits_are_explicit_and_never_truncate (__main__.ExportStoreTests.test_snapshot_limits_are_explicit_and_never_truncate) ... ok
+test_symlink_escape_is_rejected_and_outside_file_unchanged (__main__.ExportStoreTests.test_symlink_escape_is_rejected_and_outside_file_unchanged) ... ok
+test_symlinked_configuration_root_is_rejected_before_write (__main__.ExportStoreTests.test_symlinked_configuration_root_is_rejected_before_write) ... ok
+test_unknown_snapshot_never_writes (__main__.ExportStoreTests.test_unknown_snapshot_never_writes) ... ok
+test_write_failure_preserves_original_and_cleans_temp (__main__.ExportStoreTests.test_write_failure_preserves_original_and_cleans_temp) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.254s
+
+OK
+
+[exit 0 in 0.453s]

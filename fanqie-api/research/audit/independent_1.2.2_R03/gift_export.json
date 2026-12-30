@@ -1,0 +1,170 @@
+[
+  {
+    "pages": null,
+    "start": 0,
+    "requests": [
+      0
+    ],
+    "ids": [
+      "100001"
+    ],
+    "stop": "page_limit",
+    "partial": false,
+    "snapshot_partial": false,
+    "resume": {
+      "rank": "gift_male",
+      "group": "gift",
+      "offset": 0,
+      "limit": 30,
+      "page_index": 1
+    },
+    "json": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "csv": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "refetch": false,
+    "replay_ids": [
+      "100002"
+    ],
+    "passed": true
+  },
+  {
+    "pages": 1,
+    "start": 0,
+    "requests": [
+      0
+    ],
+    "ids": [
+      "100001"
+    ],
+    "stop": "page_limit",
+    "partial": false,
+    "snapshot_partial": false,
+    "resume": {
+      "rank": "gift_male",
+      "group": "gift",
+      "offset": 0,
+      "limit": 30,
+      "page_index": 1
+    },
+    "json": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "csv": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "refetch": false,
+    "replay_ids": [
+      "100002"
+    ],
+    "passed": true
+  },
+  {
+    "pages": 1,
+    "start": 1,
+    "requests": [
+      1
+    ],
+    "ids": [
+      "100002"
+    ],
+    "stop": "page_limit",
+    "partial": false,
+    "snapshot_partial": false,
+    "resume": {
+      "rank": "gift_male",
+      "group": "gift",
+      "offset": 0,
+      "limit": 30,
+      "page_index": 2
+    },
+    "json": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "csv": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "refetch": false,
+    "replay_ids": [
+      "100003"
+    ],
+    "passed": true
+  },
+  {
+    "pages": 1,
+    "start": 2,
+    "requests": [
+      2
+    ],
+    "ids": [
+      "100003"
+    ],
+    "stop": "exhausted",
+    "partial": false,
+    "snapshot_partial": false,
+    "resume": null,
+    "json": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "csv": {
+      "written": true,
+      "error": null,
+      "rows": 1
+    },
+    "refetch": false,
+    "passed": true
+  },
+  {
+    "pages": 2,
+    "start": 0,
+    "requests": [
+      0,
+      1
+    ],
+    "ids": [
+      "100001",
+      "100002"
+    ],
+    "stop": "page_limit",
+    "partial": false,
+    "snapshot_partial": false,
+    "resume": {
+      "rank": "gift_male",
+      "group": "gift",
+      "offset": 0,
+      "limit": 30,
+      "page_index": 2
+    },
+    "json": {
+      "written": true,
+      "error": null,
+      "rows": 2
+    },
+    "csv": {
+      "written": true,
+      "error": null,
+      "rows": 2
+    },
+    "refetch": false,
+    "replay_ids": [
+      "100003"
+    ],
+    "passed": true
+  }
+]

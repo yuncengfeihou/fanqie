@@ -1,0 +1,560 @@
+{
+  "server": {
+    "name": "fanqie-api",
+    "version": "0.3.4",
+    "transport": "stdio"
+  },
+  "counts": {
+    "app_ranks": 65,
+    "groups": 10,
+    "app_new_tabs": 11,
+    "search_tabs": 10
+  },
+  "app_rank_groups": [
+    {
+      "group": "male",
+      "label": "男频榜单",
+      "count": 11
+    },
+    {
+      "group": "female",
+      "label": "女频榜单",
+      "count": 11
+    },
+    {
+      "group": "pub",
+      "label": "出版物榜单",
+      "count": 9
+    },
+    {
+      "group": "gift",
+      "label": "礼物榜",
+      "count": 4
+    },
+    {
+      "group": "audio_male",
+      "label": "听书榜（男频）",
+      "count": 5
+    },
+    {
+      "group": "audio_female",
+      "label": "听书榜（女频）",
+      "count": 5
+    },
+    {
+      "group": "knowledge",
+      "label": "知识榜",
+      "count": 9
+    },
+    {
+      "group": "classic",
+      "label": "经典榜",
+      "count": 7
+    },
+    {
+      "group": "special",
+      "label": "特色榜",
+      "count": 1
+    },
+    {
+      "group": "category",
+      "label": "分类子榜",
+      "count": 3
+    }
+  ],
+  "app_ranks": [
+    {
+      "key": "app_recommend",
+      "group": "male",
+      "label": "推荐榜",
+      "algo_type": 101
+    },
+    {
+      "key": "app_completed",
+      "group": "male",
+      "label": "完本榜",
+      "algo_type": 100
+    },
+    {
+      "key": "app_chasing",
+      "group": "male",
+      "label": "追更榜",
+      "algo_type": 109
+    },
+    {
+      "key": "app_darkhorse",
+      "group": "male",
+      "label": "黑马榜",
+      "algo_type": 102
+    },
+    {
+      "key": "app_peak",
+      "group": "male",
+      "label": "巅峰榜",
+      "algo_type": 200
+    },
+    {
+      "key": "app_reading",
+      "group": "male",
+      "label": "阅读榜",
+      "algo_type": 111
+    },
+    {
+      "key": "app_reputation",
+      "group": "male",
+      "label": "口碑榜",
+      "algo_type": 104
+    },
+    {
+      "key": "app_highscore",
+      "group": "male",
+      "label": "高分榜",
+      "algo_type": 115
+    },
+    {
+      "key": "app_popular",
+      "group": "male",
+      "label": "人气榜",
+      "algo_type": 146
+    },
+    {
+      "key": "app_comments",
+      "group": "male",
+      "label": "热评榜",
+      "algo_type": 110
+    },
+    {
+      "key": "app_hotsearch",
+      "group": "male",
+      "label": "热搜榜",
+      "algo_type": 103
+    },
+    {
+      "key": "female_recommend",
+      "group": "female",
+      "label": "推荐榜",
+      "algo_type": 101
+    },
+    {
+      "key": "female_completed",
+      "group": "female",
+      "label": "完本榜",
+      "algo_type": 100
+    },
+    {
+      "key": "female_chasing",
+      "group": "female",
+      "label": "追更榜",
+      "algo_type": 109
+    },
+    {
+      "key": "female_darkhorse",
+      "group": "female",
+      "label": "黑马榜",
+      "algo_type": 102
+    },
+    {
+      "key": "female_peak",
+      "group": "female",
+      "label": "巅峰榜",
+      "algo_type": 200
+    },
+    {
+      "key": "female_reading",
+      "group": "female",
+      "label": "阅读榜",
+      "algo_type": 111
+    },
+    {
+      "key": "female_reputation",
+      "group": "female",
+      "label": "口碑榜",
+      "algo_type": 104
+    },
+    {
+      "key": "female_highscore",
+      "group": "female",
+      "label": "高分榜",
+      "algo_type": 115
+    },
+    {
+      "key": "female_popular",
+      "group": "female",
+      "label": "人气榜",
+      "algo_type": 146
+    },
+    {
+      "key": "female_comments",
+      "group": "female",
+      "label": "热评榜",
+      "algo_type": 110
+    },
+    {
+      "key": "female_hotsearch",
+      "group": "female",
+      "label": "热搜榜",
+      "algo_type": 103
+    },
+    {
+      "key": "pub_recommend",
+      "group": "pub",
+      "label": "推荐榜",
+      "algo_type": 112
+    },
+    {
+      "key": "pub_reading",
+      "group": "pub",
+      "label": "阅读榜",
+      "algo_type": 113
+    },
+    {
+      "key": "pub_classics",
+      "group": "pub",
+      "label": "名著榜",
+      "algo_type": 114
+    },
+    {
+      "key": "pub_favorite",
+      "group": "pub",
+      "label": "收藏榜",
+      "algo_type": 129
+    },
+    {
+      "key": "pub_new",
+      "group": "pub",
+      "label": "新书榜",
+      "algo_type": 131
+    },
+    {
+      "key": "pub_collection",
+      "group": "pub",
+      "label": "典藏榜",
+      "algo_type": 196
+    },
+    {
+      "key": "pub_film",
+      "group": "pub",
+      "label": "影视榜",
+      "algo_type": 165
+    },
+    {
+      "key": "pub_highscore",
+      "group": "pub",
+      "label": "出版物·高分榜",
+      "algo_type": 166
+    },
+    {
+      "key": "pub_rising",
+      "group": "pub",
+      "label": "飙升榜",
+      "algo_type": 197
+    },
+    {
+      "key": "audio_male_recommend",
+      "group": "audio_male",
+      "label": "听书·推荐榜",
+      "algo_type": 105
+    },
+    {
+      "key": "audio_male_popular",
+      "group": "audio_male",
+      "label": "听书·热播榜",
+      "algo_type": 132
+    },
+    {
+      "key": "audio_male_highscore",
+      "group": "audio_male",
+      "label": "听书·高分榜",
+      "algo_type": 133
+    },
+    {
+      "key": "audio_male_completed",
+      "group": "audio_male",
+      "label": "听书·完本榜",
+      "algo_type": 134
+    },
+    {
+      "key": "audio_male_hot",
+      "group": "audio_male",
+      "label": "听书·听书榜",
+      "algo_type": 201
+    },
+    {
+      "key": "audio_female_recommend",
+      "group": "audio_female",
+      "label": "听书·推荐榜",
+      "algo_type": 105
+    },
+    {
+      "key": "audio_female_popular",
+      "group": "audio_female",
+      "label": "听书·热播榜",
+      "algo_type": 132
+    },
+    {
+      "key": "audio_female_highscore",
+      "group": "audio_female",
+      "label": "听书·高分榜",
+      "algo_type": 133
+    },
+    {
+      "key": "audio_female_completed",
+      "group": "audio_female",
+      "label": "听书·完本榜",
+      "algo_type": 134
+    },
+    {
+      "key": "audio_female_hot",
+      "group": "audio_female",
+      "label": "听书·听书榜",
+      "algo_type": 201
+    },
+    {
+      "key": "knowledge_recommend",
+      "group": "knowledge",
+      "label": "知识·推荐榜",
+      "algo_type": 123
+    },
+    {
+      "key": "knowledge_highscore",
+      "group": "knowledge",
+      "label": "知识·高分榜",
+      "algo_type": 124
+    },
+    {
+      "key": "knowledge_reading",
+      "group": "knowledge",
+      "label": "知识·阅读榜",
+      "algo_type": 125
+    },
+    {
+      "key": "knowledge_rising",
+      "group": "knowledge",
+      "label": "知识·飙升榜",
+      "algo_type": 126
+    },
+    {
+      "key": "knowledge_favorite",
+      "group": "knowledge",
+      "label": "知识·收藏榜",
+      "algo_type": 127
+    },
+    {
+      "key": "knowledge_hotsearch",
+      "group": "knowledge",
+      "label": "知识·热搜榜",
+      "algo_type": 128
+    },
+    {
+      "key": "knowledge2_recommend",
+      "group": "knowledge",
+      "label": "知识·推荐榜V2",
+      "algo_type": 185
+    },
+    {
+      "key": "knowledge2_reading",
+      "group": "knowledge",
+      "label": "知识·阅读榜V2",
+      "algo_type": 186
+    },
+    {
+      "key": "knowledge2_new",
+      "group": "knowledge",
+      "label": "知识·新书榜V2",
+      "algo_type": 187
+    },
+    {
+      "key": "classic_recommend",
+      "group": "classic",
+      "label": "经典·推荐榜",
+      "algo_type": 179
+    },
+    {
+      "key": "classic_reading",
+      "group": "classic",
+      "label": "经典·阅读榜",
+      "algo_type": 180
+    },
+    {
+      "key": "classic_classics",
+      "group": "classic",
+      "label": "经典·名著榜",
+      "algo_type": 181
+    },
+    {
+      "key": "classic_film",
+      "group": "classic",
+      "label": "经典·影视榜",
+      "algo_type": 182
+    },
+    {
+      "key": "classic_highscore",
+      "group": "classic",
+      "label": "经典·高分榜",
+      "algo_type": 183
+    },
+    {
+      "key": "classic_new",
+      "group": "classic",
+      "label": "经典·新书榜",
+      "algo_type": 184
+    },
+    {
+      "key": "classic2_recommend",
+      "group": "classic",
+      "label": "经典·推荐榜V2",
+      "algo_type": 202
+    },
+    {
+      "key": "special_douyin",
+      "group": "special",
+      "label": "抖音榜",
+      "algo_type": 156
+    },
+    {
+      "key": "category_new_108",
+      "group": "category",
+      "label": "分类·新书榜",
+      "algo_type": 108
+    },
+    {
+      "key": "category_completed_116",
+      "group": "category",
+      "label": "分类·完本榜",
+      "algo_type": 116
+    },
+    {
+      "key": "category_recommend_135",
+      "group": "category",
+      "label": "分类·推荐榜",
+      "algo_type": 135
+    },
+    {
+      "key": "gift_male",
+      "group": "gift",
+      "label": "男频礼物榜",
+      "algo_type": null
+    },
+    {
+      "key": "gift_female",
+      "group": "gift",
+      "label": "女频礼物榜",
+      "algo_type": null
+    },
+    {
+      "key": "gift_male_book",
+      "group": "gift",
+      "label": "男频礼物·书籍",
+      "algo_type": null
+    },
+    {
+      "key": "gift_female_book",
+      "group": "gift",
+      "label": "女频礼物·书籍",
+      "algo_type": null
+    }
+  ],
+  "recommend_sources": [
+    {
+      "source": "home",
+      "description": "App 书城首页模块（排行榜/高分佳作/猜你喜欢）"
+    },
+    {
+      "source": "tab",
+      "description": "底部 Tab 推荐流，可选 tab_type"
+    },
+    {
+      "source": "plan",
+      "description": "新书首秀（plan/v1）"
+    },
+    {
+      "source": "book",
+      "description": "按书推荐（reader/recommend/book），支持 offset"
+    }
+  ],
+  "recommend_tab_types": [
+    "2",
+    "5",
+    "8",
+    "9",
+    "11",
+    "12",
+    "15",
+    "16",
+    "25",
+    "31",
+    "103"
+  ],
+  "web_rank_types": [
+    "reading",
+    "new"
+  ],
+  "web_genders": [
+    "male",
+    "female"
+  ],
+  "app_category_sources": [
+    "app_legacy",
+    "app_new"
+  ],
+  "app_new_tabs": {
+    "女生": 0,
+    "男生": 1,
+    "出版": 2,
+    "有声": 3,
+    "视频": 4,
+    "漫画": 5,
+    "短剧": 6,
+    "全部": 8,
+    "经典": 9,
+    "知识": 10,
+    "漫剧": 11
+  },
+  "search_tabs": {
+    "综合": 1,
+    "听书": 2,
+    "书籍": 3,
+    "社区": 4,
+    "全文": 5,
+    "用户": 6,
+    "漫画": 8,
+    "短剧": 11,
+    "买书": 13,
+    "漫剧": 19
+  },
+  "book_comment_sorts": [
+    {
+      "value": "smart",
+      "description": "智能热门书评；返回点评人数 score_count、书评条数 total 及书评列表"
+    },
+    {
+      "value": "latest",
+      "description": "最新书评；只取书评列表，不返回统计（统计字段为 null）"
+    }
+  ],
+  "book_detail_fields": [
+    "score",
+    "score_count",
+    "score_text",
+    "comment_count",
+    "created_at",
+    "updated_at",
+    "updated_at_source",
+    "last_chapter_update_at",
+    "first_online_at",
+    "finished_at"
+  ],
+  "hints": [
+    "App 榜单 rank 传 key（推荐 app_recommend、完本 app_completed、经典·名著 classic_classics、分类·新书 category_new_108 ...）。",
+    "分类子榜 108/116/135 默认 category_id=37（穿越）；显式传 category_id=0 可能为空。",
+    "App 榜单翻页：pages=1 返回 next_offset/session_id；下一次传 offset=next_offset 和 session_id；或增大 pages。无损翻页请保持 limit=30；limit 更小只会截断服务端按 30 本切好的当页，next_offset 仍按 30 前进。",
+    "Web 榜单/书库需先选主分类；可用 categories(source=web) 查 ID/名称。",
+    "搜索翻页必须带上一页返回的 search_id 与 passback；只传 offset 会重复第一页。",
+    "新分类页：categories(source=app_new, tab=女生) 给维度摘要；指定 dimension 获取原子；把原子的 category_id/category_type/selected_items/selected_item_from_front_page 传给 app_category_books(new_page=true, ...)。",
+    "书籍详情 include_raw=true 才会返回 218 个字段原文；默认还会附带点评人数/书评条数（include_comments=false 可关闭）。",
+    "书评：book_comments 默认 sort=smart 返回统计；续页把上一页 next_cursor 传回 cursor。sort=latest 不返回统计。comment_count 是书评条数（接口 total），score_count 是点评人数（extra.score_cnt），两者不是同一指标。",
+    "download_book 会写入本地文件，整本可能耗时数分钟。",
+    "local_bookshelf 是本地持久化书架（索引 shelf.json + snapshots/；位置按显式启动配置 > FANQIE_BOOKSHELF_DIR > 服务旁默认 bookshelf/ 解析，相对环境值基于进程 cwd）：action=list/add/get/remove/save_offline；加入时保存完整元数据快照，save_offline 再下载 TXT 并关联；失败时 status=failed 且 last_success 保留上次成功文件信息，不把失败冒充成功；不访问他人书架，也不能读取未公开的下架内容。",
+    "数据是匿名动态下发的；榜单/推荐/书评会随时间与设备变化，只用于个人学习、研究与备份。"
+  ]
+}

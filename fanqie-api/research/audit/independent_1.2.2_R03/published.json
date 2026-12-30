@@ -1,0 +1,32 @@
+{
+  "time": "2026-12-25T18:59:41+08:00",
+  "changed": {
+    "API_REFERENCE.md": "616bf74f235cf632d67f670f7ff63e2be71d267d89522f1a674cb99edb6acdda",
+    "AUDIT_REPORT.md": "695e22cb975d9436b4b0da7c3cb3080818bff99f5f46cef14d19b4b5483affd5",
+    "fanqie_mcp.py": "f327ff924257d8da34c8b09f751182c51dbb80cb06c0057b1ccb8f40f75a391b",
+    "MCP_AND_SKILL.md": "f03d3c06e16d043a996cc685533115d83149f66eeaf4cf797bd52d7b02628d57",
+    "README.md": "93ac225617fb32236e781d99915452c29a3d5e29e93cb8f4f96cddfec305044d",
+    "dist/fanqie-agent.manifest.json": "29a5ccfb09d074609d22cd8255b9b0e1bbc765a5a9870c453b0a6ead6cadfbd2",
+    "dist/fanqie-agent.zip": "f1d087817d5ff3ca9b876856a106d109fbb07e93c09088aaae71bb5cf2cb4591",
+    "dist/fanqie-cli-skill.manifest.json": "1af734843384d4bbc0b934fd6f577254ec8afe217a5c9dc9c30c5dc759f694b1",
+    "dist/fanqie-cli-skill.zip": "e9b55aa525f340f98338de50ed2179db85a4638082de9942e7a453b16a49a45d",
+    "dist/SHA256SUMS.txt": "ab5a3b97a11f1f5cfb3c8477e69831ff17c35135e60da3a1ccc4e1cfb6a6e950",
+    "tests/test_agent_delivery.py": "12c12f4f455c53e3b3dce4fdc3a43e26d1a2e2dda0d126976afc69dd014cbecb",
+    "tests/test_agent_p1.py": "315217b09011a2f27d1822416d0b71cfdd85031dd5bd825d39954f118ff22373",
+    "tools/build_agent_packages.py": "9fc0955965e9c64da473b2127a1b94370cd58e7dd1c79255a74b67876926d4d0",
+    "skill/fanqie-novel/SKILL.md": "37efb1fbafce9e98ad58baf8110c7b57d3a8ddedc45bb842ae19164ab368db0a",
+    "skill/fanqie-novel-api/SKILL.md": "0a9701548aa879a306515b5a0229606edfeac75cb3d1c8aef66e8e0badc80154",
+    "packaging/compat/README.md": "fbb4ac55413a0ef116e4963391d5a8fc3a7a014a856f6c8e71579724bf51b057",
+    "packaging/standard/README.md": "1701a91960a97ec23149e2b1fa27a8b03774315544cf4c6ba07976a0e866d8eb",
+    "dsh-bundle/fanqie-mcp/fanqie_mcp.py": "f327ff924257d8da34c8b09f751182c51dbb80cb06c0057b1ccb8f40f75a391b",
+    "dsh-bundle/fanqie-mcp/package.json": "5df96071d3d8e6edb1431902711b0911fda5b6417c720ab4cfcee680147616a8",
+    "dsh-bundle/fanqie-mcp/docs/DETAIL.md": "8da863ff3ab238a0be4097cfbc9060500f5e256bdb7af4a07a3c9ea10dbb53c9"
+  },
+  "official": {
+    "fanqie-agent.manifest.json": "29a5ccfb09d074609d22cd8255b9b0e1bbc765a5a9870c453b0a6ead6cadfbd2",
+    "fanqie-agent.zip": "f1d087817d5ff3ca9b876856a106d109fbb07e93c09088aaae71bb5cf2cb4591",
+    "fanqie-cli-skill.manifest.json": "1af734843384d4bbc0b934fd6f577254ec8afe217a5c9dc9c30c5dc759f694b1",
+    "fanqie-cli-skill.zip": "e9b55aa525f340f98338de50ed2179db85a4638082de9942e7a453b16a49a45d",
+    "SHA256SUMS.txt": "ab5a3b97a11f1f5cfb3c8477e69831ff17c35135e60da3a1ccc4e1cfb6a6e950"
+  }
+}

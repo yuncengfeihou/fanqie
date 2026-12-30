@@ -1,0 +1,3321 @@
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookCommentModuleViewModel$requestIfNeeded$job$1$1$1$style$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst I label
+  METHOD <init>(Lkotlin/coroutines/Continuation;) -> V code=5669360
+    STR '":"'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5669388
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5669416
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5669464
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookCommentModuleViewModel$requestIfNeeded$job$1$1$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Ljava/lang/Object; L$0
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/d; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/d;, Lkotlin/coroutines/Continuation;) -> V code=5669552
+    STR '#151515'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5669584
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5669620
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5669672
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookCommentModuleViewModel$requestIfNeeded$job$1$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/d; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/d;, Lkotlin/coroutines/Continuation;) -> V code=5669912
+    STR '#151515'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5669944
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5669976
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5670028
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookCommentModuleViewModel$requestIfNeeded$job$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Lkotlin/Pair; $account
+  FIELD inst J $capturedRevision
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/d; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/d;, Lkotlin/Pair;, J, Lkotlin/coroutines/Continuation;) -> V code=5670132
+    STR '$isFocus$delegate'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5670172
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5670216
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5670268
+    STR ' GB'
+    STR 'request comments failed, policy='
+    STR ', bookId='
+    STR ', error='
+    STR ''
+    STR 'BookCommentModuleVM'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookCommentModuleViewModel$toggleDigg$2$result$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Ljava/lang/String; $commentId
+  FIELD inst Z $targetIsDigged
+  FIELD inst I label
+  METHOD <init>(Ljava/lang/String;, Lkotlin/coroutines/Continuation;, Z) -> V code=5670848
+    STR '#151515'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5670884
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5670920
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5670972
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookCommentModuleViewModel$toggleDigg$2; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD static I h
+  FIELD inst Ljava/lang/String; $commentId
+  FIELD inst Lkotlin/jvm/functions/Function1; $onResult
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/u1; $previous
+  FIELD inst Z $targetIsDigged
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/d; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/d;, Ljava/lang/String;, Lkotlin/jvm/functions/Function1;, Z, Lcom/dragon/read/kmp/community/bookcomment/u1;, Lkotlin/coroutines/Continuation;) -> V code=5671092
+    STR '$onWorkShow'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5671140
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5671192
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5671244
+    STR ' GB'
+    STR 'toggle comment digg failed, policy='
+    STR ', commentId='
+    STR ', error='
+    STR ''
+    STR 'BookCommentModuleVM'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentCardHolderKt$BookDetailCommentCard$3$1$2; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Z Z$0
+  FIELD inst I label
+  METHOD <init>(Lkotlin/coroutines/Continuation;) -> V code=5684900
+    STR '":"'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5684928
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5684972
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5685040
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentCardHolderKt$BookDetailCommentCard$3$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD static I h
+  FIELD inst Landroidx/compose/runtime/b2; $cardBounds$delegate
+  FIELD inst Landroidx/compose/runtime/b2; $hasReportedImpression$delegate
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/q3; $impressionArea
+  FIELD inst Lkotlin/jvm/functions/Function0; $reportImpression
+  FIELD inst I label
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/q3;, Lkotlin/jvm/functions/Function0;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Lkotlin/coroutines/Continuation;) -> V code=5685108
+    STR '$isFocus$delegate'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5685152
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5685200
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5685252
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentCardHolderKt$BookDetailCommentCard$4$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Landroidx/compose/runtime/b2; $currentIsDigged$delegate
+  FIELD inst Landroidx/compose/runtime/b2; $currentLikeCount$delegate
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/u1; $data
+  FIELD inst I label
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/u1;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Lkotlin/coroutines/Continuation;) -> V code=5685448
+    STR '$downloadBookInfos'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5685488
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5685528
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5685580
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentCardHolderKt$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/u1; a
+  FIELD inst Lkotlin/jvm/functions/Function1; b
+  FIELD inst Landroidx/compose/runtime/b2; c
+  FIELD inst Landroidx/compose/runtime/b2; d
+  FIELD inst Landroidx/compose/runtime/b2; e
+  FIELD inst Landroidx/compose/runtime/b2; f
+  FIELD inst Landroidx/compose/runtime/b2; g
+  FIELD inst Landroidx/compose/runtime/b2; h
+  FIELD inst Lkotlin/jvm/functions/Function3; i
+  FIELD inst Lkotlin/jvm/functions/Function1; j
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/u1;, Lkotlin/jvm/functions/Function1;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Landroidx/compose/runtime/b2;, Lkotlin/jvm/functions/Function3;, Lkotlin/jvm/functions/Function1;) -> V code=5685696
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5685760
+    STR 'comment_like/hg_video_comment_like_dark.json'
+    STR 'comment_like/hg_video_comment_like.json'
+    STR '点赞'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentCardHolderKt; extends Ljava/lang/Object; src=SourceFile
+  FIELD static I a
+  METHOD <clinit>() -> V code=5688532
+  METHOD a(Lcom/dragon/read/kmp/community/bookcomment/u1;, Lkotlin/jvm/functions/Function1;, Lkotlin/jvm/functions/Function1;, Lkotlin/jvm/functions/Function1;, Lkotlin/jvm/functions/Function3;, Landroidx/compose/runtime/l;, I, I) -> V code=5688564
+    STR 'LLZLLLZLZI'
+    STR '$topicGuideItem'
+  METHOD b(Landroidx/compose/runtime/b2;) -> Z code=5690608
+  METHOD c(I, I, Landroidx/compose/runtime/l;, Landroidx/compose/ui/Modifier;, Ljava/lang/String;, Lkotlin/jvm/functions/Function0;, Lkotlin/jvm/functions/Function2;) -> V code=5690648
+  METHOD d(D, Landroidx/compose/ui/Modifier;, I, I, Landroidx/compose/runtime/l;, I, I) -> V code=5691636
+    STR 'LLZLLLZLZI'
+    STR 'Lcom/dragon/read/kmp/community/popup/achievement/a1$j;'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository$getBookDetailForum$1; extends Lkotlin/coroutines/jvm/internal/ContinuationImpl; src=SourceFile
+  FIELD inst I label
+  FIELD inst Ljava/lang/Object; result
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository;, Lkotlin/coroutines/Continuation;) -> V code=5693108
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5693136
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository$getExposedComments$1; extends Lkotlin/coroutines/jvm/internal/ContinuationImpl; src=SourceFile
+  FIELD inst I label
+  FIELD inst Ljava/lang/Object; result
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository;, Lkotlin/coroutines/Continuation;) -> V code=5693188
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5693216
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository$getHotComments$1; extends Lkotlin/coroutines/jvm/internal/ContinuationImpl; src=SourceFile
+  FIELD inst I label
+  FIELD inst Ljava/lang/Object; result
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository;, Lkotlin/coroutines/Continuation;) -> V code=5693292
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5693320
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository$toggleCommentDigg$1; extends Lkotlin/coroutines/jvm/internal/ContinuationImpl; src=SourceFile
+  FIELD inst I label
+  FIELD inst Ljava/lang/Object; result
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository;, Lkotlin/coroutines/Continuation;) -> V code=5693396
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5693424
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/kmp/community/bookcomment/BookDetailCommentRepository; a
+  METHOD <clinit>() -> V code=5693500
+  METHOD <init>() -> V code=5693544
+  METHOD d(Ljava/lang/String;, Lcom/dragon/read/rpc/model/SourcePageType;) -> Lcom/dragon/read/rpc/model/GetForumDescResponse; code=5695328
+  METHOD a(Ljava/lang/String;, Lkotlin/coroutines/Continuation;) -> Ljava/lang/Object; code=5693568
+    STR '$shareFlow'
+  METHOD b(Ljava/lang/String;, I, Lcom/dragon/read/kmp/community/bookcomment/g;, Lkotlin/coroutines/Continuation;) -> Ljava/lang/Object; code=5693892
+    STR ' mode=dsl result='
+    STR ' mode=dsl result='
+    STR ''
+  METHOD c(Ljava/lang/String;, I, Lcom/dragon/read/kmp/community/bookcomment/g;, Lkotlin/coroutines/Continuation;) -> Ljava/lang/Object; code=5695148
+    STR '$optionId'
+  METHOD e(Ljava/lang/String;, Lkotlin/coroutines/Continuation;, Z) -> Ljava/lang/Object; code=5695428
+    STR '$shareFlow'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentRepository$getComments$1; extends Lkotlin/coroutines/jvm/internal/ContinuationImpl; src=SourceFile
+  FIELD inst I label
+  FIELD inst Ljava/lang/Object; result
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/f5; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/f5;, Lkotlin/coroutines/Continuation;) -> V code=5703720
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5703748
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=5703824
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$b; extends Ljava/lang/Object; src=SourceFile
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel; a
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel;) -> V code=5703856
+  METHOD M(Lrw2/p;, Lfx2/t;) -> Z code=5703884
+  METHOD S(Lrw2/p;, Ljava/lang/String;, Ljava/lang/String;) -> V code=5703936
+  METHOD T(Luk2/c;) -> Z code=5703980
+    STR 'book_id'
+    STR ''
+  METHOD V(Luk2/c;) -> V code=5704044
+  METHOD c(J, Ljava/lang/String;) -> V code=5704068
+  METHOD f(Lrw2/p;, Ljava/lang/String;, Z) -> V code=5704100
+  METHOD getInterestServiceIds() -> Ljava/util/List; code=5704144
+  METHOD l(Lrw2/p;, Lfx2/t;, Ljava/lang/String;, Z) -> V code=5704196
+  METHOD m(Lrw2/p;, Lfx2/t;) -> V code=5704828
+  METHOD p(Lrw2/p;, Ljava/lang/String;, Z) -> V code=5704880
+  METHOD q(Lrw2/p;, Ljava/lang/String;) -> V code=5704924
+  METHOD x(Lrw2/p;, Ljava/lang/String;, Lfx2/c0;) -> V code=5704952
+  METHOD z(Lrw2/p;, Ljava/lang/String;, J) -> V code=5704996
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$requestIfNeeded$job$1$1$1$style$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst I label
+  METHOD <init>(Lkotlin/coroutines/Continuation;) -> V code=5705020
+    STR '":"'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5705048
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5705076
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5705124
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$requestIfNeeded$job$1$1$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Ljava/lang/Object; L$0
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel;, Lkotlin/coroutines/Continuation;) -> V code=5705212
+    STR '#151515'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5705244
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5705280
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5705332
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$requestIfNeeded$job$1$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel;, Lkotlin/coroutines/Continuation;) -> V code=5705568
+    STR '#151515'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5705600
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5705632
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5705684
+    STR ' GB'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$requestIfNeeded$job$1; extends Lkotlin/coroutines/jvm/internal/SuspendLambda; src=SourceFile
+  FIELD inst Lkotlin/Pair; $account
+  FIELD inst J $capturedRevision
+  FIELD inst I label
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel; this$0
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel;, Lkotlin/Pair;, J, Lkotlin/coroutines/Continuation;) -> V code=5705788
+    STR 'Landroid/content/res/AssetManager;'
+    STR '$isFocus$delegate'
+  METHOD create(Ljava/lang/Object;, Lkotlin/coroutines/Continuation;) -> Lkotlin/coroutines/Continuation; code=5705828
+    STR 'Lrb4/w2;'
+  METHOD invoke(Ljava/lang/Object;, Ljava/lang/Object;) -> Ljava/lang/Object; code=5705872
+  METHOD invokeSuspend(Ljava/lang/Object;) -> Ljava/lang/Object; code=5705924
+    STR '#4D000000'
+    STR ', sessionId='
+    STR 'request failed, bookId='
+    STR ', error='
+    STR ''
+    STR 'ReaderCatalogBookCommentVM'
+### classes6.dex Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel; extends Landroidx/lifecycle/ViewModel; src=SourceFile
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/a; a
+  FIELD inst Ljava/util/Map; b
+  FIELD inst Ljava/util/Set; c
+  FIELD inst Z d
+  FIELD inst Ljava/util/Set; e
+  FIELD inst Ljava/util/Set; f
+  FIELD inst Lkotlinx/coroutines/Job; g
+  FIELD inst Z h
+  FIELD inst Lkotlin/Pair; i
+  FIELD inst J j
+  FIELD inst J k
+  FIELD inst Z l
+  FIELD inst Z m
+  FIELD inst Lcom/dragon/read/kmp/community/bookcomment/ReaderCatalogBookCommentViewModel$b; n
+  FIELD inst Lkotlinx/coroutines/flow/MutableStateFlow; o
+  FIELD inst Lkotlinx/coroutines/flow/StateFlow; p
+  METHOD <clinit>() -> V code=5706584
+  METHOD <init>(Lcom/dragon/read/kmp/community/bookcomment/a;) -> V code=5706620
+  METHOD a3(Ljava/lang/Object;, Z) -> V code=5706776
+    STR ''
+  METHOD b3() -> V code=5706828
+  METHOD c3(Ljava/lang/String;, Lkotlin/jvm/functions/Function1;) -> V code=5706860
+  METHOD d3(Z) -> V code=5707048
+  METHOD e3() -> V code=5707476
+  METHOD onCleared() -> V code=5707680
+### classes8.dex Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=7622740
+  METHOD <init>() -> V code=7622772
+  METHOD invoke() -> Ljava/lang/Object; code=7622800
+### classes8.dex Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=7622824
+  METHOD <init>() -> V code=7622856
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=7622880
+### classes8.dex Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Additional
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AiSummary
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AudioPost
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Book
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Bullet
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType$a; Companion
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; DonateReply
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; DyVideo
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FakeBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Forward
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Item
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Message
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Moment
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; NewItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; OpTopic
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Paragraph
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Post
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Story
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; Topic
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; VideoPost
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; WikiSection
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD <clinit>() -> V code=7622916
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR ', card_title='
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+    STR 'ContentEntranceBannerV2'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=7625412
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; code=7625464
+  METHOD values() -> [Lcom/dragon/read/origin/rpc/model/UgcCommentGroupType; code=7625500
+  METHOD getValue() -> I code=7625440
+### classes8.dex Lcom/dragon/read/pbrpc/NovelComment$a; extends Lcom/squareup/wire/Message$Builder; src=SourceFile
+  FIELD inst Lcom/dragon/read/pbrpc/ParagraphCommentPos; A
+  FIELD inst Ljava/util/List; A0
+  FIELD inst Ljava/util/List; B
+  FIELD inst Ljava/lang/Boolean; B0
+  FIELD inst Ljava/lang/String; C
+  FIELD inst Ljava/util/Map; C0
+  FIELD inst Ljava/lang/Integer; D
+  FIELD inst Ljava/util/Map; D0
+  FIELD inst Ljava/util/List; E
+  FIELD inst Lcom/dragon/read/pbrpc/SelectStatus; E0
+  FIELD inst Ljava/lang/Integer; F
+  FIELD inst Ljava/util/Map; F0
+  FIELD inst Ljava/util/List; G
+  FIELD inst Ljava/util/List; G0
+  FIELD inst Ljava/util/List; H
+  FIELD inst Lcom/dragon/read/pbrpc/ActivityAward; H0
+  FIELD inst Ljava/lang/Integer; I
+  FIELD inst Ljava/lang/Boolean; I0
+  FIELD inst Ljava/lang/Boolean; J
+  FIELD inst Ljava/lang/Boolean; J0
+  FIELD inst Ljava/util/List; K
+  FIELD inst Ljava/lang/String; K0
+  FIELD inst Ljava/lang/String; L
+  FIELD inst Ljava/lang/Long; L0
+  FIELD inst Ljava/lang/Integer; M
+  FIELD inst Ljava/lang/Long; M0
+  FIELD inst Lcom/dragon/read/pbrpc/TopicInfo; N
+  FIELD inst Lcom/dragon/read/pbrpc/InteractionData; N0
+  FIELD inst Ljava/util/List; O
+  FIELD inst Lcom/dragon/read/pbrpc/SaasCommonStat; O0
+  FIELD inst Ljava/lang/String; P
+  FIELD inst Lcom/dragon/read/pbrpc/UgcVideoDetail; P0
+  FIELD inst Ljava/lang/String; Q
+  FIELD inst Ljava/util/List; Q0
+  FIELD inst Lcom/dragon/read/pbrpc/UgcPrivacyType; R
+  FIELD inst Ljava/lang/Integer; R0
+  FIELD inst Ljava/lang/Long; S
+  FIELD inst Lcom/dragon/read/pbrpc/PositionInfoV2PB; S0
+  FIELD inst Ljava/lang/String; T
+  FIELD inst Ljava/util/List; T0
+  FIELD inst Ljava/lang/String; U
+  FIELD inst Ljava/lang/String; V
+  FIELD inst Ljava/lang/Long; W
+  FIELD inst Ljava/lang/Integer; X
+  FIELD inst Ljava/lang/String; Y
+  FIELD inst Ljava/lang/Integer; Z
+  FIELD inst Ljava/lang/String; a
+  FIELD inst Lcom/dragon/read/pbrpc/BookQuoteData; a0
+  FIELD inst Ljava/lang/String; b
+  FIELD inst Ljava/util/List; b0
+  FIELD inst Ljava/lang/String; c
+  FIELD inst Ljava/lang/Boolean; c0
+  FIELD inst Lcom/dragon/read/pbrpc/CommentUserStrInfo; d
+  FIELD inst Ljava/lang/Long; d0
+  FIELD inst Ljava/lang/String; e
+  FIELD inst Ljava/lang/Boolean; e0
+  FIELD inst Ljava/lang/Long; f
+  FIELD inst Lcom/dragon/read/pbrpc/NovelComment; f0
+  FIELD inst Ljava/util/List; g
+  FIELD inst Ljava/lang/Long; g0
+  FIELD inst Lcom/dragon/read/pbrpc/ApiBookInfo; h
+  FIELD inst Ljava/lang/Long; h0
+  FIELD inst Lcom/dragon/read/pbrpc/ApiItemInfo; i
+  FIELD inst Ljava/lang/Boolean; i0
+  FIELD inst Ljava/lang/Integer; j
+  FIELD inst Ljava/lang/Long; j0
+  FIELD inst Ljava/lang/Long; k
+  FIELD inst Ljava/lang/Integer; k0
+  FIELD inst Ljava/lang/Long; l
+  FIELD inst Ljava/lang/Long; l0
+  FIELD inst Ljava/lang/String; m
+  FIELD inst Ljava/lang/Long; m0
+  FIELD inst Ljava/lang/Boolean; n
+  FIELD inst Ljava/util/List; n0
+  FIELD inst Ljava/lang/Boolean; o
+  FIELD inst Lcom/dragon/read/pbrpc/NovelContentType; o0
+  FIELD inst Ljava/lang/Boolean; p
+  FIELD inst Ljava/lang/String; p0
+  FIELD inst Ljava/util/List; q
+  FIELD inst Ljava/lang/Integer; q0
+  FIELD inst Ljava/lang/Integer; r
+  FIELD inst Lcom/dragon/read/pbrpc/CommentUserStrInfo; r0
+  FIELD inst Ljava/lang/Integer; s
+  FIELD inst Ljava/lang/Boolean; s0
+  FIELD inst Ljava/lang/String; t
+  FIELD inst Ljava/lang/String; t0
+  FIELD inst Ljava/lang/String; u
+  FIELD inst Lcom/dragon/read/pbrpc/SourcePageType; u0
+  FIELD inst Ljava/lang/Integer; v
+  FIELD inst Ljava/util/List; v0
+  FIELD inst Ljava/lang/Integer; w
+  FIELD inst Ljava/lang/Long; w0
+  FIELD inst Lcom/dragon/read/pbrpc/GoldCoinTaskInfo; x0
+  FIELD inst Ljava/lang/Integer; y0
+  FIELD inst Ljava/lang/String; z
+  FIELD inst Ljava/lang/Integer; z0
+  METHOD <clinit>() -> V code=8900080
+  METHOD <init>() -> V code=8900112
+  METHOD a() -> Lcom/dragon/read/pbrpc/NovelComment; code=8900352
+  METHOD build() -> Lcom/squareup/wire/Message; code=8900388
+### classes8.dex Lcom/dragon/read/pbrpc/NovelComment$b; extends Lcom/squareup/wire/ProtoAdapter; src=SourceFile
+  FIELD inst Lcom/squareup/wire/ProtoAdapter; a
+  FIELD inst Lcom/squareup/wire/ProtoAdapter; b
+  FIELD inst Lcom/squareup/wire/ProtoAdapter; c
+  METHOD <clinit>() -> V code=8900416
+  METHOD <init>() -> V code=8900448
+  METHOD decode(Lcom/squareup/wire/ProtoReader;) -> Ljava/lang/Object; code=8900532
+    STR '$notifyGestureSnapshot'
+    STR '$navigateMaxOffset'
+    STR ''
+  METHOD encode(Lcom/squareup/wire/ProtoWriter;, Ljava/lang/Object;) -> V code=8903532
+    STR 'U1'
+    STR 'Lcom/dragon/read/kmp/widget/drag/q0;'
+  METHOD encodedSize(Ljava/lang/Object;) -> I code=8905376
+    STR 'UnknownBookProfile'
+    STR 'Lcl6/d;'
+  METHOD redact(Ljava/lang/Object;) -> Ljava/lang/Object; code=8907604
+    STR 'Lcom/dragon/read/kmp/widget/drag/g;'
+### classes8.dex Lcom/dragon/read/pbrpc/NovelComment; extends Lcom/squareup/wire/Message; src=SourceFile
+  FIELD static Lcom/squareup/wire/ProtoAdapter; ADAPTER
+  FIELD static Ljava/lang/Integer; DEFAULT_APP_ID
+  FIELD static Ljava/lang/Integer; DEFAULT_AUTHOR
+  FIELD static Ljava/lang/Long; DEFAULT_AUTHOR_DIGG_TIME
+  FIELD static Ljava/lang/Long; DEFAULT_AUTHOR_REPLY_TIME
+  FIELD static Ljava/lang/Integer; DEFAULT_BOOST
+  FIELD static Ljava/lang/Boolean; DEFAULT_CAN_OTHER_USER_DEL
+  FIELD static Ljava/lang/Boolean; DEFAULT_CAN_SHARE
+  FIELD static Ljava/lang/Boolean; DEFAULT_CAN_USER_DEL
+  FIELD static Ljava/lang/Integer; DEFAULT_COMMENT_TYPE
+  FIELD static Lcom/dragon/read/pbrpc/NovelContentType; DEFAULT_CONTENT_TYPE
+  FIELD static Ljava/lang/Long; DEFAULT_CREATE_TIMESTAMP
+  FIELD static Ljava/lang/Long; DEFAULT_DIGG_COUNT
+  FIELD static Ljava/lang/Long; DEFAULT_DISAGREE_COUNT
+  FIELD static Ljava/lang/Boolean; DEFAULT_EDITED
+  FIELD static Ljava/lang/Integer; DEFAULT_FORWARDED_COUNT
+  FIELD static Ljava/lang/Boolean; DEFAULT_FROM_DOUBAN
+  FIELD static Ljava/lang/Boolean; DEFAULT_HAS_AUTHOR_DIGG
+  FIELD static Ljava/lang/Boolean; DEFAULT_HAS_REPLY
+  FIELD static Ljava/lang/Integer; DEFAULT_HOT_COMMENT_EXPOSED_POS
+  FIELD static Ljava/lang/Integer; DEFAULT_ITEM_CLOCK_IN_RANK
+  FIELD static Ljava/lang/Integer; DEFAULT_LEVEL
+  FIELD static Ljava/lang/Long; DEFAULT_LISTEN_DURATION
+  FIELD static Ljava/lang/Integer; DEFAULT_MODIFY_COUNT
+  FIELD static Ljava/lang/Long; DEFAULT_NEWEST_REPLY_TIME
+  FIELD static Ljava/lang/Long; DEFAULT_NOVEL_AB_STATUS
+  FIELD static Ljava/lang/Integer; DEFAULT_NOVEL_NOT_OUT_SHOW
+  FIELD static Ljava/lang/Integer; DEFAULT_NUM_LINES
+  FIELD static Ljava/lang/Long; DEFAULT_OFFSET_TIME
+  FIELD static Ljava/lang/Long; DEFAULT_OUT_SHOW_BOOK_READ_COUNT
+  FIELD static Lcom/dragon/read/pbrpc/UgcPrivacyType; DEFAULT_PRIVACY_TYPE
+  FIELD static Ljava/lang/Long; DEFAULT_READ_DURATION
+  FIELD static Ljava/lang/Integer; DEFAULT_RECEIVE_GOLD_COIN
+  FIELD static Ljava/lang/Long; DEFAULT_REPLY_COUNT
+  FIELD static Ljava/lang/Long; DEFAULT_REPLY_OUTSHOW_COUNT
+  FIELD static Ljava/lang/Long; DEFAULT_REPLY_OUTSHOW_ROW
+  FIELD static Lcom/dragon/read/pbrpc/SelectStatus; DEFAULT_SELECT_STATUS
+  FIELD static Ljava/lang/Integer; DEFAULT_SERVICE_ID
+  FIELD static Ljava/lang/Integer; DEFAULT_SHOW_PV
+  FIELD static Lcom/dragon/read/pbrpc/SourcePageType; DEFAULT_SOURCE_PAGE_TYPE
+  FIELD static Ljava/lang/Integer; DEFAULT_STATUS
+  FIELD static Ljava/lang/Integer; DEFAULT_STICK_POSITION
+  FIELD static Ljava/lang/Boolean; DEFAULT_TOPIC_USER_DIGG
+  FIELD static Ljava/lang/Boolean; DEFAULT_USER_DIGG
+  FIELD static Ljava/lang/Boolean; DEFAULT_USER_DISAGREE
+  FIELD static Ljava/lang/Boolean; DEFAULT_USER_DISLIKE
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; ScoreSubdimensionList
+  FIELD inst Ljava/util/List; ad_context
+  FIELD inst Lcom/dragon/read/pbrpc/NovelComment; addition_comment
+  FIELD inst Ljava/lang/Integer; app_id
+  FIELD inst Ljava/lang/Integer; author
+  FIELD inst Ljava/lang/Long; author_digg_time
+  FIELD inst Ljava/lang/Long; author_reply_time
+  FIELD inst Lcom/dragon/read/pbrpc/CommentUserStrInfo; author_user_info
+  FIELD inst Lcom/dragon/read/pbrpc/ActivityAward; award
+  FIELD inst Ljava/util/Map; book_action_data
+  FIELD inst Ljava/lang/String; book_id
+  FIELD inst Lcom/dragon/read/pbrpc/ApiBookInfo; book_info
+  FIELD inst Ljava/util/List; book_info_list
+  FIELD inst Ljava/lang/String; booklist_recommend_info
+  FIELD inst Ljava/lang/Integer; boost
+  FIELD inst Ljava/lang/Boolean; can_other_user_del
+  FIELD inst Ljava/lang/Boolean; can_share
+  FIELD inst Ljava/lang/Boolean; can_user_del
+  FIELD inst Ljava/lang/String; cell_url
+  FIELD inst Ljava/lang/String; comment_id
+  FIELD inst Lcom/dragon/read/pbrpc/ParagraphCommentPos; comment_pos
+  FIELD inst Ljava/lang/String; comment_schema
+  FIELD inst Ljava/lang/Integer; comment_type
+  FIELD inst Lcom/dragon/read/pbrpc/SaasCommonStat; common_stat
+  FIELD inst Lcom/dragon/read/pbrpc/NovelContentType; content_type
+  FIELD inst Ljava/lang/Long; create_timestamp
+  FIELD inst Ljava/lang/String; creator_id
+  FIELD inst Ljava/util/List; detail_reply_list
+  FIELD inst Ljava/lang/Long; digg_count
+  FIELD inst Ljava/lang/Long; disagree_count
+  FIELD inst Ljava/util/List; dislike_reason_list
+  FIELD inst Ljava/lang/Boolean; edited
+  FIELD inst Ljava/util/List; expand_image_url
+  FIELD inst Ljava/util/Map; forward_schema
+  FIELD inst Ljava/lang/Integer; forwarded_count
+  FIELD inst Ljava/lang/Boolean; from_douban
+  FIELD inst Lcom/dragon/read/pbrpc/GoldCoinTaskInfo; gold_coin_task
+  FIELD inst Ljava/lang/String; group_id
+  FIELD inst Ljava/lang/Boolean; has_author_digg
+  FIELD inst Ljava/lang/Boolean; has_reply
+  FIELD inst Ljava/lang/Integer; hot_comment_exposed_pos
+  FIELD inst Ljava/util/List; image_data
+  FIELD inst Ljava/util/List; image_url
+  FIELD inst Lcom/dragon/read/pbrpc/InteractionData; interaction_data
+  FIELD inst Ljava/lang/Integer; item_clock_in_rank
+  FIELD inst Ljava/lang/String; item_id
+  FIELD inst Lcom/dragon/read/pbrpc/ApiItemInfo; item_info
+  FIELD inst Ljava/lang/Integer; level
+  FIELD inst Ljava/lang/Long; listen_duration
+  FIELD inst Ljava/lang/String; mark_id
+  FIELD inst Ljava/lang/Integer; modify_count
+  FIELD inst Ljava/lang/String; newest_read_item_id
+  FIELD inst Ljava/lang/Long; newest_reply_time
+  FIELD inst Ljava/lang/Long; novel_ab_status
+  FIELD inst Ljava/lang/Integer; novel_not_out_show
+  FIELD inst Ljava/lang/String; novel_para_hash_code
+  FIELD inst Ljava/lang/Integer; num_lines
+  FIELD inst Ljava/lang/Long; offset_time
+  FIELD inst Ljava/lang/Long; out_show_book_read_count
+  FIELD inst Ljava/lang/String; para_src_content
+  FIELD inst Lcom/dragon/read/pbrpc/PositionInfoV2PB; position_info_v2_pb
+  FIELD inst Ljava/lang/String; post_schema
+  FIELD inst Lcom/dragon/read/pbrpc/UgcPrivacyType; privacy_type
+  FIELD inst Lcom/dragon/read/pbrpc/BookQuoteData; quote_data
+  FIELD inst Ljava/lang/String; read_book_count_tip
+  FIELD inst Ljava/lang/Long; read_duration
+  FIELD inst Ljava/lang/Integer; receive_gold_coin
+  FIELD inst Ljava/lang/String; recommend_group_id
+  FIELD inst Ljava/lang/String; recommend_info
+  FIELD inst Ljava/util/List; relate_info_list
+  FIELD inst Ljava/lang/Long; reply_count
+  FIELD inst Ljava/util/List; reply_list
+  FIELD inst Ljava/lang/Long; reply_outshow_count
+  FIELD inst Ljava/lang/Long; reply_outshow_row
+  FIELD inst Ljava/util/Map; review_feature
+  FIELD inst Ljava/lang/String; rich_content
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Lcom/dragon/read/pbrpc/SelectStatus; select_status
+  FIELD inst Ljava/lang/Integer; service_id
+  FIELD inst Ljava/lang/Integer; show_pv
+  FIELD inst Lcom/dragon/read/pbrpc/SourcePageType; source_page_type
+  FIELD inst Ljava/lang/Integer; status
+  FIELD inst Ljava/lang/Integer; stick_position
+  FIELD inst Ljava/util/List; tags
+  FIELD inst Ljava/util/List; tags_from_sort
+  FIELD inst Ljava/lang/String; text
+  FIELD inst Ljava/util/List; text_exts
+  FIELD inst Lcom/dragon/read/pbrpc/TopicInfo; topic_info
+  FIELD inst Ljava/util/List; topic_tags
+  FIELD inst Ljava/lang/Boolean; topic_user_digg
+  FIELD inst Ljava/lang/Boolean; user_digg
+  FIELD inst Ljava/lang/Boolean; user_disagree
+  FIELD inst Ljava/lang/Boolean; user_dislike
+  FIELD inst Lcom/dragon/read/pbrpc/CommentUserStrInfo; user_info
+  FIELD inst Lcom/dragon/read/pbrpc/UgcVideoDetail; video_info
+  FIELD inst Ljava/util/List; word_link_list
+  METHOD <clinit>() -> V code=8908204
+  METHOD <init>() -> V code=8908472
+  METHOD <init>(Lcom/dragon/read/pbrpc/NovelComment$a;, Lokio/ByteString;) -> V code=8908496
+    STR 'reply_list'
+    STR 'tags'
+    STR 'book_info_list'
+    STR 'image_url'
+    STR 'tags_from_sort'
+    STR 'image_data'
+    STR 'word_link_list'
+    STR 'expand_image_url'
+    STR 'dislike_reason_list'
+    STR 'DELETE FROM `t_comic_download_chapter_info`'
+    STR 'topic_tags'
+    STR 'text_exts'
+    STR 'ad_context'
+    STR 'forward_schema'
+    STR 'review_feature'
+    STR 'book_action_data'
+    STR 'detail_reply_list'
+    STR 'relate_info_list'
+    STR 'ScoreSubdimensionList'
+  METHOD a() -> Lcom/dragon/read/pbrpc/NovelComment$a; code=8909508
+    STR '$GET /app/book/ai/random_keyword/v0/'
+  METHOD equals(Ljava/lang/Object;) -> Z code=8910464
+    STR 'Lcom/dragon/read/pages/main/x0;'
+    STR 'DEFAULT_IDOL_INDEX'
+  METHOD hashCode() -> I code=8912460
+    STR '#3C3C3C'
+  METHOD newBuilder() -> Lcom/squareup/wire/Message$Builder; code=8914856
+  METHOD toString() -> Ljava/lang/String; code=8914884
+    STR ', comment_id='
+    STR ', group_id='
+    STR ', mark_id='
+    STR ', user_info='
+    STR ', text='
+    STR ', create_timestamp='
+    STR ', reply_list='
+    STR ', book_info='
+    STR ', item_info='
+    STR ', comment_type='
+    STR ', digg_count='
+    STR ', reply_count='
+    STR ', score='
+    STR ', user_digg='
+    STR ', can_user_del='
+    STR ', has_author_digg='
+    STR ', tags='
+    STR ', service_id='
+    STR ', stick_position='
+    STR ', book_id='
+    STR ', creator_id='
+    STR ', status='
+    STR ', level='
+    STR ', para_src_content='
+    STR ', comment_pos='
+    STR ', book_info_list='
+    STR ', novel_para_hash_code='
+    STR ', author='
+    STR ', image_url='
+    STR ', boost='
+    STR ', tags_from_sort='
+    STR ', image_data='
+    STR ', item_clock_in_rank='
+    STR ', can_share='
+    STR ', word_link_list='
+    STR ', comment_schema='
+    STR ', novel_not_out_show='
+    STR ', topic_info='
+    STR ', expand_image_url='
+    STR ', recommend_group_id='
+    STR ', recommend_info='
+    STR ', privacy_type='
+    STR ', read_duration='
+    STR ', read_book_count_tip='
+    STR ', post_schema='
+    STR ', item_id='
+    STR ', novel_ab_status='
+    STR ', num_lines='
+    STR ', booklist_recommend_info='
+    STR ', app_id='
+    STR ', quote_data='
+    STR ', dislike_reason_list='
+    STR ', topic_user_digg='
+    STR ', disagree_count='
+    STR ', user_disagree='
+    STR '#3C3C3C'
+    STR ', addition_comment='
+    STR 'DEFAULT_ID'
+    STR ', reply_outshow_row='
+    STR ', reply_outshow_count='
+    STR ', can_other_user_del='
+    STR ', listen_duration='
+    STR ', receive_gold_coin='
+    STR ', author_digg_time='
+    STR ', author_reply_time='
+    STR ', topic_tags='
+    STR ', content_type='
+    STR ', rich_content='
+    STR ', forwarded_count='
+    STR ', author_user_info='
+    STR ', edited='
+    STR ', newest_read_item_id='
+    STR ', source_page_type='
+    STR ', text_exts='
+    STR ', offset_time='
+    STR ', gold_coin_task='
+    STR ', modify_count='
+    STR ', show_pv='
+    STR ', ad_context='
+    STR ', has_reply='
+    STR ', forward_schema='
+    STR ', review_feature='
+    STR ', select_status='
+    STR ', book_action_data='
+    STR ', detail_reply_list='
+    STR ', award='
+    STR ', user_dislike='
+    STR ', from_douban='
+    STR ', cell_url='
+    STR ', newest_reply_time='
+    STR ', out_show_book_read_count='
+    STR ', interaction_data='
+    STR ', common_stat='
+    STR ', video_info='
+    STR ', relate_info_list='
+    STR ', hot_comment_exposed_pos='
+    STR ', position_info_v2_pb='
+    STR ', ScoreSubdimensionList='
+    STR 'NovelComment{'
+### classes10.dex Lcom/dragon/read/rpc/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=6524008
+  METHOD <init>() -> V code=6524040
+  METHOD invoke() -> Ljava/lang/Object; code=6524068
+### classes10.dex Lcom/dragon/read/rpc/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=6524092
+  METHOD <init>() -> V code=6524124
+  METHOD a(I) -> Lcom/dragon/read/rpc/model/UgcCommentGroupType; code=6524148
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=6524220
+### classes10.dex Lcom/dragon/read/rpc/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Additional
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AiSummary
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AudioPost
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Book
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Bullet
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType$a; Companion
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; DonateReply
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; DyVideo
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FakeBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Forward
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Item
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Message
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Moment
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; NewItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; OpTopic
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Paragraph
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Post
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Story
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; Topic
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; VideoPost
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; WikiSection
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lcom/dragon/read/rpc/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD $values() -> [Lcom/dragon/read/rpc/model/UgcCommentGroupType; code=6524256
+    STR '$POST /reading/bookapi/read_progress/upload/v:version/'
+    STR '$POST /reading/bookapi/coldstart/report/v:version/'
+  METHOD <clinit>() -> V code=6525084
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '$GET|POST /reading/playlet/shortbuy_api/get_feed/v1/'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR '$GET /reading/bookapi/bookmall/tab/v:version/'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=6526832
+  METHOD findByValue(I) -> Lcom/dragon/read/rpc/model/UgcCommentGroupType; code=6526860
+  METHOD fromValue(I) -> Lcom/dragon/read/rpc/model/UgcCommentGroupType; code=6526896
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/model/UgcCommentGroupType; code=6527028
+  METHOD values() -> [Lcom/dragon/read/rpc/model/UgcCommentGroupType; code=6527064
+  METHOD getValue() -> I code=6527004
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/CommentQueryType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/xianning/model/CommentQueryType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=9015296
+  METHOD <init>() -> V code=9015328
+  METHOD invoke() -> Ljava/lang/Object; code=9015356
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/CommentQueryType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=9015380
+  METHOD <init>() -> V code=9015412
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=9015436
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/CommentQueryType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/xianning/model/CommentQueryType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/xianning/model/CommentQueryType$a; Companion
+  FIELD static Lcom/dragon/read/rpc/xianning/model/CommentQueryType; Fold
+  FIELD static Lcom/dragon/read/rpc/xianning/model/CommentQueryType; Normal
+  FIELD static Lcom/dragon/read/rpc/xianning/model/CommentQueryType; Unfold
+  FIELD inst I value
+  METHOD <clinit>() -> V code=9015472
+    STR 'Normal'
+    STR 'Unfold'
+    STR 'Fold'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=9015620
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/xianning/model/CommentQueryType; code=9015672
+  METHOD values() -> [Lcom/dragon/read/rpc/xianning/model/CommentQueryType; code=9015708
+  METHOD getValue() -> I code=9015648
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/NovelComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/xianning/model/NovelComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=9996164
+    STR 'com.dragon.read.rpc.xianning.model.NovelComment'
+    STR 'comment_id'
+    STR 'group_id'
+    STR 'mark_id'
+    STR 'user_info'
+    STR 'text'
+    STR 'create_timestamp'
+    STR 'reply_list'
+    STR 'book_info'
+    STR 'item_info'
+    STR 'comment_type'
+    STR 'digg_count'
+    STR 'reply_count'
+    STR 'score'
+    STR 'user_digg'
+    STR 'can_user_del'
+    STR 'has_author_digg'
+    STR 'tags'
+    STR 'service_id'
+    STR 'stick_position'
+    STR 'book_id'
+    STR 'creator_id'
+    STR 'status'
+    STR 'level'
+    STR 'para_src_content'
+    STR 'comment_pos'
+    STR 'book_info_list'
+    STR 'novel_para_hash_code'
+    STR 'author'
+    STR 'image_url'
+    STR 'boost'
+    STR 'tags_from_sort'
+    STR 'image_data'
+    STR 'item_clock_in_rank'
+    STR 'can_share'
+    STR 'word_link_list'
+    STR 'comment_schema'
+    STR 'novel_not_out_show'
+    STR 'topic_info'
+    STR 'expand_image_url'
+    STR 'recommend_group_id'
+    STR 'recommend_info'
+    STR 'privacy_type'
+    STR 'read_duration'
+    STR 'read_book_count_tip'
+    STR 'post_schema'
+    STR 'item_id'
+    STR 'novel_ab_status'
+    STR 'num_lines'
+    STR 'booklist_recommend_info'
+    STR 'app_id'
+    STR 'quote_data'
+    STR 'dislike_reason_list'
+    STR 'topic_user_digg'
+    STR 'disagree_count'
+    STR 'user_disagree'
+    STR 'addition_comment'
+    STR 'reply_outshow_row'
+    STR 'reply_outshow_count'
+    STR 'can_other_user_del'
+    STR 'listen_duration'
+    STR 'position_info_v2'
+    STR 'receive_gold_coin'
+    STR 'permission_executed_by'
+    STR 'author_digg_time'
+    STR 'author_reply_time'
+    STR 'topic_tags'
+    STR 'content_type'
+    STR 'rich_content'
+    STR 'forwarded_count'
+    STR 'author_user_info'
+    STR 'edited'
+    STR 'newest_read_item_id'
+    STR 'source_page_type'
+    STR 'text_exts'
+    STR 'offset_time'
+    STR 'gold_coin_task'
+    STR 'modify_count'
+    STR 'show_pv'
+    STR 'ad_context'
+    STR 'has_reply'
+    STR 'forward_schema'
+    STR '-'
+    STR 'select_status'
+    STR 'book_action_data'
+    STR 'detail_reply_list'
+    STR 'award'
+    STR 'user_dislike'
+    STR 'from_douban'
+    STR 'cell_url'
+    STR 'newest_reply_time'
+    STR 'out_show_book_read_count'
+    STR 'interaction_data'
+    STR 'common_stat'
+    STR 'video_info'
+    STR 'relate_info_list'
+    STR 'hot_comment_exposed_pos'
+    STR 'position_info_v2_pb'
+    STR 'score_subdimension_list'
+  METHOD <init>() -> V code=9997200
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=9997224
+    STR 'EcomMixedDataInUnlimited'
+    STR 'EcomMixedDataInUnlimited'
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=9998648
+    STR 'Ljava/util/concurrent/atomic/AtomicInteger;'
+    STR 'Ld27/r8;'
+    STR 'Lcom/dragon/read/base/ssconfig/template/UrgePageSchema;'
+    STR '101061'
+    STR '10009'
+    STR '1070001'
+    STR 'card_button_schema'
+    STR 'Lcom/dragon/read/rpc/xianning/model/DanmakuAdPlanConfig$b;'
+    STR ''
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10018152
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10018176
+    STR 'Lcom/dragon/read/rpc/model/UgcVideoModelData$b;'
+    STR 'itemClockInRank'
+    STR 'Lcom/dragon/read/rpc/xianning/model/FansForumEntryMode$Companion$1;'
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10021708
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/NovelComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10021736
+  METHOD <init>() -> V code=10021768
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10021792
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/NovelComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/xianning/model/NovelComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; adContext
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/NovelComment; additionComment
+  FIELD inst I appId
+  FIELD inst I author
+  FIELD inst J authorDiggTime
+  FIELD inst J authorReplyTime
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo; authorUserInfo
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ActivityAward; award
+  FIELD inst Ljava/util/Map; bookActionData
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ApiBookInfo; bookInfo
+  FIELD inst Ljava/util/List; bookInfoList
+  FIELD inst Ljava/lang/String; booklistRecommendInfo
+  FIELD inst I boost
+  FIELD inst Z canOtherUserDel
+  FIELD inst Z canShare
+  FIELD inst Z canUserDel
+  FIELD inst Ljava/lang/String; cellUrl
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ParagraphCommentPos; commentPos
+  FIELD inst Ljava/lang/String; commentSchema
+  FIELD inst I commentType
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/SaasCommonStat; commonStat
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/NovelContentType; contentType
+  FIELD inst J createTimestamp
+  FIELD inst Ljava/lang/String; creatorId
+  FIELD inst Ljava/util/List; detailReplyList
+  FIELD inst J diggCount
+  FIELD inst J disagreeCount
+  FIELD inst Ljava/util/List; dislikeReasonList
+  FIELD inst Z edited
+  FIELD inst Ljava/util/List; expandImageUrl
+  FIELD inst Ljava/util/Map; forwardSchema
+  FIELD inst I forwardedCount
+  FIELD inst Z fromDouban
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/GoldCoinTaskInfo; goldCoinTask
+  FIELD inst Ljava/lang/String; groupId
+  FIELD inst Z hasAuthorDigg
+  FIELD inst Z hasReply
+  FIELD inst I hotCommentExposedPos
+  FIELD inst Ljava/util/List; imageData
+  FIELD inst Ljava/util/List; imageUrl
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/InteractionData; interactionData
+  FIELD inst I itemClockInRank
+  FIELD inst Ljava/lang/String; itemId
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/ApiItemInfo; itemInfo
+  FIELD inst S level
+  FIELD inst J listenDuration
+  FIELD inst Ljava/lang/String; markId
+  FIELD inst I modifyCount
+  FIELD inst Ljava/lang/String; newestReadItemId
+  FIELD inst J newestReplyTime
+  FIELD inst J novelAbStatus
+  FIELD inst I novelNotOutShow
+  FIELD inst Ljava/lang/String; novelParaHashCode
+  FIELD inst I numLines
+  FIELD inst J offsetTime
+  FIELD inst J outShowBookReadCount
+  FIELD inst Ljava/lang/String; paraSrcContent
+  FIELD inst Ljava/util/Map; permissionExecutedBy
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/PositionInfoV2; positionInfoV2
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/PositionInfoV2PB; positionInfoV2Pb
+  FIELD inst Ljava/lang/String; postSchema
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/UgcPrivacyType; privacyType
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/BookQuoteData; quoteData
+  FIELD inst Ljava/lang/String; readBookCountTip
+  FIELD inst J readDuration
+  FIELD inst I receiveGoldCoin
+  FIELD inst Ljava/lang/String; recommendGroupId
+  FIELD inst Ljava/lang/String; recommendInfo
+  FIELD inst Ljava/util/List; relateInfoList
+  FIELD inst J replyCount
+  FIELD inst Ljava/util/List; replyList
+  FIELD inst J replyOutshowCount
+  FIELD inst J replyOutshowRow
+  FIELD inst Ljava/util/Map; reviewFeature
+  FIELD inst Ljava/lang/String; richContent
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Ljava/util/List; scoreSubdimensionList
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/SelectStatus; selectStatus
+  FIELD inst S serviceId
+  FIELD inst I showPv
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/SourcePageType; sourcePageType
+  FIELD inst S status
+  FIELD inst I stickPosition
+  FIELD inst Ljava/util/List; tags
+  FIELD inst Ljava/util/List; tagsFromSort
+  FIELD inst Ljava/lang/String; text
+  FIELD inst Ljava/util/List; textExts
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/TopicInfo; topicInfo
+  FIELD inst Ljava/util/List; topicTags
+  FIELD inst Z topicUserDigg
+  FIELD inst Z userDigg
+  FIELD inst Z userDisagree
+  FIELD inst Z userDislike
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo; userInfo
+  FIELD inst Lcom/dragon/read/rpc/xianning/model/UgcVideoDetail; videoInfo
+  FIELD inst Ljava/util/List; wordLinkList
+  METHOD <clinit>() -> V code=10021816
+    STR '$POST /reading/bookapi/coldstart/report/v:version/'
+  METHOD <init>() -> V code=10022896
+  METHOD <init>(I, I, I, I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ApiBookInfo;, Lcom/dragon/read/rpc/xianning/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/dragon/read/rpc/xianning/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/xianning/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/NovelContentType;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/SourcePageType;, Ljava/util/List;, J, Lcom/dragon/read/rpc/xianning/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/xianning/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/xianning/model/InteractionData;, Lcom/dragon/read/rpc/xianning/model/SaasCommonStat;, Lcom/dragon/read/rpc/xianning/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/xianning/model/PositionInfoV2PB;, Ljava/util/List;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10023320
+    STR '101082'
+    STR 'Lcom/dragon/read/rpc/model/UploadLocalBookRespData$b;'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ApiBookInfo;, Lcom/dragon/read/rpc/xianning/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/dragon/read/rpc/xianning/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/xianning/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/NovelContentType;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/SourcePageType;, Ljava/util/List;, J, Lcom/dragon/read/rpc/xianning/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/xianning/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/xianning/model/InteractionData;, Lcom/dragon/read/rpc/xianning/model/SaasCommonStat;, Lcom/dragon/read/rpc/xianning/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/xianning/model/PositionInfoV2PB;, Ljava/util/List;) -> V code=10025764
+    STR '$GET /reading/ugc/postdata/message/v:version/'
+    STR '$GET /reading/reader/toast/get/'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ApiBookInfo;, Lcom/dragon/read/rpc/xianning/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/dragon/read/rpc/xianning/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/xianning/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/NovelContentType;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/xianning/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/dragon/read/rpc/xianning/model/SourcePageType;, Ljava/util/List;, J, Lcom/dragon/read/rpc/xianning/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/xianning/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/xianning/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/xianning/model/InteractionData;, Lcom/dragon/read/rpc/xianning/model/SaasCommonStat;, Lcom/dragon/read/rpc/xianning/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/xianning/model/PositionInfoV2PB;, Ljava/util/List;, I, I, I, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10026552
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=10844684
+  METHOD <init>() -> V code=10844716
+  METHOD invoke() -> Ljava/lang/Object; code=10844744
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10844768
+  METHOD <init>() -> V code=10844800
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10844824
+### classes10.dex Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Additional
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AiSummary
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AudioPost
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Book
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Bullet
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType$a; Companion
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; DonateReply
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; DyVideo
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FakeBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Forward
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Item
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Message
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Moment
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; NewItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; OpTopic
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Paragraph
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Post
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Story
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; Topic
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; VideoPost
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; WikiSection
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD <clinit>() -> V code=10844860
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '545'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+    STR 'Lcom/dragon/read/rpc/model/GetAutoReadingPreSavePanelResponse$b;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=10847356
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; code=10847408
+  METHOD values() -> [Lcom/dragon/read/rpc/xianning/model/UgcCommentGroupType; code=10847444
+  METHOD getValue() -> I code=10847384
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=4240224
+    STR 'com.dragon.read.saas.ugc.model.GetCommentListRequest'
+    STR 'comment_source'
+    STR 'server_channel'
+    STR 'group_id'
+    STR 'group_type'
+    STR 'comment_type'
+    STR 'sort'
+    STR 'business_param'
+    STR 'count'
+    STR 'cursor'
+    STR 'aid'
+    STR 'compliance_status'
+    STR 'NovelCommonParam'
+  METHOD <init>() -> V code=4240400
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=4240424
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=4240640
+    STR 'Lcom/dragon/read/rpc/model/GetComicItemCommentResponse;'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=4241628
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=4241652
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=4242176
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=4242204
+  METHOD <init>() -> V code=4242236
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=4242260
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst I appID
+  FIELD inst Lcom/dragon/read/saas/ugc/model/CommentBusinessParam; businessParam
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; commentSource
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; commentType
+  FIELD inst I complianceStatus
+  FIELD inst I count
+  FIELD inst Ljava/lang/String; cursor
+  FIELD inst Ljava/lang/String; groupID
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcRelativeType; groupType
+  FIELD inst Lcom/dragon/read/saas/ugc/model/NovelCommonParam; novelCommonParam
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; serverChannel
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcSortEnum; sort
+  METHOD <clinit>() -> V code=4242284
+  METHOD <init>() -> V code=4242328
+  METHOD <init>(I, Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum;, Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/UgcRelativeType;, Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter;, Lcom/dragon/read/saas/ugc/model/UgcSortEnum;, Lcom/dragon/read/saas/ugc/model/CommentBusinessParam;, I, Ljava/lang/String;, I, I, Lcom/dragon/read/saas/ugc/model/NovelCommonParam;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=4242384
+  METHOD <init>(Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum;, Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/UgcRelativeType;, Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter;, Lcom/dragon/read/saas/ugc/model/UgcSortEnum;, Lcom/dragon/read/saas/ugc/model/CommentBusinessParam;, I, Ljava/lang/String;, I, I, Lcom/dragon/read/saas/ugc/model/NovelCommonParam;) -> V code=4242688
+  METHOD <init>(Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum;, Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/UgcRelativeType;, Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter;, Lcom/dragon/read/saas/ugc/model/UgcSortEnum;, Lcom/dragon/read/saas/ugc/model/CommentBusinessParam;, I, Ljava/lang/String;, I, I, Lcom/dragon/read/saas/ugc/model/NovelCommonParam;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=4242760
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/GetCommentListResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=4243028
+    STR 'com.dragon.read.saas.ugc.model.GetCommentListResponse'
+    STR 'data'
+    STR 'Header'
+    STR 'debug_info'
+    STR 'code'
+    STR 'message'
+    STR 'log_id'
+  METHOD <init>() -> V code=4243144
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=4243168
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=4243292
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=4243744
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=4243768
+    STR ', firstUserName='
+    STR 'Lq37/f;'
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=4244104
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=4244132
+  METHOD <init>() -> V code=4244164
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=4244188
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/GetCommentListResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Lcom/dragon/read/saas/ugc/model/CommentApiERR; code
+  FIELD inst Lcom/dragon/read/saas/ugc/model/CommentListData; data
+  FIELD inst Ljava/lang/String; debugInfo
+  FIELD inst Lcom/dragon/read/saas/ugc/model/CustomRespHeader; header
+  FIELD inst Ljava/lang/String; logID
+  FIELD inst Ljava/lang/String; message
+  METHOD <clinit>() -> V code=4244212
+  METHOD <init>() -> V code=4244256
+  METHOD <init>(I, Lcom/dragon/read/saas/ugc/model/CommentListData;, Lcom/dragon/read/saas/ugc/model/CustomRespHeader;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/CommentApiERR;, Ljava/lang/String;, Ljava/lang/String;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=4244300
+    STR '(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;'
+    STR ', compressRate='
+  METHOD <init>(Lcom/dragon/read/saas/ugc/model/CommentListData;, Lcom/dragon/read/saas/ugc/model/CustomRespHeader;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/CommentApiERR;, Ljava/lang/String;, Ljava/lang/String;) -> V code=4244464
+  METHOD <init>(Lcom/dragon/read/saas/ugc/model/CommentListData;, Lcom/dragon/read/saas/ugc/model/CustomRespHeader;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/CommentApiERR;, Ljava/lang/String;, Ljava/lang/String;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=4244512
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=4592636
+  METHOD <init>() -> V code=4592668
+  METHOD invoke() -> Ljava/lang/Object; code=4592696
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=4592720
+  METHOD <init>() -> V code=4592752
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=4592776
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Additional
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AiSummary
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AudioPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Book
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Bullet
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType$a; Companion
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; DonateReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; DyVideo
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FakeBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Forward
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Item
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Message
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Moment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; NewItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; OpTopic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Paragraph
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Post
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Story
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; Topic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; VideoPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; WikiSection
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD <clinit>() -> V code=4592812
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '451'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+    STR 'Lcom/dragon/read/kmp/community/ugc/topicPost/f1;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=4595308
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; code=4595360
+  METHOD values() -> [Lcom/dragon/read/saas/ugc/model/UgcCommentGroupType; code=4595396
+  METHOD getValue() -> I code=4595336
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=7289364
+    STR ''
+  METHOD <init>() -> V code=7289396
+  METHOD invoke() -> Ljava/lang/Object; code=7289424
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=7289448
+  METHOD <init>() -> V code=7289480
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=7289504
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType$a; Companion
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; Fold
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; Normal
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; Unfold
+  FIELD inst I value
+  METHOD <clinit>() -> V code=7289540
+    STR 'Normal'
+    STR 'Unfold'
+    STR 'Fold'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=7289688
+  METHOD valueOf(Ljava/lang/String;) -> Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; code=7289740
+  METHOD values() -> [Lreadersaas/com/dragon/read/saas/rpc/model/CommentQueryType; code=7289776
+  METHOD getValue() -> I code=7289716
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=7812736
+    STR 'readersaas.com.dragon.read.saas.rpc.model.NovelComment'
+    STR 'comment_id'
+    STR 'group_id'
+    STR 'mark_id'
+    STR 'user_info'
+    STR 'text'
+    STR 'create_timestamp'
+    STR 'reply_list'
+    STR 'book_info'
+    STR 'item_info'
+    STR 'comment_type'
+    STR 'digg_count'
+    STR 'reply_count'
+    STR 'score'
+    STR 'user_digg'
+    STR 'can_user_del'
+    STR 'has_author_digg'
+    STR 'tags'
+    STR 'service_id'
+    STR 'stick_position'
+    STR 'book_id'
+    STR 'creator_id'
+    STR 'status'
+    STR 'level'
+    STR 'para_src_content'
+    STR 'comment_pos'
+    STR 'book_info_list'
+    STR 'novel_para_hash_code'
+    STR 'author'
+    STR 'image_url'
+    STR 'boost'
+    STR 'tags_from_sort'
+    STR 'image_data'
+    STR 'item_clock_in_rank'
+    STR 'can_share'
+    STR 'word_link_list'
+    STR 'comment_schema'
+    STR 'novel_not_out_show'
+    STR 'topic_info'
+    STR 'expand_image_url'
+    STR 'recommend_group_id'
+    STR 'recommend_info'
+    STR 'privacy_type'
+    STR 'read_duration'
+    STR 'read_book_count_tip'
+    STR 'post_schema'
+    STR 'item_id'
+    STR 'novel_ab_status'
+    STR 'num_lines'
+    STR 'booklist_recommend_info'
+    STR 'app_id'
+    STR 'quote_data'
+    STR 'dislike_reason_list'
+    STR 'topic_user_digg'
+    STR 'disagree_count'
+    STR 'user_disagree'
+    STR 'addition_comment'
+    STR 'reply_outshow_row'
+    STR 'reply_outshow_count'
+    STR 'can_other_user_del'
+    STR 'listen_duration'
+    STR 'position_info_v2'
+    STR 'receive_gold_coin'
+    STR 'permission_executed_by'
+    STR 'author_digg_time'
+    STR 'author_reply_time'
+    STR 'topic_tags'
+    STR 'content_type'
+    STR 'rich_content'
+    STR 'forwarded_count'
+    STR 'author_user_info'
+    STR 'edited'
+    STR 'newest_read_item_id'
+    STR 'source_page_type'
+    STR 'text_exts'
+    STR 'offset_time'
+    STR 'gold_coin_task'
+    STR 'modify_count'
+    STR 'show_pv'
+    STR 'ad_context'
+    STR 'has_reply'
+    STR 'forward_schema'
+    STR '-'
+    STR 'select_status'
+    STR 'book_action_data'
+    STR 'detail_reply_list'
+    STR 'award'
+    STR 'user_dislike'
+    STR 'from_douban'
+    STR 'cell_url'
+    STR 'newest_reply_time'
+    STR 'out_show_book_read_count'
+  METHOD <init>() -> V code=7813704
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=7813728
+    STR 'Argument count ('
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=7815024
+    STR 'NoType'
+    STR 'distinct$lambda$13$SequencesKt___SequencesKt'
+    STR '101101'
+    STR 'distinct$lambda$13$SequencesKt___SequencesKt'
+    STR 'Laz8/f5$a;'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=7824584
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=7824608
+    STR 'Lkotlin/sequences/k<'
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=7827816
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=7827844
+  METHOD <init>() -> V code=7827876
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=7827900
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; adContext
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment; additionComment
+  FIELD inst I appId
+  FIELD inst I author
+  FIELD inst J authorDiggTime
+  FIELD inst J authorReplyTime
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo; authorUserInfo
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/ActivityAward; award
+  FIELD inst Ljava/util/Map; bookActionData
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo; bookInfo
+  FIELD inst Ljava/util/List; bookInfoList
+  FIELD inst Ljava/lang/String; booklistRecommendInfo
+  FIELD inst I boost
+  FIELD inst Z canOtherUserDel
+  FIELD inst Z canShare
+  FIELD inst Z canUserDel
+  FIELD inst Ljava/lang/String; cellUrl
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/ParagraphCommentPos; commentPos
+  FIELD inst Ljava/lang/String; commentSchema
+  FIELD inst I commentType
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/NovelContentType; contentType
+  FIELD inst J createTimestamp
+  FIELD inst Ljava/lang/String; creatorId
+  FIELD inst Ljava/util/List; detailReplyList
+  FIELD inst J diggCount
+  FIELD inst J disagreeCount
+  FIELD inst Ljava/util/List; dislikeReasonList
+  FIELD inst Z edited
+  FIELD inst Ljava/util/List; expandImageUrl
+  FIELD inst Ljava/util/Map; forwardSchema
+  FIELD inst I forwardedCount
+  FIELD inst Z fromDouban
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/GoldCoinTaskInfo; goldCoinTask
+  FIELD inst Ljava/lang/String; groupId
+  FIELD inst Z hasAuthorDigg
+  FIELD inst Z hasReply
+  FIELD inst Ljava/util/List; imageData
+  FIELD inst Ljava/util/List; imageUrl
+  FIELD inst I itemClockInRank
+  FIELD inst Ljava/lang/String; itemId
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/ApiItemInfo; itemInfo
+  FIELD inst S level
+  FIELD inst J listenDuration
+  FIELD inst Ljava/lang/String; markId
+  FIELD inst I modifyCount
+  FIELD inst Ljava/lang/String; newestReadItemId
+  FIELD inst J newestReplyTime
+  FIELD inst J novelAbStatus
+  FIELD inst I novelNotOutShow
+  FIELD inst Ljava/lang/String; novelParaHashCode
+  FIELD inst I numLines
+  FIELD inst J offsetTime
+  FIELD inst J outShowBookReadCount
+  FIELD inst Ljava/lang/String; paraSrcContent
+  FIELD inst Ljava/util/Map; permissionExecutedBy
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/PositionInfoV2; positionInfoV2
+  FIELD inst Ljava/lang/String; postSchema
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/UgcPrivacyType; privacyType
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/BookQuoteData; quoteData
+  FIELD inst Ljava/lang/String; readBookCountTip
+  FIELD inst J readDuration
+  FIELD inst I receiveGoldCoin
+  FIELD inst Ljava/lang/String; recommendGroupId
+  FIELD inst Ljava/lang/String; recommendInfo
+  FIELD inst J replyCount
+  FIELD inst Ljava/util/List; replyList
+  FIELD inst J replyOutshowCount
+  FIELD inst J replyOutshowRow
+  FIELD inst Ljava/util/Map; reviewFeature
+  FIELD inst Ljava/lang/String; richContent
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/SelectStatus; selectStatus
+  FIELD inst S serviceId
+  FIELD inst I showPv
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/SourcePageType; sourcePageType
+  FIELD inst S status
+  FIELD inst I stickPosition
+  FIELD inst Ljava/util/List; tags
+  FIELD inst Ljava/util/List; tagsFromSort
+  FIELD inst Ljava/lang/String; text
+  FIELD inst Ljava/util/List; textExts
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/TopicInfo; topicInfo
+  FIELD inst Ljava/util/List; topicTags
+  FIELD inst Z topicUserDigg
+  FIELD inst Z userDigg
+  FIELD inst Z userDisagree
+  FIELD inst Z userDislike
+  FIELD inst Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo; userInfo
+  FIELD inst Ljava/util/List; wordLinkList
+  METHOD <clinit>() -> V code=7827924
+    STR '&lt;'
+  METHOD <init>() -> V code=7828920
+  METHOD <init>(I, I, I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo;, Lreadersaas/com/dragon/read/saas/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment;, J, J, Z, J, Lreadersaas/com/dragon/read/saas/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/SourcePageType;, Ljava/util/List;, J, Lreadersaas/com/dragon/read/saas/rpc/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lreadersaas/com/dragon/read/saas/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=7829312
+    STR '+TK;TV;>;TK;)TV;'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo;, Lreadersaas/com/dragon/read/saas/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment;, J, J, Z, J, Lreadersaas/com/dragon/read/saas/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/SourcePageType;, Ljava/util/List;, J, Lreadersaas/com/dragon/read/saas/rpc/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lreadersaas/com/dragon/read/saas/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J) -> V code=7831568
+    STR '$GET /reading/bookapi/read_progress/list/v:version/'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo;, Lreadersaas/com/dragon/read/saas/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment;, J, J, Z, J, Lreadersaas/com/dragon/read/saas/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lreadersaas/com/dragon/read/saas/rpc/model/SourcePageType;, Ljava/util/List;, J, Lreadersaas/com/dragon/read/saas/rpc/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lreadersaas/com/dragon/read/saas/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lreadersaas/com/dragon/read/saas/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, I, I, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=7832300
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=8391388
+  METHOD <init>() -> V code=8391420
+  METHOD invoke() -> Ljava/lang/Object; code=8391448
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=8391472
+  METHOD <init>() -> V code=8391504
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=8391528
+### classes16.dex Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Additional
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioPost
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Book
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Bullet
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType$a; Companion
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; DonateReply
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; DyVideo
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FakeBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Forward
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Item
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Message
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Moment
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; NewItem
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; OpTopic
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Paragraph
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; PlayletItemDanmaku
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Post
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Story
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Topic
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; VideoPost
+  FIELD static Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; WikiSection
+  FIELD inst I value
+  METHOD <clinit>() -> V code=8391564
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '100103'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'PlayletItemDanmaku'
+    STR 'Landroid/util/DisplayMetrics;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=8393492
+  METHOD valueOf(Ljava/lang/String;) -> Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; code=8393544
+  METHOD values() -> [Lreadersaas/com/dragon/read/saas/rpc/model/UgcCommentGroupType; code=8393580
+  METHOD getValue() -> I code=8393520
+### classes16.dex Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=9128864
+  METHOD <init>() -> V code=9128896
+  METHOD invoke() -> Ljava/lang/Object; code=9128924
+### classes16.dex Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=9128948
+  METHOD <init>() -> V code=9128980
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=9129004
+### classes16.dex Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Additional
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AiSummary
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AudioPost
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Book
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Bullet
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType$a; Companion
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; DonateReply
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; DyVideo
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FakeBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Forward
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Item
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Message
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Moment
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; NewItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; OpTopic
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Paragraph
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Post
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Story
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; Topic
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; VideoPost
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; WikiSection
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD <clinit>() -> V code=9129040
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '100103'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+    STR 'Landroid/util/DisplayMetrics;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=9131536
+  METHOD valueOf(Ljava/lang/String;) -> Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; code=9131588
+  METHOD values() -> [Lseriessdk/com/dragon/read/saas/rpc/model/UgcCommentGroupType; code=9131624
+  METHOD getValue() -> I code=9131564
+### classes19.dex Lcom/dragon/read/rpc/model/CommentQueryType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/CommentQueryType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=9239316
+  METHOD <init>() -> V code=9239348
+  METHOD invoke() -> Ljava/lang/Object; code=9239376
+### classes19.dex Lcom/dragon/read/rpc/model/CommentQueryType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=9239400
+  METHOD <init>() -> V code=9239432
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=9239456
+### classes19.dex Lcom/dragon/read/rpc/model/CommentQueryType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/rpc/model/CommentQueryType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/rpc/model/CommentQueryType$a; Companion
+  FIELD static Lcom/dragon/read/rpc/model/CommentQueryType; Fold
+  FIELD static Lcom/dragon/read/rpc/model/CommentQueryType; Normal
+  FIELD static Lcom/dragon/read/rpc/model/CommentQueryType; Unfold
+  FIELD inst I value
+  METHOD <clinit>() -> V code=9239492
+    STR 'Normal'
+    STR 'Unfold'
+    STR 'Fold'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=9239640
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/rpc/model/CommentQueryType; code=9239668
+  METHOD values() -> [Lcom/dragon/read/rpc/model/CommentQueryType; code=9239704
+  METHOD getValue() -> I code=9239740
+### classes19.dex Lcom/dragon/read/rpc/model/NovelComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/NovelComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=12687544
+    STR 'com.dragon.read.rpc.model.NovelComment'
+    STR 'comment_id'
+    STR 'group_id'
+    STR 'mark_id'
+    STR 'user_info'
+    STR 'text'
+    STR 'create_timestamp'
+    STR 'reply_list'
+    STR 'book_info'
+    STR 'item_info'
+    STR 'comment_type'
+    STR 'digg_count'
+    STR 'reply_count'
+    STR 'score'
+    STR 'user_digg'
+    STR 'can_user_del'
+    STR 'has_author_digg'
+    STR 'tags'
+    STR 'service_id'
+    STR 'stick_position'
+    STR 'book_id'
+    STR 'creator_id'
+    STR 'status'
+    STR 'level'
+    STR 'para_src_content'
+    STR 'comment_pos'
+    STR 'book_info_list'
+    STR 'novel_para_hash_code'
+    STR 'author'
+    STR 'image_url'
+    STR 'boost'
+    STR 'tags_from_sort'
+    STR 'image_data'
+    STR 'item_clock_in_rank'
+    STR 'can_share'
+    STR 'word_link_list'
+    STR 'comment_schema'
+    STR 'novel_not_out_show'
+    STR 'topic_info'
+    STR 'expand_image_url'
+    STR 'recommend_group_id'
+    STR 'recommend_info'
+    STR 'privacy_type'
+    STR 'read_duration'
+    STR 'read_book_count_tip'
+    STR 'post_schema'
+    STR 'item_id'
+    STR 'novel_ab_status'
+    STR 'num_lines'
+    STR 'booklist_recommend_info'
+    STR 'app_id'
+    STR 'quote_data'
+    STR 'dislike_reason_list'
+    STR 'topic_user_digg'
+    STR 'disagree_count'
+    STR 'user_disagree'
+    STR 'addition_comment'
+    STR 'reply_outshow_row'
+    STR 'reply_outshow_count'
+    STR 'can_other_user_del'
+    STR 'listen_duration'
+    STR 'position_info_v2'
+    STR 'receive_gold_coin'
+    STR 'permission_executed_by'
+    STR 'author_digg_time'
+    STR 'author_reply_time'
+    STR 'topic_tags'
+    STR 'content_type'
+    STR 'rich_content'
+    STR 'forwarded_count'
+    STR 'author_user_info'
+    STR 'edited'
+    STR 'newest_read_item_id'
+    STR 'source_page_type'
+    STR 'text_exts'
+    STR 'offset_time'
+    STR 'gold_coin_task'
+    STR 'modify_count'
+    STR 'show_pv'
+    STR 'ad_context'
+    STR 'has_reply'
+    STR 'forward_schema'
+    STR '-'
+    STR 'select_status'
+    STR 'book_action_data'
+    STR 'detail_reply_list'
+    STR 'award'
+    STR 'user_dislike'
+    STR 'from_douban'
+    STR 'cell_url'
+    STR 'newest_reply_time'
+    STR 'out_show_book_read_count'
+    STR 'interaction_data'
+    STR 'common_stat'
+    STR 'video_info'
+    STR 'relate_info_list'
+    STR 'hot_comment_exposed_pos'
+    STR 'position_info_v2_pb'
+    STR 'score_subdimension_list'
+  METHOD <init>() -> V code=12688580
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=12688604
+    STR 'La27/yk;'
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=12690028
+    STR '[Lcom/dragon/read/rpc/model/ContinueWatchScene;'
+    STR 'Lcom/dragon/read/rpc/model/CommentSortType$Companion$1;'
+    STR 'AuthorForumCommentServiceId'
+    STR 'COMMON_INFO'
+    STR 'getCustomTotalPrice$annotations'
+    STR 'Lcom/dragon/read/rpc/model/SearchSourceType;'
+    STR '$VALUES'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=12709532
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=12709556
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=12709608
+### classes19.dex Lcom/dragon/read/rpc/model/NovelComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=12709636
+  METHOD <init>() -> V code=12709668
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=12709692
+### classes19.dex Lcom/dragon/read/rpc/model/NovelComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/NovelComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; adContext
+  FIELD inst Lcom/dragon/read/rpc/model/NovelComment; additionComment
+  FIELD inst I appId
+  FIELD inst I author
+  FIELD inst J authorDiggTime
+  FIELD inst J authorReplyTime
+  FIELD inst Lcom/dragon/read/rpc/model/CommentUserStrInfo; authorUserInfo
+  FIELD inst Lcom/dragon/read/rpc/model/ActivityAward; award
+  FIELD inst Ljava/util/Map; bookActionData
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Lcom/dragon/read/rpc/model/ApiBookInfo; bookInfo
+  FIELD inst Ljava/util/List; bookInfoList
+  FIELD inst Ljava/lang/String; booklistRecommendInfo
+  FIELD inst I boost
+  FIELD inst Z canOtherUserDel
+  FIELD inst Z canShare
+  FIELD inst Z canUserDel
+  FIELD inst Ljava/lang/String; cellUrl
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Lcom/dragon/read/rpc/model/ParagraphCommentPos; commentPos
+  FIELD inst Ljava/lang/String; commentSchema
+  FIELD inst I commentType
+  FIELD inst Lcom/dragon/read/rpc/model/SaasCommonStat; commonStat
+  FIELD inst Lcom/dragon/read/rpc/model/NovelContentType; contentType
+  FIELD inst J createTimestamp
+  FIELD inst Ljava/lang/String; creatorId
+  FIELD inst Ljava/util/List; detailReplyList
+  FIELD inst J diggCount
+  FIELD inst J disagreeCount
+  FIELD inst Ljava/util/List; dislikeReasonList
+  FIELD inst Z edited
+  FIELD inst Ljava/util/List; expandImageUrl
+  FIELD inst Ljava/util/Map; forwardSchema
+  FIELD inst I forwardedCount
+  FIELD inst Z fromDouban
+  FIELD inst Lcom/dragon/read/rpc/model/GoldCoinTaskInfo; goldCoinTask
+  FIELD inst Ljava/lang/String; groupId
+  FIELD inst Z hasAuthorDigg
+  FIELD inst Z hasReply
+  FIELD inst I hotCommentExposedPos
+  FIELD inst Ljava/util/List; imageData
+  FIELD inst Ljava/util/List; imageUrl
+  FIELD inst Lcom/dragon/read/rpc/model/InteractionData; interactionData
+  FIELD inst I itemClockInRank
+  FIELD inst Ljava/lang/String; itemId
+  FIELD inst Lcom/dragon/read/rpc/model/ApiItemInfo; itemInfo
+  FIELD inst S level
+  FIELD inst J listenDuration
+  FIELD inst Ljava/lang/String; markId
+  FIELD inst I modifyCount
+  FIELD inst Ljava/lang/String; newestReadItemId
+  FIELD inst J newestReplyTime
+  FIELD inst J novelAbStatus
+  FIELD inst I novelNotOutShow
+  FIELD inst Ljava/lang/String; novelParaHashCode
+  FIELD inst I numLines
+  FIELD inst J offsetTime
+  FIELD inst J outShowBookReadCount
+  FIELD inst Ljava/lang/String; paraSrcContent
+  FIELD inst Ljava/util/Map; permissionExecutedBy
+  FIELD inst Lcom/dragon/read/rpc/model/PositionInfoV2; positionInfoV2
+  FIELD inst Lcom/dragon/read/rpc/model/PositionInfoV2PB; positionInfoV2Pb
+  FIELD inst Ljava/lang/String; postSchema
+  FIELD inst Lcom/dragon/read/rpc/model/UgcPrivacyType; privacyType
+  FIELD inst Lcom/dragon/read/rpc/model/BookQuoteData; quoteData
+  FIELD inst Ljava/lang/String; readBookCountTip
+  FIELD inst J readDuration
+  FIELD inst I receiveGoldCoin
+  FIELD inst Ljava/lang/String; recommendGroupId
+  FIELD inst Ljava/lang/String; recommendInfo
+  FIELD inst Ljava/util/List; relateInfoList
+  FIELD inst J replyCount
+  FIELD inst Ljava/util/List; replyList
+  FIELD inst J replyOutshowCount
+  FIELD inst J replyOutshowRow
+  FIELD inst Ljava/util/Map; reviewFeature
+  FIELD inst Ljava/lang/String; richContent
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Ljava/util/List; scoreSubdimensionList
+  FIELD inst Lcom/dragon/read/rpc/model/SelectStatus; selectStatus
+  FIELD inst S serviceId
+  FIELD inst I showPv
+  FIELD inst Lcom/dragon/read/rpc/model/SourcePageType; sourcePageType
+  FIELD inst S status
+  FIELD inst I stickPosition
+  FIELD inst Ljava/util/List; tags
+  FIELD inst Ljava/util/List; tagsFromSort
+  FIELD inst Ljava/lang/String; text
+  FIELD inst Ljava/util/List; textExts
+  FIELD inst Lcom/dragon/read/rpc/model/TopicInfo; topicInfo
+  FIELD inst Ljava/util/List; topicTags
+  FIELD inst Z topicUserDigg
+  FIELD inst Z userDigg
+  FIELD inst Z userDisagree
+  FIELD inst Z userDislike
+  FIELD inst Lcom/dragon/read/rpc/model/CommentUserStrInfo; userInfo
+  FIELD inst Lcom/dragon/read/rpc/model/UgcVideoDetail; videoInfo
+  FIELD inst Ljava/util/List; wordLinkList
+  METHOD <clinit>() -> V code=12709716
+    STR '401'
+  METHOD <init>() -> V code=12710796
+  METHOD <init>(I, I, I, I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/dragon/read/rpc/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/dragon/read/rpc/model/SourcePageType;, Ljava/util/List;, J, Lcom/dragon/read/rpc/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=12711220
+    STR 'CHAT'
+    STR 'La27/ld$a;'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/dragon/read/rpc/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/dragon/read/rpc/model/SourcePageType;, Ljava/util/List;, J, Lcom/dragon/read/rpc/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;) -> V code=12713664
+    STR '125'
+    STR '1070026'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/dragon/read/rpc/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/dragon/read/rpc/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/dragon/read/rpc/model/SourcePageType;, Ljava/util/List;, J, Lcom/dragon/read/rpc/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;, I, I, I, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=12714452
+  METHOD getAdContext$annotations() -> V code=12716832
+  METHOD getAdditionComment$annotations() -> V code=12716852
+  METHOD getAppId$annotations() -> V code=12716872
+  METHOD getAuthor$annotations() -> V code=12716892
+  METHOD getAuthorDiggTime$annotations() -> V code=12716912
+  METHOD getAuthorReplyTime$annotations() -> V code=12716932
+  METHOD getAuthorUserInfo$annotations() -> V code=12716952
+  METHOD getAward$annotations() -> V code=12716972
+  METHOD getBookActionData$annotations() -> V code=12716992
+  METHOD getBookId$annotations() -> V code=12717012
+  METHOD getBookInfo$annotations() -> V code=12717032
+  METHOD getBookInfoList$annotations() -> V code=12717052
+  METHOD getBooklistRecommendInfo$annotations() -> V code=12717072
+  METHOD getBoost$annotations() -> V code=12717092
+  METHOD getCanOtherUserDel$annotations() -> V code=12717112
+  METHOD getCanShare$annotations() -> V code=12717132
+  METHOD getCanUserDel$annotations() -> V code=12717152
+  METHOD getCellUrl$annotations() -> V code=12717172
+  METHOD getCommentId$annotations() -> V code=12717192
+  METHOD getCommentPos$annotations() -> V code=12717212
+  METHOD getCommentSchema$annotations() -> V code=12717232
+  METHOD getCommentType$annotations() -> V code=12717252
+  METHOD getCommonStat$annotations() -> V code=12717272
+  METHOD getContentType$annotations() -> V code=12717292
+  METHOD getCreateTimestamp$annotations() -> V code=12717312
+  METHOD getCreatorId$annotations() -> V code=12717332
+  METHOD getDetailReplyList$annotations() -> V code=12717352
+  METHOD getDiggCount$annotations() -> V code=12717372
+  METHOD getDisagreeCount$annotations() -> V code=12717392
+  METHOD getDislikeReasonList$annotations() -> V code=12717412
+  METHOD getEdited$annotations() -> V code=12717432
+  METHOD getExpandImageUrl$annotations() -> V code=12717452
+  METHOD getForwardSchema$annotations() -> V code=12717472
+  METHOD getForwardedCount$annotations() -> V code=12717492
+  METHOD getFromDouban$annotations() -> V code=12717512
+  METHOD getGoldCoinTask$annotations() -> V code=12717532
+  METHOD getGroupId$annotations() -> V code=12717552
+  METHOD getHasAuthorDigg$annotations() -> V code=12717572
+  METHOD getHasReply$annotations() -> V code=12717592
+  METHOD getHotCommentExposedPos$annotations() -> V code=12717612
+  METHOD getImageData$annotations() -> V code=12717632
+  METHOD getImageUrl$annotations() -> V code=12717652
+  METHOD getInteractionData$annotations() -> V code=12717672
+  METHOD getItemClockInRank$annotations() -> V code=12717692
+  METHOD getItemId$annotations() -> V code=12717712
+  METHOD getItemInfo$annotations() -> V code=12717732
+  METHOD getLevel$annotations() -> V code=12717752
+  METHOD getListenDuration$annotations() -> V code=12717772
+  METHOD getMarkId$annotations() -> V code=12717792
+  METHOD getModifyCount$annotations() -> V code=12717812
+  METHOD getNewestReadItemId$annotations() -> V code=12717832
+  METHOD getNewestReplyTime$annotations() -> V code=12717852
+  METHOD getNovelAbStatus$annotations() -> V code=12717872
+  METHOD getNovelNotOutShow$annotations() -> V code=12717892
+  METHOD getNovelParaHashCode$annotations() -> V code=12717912
+  METHOD getNumLines$annotations() -> V code=12717932
+  METHOD getOffsetTime$annotations() -> V code=12717952
+  METHOD getOutShowBookReadCount$annotations() -> V code=12717972
+  METHOD getParaSrcContent$annotations() -> V code=12717992
+  METHOD getPermissionExecutedBy$annotations() -> V code=12718012
+  METHOD getPositionInfoV2$annotations() -> V code=12718032
+  METHOD getPositionInfoV2Pb$annotations() -> V code=12718052
+  METHOD getPostSchema$annotations() -> V code=12718072
+  METHOD getPrivacyType$annotations() -> V code=12718092
+  METHOD getQuoteData$annotations() -> V code=12718112
+  METHOD getReadBookCountTip$annotations() -> V code=12718132
+  METHOD getReadDuration$annotations() -> V code=12718152
+  METHOD getReceiveGoldCoin$annotations() -> V code=12718172
+  METHOD getRecommendGroupId$annotations() -> V code=12718192
+  METHOD getRecommendInfo$annotations() -> V code=12718212
+  METHOD getRelateInfoList$annotations() -> V code=12718232
+  METHOD getReplyCount$annotations() -> V code=12718252
+  METHOD getReplyList$annotations() -> V code=12718272
+  METHOD getReplyOutshowCount$annotations() -> V code=12718292
+  METHOD getReplyOutshowRow$annotations() -> V code=12718312
+  METHOD getReviewFeature$annotations() -> V code=12718332
+  METHOD getRichContent$annotations() -> V code=12718352
+  METHOD getScore$annotations() -> V code=12718372
+  METHOD getScoreSubdimensionList$annotations() -> V code=12718392
+  METHOD getSelectStatus$annotations() -> V code=12718412
+  METHOD getServiceId$annotations() -> V code=12718432
+  METHOD getShowPv$annotations() -> V code=12718452
+  METHOD getSourcePageType$annotations() -> V code=12718472
+  METHOD getStatus$annotations() -> V code=12718492
+  METHOD getStickPosition$annotations() -> V code=12718512
+  METHOD getTags$annotations() -> V code=12718532
+  METHOD getTagsFromSort$annotations() -> V code=12718552
+  METHOD getText$annotations() -> V code=12718572
+  METHOD getTextExts$annotations() -> V code=12718592
+  METHOD getTopicInfo$annotations() -> V code=12718612
+  METHOD getTopicTags$annotations() -> V code=12718632
+  METHOD getTopicUserDigg$annotations() -> V code=12718652
+  METHOD getUserDigg$annotations() -> V code=12718672
+  METHOD getUserDisagree$annotations() -> V code=12718692
+  METHOD getUserDislike$annotations() -> V code=12718712
+  METHOD getUserInfo$annotations() -> V code=12718732
+  METHOD getVideoInfo$annotations() -> V code=12718752
+  METHOD getWordLinkList$annotations() -> V code=12718772
+  METHOD write$Self(Lcom/dragon/read/rpc/model/NovelComment;, Lkotlinx/serialization/encoding/CompositeEncoder;, Lkotlinx/serialization/descriptors/SerialDescriptor;) -> V code=12718792
+    STR '321'
+    STR 'BulletCommentServiceId'
+    STR 'Lcom/dragon/read/rpc/model/HeatingPlanAliveData;'
+    STR 'ZJ'
+### classes22.dex Lcom/bytedance/kmp/reading/community/model/NovelComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/bytedance/kmp/reading/community/model/NovelComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=7564188
+    STR 'com.bytedance.kmp.reading.community.model.NovelComment'
+    STR 'comment_id'
+    STR 'group_id'
+    STR 'mark_id'
+    STR 'user_info'
+    STR 'text'
+    STR 'create_timestamp'
+    STR 'reply_list'
+    STR 'book_info'
+    STR 'item_info'
+    STR 'comment_type'
+    STR 'digg_count'
+    STR 'reply_count'
+    STR 'score'
+    STR 'user_digg'
+    STR 'can_user_del'
+    STR 'has_author_digg'
+    STR 'tags'
+    STR 'service_id'
+    STR 'stick_position'
+    STR 'book_id'
+    STR 'creator_id'
+    STR 'status'
+    STR 'level'
+    STR 'para_src_content'
+    STR 'comment_pos'
+    STR 'book_info_list'
+    STR 'novel_para_hash_code'
+    STR 'author'
+    STR 'image_url'
+    STR 'boost'
+    STR 'tags_from_sort'
+    STR 'image_data'
+    STR 'item_clock_in_rank'
+    STR 'can_share'
+    STR 'word_link_list'
+    STR 'comment_schema'
+    STR 'novel_not_out_show'
+    STR 'topic_info'
+    STR 'expand_image_url'
+    STR 'recommend_group_id'
+    STR 'recommend_info'
+    STR 'privacy_type'
+    STR 'read_duration'
+    STR 'read_book_count_tip'
+    STR 'post_schema'
+    STR 'item_id'
+    STR 'novel_ab_status'
+    STR 'num_lines'
+    STR 'booklist_recommend_info'
+    STR 'app_id'
+    STR 'quote_data'
+    STR 'dislike_reason_list'
+    STR 'topic_user_digg'
+    STR 'disagree_count'
+    STR 'user_disagree'
+    STR 'addition_comment'
+    STR 'reply_outshow_row'
+    STR 'reply_outshow_count'
+    STR 'can_other_user_del'
+    STR 'listen_duration'
+    STR 'position_info_v2'
+    STR 'receive_gold_coin'
+    STR 'permission_executed_by'
+    STR 'author_digg_time'
+    STR 'author_reply_time'
+    STR 'topic_tags'
+    STR 'content_type'
+    STR 'rich_content'
+    STR 'forwarded_count'
+    STR 'author_user_info'
+    STR 'edited'
+    STR 'newest_read_item_id'
+    STR 'source_page_type'
+    STR 'text_exts'
+    STR 'offset_time'
+    STR 'gold_coin_task'
+    STR 'modify_count'
+    STR 'show_pv'
+    STR 'ad_context'
+    STR 'has_reply'
+    STR 'forward_schema'
+    STR '-'
+    STR 'select_status'
+    STR 'book_action_data'
+    STR 'detail_reply_list'
+    STR 'award'
+    STR 'user_dislike'
+    STR 'from_douban'
+    STR 'cell_url'
+    STR 'newest_reply_time'
+    STR 'out_show_book_read_count'
+    STR 'interaction_data'
+    STR 'common_stat'
+    STR 'video_info'
+    STR 'relate_info_list'
+    STR 'hot_comment_exposed_pos'
+    STR 'position_info_v2_pb'
+    STR 'score_subdimension_list'
+  METHOD <init>() -> V code=7565268
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=7565292
+    STR 'ClickRate'
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=7566716
+    STR 'Lm88/a;'
+    STR 'La27/wo;'
+    STR '*>;>;>;'
+    STR ', isRepeat='
+    STR 'canConsumeGesture'
+    STR 'Lcom/bytedance/kmp/reading/model/GetCouponPopupRequest$a;'
+    STR ''
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=7586220
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=7586244
+    STR 'Lcom/bytedance/ies/xelement/blockevent/BuildConfig;'
+    STR ', globalPropsUrlVerifyConfig='
+    STR 'Lpw0/b$a$a;'
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=7589776
+### classes22.dex Lcom/bytedance/kmp/reading/community/model/NovelComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=7589804
+  METHOD <init>() -> V code=7589836
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=7589860
+### classes22.dex Lcom/bytedance/kmp/reading/community/model/NovelComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/bytedance/kmp/reading/community/model/NovelComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; adContext
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/NovelComment; additionComment
+  FIELD inst I appId
+  FIELD inst I author
+  FIELD inst J authorDiggTime
+  FIELD inst J authorReplyTime
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo; authorUserInfo
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/ActivityAward; award
+  FIELD inst Ljava/util/Map; bookActionData
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/ApiBookInfo; bookInfo
+  FIELD inst Ljava/util/List; bookInfoList
+  FIELD inst Ljava/lang/String; booklistRecommendInfo
+  FIELD inst I boost
+  FIELD inst Z canOtherUserDel
+  FIELD inst Z canShare
+  FIELD inst Z canUserDel
+  FIELD inst Ljava/lang/String; cellUrl
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Lcom/dragon/read/rpc/model/ParagraphCommentPos; commentPos
+  FIELD inst Ljava/lang/String; commentSchema
+  FIELD inst I commentType
+  FIELD inst Lcom/dragon/read/rpc/model/SaasCommonStat; commonStat
+  FIELD inst Lcom/dragon/read/rpc/model/NovelContentType; contentType
+  FIELD inst J createTimestamp
+  FIELD inst Ljava/lang/String; creatorId
+  FIELD inst Ljava/util/List; detailReplyList
+  FIELD inst J diggCount
+  FIELD inst J disagreeCount
+  FIELD inst Ljava/util/List; dislikeReasonList
+  FIELD inst Z edited
+  FIELD inst Ljava/util/List; expandImageUrl
+  FIELD inst Ljava/util/Map; forwardSchema
+  FIELD inst I forwardedCount
+  FIELD inst Z fromDouban
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/GoldCoinTaskInfo; goldCoinTask
+  FIELD inst Ljava/lang/String; groupId
+  FIELD inst Z hasAuthorDigg
+  FIELD inst Z hasReply
+  FIELD inst I hotCommentExposedPos
+  FIELD inst Ljava/util/List; imageData
+  FIELD inst Ljava/util/List; imageUrl
+  FIELD inst Lcom/dragon/read/rpc/model/InteractionData; interactionData
+  FIELD inst I itemClockInRank
+  FIELD inst Ljava/lang/String; itemId
+  FIELD inst Lcom/dragon/read/rpc/model/ApiItemInfo; itemInfo
+  FIELD inst S level
+  FIELD inst J listenDuration
+  FIELD inst Ljava/lang/String; markId
+  FIELD inst I modifyCount
+  FIELD inst Ljava/lang/String; newestReadItemId
+  FIELD inst J newestReplyTime
+  FIELD inst J novelAbStatus
+  FIELD inst I novelNotOutShow
+  FIELD inst Ljava/lang/String; novelParaHashCode
+  FIELD inst I numLines
+  FIELD inst J offsetTime
+  FIELD inst J outShowBookReadCount
+  FIELD inst Ljava/lang/String; paraSrcContent
+  FIELD inst Ljava/util/Map; permissionExecutedBy
+  FIELD inst Lcom/dragon/read/rpc/model/PositionInfoV2; positionInfoV2
+  FIELD inst Lcom/dragon/read/rpc/model/PositionInfoV2PB; positionInfoV2Pb
+  FIELD inst Ljava/lang/String; postSchema
+  FIELD inst Lcom/dragon/read/rpc/model/UgcPrivacyType; privacyType
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/BookQuoteData; quoteData
+  FIELD inst Ljava/lang/String; readBookCountTip
+  FIELD inst J readDuration
+  FIELD inst I receiveGoldCoin
+  FIELD inst Ljava/lang/String; recommendGroupId
+  FIELD inst Ljava/lang/String; recommendInfo
+  FIELD inst Ljava/util/List; relateInfoList
+  FIELD inst J replyCount
+  FIELD inst Ljava/util/List; replyList
+  FIELD inst J replyOutshowCount
+  FIELD inst J replyOutshowRow
+  FIELD inst Ljava/util/Map; reviewFeature
+  FIELD inst Ljava/lang/String; richContent
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Ljava/util/List; scoreSubdimensionList
+  FIELD inst Lcom/dragon/read/rpc/model/SelectStatus; selectStatus
+  FIELD inst S serviceId
+  FIELD inst I showPv
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/SourcePageType; sourcePageType
+  FIELD inst S status
+  FIELD inst I stickPosition
+  FIELD inst Ljava/util/List; tags
+  FIELD inst Ljava/util/List; tagsFromSort
+  FIELD inst Ljava/lang/String; text
+  FIELD inst Ljava/util/List; textExts
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/TopicInfo; topicInfo
+  FIELD inst Ljava/util/List; topicTags
+  FIELD inst Z topicUserDigg
+  FIELD inst Z userDigg
+  FIELD inst Z userDisagree
+  FIELD inst Z userDislike
+  FIELD inst Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo; userInfo
+  FIELD inst Lcom/dragon/read/rpc/model/UgcVideoDetail; videoInfo
+  FIELD inst Ljava/util/List; wordLinkList
+  METHOD <clinit>() -> V code=7589884
+    STR '$inputType'
+  METHOD <init>() -> V code=7590964
+  METHOD <init>(I, I, I, I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/bytedance/kmp/reading/community/model/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/bytedance/kmp/reading/community/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/bytedance/kmp/reading/community/model/SourcePageType;, Ljava/util/List;, J, Lcom/bytedance/kmp/reading/community/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/bytedance/kmp/reading/community/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=7591388
+    STR ', forceHttpsHostList='
+    STR 'AES/GCM/NoPadding'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/bytedance/kmp/reading/community/model/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/bytedance/kmp/reading/community/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/bytedance/kmp/reading/community/model/SourcePageType;, Ljava/util/List;, J, Lcom/bytedance/kmp/reading/community/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/bytedance/kmp/reading/community/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;) -> V code=7593832
+    STR '":'
+    STR ' param is missing from input'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/bytedance/kmp/reading/community/model/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/bytedance/kmp/reading/community/model/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/community/model/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/bytedance/kmp/reading/community/model/SourcePageType;, Ljava/util/List;, J, Lcom/bytedance/kmp/reading/community/model/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/bytedance/kmp/reading/community/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;, I, I, I, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=7594620
+    STR 'setProgressListener'
+### classes22.dex Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=7950056
+  METHOD <init>() -> V code=7950088
+  METHOD invoke() -> Ljava/lang/Object; code=7950116
+### classes22.dex Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=7950140
+  METHOD <init>() -> V code=7950172
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=7950196
+### classes22.dex Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Additional
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AiSummary
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AudioPost
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Book
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Bullet
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType$a; Companion
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; DonateReply
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; DyVideo
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FakeBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Forward
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Item
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Message
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Moment
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; NewItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; OpTopic
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Paragraph
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Post
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Story
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; Topic
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; VideoPost
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; WikiSection
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD <clinit>() -> V code=7950232
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '10051'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+    STR 'Lcom/bytedance/geckox/listener/GeckoUpdateListener$GeckoParams;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=7952728
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; code=7952780
+  METHOD values() -> [Lcom/bytedance/kmp/reading/community/model/UgcCommentGroupType; code=7952816
+  METHOD getValue() -> I code=7952756
+### classes22.dex Lcom/bytedance/kmp/reading/model/UgcCommentGroupType$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=9917556
+  METHOD <init>() -> V code=9917588
+  METHOD invoke() -> Ljava/lang/Object; code=9917616
+### classes22.dex Lcom/bytedance/kmp/reading/model/UgcCommentGroupType$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=9917640
+  METHOD <init>() -> V code=9917672
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=9917696
+### classes22.dex Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Additional
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AiSummary
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioBookFake
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioDanmaku
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioKaraoke
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioMusicCommentServiceID
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioNovelAdditionalBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioNovelParaBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AudioPost
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AuthorClass
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AuthorForum
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; AuthorSpeak
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Book
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Bullet
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; ChangDuItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; ChapterStory
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType$a; Companion
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; DanHuaItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; DonateReply
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; DyVideo
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FakeBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FakeHongguoBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FakeXianningBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoBookCircle
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoPost
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoToonBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoToonFakeBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoToonItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoTopic
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; FizzoVideoItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Forward
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; HongGuoItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; HongGuoPost
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; HongguoAdvertiseCreativeComment
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; HongguoBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; HongguoDanmaku
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; HuoYaItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Item
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioBookFake
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioKaraoke
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioMusicCommentServiceID
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioNovelAdditionalBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; LiteAudioNovelParaBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MeloloPlayletBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MeloloPlayletFakeBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MeloloVideoItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Message
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Moment
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MuyeWeb
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MyTopiaBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MyTopiaFakeBook
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MyTopiaItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MyTopiaPara
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; MyTopiaVideoItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; NewItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; NovelDanmaku
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; OpTopic
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Paragraph
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Post
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Story
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; Topic
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; VideoPost
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; WikiSection
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; XianNingItem
+  FIELD static Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; XianningBook
+  FIELD inst I value
+  METHOD <clinit>() -> V code=9917732
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'DyVideo'
+    STR 'DonateReply'
+    STR 'AudioBook'
+    STR 'AudioBookFake'
+    STR 'AudioPost'
+    STR 'AudioKaraoke'
+    STR '10051'
+    STR 'AudioItem'
+    STR 'AudioNovelParaBook'
+    STR 'AudioNovelAdditionalBook'
+    STR 'AudioMusicCommentServiceID'
+    STR 'LiteAudioBook'
+    STR 'LiteAudioKaraoke'
+    STR 'LiteAudioBookFake'
+    STR 'LiteAudioItem'
+    STR 'LiteAudioNovelParaBook'
+    STR 'LiteAudioNovelAdditionalBook'
+    STR 'LiteAudioMusicCommentServiceID'
+    STR 'MeloloVideoItem'
+    STR 'MeloloPlayletBook'
+    STR 'MeloloPlayletFakeBook'
+    STR 'FizzoTopic'
+    STR 'FizzoToonItem'
+    STR 'FizzoToonFakeBook'
+    STR 'FizzoToonBook'
+    STR 'FizzoPost'
+    STR 'FizzoBookCircle'
+    STR 'FizzoVideoItem'
+    STR 'MyTopiaItem'
+    STR 'MyTopiaFakeBook'
+    STR 'MyTopiaBook'
+    STR 'MyTopiaPara'
+    STR 'MyTopiaVideoItem'
+    STR 'AuthorClass'
+    STR 'AuthorForum'
+    STR 'HongGuoItem'
+    STR 'ChangDuItem'
+    STR 'DanHuaItem'
+    STR 'HuoYaItem'
+    STR 'XianNingItem'
+    STR 'HongGuoPost'
+    STR 'AiSummary'
+    STR 'HongguoBook'
+    STR 'FakeHongguoBook'
+    STR 'HongguoAdvertiseCreativeComment'
+    STR 'XianningBook'
+    STR 'FakeXianningBook'
+    STR 'HongguoDanmaku'
+    STR 'NovelDanmaku'
+    STR 'Lcom/bytedance/geckox/listener/GeckoUpdateListener$GeckoParams;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=9920228
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; code=9920280
+  METHOD values() -> [Lcom/bytedance/kmp/reading/model/UgcCommentGroupType; code=9920316
+  METHOD getValue() -> I code=9920256
+### classes23.dex Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=5144640
+    STR 'com.bytedance.kmp.reading.model.api_virtual_ssrpcapi.NovelComment'
+    STR 'comment_id'
+    STR 'group_id'
+    STR 'mark_id'
+    STR 'user_info'
+    STR 'text'
+    STR 'create_timestamp'
+    STR 'reply_list'
+    STR 'book_info'
+    STR 'item_info'
+    STR 'comment_type'
+    STR 'digg_count'
+    STR 'reply_count'
+    STR 'score'
+    STR 'user_digg'
+    STR 'can_user_del'
+    STR 'has_author_digg'
+    STR 'tags'
+    STR 'service_id'
+    STR 'stick_position'
+    STR 'book_id'
+    STR 'creator_id'
+    STR 'status'
+    STR 'level'
+    STR 'para_src_content'
+    STR 'comment_pos'
+    STR 'book_info_list'
+    STR 'novel_para_hash_code'
+    STR 'author'
+    STR 'image_url'
+    STR 'boost'
+    STR 'tags_from_sort'
+    STR 'image_data'
+    STR 'item_clock_in_rank'
+    STR 'can_share'
+    STR 'word_link_list'
+    STR 'comment_schema'
+    STR 'novel_not_out_show'
+    STR 'topic_info'
+    STR 'expand_image_url'
+    STR 'recommend_group_id'
+    STR 'recommend_info'
+    STR 'privacy_type'
+    STR 'read_duration'
+    STR 'read_book_count_tip'
+    STR 'post_schema'
+    STR 'item_id'
+    STR 'novel_ab_status'
+    STR 'num_lines'
+    STR 'booklist_recommend_info'
+    STR 'app_id'
+    STR 'quote_data'
+    STR 'dislike_reason_list'
+    STR 'topic_user_digg'
+    STR 'disagree_count'
+    STR 'user_disagree'
+    STR 'addition_comment'
+    STR 'reply_outshow_row'
+    STR 'reply_outshow_count'
+    STR 'can_other_user_del'
+    STR 'listen_duration'
+    STR 'position_info_v2'
+    STR 'receive_gold_coin'
+    STR 'permission_executed_by'
+    STR 'author_digg_time'
+    STR 'author_reply_time'
+    STR 'topic_tags'
+    STR 'content_type'
+    STR 'rich_content'
+    STR 'forwarded_count'
+    STR 'author_user_info'
+    STR 'edited'
+    STR 'newest_read_item_id'
+    STR 'source_page_type'
+    STR 'text_exts'
+    STR 'offset_time'
+    STR 'gold_coin_task'
+    STR 'modify_count'
+    STR 'show_pv'
+    STR 'ad_context'
+    STR 'has_reply'
+    STR 'forward_schema'
+    STR '-'
+    STR 'select_status'
+    STR 'book_action_data'
+    STR 'detail_reply_list'
+    STR 'award'
+    STR 'user_dislike'
+    STR 'from_douban'
+    STR 'cell_url'
+    STR 'newest_reply_time'
+    STR 'out_show_book_read_count'
+    STR 'interaction_data'
+    STR 'common_stat'
+    STR 'video_info'
+    STR 'relate_info_list'
+    STR 'hot_comment_exposed_pos'
+    STR 'position_info_v2_pb'
+    STR 'score_subdimension_list'
+  METHOD <init>() -> V code=5145744
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=5145768
+    STR "<font color='#3F51B5'>%s</font>"
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=5147192
+    STR 'Lcom/dragon/read/plugin/common/host/ad/IAdRitService;'
+    STR 'II'
+    STR '$form'
+    STR "' Shapes: "
+    STR 'No handler registered for callbackId: '
+    STR 'Lcom/bytedance/ruler/base/models/a;'
+    STR ''
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=5166696
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=5166720
+    STR 'Lcom/bytedance/lynx/hybrid/resource/f$d;'
+    STR '&channel='
+    STR 'Lcom/dragon/read/rpc/model/CoverType;'
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=5170252
+### classes23.dex Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=5170280
+  METHOD <init>() -> V code=5170312
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=5170336
+### classes23.dex Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; adContext
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment; additionComment
+  FIELD inst I appId
+  FIELD inst I author
+  FIELD inst J authorDiggTime
+  FIELD inst J authorReplyTime
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo; authorUserInfo
+  FIELD inst Lcom/dragon/read/rpc/model/ActivityAward; award
+  FIELD inst Ljava/util/Map; bookActionData
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/ApiBookInfo; bookInfo
+  FIELD inst Ljava/util/List; bookInfoList
+  FIELD inst Ljava/lang/String; booklistRecommendInfo
+  FIELD inst I boost
+  FIELD inst Z canOtherUserDel
+  FIELD inst Z canShare
+  FIELD inst Z canUserDel
+  FIELD inst Ljava/lang/String; cellUrl
+  FIELD inst Ljava/lang/String; commentId
+  FIELD inst Lcom/dragon/read/rpc/model/ParagraphCommentPos; commentPos
+  FIELD inst Ljava/lang/String; commentSchema
+  FIELD inst I commentType
+  FIELD inst Lcom/dragon/read/rpc/model/SaasCommonStat; commonStat
+  FIELD inst Lcom/dragon/read/rpc/model/NovelContentType; contentType
+  FIELD inst J createTimestamp
+  FIELD inst Ljava/lang/String; creatorId
+  FIELD inst Ljava/util/List; detailReplyList
+  FIELD inst J diggCount
+  FIELD inst J disagreeCount
+  FIELD inst Ljava/util/List; dislikeReasonList
+  FIELD inst Z edited
+  FIELD inst Ljava/util/List; expandImageUrl
+  FIELD inst Ljava/util/Map; forwardSchema
+  FIELD inst I forwardedCount
+  FIELD inst Z fromDouban
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/GoldCoinTaskInfo; goldCoinTask
+  FIELD inst Ljava/lang/String; groupId
+  FIELD inst Z hasAuthorDigg
+  FIELD inst Z hasReply
+  FIELD inst I hotCommentExposedPos
+  FIELD inst Ljava/util/List; imageData
+  FIELD inst Ljava/util/List; imageUrl
+  FIELD inst Lcom/dragon/read/rpc/model/InteractionData; interactionData
+  FIELD inst I itemClockInRank
+  FIELD inst Ljava/lang/String; itemId
+  FIELD inst Lcom/dragon/read/rpc/model/ApiItemInfo; itemInfo
+  FIELD inst S level
+  FIELD inst J listenDuration
+  FIELD inst Ljava/lang/String; markId
+  FIELD inst I modifyCount
+  FIELD inst Ljava/lang/String; newestReadItemId
+  FIELD inst J newestReplyTime
+  FIELD inst J novelAbStatus
+  FIELD inst I novelNotOutShow
+  FIELD inst Ljava/lang/String; novelParaHashCode
+  FIELD inst I numLines
+  FIELD inst J offsetTime
+  FIELD inst J outShowBookReadCount
+  FIELD inst Ljava/lang/String; paraSrcContent
+  FIELD inst Ljava/util/Map; permissionExecutedBy
+  FIELD inst Lcom/dragon/read/rpc/model/PositionInfoV2; positionInfoV2
+  FIELD inst Lcom/dragon/read/rpc/model/PositionInfoV2PB; positionInfoV2Pb
+  FIELD inst Ljava/lang/String; postSchema
+  FIELD inst Lcom/dragon/read/rpc/model/UgcPrivacyType; privacyType
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/BookQuoteData; quoteData
+  FIELD inst Ljava/lang/String; readBookCountTip
+  FIELD inst J readDuration
+  FIELD inst I receiveGoldCoin
+  FIELD inst Ljava/lang/String; recommendGroupId
+  FIELD inst Ljava/lang/String; recommendInfo
+  FIELD inst Ljava/util/List; relateInfoList
+  FIELD inst J replyCount
+  FIELD inst Ljava/util/List; replyList
+  FIELD inst J replyOutshowCount
+  FIELD inst J replyOutshowRow
+  FIELD inst Ljava/util/Map; reviewFeature
+  FIELD inst Ljava/lang/String; richContent
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Ljava/util/List; scoreSubdimensionList
+  FIELD inst Lcom/dragon/read/rpc/model/SelectStatus; selectStatus
+  FIELD inst S serviceId
+  FIELD inst I showPv
+  FIELD inst Lcom/bytedance/kmp/reading/model/SourcePageType; sourcePageType
+  FIELD inst S status
+  FIELD inst I stickPosition
+  FIELD inst Ljava/util/List; tags
+  FIELD inst Ljava/util/List; tagsFromSort
+  FIELD inst Ljava/lang/String; text
+  FIELD inst Ljava/util/List; textExts
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/TopicInfo; topicInfo
+  FIELD inst Ljava/util/List; topicTags
+  FIELD inst Z topicUserDigg
+  FIELD inst Z userDigg
+  FIELD inst Z userDisagree
+  FIELD inst Z userDislike
+  FIELD inst Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo; userInfo
+  FIELD inst Lcom/dragon/read/rpc/model/UgcVideoDetail; videoInfo
+  FIELD inst Ljava/util/List; wordLinkList
+  METHOD <clinit>() -> V code=5170360
+    STR ' processName:'
+  METHOD <init>() -> V code=5171440
+  METHOD <init>(I, I, I, I, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/bytedance/kmp/reading/model/SourcePageType;, Ljava/util/List;, J, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=5171864
+    STR '%s: bind map entities'
+    STR 'Landroidx/compose/ui/graphics/o0;'
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/bytedance/kmp/reading/model/SourcePageType;, Ljava/util/List;, J, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;) -> V code=5174308
+    STR ' frequencyPassed='
+    STR ' currentTimeMillis = '
+  METHOD <init>(Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo;, Ljava/lang/String;, J, Ljava/util/List;, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/ApiBookInfo;, Lcom/dragon/read/rpc/model/ApiItemInfo;, I, J, J, Ljava/lang/String;, Z, Z, Z, Ljava/util/List;, S, I, Ljava/lang/String;, Ljava/lang/String;, S, S, Ljava/lang/String;, Lcom/dragon/read/rpc/model/ParagraphCommentPos;, Ljava/util/List;, Ljava/lang/String;, I, Ljava/util/List;, I, Ljava/util/List;, Ljava/util/List;, I, Z, Ljava/util/List;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/TopicInfo;, Ljava/util/List;, Ljava/lang/String;, Ljava/lang/String;, Lcom/dragon/read/rpc/model/UgcPrivacyType;, J, Ljava/lang/String;, Ljava/lang/String;, Ljava/lang/String;, J, I, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/BookQuoteData;, Ljava/util/List;, Z, J, Z, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/NovelComment;, J, J, Z, J, Lcom/dragon/read/rpc/model/PositionInfoV2;, I, Ljava/util/Map;, J, J, Ljava/util/List;, Lcom/dragon/read/rpc/model/NovelContentType;, Ljava/lang/String;, I, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/CommentUserStrInfo;, Z, Ljava/lang/String;, Lcom/bytedance/kmp/reading/model/SourcePageType;, Ljava/util/List;, J, Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/GoldCoinTaskInfo;, I, I, Ljava/util/List;, Z, Ljava/util/Map;, Ljava/util/Map;, Lcom/dragon/read/rpc/model/SelectStatus;, Ljava/util/Map;, Ljava/util/List;, Lcom/dragon/read/rpc/model/ActivityAward;, Z, Z, Ljava/lang/String;, J, J, Lcom/dragon/read/rpc/model/InteractionData;, Lcom/dragon/read/rpc/model/SaasCommonStat;, Lcom/dragon/read/rpc/model/UgcVideoDetail;, Ljava/util/List;, I, Lcom/dragon/read/rpc/model/PositionInfoV2PB;, Ljava/util/List;, I, I, I, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=5175096
+    STR 'isFromSource'

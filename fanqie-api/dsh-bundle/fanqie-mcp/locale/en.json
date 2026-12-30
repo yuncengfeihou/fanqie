@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Fanqie Novel MCP",
+    "description": "Connect the local fanqie-api stdio server: App rankings, categories, search, book details with timestamps, rating counts and reviews, a local persistent bookshelf, recommendations and TXT downloads as mcp__fanqie__* tools.",
+    "detail": "docs/DETAIL.md"
+  }
+}

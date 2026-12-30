@@ -1,0 +1,35 @@
+{
+  "gift_male": {
+    "count": 16,
+    "pagination_fields": [
+      "has_more",
+      "page_index"
+    ],
+    "more": true,
+    "stop": "missing_state",
+    "partial": true,
+    "null_args": [],
+    "snapshot_partial": true,
+    "default_export_error": true,
+    "second_count": 17,
+    "different": true
+  },
+  "app_recommend": {
+    "count": 30,
+    "pagination_fields": [
+      "has_more",
+      "next_offset",
+      "session_id",
+      "offset",
+      "limit"
+    ],
+    "more": true,
+    "stop": "page_limit",
+    "partial": false,
+    "null_args": [
+      "group",
+      "category_id"
+    ],
+    "snapshot_partial": false
+  }
+}

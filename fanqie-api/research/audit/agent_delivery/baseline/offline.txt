@@ -1,0 +1,19 @@
+test_catalog_counts (__main__.OfflineTests.test_catalog_counts) ... ok
+test_collect_ids_dedupes (__main__.OfflineTests.test_collect_ids_dedupes) ... ok
+test_comment_sort_validation (__main__.OfflineTests.test_comment_sort_validation) ... ok
+test_discovery_cache_and_refresh (__main__.OfflineTests.test_discovery_cache_and_refresh) ... ok
+test_gender_values (__main__.OfflineTests.test_gender_values) ... ok
+test_normalize_book (__main__.OfflineTests.test_normalize_book) ... ok
+test_normalize_comment (__main__.OfflineTests.test_normalize_comment) ... ok
+test_parse_book_ids (__main__.OfflineTests.test_parse_book_ids) ... ok
+test_pua_decode (__main__.OfflineTests.test_pua_decode) ... ok
+test_rank_resolution (__main__.OfflineTests.test_rank_resolution) ... ok
+test_safe_filename (__main__.OfflineTests.test_safe_filename) ... ok
+test_shelf_metadata_fallback_and_validation (__main__.OfflineTests.test_shelf_metadata_fallback_and_validation) ... ok
+test_shelf_snapshot_and_offline_lifecycle (__main__.OfflineTests.test_shelf_snapshot_and_offline_lifecycle) ... ok
+test_timestamp_and_book_time_fields (__main__.OfflineTests.test_timestamp_and_book_time_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.254s
+
+OK

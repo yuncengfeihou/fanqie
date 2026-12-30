@@ -1,0 +1,22 @@
+
+===== male cv keys ['ai_search_placeholder', 'algo', 'book_data', 'book_hot_content_data', 'category_tag_ids', 'cell_abstract', 'cell_alias', 'cell_id', 'cell_id_str', 'cell_name', 'cell_operation_type', 'cell_url', 'more_button_position', 'push_start_info', 'rank_with_category_data', 'recommend_group_id', 'show_gender_type', 'show_type', 'use_recommend']
+ CV category_tag_ids NoneType null
+ CV rank_with_category_data dict {"rank_algo_list": [], "category_list": [], "first_show": false, "local_category_list": [], "sub_info_list": []}
+ RCD keys ['category_list', 'first_show', 'local_category_list', 'rank_algo_list', 'sub_info_list']
+  RCD rank_algo_list []
+  RCD category_list []
+  RCD first_show false
+  RCD local_category_list []
+  RCD sub_info_list []
+ URL dragon1967://webview?loadingButHideByFront=1&bounceDisable=1&hideNavigationBar=1&customBrightnessScheme=1&url=https://reading.snssdk.com/reading_offline/drweb/page/rank-list.html?algo_type=111&category_id=0&category_ids=0%2C37%2C19%2C1%2C3%2C7%2C5%2C36%2C452%2C511%2C522%2C259%2C262%2C8%2C257%2C1079&category_names=%E5%85%A8%E9%83%A8%2C%E7%A9%BF%E8%B6%8A%2C%E7%B3%BB%E7%BB%9F%2C%E9%83%BD%E5%B8%82%2C%E7%8E%B0%E4%BB%A3%E8%A8%80%E6%83%85%2C%E7%8E%84%E5%B9%BB%2C%E5%8F%A4%E4%BB%A3%E8%A8%80%E6%83%85%2C%E9%87%8D%E7%94%9F%2C%E6%9E%B6%E7%A9%BA%2C%E4%B8%9C%E6%96%B9%E7%8E%84%E5%B9%BB%2C%E6%89%93%E8%84%B8%2C%E5%A5%87%E5%B9%BB%E4%BB%99%E4%BE%A0%2C%E9%83%BD%E5%B8%82%E8%84%91%E6%B4%9E%2C%E7%A7%91%E5%B9%BB%E6%9C%AB%E4%B8%96%2C%E7%8E%84%E5%B9%BB%E8%84%91%E6%B4%9E%2C%E8%A1%8D%E7%94%9F&cell_gender=2&cell_id=7012498777642631182&genre_type=0&list_type=daily&main_algo_name=%E6%8E%A8%E8%8D%90%E6%A6%9C%2C%E5%AE%8C%E6%9C%AC%E6%A6%9C%2C%E9%98%85%E8%AF%BB%E6%A6%9C%2C%E9%AB%98%E5%88%86%E6%A6%9C%2C%E5%8F%A3%E7%A2%91%E6%A6%9C%2C%E8%BF%BD%E6%9B%B4%E6%A6%9C%2C%E7%83%AD%E8%AF%84%E6%A6%9C%2C%E9%BB%91%E9%A9%AC%E6%A6%9C%2C%E7%83%AD%E6%90%9C%E6%A6%9C&main_algo_type=101%2C100%2C111%2C115%2C104%2C109%2C110%2C102%2C103&multiple_type_main=104&multiple_type_sub=104&sub_algo_name=%E6%8E%A8%E8%8D%90%E6%A6%9C%2C%E9%98%85%E8%AF%BB%E6%A6%9C%2C%E5%8F%A3%E7%A2%91%E6%A6%9C%2C%E6%96%B0%E4%B9%A6%E6%A6%9C%2C%E5%AE%8C%E6%9C%AC%E6%A6%9C%2C%E9%AB%98%E5%88%86%E6%A6%9C&sub_algo_type=135%2C111%2C104%2C108%2C116%2C115&tab_type=-1
+
+===== female cv keys ['ai_search_placeholder', 'algo', 'book_data', 'book_hot_content_data', 'category_tag_ids', 'cell_abstract', 'cell_alias', 'cell_id', 'cell_id_str', 'cell_name', 'cell_operation_type', 'cell_url', 'more_button_position', 'push_start_info', 'rank_with_category_data', 'recommend_group_id', 'show_gender_type', 'show_type', 'use_recommend']
+ CV category_tag_ids NoneType null
+ CV rank_with_category_data dict {"rank_algo_list": [], "category_list": [], "first_show": false, "local_category_list": [], "sub_info_list": []}
+ RCD keys ['category_list', 'first_show', 'local_category_list', 'rank_algo_list', 'sub_info_list']
+  RCD rank_algo_list []
+  RCD category_list []
+  RCD first_show false
+  RCD local_category_list []
+  RCD sub_info_list []
+ URL dragon1967://webview?loadingButHideByFront=1&bounceDisable=1&hideNavigationBar=1&customBrightnessScheme=1&url=https://reading.snssdk.com/reading_offline/drweb/page/rank-list.html?algo_type=111&category_id=0&category_ids=0%2C37%2C19%2C1%2C3%2C7%2C5%2C36%2C452%2C511%2C522%2C259%2C262%2C8%2C257%2C1079&category_names=%E5%85%A8%E9%83%A8%2C%E7%A9%BF%E8%B6%8A%2C%E7%B3%BB%E7%BB%9F%2C%E9%83%BD%E5%B8%82%2C%E7%8E%B0%E4%BB%A3%E8%A8%80%E6%83%85%2C%E7%8E%84%E5%B9%BB%2C%E5%8F%A4%E4%BB%A3%E8%A8%80%E6%83%85%2C%E9%87%8D%E7%94%9F%2C%E6%9E%B6%E7%A9%BA%2C%E4%B8%9C%E6%96%B9%E7%8E%84%E5%B9%BB%2C%E6%89%93%E8%84%B8%2C%E5%A5%87%E5%B9%BB%E4%BB%99%E4%BE%A0%2C%E9%83%BD%E5%B8%82%E8%84%91%E6%B4%9E%2C%E7%A7%91%E5%B9%BB%E6%9C%AB%E4%B8%96%2C%E7%8E%84%E5%B9%BB%E8%84%91%E6%B4%9E%2C%E8%A1%8D%E7%94%9F&cell_gender=2&cell_id=7012498777642631182&genre_type=0&list_type=daily&main_algo_name=%E6%8E%A8%E8%8D%90%E6%A6%9C%2C%E5%AE%8C%E6%9C%AC%E6%A6%9C%2C%E9%98%85%E8%AF%BB%E6%A6%9C%2C%E9%AB%98%E5%88%86%E6%A6%9C%2C%E5%8F%A3%E7%A2%91%E6%A6%9C%2C%E8%BF%BD%E6%9B%B4%E6%A6%9C%2C%E7%83%AD%E8%AF%84%E6%A6%9C%2C%E9%BB%91%E9%A9%AC%E6%A6%9C%2C%E7%83%AD%E6%90%9C%E6%A6%9C&main_algo_type=101%2C100%2C111%2C115%2C104%2C109%2C110%2C102%2C103&multiple_type_main=104&multiple_type_sub=104&sub_algo_name=%E6%8E%A8%E8%8D%90%E6%A6%9C%2C%E9%98%85%E8%AF%BB%E6%A6%9C%2C%E5%8F%A3%E7%A2%91%E6%A6%9C%2C%E6%96%B0%E4%B9%A6%E6%A6%9C%2C%E5%AE%8C%E6%9C%AC%E6%A6%9C%2C%E9%AB%98%E5%88%86%E6%A6%9C&sub_algo_type=135%2C111%2C104%2C108%2C116%2C115&tab_type=-1

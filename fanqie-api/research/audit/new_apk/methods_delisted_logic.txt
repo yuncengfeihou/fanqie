@@ -1,0 +1,10 @@
+Lcom/dragon/read/component/download/impl/h;	a	classes5.dex	已下架 · 已下载%d章 · %s
+Lcom/dragon/read/kmp/component/download/impl/DownloadManagementBookDialogProvider;	b	classes6.dex	已下架 · 已下载
+Lbo6/c;	apply	classes8.dex	最近阅读书籍全面下架
+Lbo6/g1;	apply	classes8.dex	最近阅读书籍全面下架
+Lcom/dragon/read/reader/bookend/n2;	apply	classes9.dex	到书末获取书籍下架状态成功：
+Lcom/dragon/read/reader/bookend/x0;	a	classes9.dex	书籍全面下架，跳过末章独立书末插入
+Lcom/dragon/read/reader/utils/h;	b	classes9.dex	是否需要检测书籍的下架状态：%b
+Lcom/dragon/read/reader/utils/v1;	invoke	classes9.dex	章节内容处于下架状态，删除本地缓存，bookId:
+Lxw6/c;	h	classes9.dex	书籍全面下架，跳过末章合并书末插入
+Lwg3/l0;	invoke	classes26.dex	书籍全面下架

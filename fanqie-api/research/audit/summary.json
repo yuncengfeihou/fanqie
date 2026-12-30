@@ -1,0 +1,402 @@
+{
+  "dex_counts": {
+    "classes.dex": 50751,
+    "classes2.dex": 66408,
+    "classes3.dex": 58507,
+    "classes4.dex": 58726,
+    "classes5.dex": 56798,
+    "classes6.dex": 52699,
+    "classes7.dex": 57221,
+    "classes8.dex": 60004,
+    "classes9.dex": 56447,
+    "classes10.dex": 49344,
+    "classes11.dex": 53240,
+    "classes12.dex": 59690,
+    "classes13.dex": 54929,
+    "classes14.dex": 68308,
+    "classes15.dex": 56229,
+    "classes16.dex": 50685,
+    "classes17.dex": 56891,
+    "classes18.dex": 48879,
+    "classes19.dex": 18553,
+    "classes20.dex": 56587,
+    "classes21.dex": 60640,
+    "classes22.dex": 55156,
+    "classes23.dex": 69481,
+    "classes24.dex": 61079,
+    "classes25.dex": 40318,
+    "classes26.dex": 68860
+  },
+  "dex_string_total": 1446430,
+  "routes": 308,
+  "urls": 1041,
+  "numeric_ids": 40,
+  "interesting_strings": 33221,
+  "asset_routes": 194,
+  "asset_urls": 0,
+  "asset_ids": 19,
+  "route_prefix_top": [
+    [
+      "/reading/bookapi",
+      34
+    ],
+    [
+      "/reading/ugc",
+      34
+    ],
+    [
+      "/api/ad",
+      24
+    ],
+    [
+      "/passport/auth",
+      16
+    ],
+    [
+      "/activity/protocol",
+      11
+    ],
+    [
+      "/reading/reader",
+      11
+    ],
+    [
+      "/reading/user",
+      10
+    ],
+    [
+      "/novel/commentapi",
+      9
+    ],
+    [
+      "/passport/mobile",
+      9
+    ],
+    [
+      "/aweme/v2",
+      8
+    ],
+    [
+      "/api/apps",
+      6
+    ],
+    [
+      "/passport/open",
+      6
+    ],
+    [
+      "/api/novel",
+      5
+    ],
+    [
+      "/novel/articleapi",
+      5
+    ],
+    [
+      "/novel/player",
+      5
+    ],
+    [
+      "/service/2",
+      5
+    ],
+    [
+      "/aweme/ug",
+      4
+    ],
+    [
+      "/passport/device",
+      4
+    ],
+    [
+      "/reading/msgapi",
+      4
+    ],
+    [
+      "/webcast/openapi",
+      4
+    ],
+    [
+      "/reading/ai_search_stream",
+      3
+    ],
+    [
+      "/reading/surl_bookmall_stream",
+      3
+    ],
+    [
+      "/service/1",
+      3
+    ],
+    [
+      "/usercenter/paymng",
+      3
+    ],
+    [
+      "/api/analysis",
+      2
+    ],
+    [
+      "/api/v2",
+      2
+    ],
+    [
+      "/aweme/v1",
+      2
+    ],
+    [
+      "/bookapi/bookmall",
+      2
+    ],
+    [
+      "/passport/account",
+      2
+    ],
+    [
+      "/reading/search_stream",
+      2
+    ],
+    [
+      "/share_strategy/v1",
+      2
+    ],
+    [
+      "/usercenter/balance",
+      2
+    ],
+    [
+      "/usercenter/bindphone",
+      2
+    ],
+    [
+      "/usercenter/cards",
+      2
+    ],
+    [
+      "/usercenter/member",
+      2
+    ],
+    [
+      "/webcast/mono",
+      2
+    ],
+    [
+      "/activity_task",
+      1
+    ],
+    [
+      "/activity_trace.json",
+      1
+    ],
+    [
+      "/api",
+      1
+    ],
+    [
+      "/api/checkLogSensitiveWords",
+      1
+    ]
+  ],
+  "hosts_top": [
+    [
+      "lf-dy-sourcecdn-tos.bytegecko.com",
+      161
+    ],
+    [
+      "lf3-reading.fqnovelpic.com",
+      133
+    ],
+    [
+      "reading.snssdk.com",
+      51
+    ],
+    [
+      "p3-novel.byteimg.com",
+      33
+    ],
+    [
+      "lf3-static.bytednsdoc.com",
+      31
+    ],
+    [
+      "api5-normal-sinfonlinea.fqnovel.com",
+      25
+    ],
+    [
+      "p26-tt.byteimg.com",
+      22
+    ],
+    [
+      "p6-novel.byteimg.com",
+      21
+    ],
+    [
+      "p3-ecop-imagex.byteimg.com",
+      18
+    ],
+    [
+      "polaris.zijieapi.com",
+      17
+    ],
+    [
+      "xml.org",
+      15
+    ],
+    [
+      "bytedance.feishu.cn",
+      14
+    ],
+    [
+      "p1-reading.byteimg.com",
+      12
+    ],
+    [
+      "ad.zijieapi.com",
+      12
+    ],
+    [
+      "www.ccil.org",
+      11
+    ],
+    [
+      "isaas.ecombdapi.com",
+      11
+    ],
+    [
+      "api-sinfonlinea.fqnovel.com",
+      10
+    ],
+    [
+      "i.snssdk.com",
+      10
+    ],
+    [
+      "ib.snssdk.com",
+      9
+    ],
+    [
+      "lf-ecom-gr-sourcecdn.bytegecko.com",
+      9
+    ],
+    [
+      "mon.zijieapi.com",
+      9
+    ],
+    [
+      "apps.bytesfield.com",
+      8
+    ],
+    [
+      "openmobile.qq.com",
+      8
+    ],
+    [
+      "www.slf4j.org",
+      8
+    ],
+    [
+      "mclient.alipay.com",
+      7
+    ],
+    [
+      "p9-reading.byteimg.com",
+      7
+    ],
+    [
+      "lf-normal-gr-sourcecdn.bytegecko.com",
+      7
+    ],
+    [
+      "www.w3.org",
+      6
+    ],
+    [
+      "mon.snssdk.com",
+      6
+    ],
+    [
+      "p3-reading.byteimg.com",
+      5
+    ],
+    [
+      "api.fqnovel.com",
+      5
+    ],
+    [
+      "imgcache.qq.com",
+      5
+    ],
+    [
+      "lf-webcast-sourcecdn-tos.bytegecko.com",
+      5
+    ],
+    [
+      "log.snssdk.com",
+      5
+    ],
+    [
+      "open-client.douyin.com",
+      5
+    ],
+    [
+      "scc.bytedance.com",
+      5
+    ],
+    [
+      "security.snssdk.com",
+      5
+    ],
+    [
+      "tosv.byted.org",
+      5
+    ],
+    [
+      "tp-pay.snssdk.com",
+      5
+    ],
+    [
+      "unpkg.byted-static.com",
+      5
+    ],
+    [
+      "webcast-open.douyin.com",
+      5
+    ],
+    [
+      "zlink.toutiao.com",
+      5
+    ],
+    [
+      "%s",
+      4
+    ],
+    [
+      "api.toutiaoapi.com",
+      4
+    ],
+    [
+      "bytedance.larkoffice.com",
+      4
+    ],
+    [
+      "github.com",
+      4
+    ],
+    [
+      "is.snssdk.com",
+      4
+    ],
+    [
+      "lf26-reading.fqnovelstatic.com",
+      4
+    ],
+    [
+      "link.wtturl.cn",
+      4
+    ],
+    [
+      "open.douyin.com",
+      4
+    ]
+  ]
+}

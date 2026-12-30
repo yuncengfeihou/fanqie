@@ -1,0 +1,3041 @@
+(() => {
+  'use strict';
+
+  // -------------------------------------------------------------------------
+  // 基础状态与常量
+  // -------------------------------------------------------------------------
+  const FALLBACK_META = {
+    app_ranks: [],
+    tab_types: [
+      { label: '推荐', value:2 }, { label: '小说', value:25 }, { label: '经典', value:11 },
+      { label: '知识', value:12 }, { label: '听书', value:5 }, { label: '看剧', value:8 },
+      { label: '视频', value:16 }, { label: '短篇', value:103 }, { label: '漫画', value:9 },
+      { label: '新书', value:31 }, { label: '商城', value:15 },
+    ],
+    app_sorts: [
+      { label: '综合', value:0 }, { label: '热门', value:24 },
+      { label: '最新', value:76 }, { label: '评分', value:12 },
+    ],
+    app_statuses: [
+      { label: '全部', value:'' }, { label: '已完结', value:0 },
+      { label: '连载中', value:1 }, { label: '今日更新', value:3 },
+    ],
+    app_words: [
+      { label: '全部字数', value:'' }, { label: '100 万字以下', value:1 },
+      { label: '100 万–300 万', value:2 }, { label: '300 万以上', value:3 },
+    ],
+    web_sorts: [
+      { label: '最热', value:0 }, { label: '最新', value:1 }, { label: '字数', value:2 },
+    ],
+  };
+  const CAT_LABELS = ['主分类', '主题', '角色', '情节', '全部'];
+  const GROUP_META = {
+    male: { title: '男频榜单', desc: '推荐、完本、追更、黑马、巅峰、阅读、口碑等' },
+    female: { title: '女频榜单', desc: '推荐、完本、追更、黑马、巅峰、阅读、口碑等' },
+    pub: { title: '出版物榜单', desc: '出版物推荐、阅读、名著、收藏、新书、典藏、影视、高分、飙升' },
+    gift: { title: '礼物榜', desc: '男频 / 女频礼物榜与礼物·书籍榜' },
+    audio_male: { title: '听书榜（男频）', desc: '同一 cell 的音频算法：推荐、热播、高分、完本、听书' },
+    audio_female: { title: '听书榜（女频）', desc: '同一 cell 的音频算法：推荐、热播、高分、完本、听书' },
+    knowledge: { title: '知识榜', desc: '知识类：推荐、高分、阅读、飙升、收藏、热搜、新书' },
+    classic: { title: '经典榜', desc: '经典类：推荐、阅读、名著、影视、高分、新书' },
+    special: { title: '特色榜', desc: '抖音榜等其它已验证的 cell 榜单' },
+    category: { title: '分类子榜', desc: '新书(108)/完本(116)/推荐(135)：需配合主分类，默认取穿越(37)' },
+  };
+
+  const ICONS = {
+    download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 19a2 2 0 0 1 2-2h14"/>',
+    sparkles: '<path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3Zm6 10 .9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9L18 13ZM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15Z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.3v.2"/>',
+    alert: '<path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3v.2"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>',
+    bookmark: '<path d="M6.5 4h11a1 1 0 0 1 1 1v15.2l-6.5-4.2-6.5 4.2V5a1 1 0 0 1 1-1Z"/>',
+  };
+
+  function createModalState() {
+    return {
+      book: null,
+      seq: 0,
+      detail: null,
+      detailLoading: false,
+      detailError: null,
+      comments: [],
+      commentsSort: 'smart',
+      commentsStats: null,
+      commentsLoading: false,
+      commentsLoadingMore: false,
+      commentsError: null,
+      commentsHasMore: false,
+      commentsCursor: '',
+      commentsLoaded: false,
+      fromShelf: false,
+      shelfEntry: null,
+    };
+  }
+
+  const state = {
+    view: 'app-ranks',
+    meta: null,
+    metaPromise: null,
+    metaLoading: false,
+    metaError: null,
+    books: new Map(),
+    app: {
+      key: 'app_peak', categoryId: null, result: null, loading: false, error: null,
+      loadingMore: false, seq: 0, zeroStreak: 0,
+    },
+    web: {
+      gender: 'male', rankType: 'reading', categories: [],
+      category: '', catsLoading: false, catsError: null, catsSeq: 0,
+      result: null, loading: false, error: null, loadingMore: false, seq: 0,
+    },
+    cats: {
+      gender: 'male', label: '主分类', rows: [], selectedId: null,
+      selectedName: '', search: '', source: 'app', sort: '0',
+      status: '', wordNumber: '', webSort: 'hot',
+      result: null, books: [], loadingCats: false, loadingBooks: false,
+      loadingMore: false, errorCats: null, error: null, seqCats: 0, seq: 0,
+      hasMore: false, nextOffset: null, pageIndex: 0,
+    },
+    appcat: {
+      tabs: [], tab: null, selectedTab: null, dimensions: [],
+      loadingTabs: false, errorTabs: null, selected: null,
+      result: null, books: [], loadingBooks: false, loadingMore: false,
+      hasMore: false, nextOffset: null, errorBooks: null, seqTabs: 0, seq: 0,
+    },
+    rec: {
+      source: 'home', tabType: '2', bookId: '7297316760233970688', result: null,
+      loading: false, loadingMore: false, error: null, seq: 0,
+    },
+    search: {
+      query: '', tabType: '3', mode: 'books', result: null,
+      loading: false, error: null, seq: 0,
+    },
+    downloads: {
+      jobs: [], signature: '', pollTimer: null,
+    },
+    shelf: {
+      books: [], ids: new Set(), jobs: [], loading: false, error: null,
+      query: '', loaded: false, seq: 0, pollTimer: null, busy: new Set(),
+    },
+    modal: createModalState(),
+  };
+
+  const contentEl = document.getElementById('content');
+  const modalRoot = document.getElementById('modal-root');
+  const toastRoot = document.getElementById('toast-root');
+  const downloadBadge = document.getElementById('nav-download-badge');
+  const shelfBadge = document.getElementById('nav-shelf-badge');
+  let modalSeqCounter = 0;
+
+  // -------------------------------------------------------------------------
+  // 小工具
+  // -------------------------------------------------------------------------
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[ch]));
+  }
+
+  function icon(name, extraClass = '') {
+    return `<svg class="icon ${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+  }
+
+  function safeCover(url) {
+    if (!url) return '';
+    try {
+      const parsed = new URL(String(url), window.location.origin);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+    } catch (err) {
+      return '';
+    }
+    return '';
+  }
+
+  function displayScore(book) {
+    const score = book && book.score != null ? String(book.score).trim() : '';
+    return score && score !== '0' ? score : '';
+  }
+
+  function formatWord(book) {
+    const text = book && book.word_count_text != null ? String(book.word_count_text).trim() : '';
+    if (text && /[万字]/.test(text)) return text;
+    const count = Number(book && book.word_count);
+    if (Number.isFinite(count) && count > 0) {
+      if (count >= 10000) {
+        return (count / 10000).toFixed(1).replace(/\.0$/, '') + '万字';
+      }
+      return String(count) + '字';
+    }
+    return text || (count > 0 ? String(count) + '字' : '');
+  }
+
+  function formatRead(book) {
+    const text = book && book.read_count_text != null ? String(book.read_count_text).trim() : '';
+    if (text) return text;
+    const count = Number(book && book.read_count);
+    if (Number.isFinite(count) && count > 0) {
+      if (count >= 10000) {
+        return (count / 10000).toFixed(1).replace(/\.0$/, '') + '万人在读';
+      }
+      return String(count) + '人在读';
+    }
+    return '';
+  }
+
+  function formatTime(ts) {
+    if (!ts) return '—';
+    try {
+      return new Date(ts * 1000).toLocaleString('zh-CN', {
+        month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+      });
+    } catch (err) {
+      return '—';
+    }
+  }
+
+  function formatCount(value) {
+    if (value === null || value === undefined || value === '') return '';
+    const number = Number(value);
+    if (!Number.isFinite(number)) return String(value);
+    return number.toLocaleString('zh-CN');
+  }
+
+  function formatDateTime(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    const pad = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function metaData() {
+    return state.meta || FALLBACK_META;
+  }
+
+  function selectOptions(options, selected) {
+    return (options || []).map(opt => {
+      const selectedAttr = String(opt.value) === String(selected) ? ' selected' : '';
+      return `<option value="${esc(opt.value)}"${selectedAttr}>${esc(opt.label)}</option>`;
+    }).join('');
+  }
+
+  function errorNotice(message, action, label = '重试') {
+    const retry = action
+      ? `<button type="button" class="btn btn-sm" data-action="${esc(action)}">${icon('refresh')} ${esc(label)}</button>`
+      : '';
+    return `<div class="notice error"><span class="notice-icon">${icon('alert')}</span><span class="notice-text"><strong>请求失败</strong>${esc(message || '未知错误')}</span>${retry}</div>`;
+  }
+
+  function infoNotice(message, action = '', label = '重新加载') {
+    const button = action
+      ? `<button type="button" class="btn btn-sm ghost" data-action="${esc(action)}">${icon('refresh')} ${esc(label)}</button>`
+      : '';
+    return `<div class="notice info"><span class="notice-icon">${icon('info')}</span><span class="notice-text">${esc(message)}</span>${button}</div>`;
+  }
+
+  function skeletonGrid(count = 10) {
+    return `<div class="book-grid skeleton-grid" aria-label="加载中">${Array.from({ length: count }).map(() => `
+      <div class="skeleton-card">
+        <div class="skeleton-cover"></div>
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </div>`).join('')}</div>`;
+  }
+
+  function emptyState(title, desc, action = '', label = '') {
+    return `<div class="empty-state"><span class="empty-icon">${icon('book')}</span><strong>${esc(title)}</strong>${desc ? `<p>${esc(desc)}</p>` : ''}${action ? `<button type="button" class="btn primary" data-action="${esc(action)}">${esc(label)}</button>` : ''}</div>`;
+  }
+
+  function uniqueBooks(a, b) {
+    const seen = new Set();
+    const merged = [];
+    [...(a || []), ...(b || [])].forEach(book => {
+      const id = book && book.book_id != null ? String(book.book_id) : '';
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      merged.push(book);
+    });
+    return merged;
+  }
+
+  function cacheBooksDeep(node, seen) {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(item => cacheBooksDeep(item, seen));
+      return;
+    }
+    if (node.book_id && (node.title || node.book_name || node.bookName)) {
+      state.books.set(String(node.book_id), node);
+      return;
+    }
+    if (seen && seen.has(node)) return;
+    if (seen) seen.add(node);
+    Object.values(node).forEach(value => {
+      if (value && typeof value === 'object') cacheBooksDeep(value, seen);
+    });
+  }
+
+  function cachePayload(payload) {
+    cacheBooksDeep(payload, new Set());
+  }
+
+  function getBook(bookId) {
+    return state.books.get(String(bookId)) || null;
+  }
+
+  // -------------------------------------------------------------------------
+  // 本地书架状态
+  // -------------------------------------------------------------------------
+  function shelfEntryFor(bookId) {
+    const id = String(bookId || '');
+    return state.shelf.books.find(item => String(item.book_id) === id) || null;
+  }
+
+  function isOnShelf(bookId) {
+    return state.shelf.ids.has(String(bookId || ''));
+  }
+
+  function updateShelfBadges() {
+    const count = state.shelf.ids.size;
+    if (shelfBadge) {
+      shelfBadge.textContent = count > 99 ? '99+' : String(count);
+      shelfBadge.hidden = count === 0;
+    }
+  }
+
+  function syncBookmarkButtons() {
+    document.querySelectorAll('[data-action="toggle-shelf"][data-book-id]').forEach(btn => {
+      const saved = isOnShelf(btn.dataset.bookId);
+      btn.classList.toggle('active', saved);
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const label = btn.querySelector('.shelf-toggle-text');
+      if (label) label.textContent = saved ? '已在书架' : '加入书架';
+      const title = saved ? '已在书架 · 点击移出' : '加入书架并保存本地快照';
+      btn.setAttribute('title', title);
+      btn.setAttribute('aria-label', title);
+    });
+  }
+
+  function mergeShelfEntry(entry) {
+    if (!entry || !entry.book_id) return;
+    const id = String(entry.book_id);
+    const index = state.shelf.books.findIndex(item => String(item.book_id) === id);
+    if (index >= 0) state.shelf.books.splice(index, 1, entry);
+    else state.shelf.books.unshift(entry);
+    state.shelf.ids.add(id);
+    state.shelf.loaded = true;
+    updateShelfBadges();
+    syncBookmarkButtons();
+  }
+
+  async function loadShelf(force = false) {
+    const shelf = state.shelf;
+    if (shelf.loading) return;
+    if (shelf.loaded && !force) return;
+    shelf.loading = true;
+    const showInitialLoading = state.view === 'bookshelf' && !shelf.loaded;
+    if (showInitialLoading) render();
+    try {
+      const data = await apiGet('/api/bookshelf');
+      shelf.books = Array.isArray(data.books) ? data.books : [];
+      shelf.ids = new Set(shelf.books.map(item => String(item.book_id)));
+      shelf.loaded = true;
+      shelf.error = null;
+      const pending = shelf.books.some(item => ['queued', 'saving'].includes((item.offline || {}).status));
+      if (pending) {
+        try {
+          const downloads = await apiGet('/api/downloads');
+          shelf.jobs = Array.isArray(downloads.jobs) ? downloads.jobs : [];
+        } catch (err) {
+          shelf.jobs = [];
+        }
+      } else {
+        shelf.jobs = [];
+      }
+    } catch (err) {
+      shelf.error = err.message || String(err);
+    } finally {
+      shelf.loading = false;
+      updateShelfBadges();
+      syncBookmarkButtons();
+      if (state.view === 'bookshelf') render();
+      if (state.modal.book && modalRoot.classList.contains('open')) {
+        const current = shelfEntryFor(state.modal.book.book_id);
+        if (current) state.modal.shelfEntry = current;
+        renderModal();
+      }
+    }
+    clearTimeout(shelf.pollTimer);
+    const stillPending = shelf.books.some(item => ['queued', 'saving'].includes((item.offline || {}).status));
+    if (stillPending) {
+      shelf.pollTimer = setTimeout(() => {
+        if (state.view === 'bookshelf') loadShelf(true);
+      }, 1400);
+    }
+  }
+
+  function offlinePercent(entry) {
+    const offline = (entry && entry.offline) || {};
+    if (offline.status === 'ready') return 100;
+    const job = state.shelf.jobs.find(item => String(item.id) === String(offline.job_id));
+    if (!job) return 0;
+    const item = (job.items || []).find(x => String(x.book_id) === String(entry.book_id));
+    if (item && Number.isFinite(Number(item.fraction))) return Math.round(Number(item.fraction) * 100);
+    return Number(job.progress) || 0;
+  }
+
+  function previousOfflineSuccess(entry) {
+    const offline = (entry && entry.offline) || {};
+    return offline.last_success && offline.last_success.file ? offline.last_success : null;
+  }
+
+  function offlineFileAvailable(entry) {
+    const offline = (entry && entry.offline) || { status: 'none' };
+    if (offline.status === 'stale') return false;
+    return offline.status === 'ready' || !!previousOfflineSuccess(entry);
+  }
+
+  function offlineLabel(entry) {
+    const offline = (entry && entry.offline) || { status: 'none' };
+    const previous = previousOfflineSuccess(entry);
+    if (offline.status === 'ready') return '离线全文已保存';
+    if (offline.status === 'failed') return previous ? '本次重存失败 · 旧 TXT 可用' : '离线保存失败';
+    if (offline.status === 'stale') return '离线文件已丢失';
+    if (offline.status === 'queued' || offline.status === 'saving') {
+      const pct = offlinePercent(entry);
+      const prefix = pct > 0 ? `正在保存全文 ${pct}%` : '正在排队保存全文…';
+      return previous ? `${prefix} · 旧 TXT 可用` : prefix;
+    }
+    return '仅元数据快照';
+  }
+
+  async function apiGet(path, params) {
+    const url = new URL(path, window.location.origin);
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        if (value === undefined || value === null || value === '') return;
+        url.searchParams.set(key, String(value));
+      });
+    }
+    let response;
+    try {
+      response = await fetch(url.toString(), { headers: { Accept: 'application/json' } });
+    } catch (err) {
+      throw new Error('本地服务连接失败：' + err.message);
+    }
+    let data = null;
+    try {
+      data = await response.json();
+    } catch (err) {
+      data = null;
+    }
+    if (!response.ok) {
+      throw new Error((data && data.error) || `请求失败（HTTP ${response.status}）`);
+    }
+    return data;
+  }
+
+  async function apiPost(path, body) {
+    return apiSend(path, 'POST', body);
+  }
+
+  async function apiDelete(path) {
+    return apiSend(path, 'DELETE', null);
+  }
+
+  async function apiSend(path, method, body) {
+    let response;
+    try {
+      response = await fetch(path, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json', Accept: 'application/json' }
+          : { Accept: 'application/json' },
+        body: body ? JSON.stringify(body || {}) : undefined,
+      });
+    } catch (err) {
+      throw new Error('本地服务连接失败：' + err.message);
+    }
+    let data = null;
+    try {
+      data = await response.json();
+    } catch (err) {
+      data = null;
+    }
+    if (!response.ok) {
+      throw new Error((data && data.error) || `请求失败（HTTP ${response.status}）`);
+    }
+    return data;
+  }
+
+  function toast(message, kind = 'info') {
+    const el = document.createElement('div');
+    el.className = `toast ${kind}`;
+    el.textContent = message;
+    toastRoot.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 250);
+    }, 3600);
+  }
+
+  // -------------------------------------------------------------------------
+  // 卡片 / 通用渲染
+  // -------------------------------------------------------------------------
+  function coverHtml(book, showRank = true) {
+    const cover = safeCover(book.cover);
+    const title = String(book.title || '书');
+    const rank = showRank && book.rank != null && book.rank !== ''
+      ? `<span class="rank-badge">#${esc(book.rank)}</span>` : '';
+    return `<div class="cover-wrap">
+      <span class="cover-ph">${esc(title.trim().slice(0, 1) || '书')}</span>
+      ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''}
+      ${rank}
+    </div>`;
+  }
+
+  function bookCard(book) {
+    const id = esc(String(book.book_id || ''));
+    const title = esc(book.title || '未命名');
+    const author = esc(book.author || '未知作者');
+    const category = esc(book.category || '');
+    const status = esc(book.status || '');
+    const score = displayScore(book);
+    const word = formatWord(book);
+    const read = esc(formatRead(book));
+    const saved = isOnShelf(id);
+    const shelfTitle = saved ? '已在书架 · 点击移出' : '加入书架并保存本地快照';
+    return `<article class="book-card" data-book-id="${id}">
+      <a class="book-main" href="#" data-action="open-book" data-book-id="${id}" aria-label="查看《${title}》详情">
+        ${coverHtml(book)}
+        <div class="book-body">
+          <div class="book-title">${title}</div>
+          <div class="book-author">${author}</div>
+          <div class="book-tags">
+            ${category ? `<span class="tag">${category}</span>` : ''}
+            ${status ? `<span class="tag tag-status">${status}</span>` : ''}
+          </div>
+          <div class="book-meta">
+            ${score ? `<span class="meta-score">★ ${esc(score)}</span>` : ''}
+            ${word ? `<span>${esc(word)}</span>` : ''}
+            ${read ? `<span>${read}</span>` : ''}
+          </div>
+        </div>
+      </a>
+      <button type="button" class="card-fav${saved ? ' active' : ''}" data-action="toggle-shelf" data-book-id="${id}" aria-pressed="${saved}" title="${shelfTitle}" aria-label="${shelfTitle}">${icon('bookmark')}</button>
+      <button type="button" class="card-dl" data-action="download-book" data-book-id="${id}" title="下载 TXT / 查看详情">${icon('download')}<span>下载</span></button>
+    </article>`;
+  }
+
+  function bookGrid(books) {
+    if (!books || !books.length) {
+      return `<div class="empty-inline">暂无可展示的书籍</div>`;
+    }
+    return `<div class="book-grid">${books.map(bookCard).join('')}</div>`;
+  }
+
+  function pageHead(kicker, title, subtitle, actions = '') {
+    return `<header class="page-head">
+      <div>
+        <span class="eyebrow">${esc(kicker)}</span>
+        <h1>${esc(title)}</h1>
+        <p class="subtitle">${esc(subtitle)}</p>
+      </div>
+      ${actions ? `<div class="head-actions">${actions}</div>` : ''}
+    </header>`;
+  }
+
+  function setPageTitle(section) {
+    document.title = `${section} · 番茄书库`;
+  }
+
+  // -------------------------------------------------------------------------
+  // App 榜单
+  // -------------------------------------------------------------------------
+  async function ensureMeta() {
+    if (state.meta) return state.meta;
+    if (!state.metaPromise) {
+      state.metaError = null;
+      state.metaPromise = apiGet('/api/meta').then(data => {
+        state.meta = data;
+        return data;
+      }).catch(err => {
+        state.metaError = err.message;
+        state.metaPromise = null;
+        throw err;
+      });
+    }
+    return state.metaPromise;
+  }
+
+  function rankPickerHtml() {
+    const ranks = state.meta ? state.meta.app_ranks || [] : [];
+    const groups = ['male', 'female', 'pub', 'gift', 'audio_male', 'audio_female',
+      'knowledge', 'classic', 'special', 'category'].map(group => {
+      const items = ranks.filter(item => item.group === group);
+      if (!items.length) return '';
+      const meta = GROUP_META[group] || { title: group, desc: '' };
+      return `<div class="rank-group">
+        <div class="rank-group-head"><strong>${esc(meta.title)}</strong><span>${esc(meta.desc)}</span></div>
+        <div class="rank-chips">${items.map(item => {
+          const active = item.key === state.app.key ? ' active' : '';
+          const hint = group === 'gift' ? 'gift' : `algo ${item.algo_type}`;
+          return `<button type="button" class="rank-chip${active}" data-action="pick-app-rank" data-key="${esc(item.key)}">
+            <span>${esc(item.label)}</span><small>${esc(hint)}</small>
+          </button>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('');
+    const activeRank = ranks.find(item => item.key === state.app.key);
+    return `<section class="panel rank-picker">
+      <details class="rank-details">
+        <summary>
+          <span class="rank-summary-main"><span class="eyebrow">APP 榜单</span><strong>切换榜单</strong></span>
+          <span class="rank-summary-current">当前：${esc(activeRank ? activeRank.label : state.app.key)} · 共 ${ranks.length} 项</span>
+          <span class="rank-summary-action"><span class="when-closed">${icon('search')} 展开选择</span><span class="when-open">收起</span></span>
+        </summary>
+        <div class="rank-details-body">
+          <p class="rank-details-hint">同一榜单名按“男频 / 女频 / 出版物 / 听书 / 知识 / 经典 / 特色 / 分类子榜”分组，key 可用于命令行；选择后自动收起。</p>
+          ${groups}
+        </div>
+      </details>
+    </section>`;
+  }
+
+  function appResultHtml() {
+    if (state.app.loading && !state.app.result) return skeletonGrid(10);
+    if (state.app.error && !state.app.result) {
+      return errorNotice(state.app.error, 'retry-app');
+    }
+    const result = state.app.result;
+    if (!result) return skeletonGrid(10);
+    const rank = result.rank || {};
+    const books = result.books || [];
+    const canLoad = result.source === 'app_gift_rank'
+      ? !!result.has_more
+      : (!!result.has_more && result.next_offset != null);
+    const moreLabel = result.source === 'app_gift_rank' ? '加载更多礼物榜' : '加载更多（继续翻页）';
+    const moreButton = canLoad
+      ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-app-more" ${state.app.loadingMore ? 'disabled' : ''}>${state.app.loadingMore ? '加载中…' : moreLabel}</button></div>`
+      : '';
+    const categories = result.source === 'app_gift_rank' ? [] : (result.categories || []);
+    const categoryControl = categories.length
+      ? `<label class="inline-select"><span>主分类</span><select id="app-category" ${state.app.loading ? 'disabled' : ''}>${categories.map(cat => {
+          const cid = Number(cat.category_id);
+          const active = cid === Number(state.app.categoryId || 0) ? ' selected' : '';
+          return `<option value="${esc(cid)}"${active}>${esc(cat.name || cat.category_id)}</option>`;
+        }).join('')}</select></label>`
+      : '';
+    return `<div class="result-heading">
+        <div>
+          <span class="eyebrow">当前榜单</span>
+          <h2>${esc(rank.label || '榜单')}</h2>
+          ${result.cell_alias ? `<p class="muted">${esc(result.cell_alias)}</p>` : ''}
+        </div>
+        <div class="result-tools">${categoryControl}<div class="result-count"><strong>${books.length}</strong><span>本</span></div></div>
+      </div>
+      ${result.warning ? infoNotice(result.warning) : ''}
+      ${state.app.error ? errorNotice(state.app.error, 'load-app-more', '重试加载更多') : ''}
+      ${bookGrid(books)}
+      ${moreButton}`;
+  }
+
+  function renderAppView() {
+    setPageTitle('App 榜单');
+    let body;
+    if (!state.meta) {
+      if (state.metaError) {
+        body = errorNotice(state.metaError, 'retry-app');
+      } else {
+        body = `<div class="panel"><div class="muted block-pad">正在读取榜单目录…</div></div>${skeletonGrid(10)}`;
+      }
+    } else {
+      body = rankPickerHtml() + `<div class="result-area">${appResultHtml()}</div>`;
+    }
+    return `${pageHead('APP RANKING', 'App 榜单', '番茄 App 内实测可用的男频、女频、出版物、礼物、听书、知识、经典、特色与分类子榜；支持按主分类过滤、继续翻页，点击卡片查看简介并加入下载队列。', `<button type="button" class="btn ghost" data-action="refresh-app">${icon('refresh')} 刷新当前榜</button>`)}
+      ${body}`;
+  }
+
+  async function activateAppView() {
+    if (!state.meta) {
+      if (state.metaLoading) { render(); return; }
+      state.metaLoading = true;
+      state.metaError = null;
+      render();
+      try {
+        await ensureMeta();
+      } catch (err) {
+        state.metaLoading = false;
+        render();
+        return;
+      }
+      state.metaLoading = false;
+    }
+    if (!state.app.result && !state.app.loading) {
+      await loadAppRank(state.app.key);
+    } else {
+      render();
+    }
+  }
+
+  async function loadAppRank(key, categoryId, bypassCache = false) {
+    const seq = ++state.app.seq;
+    state.app.key = key;
+    state.app.categoryId = categoryId === undefined ? null : Number(categoryId);
+    state.app.loading = true;
+    state.app.loadingMore = false;
+    state.app.zeroStreak = 0;
+    state.app.error = null;
+    state.app.result = null;
+    render();
+    try {
+      const params = { rank: key, limit: 30, pageIndex: 0 };
+      if (bypassCache) params.refresh = 1;
+      if (state.app.categoryId !== null) params.categoryId = state.app.categoryId;
+      const data = await apiGet('/api/ranks/app', params);
+      if (seq !== state.app.seq) return;
+      cachePayload(data);
+      state.app.categoryId = data.category_id === undefined ? 0 : Number(data.category_id);
+      state.app.result = data;
+      state.app.loading = false;
+    } catch (err) {
+      if (seq !== state.app.seq) return;
+      state.app.loading = false;
+      state.app.error = err.message;
+    }
+    render();
+  }
+
+  async function loadMoreApp() {
+    const result = state.app.result;
+    if (!result || !result.has_more || state.app.loadingMore) return;
+    const isGift = result.source === 'app_gift_rank';
+    const oldBooks = result.books || [];
+    const oldIds = new Set(oldBooks.map(book => String(book.book_id)));
+    const params = { rank: state.app.key, limit: 30 };
+    let offset = 0;
+    if (isGift) {
+      params.pageIndex = (result.page_index != null ? Number(result.page_index) : 0) + 1;
+    } else {
+      offset = Number(result.next_offset);
+      if (!Number.isFinite(offset) || offset <= 0) {
+        state.app.result = { ...result, has_more: false };
+        render();
+        return;
+      }
+      params.offset = offset;
+      params.clientReqType = 2;
+      if (state.app.categoryId !== null && result.source !== 'app_gift_rank') {
+        params.categoryId = state.app.categoryId;
+      }
+      if (result.session_id) params.sessionId = result.session_id;
+    }
+    const seq = ++state.app.seq;
+    state.app.loadingMore = true;
+    state.app.error = null;
+    render();
+    try {
+      const data = await apiGet('/api/ranks/app', params);
+      if (seq !== state.app.seq) return;
+      cachePayload(data);
+      const incoming = data.books || [];
+      const newBooks = incoming.filter(book => !oldIds.has(String(book.book_id)));
+      let hasMore;
+      if (isGift) {
+        hasMore = !!data.has_more && newBooks.length > 0;
+      } else {
+        if (newBooks.length === 0) state.app.zeroStreak += 1;
+        else state.app.zeroStreak = 0;
+        const advanced = data.next_offset != null && Number(data.next_offset) > offset;
+        hasMore = advanced && (newBooks.length > 0 || state.app.zeroStreak < 2);
+      }
+      state.app.result = {
+        ...data,
+        books: uniqueBooks(oldBooks, incoming),
+        has_more: hasMore,
+        next_offset: data.next_offset != null ? data.next_offset : result.next_offset,
+        session_id: data.session_id || result.session_id,
+      };
+      state.app.loadingMore = false;
+    } catch (err) {
+      if (seq !== state.app.seq) return;
+      state.app.loadingMore = false;
+      state.app.error = err.message;
+    }
+    render();
+  }
+
+  // -------------------------------------------------------------------------
+  // Web 榜单
+  // -------------------------------------------------------------------------
+  async function loadWebCategories() {
+    const seq = ++state.web.catsSeq;
+    const gender = state.web.gender;
+    state.web.catsLoading = true;
+    state.web.catsError = null;
+    render();
+    try {
+      const data = await apiGet('/api/categories', { source: 'web', gender, label: '主分类' });
+      if (seq !== state.web.catsSeq || gender !== state.web.gender) return;
+      state.web.categories = data.categories || [];
+      state.web.catsLoading = false;
+      if (!state.web.categories.some(item => String(item.category_id) === String(state.web.category))) {
+        state.web.category = state.web.categories.length
+          ? String(state.web.categories[0].category_id) : '';
+      }
+      if (state.web.category) {
+        await loadWebRank(true);
+      } else {
+        render();
+      }
+    } catch (err) {
+      if (seq !== state.web.catsSeq || gender !== state.web.gender) return;
+      state.web.catsLoading = false;
+      state.web.catsError = err.message;
+      render();
+    }
+  }
+
+  async function loadWebRank(reset, bypassCache = false) {
+    if (!state.web.category) { render(); return; }
+    const seq = ++state.web.seq;
+    if (reset) {
+      state.web.loading = true;
+      state.web.loadingMore = false;
+      state.web.error = null;
+      state.web.result = null;
+    } else {
+      if (state.web.loadingMore || !state.web.result || !state.web.result.has_more) return;
+      state.web.loadingMore = true;
+      state.web.error = null;
+    }
+    render();
+    const params = {
+      gender: state.web.gender,
+      rankType: state.web.rankType,
+      category: state.web.category,
+      offset: reset ? 0 : (state.web.result && state.web.result.next_offset != null
+        ? state.web.result.next_offset : 0),
+      limit: 20,
+    };
+    if (bypassCache) params.refresh = 1;
+    if (!reset && state.web.result && state.web.result.rank_version) {
+      params.rankVersion = state.web.result.rank_version;
+    }
+    try {
+      const data = await apiGet('/api/ranks/web', params);
+      if (seq !== state.web.seq) return;
+      cachePayload(data);
+      if (!reset && state.web.result) {
+        state.web.result = {
+          ...state.web.result,
+          ...data,
+          books: uniqueBooks(state.web.result.books || [], data.books || []),
+        };
+      } else {
+        state.web.result = data;
+      }
+      state.web.loading = false;
+      state.web.loadingMore = false;
+    } catch (err) {
+      if (seq !== state.web.seq) return;
+      state.web.loading = false;
+      state.web.loadingMore = false;
+      state.web.error = err.message;
+    }
+    render();
+  }
+
+  async function changeWebGender(gender) {
+    if (gender === state.web.gender) return;
+    state.web.catsSeq++;
+    state.web.seq++;
+    state.web.gender = gender;
+    state.web.categories = [];
+    state.web.category = '';
+    state.web.result = null;
+    state.web.error = null;
+    state.web.errorCats = null;
+    state.web.catsLoading = false;
+    state.web.loading = false;
+    state.web.loadingMore = false;
+    render();
+    await loadWebCategories();
+  }
+
+  async function changeWebType(rankType) {
+    if (rankType === state.web.rankType) return;
+    state.web.rankType = rankType;
+    await loadWebRank(true);
+  }
+
+  function renderWebView() {
+    setPageTitle('Web 榜单');
+    const web = state.web;
+    const genderLabel = web.gender === 'male' ? '男频' : '女频';
+    const typeLabel = web.rankType === 'reading' ? '阅读榜' : '新书榜';
+    const categoryOptions = web.categories.length
+      ? web.categories.map(item => {
+          const sel = String(item.category_id) === String(web.category) ? ' selected' : '';
+          return `<option value="${esc(item.category_id)}"${sel}>${esc(item.name)}（${esc(item.category_id)}）</option>`;
+        }).join('')
+      : '<option value="">加载中…</option>';
+    const controls = `<section class="panel filter-panel">
+      <div class="filter-group">
+        <span class="filter-label">频道</span>
+        <div class="segmented">
+          <button type="button" class="${web.gender === 'male' ? 'active' : ''}" data-action="set-web-gender" data-gender="male">男频</button>
+          <button type="button" class="${web.gender === 'female' ? 'active' : ''}" data-action="set-web-gender" data-gender="female">女频</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">榜单类型</span>
+        <div class="segmented">
+          <button type="button" class="${web.rankType === 'reading' ? 'active' : ''}" data-action="set-web-ranktype" data-type="reading">阅读榜</button>
+          <button type="button" class="${web.rankType === 'new' ? 'active' : ''}" data-action="set-web-ranktype" data-type="new">新书榜</button>
+        </div>
+      </div>
+      <label class="filter-group grow">
+        <span class="filter-label">主分类</span>
+        <select id="web-category" ${web.categories.length ? '' : 'disabled'}>${categoryOptions}</select>
+      </label>
+      <button type="button" class="btn ghost align-end" data-action="refresh-web">${icon('refresh')} 刷新</button>
+    </section>`;
+
+    let resultHtml = '';
+    if (web.catsLoading && !web.categories.length) {
+      resultHtml += `<div class="panel"><div class="muted block-pad">正在读取男/女频主分类…</div></div>`;
+    }
+    if (web.catsError) {
+      resultHtml += errorNotice('加载分类失败：' + web.catsError, 'retry-web-cats');
+    }
+    if (web.loading && !web.result) {
+      resultHtml += skeletonGrid(10);
+    } else if (web.error && !web.result) {
+      resultHtml += errorNotice(web.error, 'retry-web');
+    } else if (web.result) {
+      const r = web.result;
+      const cat = web.categories.find(item => String(item.category_id) === String(web.category));
+      const books = r.books || [];
+      const more = r.has_more
+        ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-web-more" ${web.loadingMore ? 'disabled' : ''}>${web.loadingMore ? '加载中…' : '加载更多（已加载 ' + books.length + ' / ' + (r.total != null ? r.total : '?') + '）'}</button></div>`
+        : (books.length && r.total != null && books.length >= r.total
+          ? `<div class="load-end">已加载全部 ${books.length} 本</div>` : '');
+      resultHtml += `<div class="result-heading">
+          <div>
+            <span class="eyebrow">WEB 榜单</span>
+            <h2>${esc(typeLabel)} · ${esc(cat ? cat.name : (r.resolved_category && r.resolved_category.name) || '分类')}</h2>
+            <p class="muted">${esc(genderLabel)}${r.rank_name ? ' · ' + esc(r.rank_name) : ''}</p>
+          </div>
+          <div class="result-count"><strong>${r.total != null ? esc(r.total) : '—'}</strong><span>本总数</span></div>
+        </div>
+        ${web.error ? errorNotice(web.error, 'load-web-more', '重试加载更多') : ''}
+        ${bookGrid(books)}
+        ${more}`;
+    } else if (!web.catsLoading && !web.catsError && !web.category) {
+      resultHtml += `<div class="panel">${emptyState('还没有分类数据', '请先检查网络后刷新。')}</div>`;
+    }
+
+    return `${pageHead('WEB RANKING', 'Web 榜单', '男/女频 × 阅读榜/新书榜 × 全部分类；支持稳定翻页，混淆文本已自动还原。')}
+      ${controls}
+      <div class="stage">${resultHtml}</div>`;
+  }
+
+  async function activateWebView() {
+    if (!state.web.categories.length && !state.web.catsLoading) {
+      await loadWebCategories();
+    } else if (state.web.category && !state.web.result && !state.web.loading) {
+      await loadWebRank(true);
+    } else {
+      render();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 分类书库
+  // -------------------------------------------------------------------------
+  function filteredCats() {
+    const query = state.cats.search.trim().toLowerCase();
+    if (!query) return state.cats.rows;
+    return state.cats.rows.filter(cat =>
+      String(cat.name || '').toLowerCase().includes(query) ||
+      String(cat.category_id || '').includes(query) ||
+      String(cat.label || '').toLowerCase().includes(query));
+  }
+
+  function categoryListHtml() {
+    if (state.cats.loadingCats) {
+      return `<div class="cat-list-loading"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>`;
+    }
+    if (state.cats.errorCats) {
+      return `<div class="inline-error">${esc(state.cats.errorCats)}<button type="button" class="btn btn-sm" data-action="retry-cat-tree">重试</button></div>`;
+    }
+    const rows = filteredCats();
+    if (!rows.length) {
+      return `<div class="muted block-pad">没有匹配的分类</div>`;
+    }
+    return rows.map(cat => {
+      const id = String(cat.category_id);
+      const active = id === String(state.cats.selectedId);
+      return `<button type="button" class="category-item${active ? ' active' : ''}" data-action="select-category" data-id="${esc(id)}" data-name="${esc(cat.name || '')}">
+        <span class="cat-name-wrap"><span class="cat-name">${esc(cat.name || '未命名')}</span><small>${esc(cat.label || '')} · ${esc(id)}</small></span>
+        ${active ? icon('check') : ''}
+      </button>`;
+    }).join('');
+  }
+
+  function updateCatListOnly() {
+    const list = document.getElementById('cat-list');
+    if (list) list.innerHTML = categoryListHtml();
+    const count = document.getElementById('cat-list-count');
+    if (count) count.textContent = `${filteredCats().length} / ${state.cats.rows.length} 个分类`;
+  }
+
+  async function loadCatTree() {
+    const seq = ++state.cats.seqCats;
+    const gender = state.cats.gender;
+    const label = state.cats.label === '全部' ? 'all' : state.cats.label;
+    state.cats.loadingCats = true;
+    state.cats.errorCats = null;
+    render();
+    try {
+      const data = await apiGet('/api/categories', { source: 'web', gender, label });
+      if (seq !== state.cats.seqCats || gender !== state.cats.gender) return;
+      state.cats.rows = data.categories || [];
+      state.cats.loadingCats = false;
+      if (!state.cats.rows.some(cat => String(cat.category_id) === String(state.cats.selectedId))) {
+        const first = state.cats.rows[0];
+        state.cats.selectedId = first ? String(first.category_id) : null;
+        state.cats.selectedName = first ? String(first.name || '') : '';
+      }
+      state.cats.result = null;
+      state.cats.books = [];
+      state.cats.hasMore = false;
+      state.cats.nextOffset = null;
+      state.cats.pageIndex = 0;
+      state.cats.error = null;
+      if (state.cats.selectedId) {
+        await loadCatBooks(true);
+      } else {
+        render();
+      }
+    } catch (err) {
+      if (seq !== state.cats.seqCats || gender !== state.cats.gender) return;
+      state.cats.loadingCats = false;
+      state.cats.errorCats = err.message;
+      state.cats.rows = [];
+      state.cats.selectedId = null;
+      state.cats.selectedName = '';
+      render();
+    }
+  }
+
+  async function loadCatBooks(reset) {
+    if (!state.cats.selectedId) return;
+    if (!reset && (state.cats.loadingMore || !state.cats.result || !state.cats.hasMore)) return;
+    const seq = ++state.cats.seq;
+    const selectedId = String(state.cats.selectedId);
+    const source = state.cats.source;
+    if (reset) {
+      state.cats.loadingBooks = true;
+      state.cats.loadingMore = false;
+      state.cats.error = null;
+      state.cats.result = null;
+      state.cats.books = [];
+      state.cats.hasMore = false;
+      state.cats.nextOffset = null;
+      state.cats.pageIndex = 0;
+    } else {
+      state.cats.loadingMore = true;
+      state.cats.error = null;
+    }
+    render();
+    let params;
+    if (source === 'app') {
+      params = {
+        source: 'app', category: selectedId, gender: state.cats.gender,
+        offset: reset ? 0 : (state.cats.nextOffset != null ? state.cats.nextOffset : 0),
+        limit: 20, sort: state.cats.sort, genreType: 0,
+      };
+      if (state.cats.status) params.status = state.cats.status;
+      if (state.cats.wordNumber) params.wordNumber = state.cats.wordNumber;
+    } else {
+      params = {
+        source: 'web', category: selectedId, gender: state.cats.gender,
+        pageIndex: reset ? 0 : (Number(state.cats.pageIndex || 0) + 1),
+        pageSize: 18, sort: state.cats.webSort,
+      };
+    }
+    try {
+      const data = await apiGet('/api/category/books', params);
+      if (seq !== state.cats.seq || selectedId !== String(state.cats.selectedId) || source !== state.cats.source) return;
+      cachePayload(data);
+      state.cats.loadingBooks = false;
+      state.cats.loadingMore = false;
+      if (reset) {
+        state.cats.result = data;
+        state.cats.books = data.books || [];
+      } else {
+        state.cats.books = uniqueBooks(state.cats.books, data.books || []);
+        state.cats.result = { ...state.cats.result, ...data, books: state.cats.books };
+      }
+      if (source === 'web') {
+        state.cats.pageIndex = data.page_index != null ? Number(data.page_index) : (reset ? 0 : state.cats.pageIndex + 1);
+      }
+      state.cats.hasMore = !!data.has_more;
+      state.cats.nextOffset = data.next_offset != null ? data.next_offset : null;
+    } catch (err) {
+      if (seq !== state.cats.seq || selectedId !== String(state.cats.selectedId) || source !== state.cats.source) return;
+      state.cats.loadingBooks = false;
+      state.cats.loadingMore = false;
+      state.cats.error = err.message;
+    }
+    render();
+  }
+
+  function catResultHtml() {
+    const cats = state.cats;
+    if (cats.loadingBooks && !cats.result) return skeletonGrid(10);
+    if (cats.error && !cats.result) return errorNotice(cats.error, 'retry-cat-books');
+    const result = cats.result;
+    if (!result) {
+      if (cats.loadingCats) return skeletonGrid(10);
+      return `<section class="panel">${emptyState('选择左侧分类', '左侧选一个分类后，这里会显示可下载的书目。')}</section>`;
+    }
+    const books = cats.books || [];
+    const isApp = cats.source === 'app';
+    const category = result.category || {};
+    const categoryName = cats.selectedName || category.name || '分类';
+    const description = category.description || (result.category_desc && result.category_desc.desc) || '';
+    let controls;
+    if (isApp) {
+      const meta = metaData();
+      controls = `<div class="result-filters">
+        <label class="field"><span>排序</span><select id="cat-sort">${selectOptions(meta.app_sorts, cats.sort)}</select></label>
+        <label class="field"><span>状态</span><select id="cat-status">${selectOptions(meta.app_statuses, cats.status)}</select></label>
+        <label class="field"><span>字数</span><select id="cat-word">${selectOptions(meta.app_words, cats.wordNumber)}</select></label>
+      </div>`;
+    } else {
+      const meta = metaData();
+      const total = result.total_count != null ? result.total_count : '—';
+      controls = `<div class="result-filters">
+        <label class="field"><span>排序</span><select id="cat-web-sort">${selectOptions(
+          (meta.web_sorts || []).map(opt => ({ ...opt, value: ['hot', 'new', 'word'][Number(opt.value)] || opt.value })), cats.webSort)}</select></label>
+        <span class="muted small">Web 书库总数：${esc(total)}</span>
+      </div>`;
+    }
+    const metaLine = isApp
+      ? `共加载 ${books.length} 本${cats.hasMore ? '，还有更多' : ''}`
+      : `第 ${Number(cats.pageIndex || 0) + 1} 页 · 已加载 ${books.length} 本${cats.hasMore ? '，还有更多' : ''}`;
+    const more = cats.hasMore
+      ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-cat-more" ${cats.loadingMore ? 'disabled' : ''}>${cats.loadingMore ? '加载中…' : '加载更多'}</button></div>`
+      : (books.length ? `<div class="load-end">已加载全部 ${books.length} 本</div>` : '');
+    return `<section class="result-heading category-result-heading">
+        <div>
+          <span class="eyebrow">分类书库</span>
+          <h2>${esc(categoryName)}</h2>
+          <p class="muted">${esc(description || metaLine)}</p>
+        </div>
+        <div class="result-count"><strong>${books.length}</strong><span>已加载</span></div>
+      </section>
+      <div class="result-toolbar">
+        <div class="segmented compact">
+          <button type="button" class="${isApp ? 'active' : ''}" data-action="set-cat-source" data-source="app">App 分类落地页</button>
+          <button type="button" class="${!isApp ? 'active' : ''}" data-action="set-cat-source" data-source="web">Web 书库</button>
+        </div>
+        ${controls}
+      </div>
+      ${cats.error ? errorNotice(cats.error, cats.hasMore ? 'load-cat-more' : 'retry-cat-books', cats.hasMore ? '重试加载更多' : '重试') : ''}
+      ${bookGrid(books)}
+      ${more}`;
+  }
+
+  function renderCatsView() {
+    setPageTitle('分类书库');
+    const cats = state.cats;
+    const meta = metaData();
+    const labelButtons = CAT_LABELS.map(label => {
+      const active = cats.label === label ? ' active' : '';
+      return `<button type="button" class="segmented-btn${active}" data-action="set-cat-label" data-label="${esc(label)}">${esc(label)}</button>`;
+    }).join('');
+    const sidebar = `<aside class="category-sidebar">
+      <section class="panel category-panel">
+        <div class="cat-panel-head">
+          <div><span class="eyebrow">WEB 分类树</span><h2>选择分类</h2></div>
+          <button type="button" class="icon-btn" data-action="refresh-cat-tree" title="刷新分类树" aria-label="刷新分类树">${icon('refresh')}</button>
+        </div>
+        <div class="cat-controls">
+          <div class="segmented compact cat-gender">
+            <button type="button" class="${cats.gender === 'male' ? 'active' : ''}" data-action="set-cat-gender" data-gender="male">男频</button>
+            <button type="button" class="${cats.gender === 'female' ? 'active' : ''}" data-action="set-cat-gender" data-gender="female">女频</button>
+          </div>
+          <div class="segmented compact wrap cat-labels">${labelButtons}</div>
+          <div class="search-box">
+            ${icon('search')}
+            <input id="cat-search" type="search" placeholder="搜索分类名或 ID" value="${esc(cats.search)}" autocomplete="off">
+          </div>
+          <div class="cat-list-meta"><span id="cat-list-count">${filteredCats().length} / ${cats.rows.length} 个分类</span><span class="muted">点击分类加载书目</span></div>
+        </div>
+        <div id="cat-list" class="category-list">${categoryListHtml()}</div>
+      </section>
+    </aside>`;
+    return `${pageHead('CATEGORY LIBRARY', '分类书库', '左侧是男/女频完整分类树（分类/主题/角色/情节）；右侧用 App 分类落地页取书，也可切换 Web 书库。')}
+      <div class="category-layout">
+        ${sidebar}
+        <div id="cat-result" class="category-result">${catResultHtml()}</div>
+      </div>`;
+  }
+
+  async function activateCatsView() {
+    try { await ensureMeta(); } catch (err) { /* 仍可继续使用分类树 */ }
+    if (!state.cats.rows.length && !state.cats.loadingCats) {
+      await loadCatTree();
+    } else if (state.cats.selectedId && !state.cats.result && !state.cats.loadingBooks) {
+      await loadCatBooks(true);
+    } else {
+      render();
+    }
+  }
+
+  async function changeCatGender(gender) {
+    if (gender === state.cats.gender) return;
+    state.cats.seqCats++;
+    state.cats.seq++;
+    state.cats.gender = gender;
+    state.cats.rows = [];
+    state.cats.selectedId = null;
+    state.cats.selectedName = '';
+    state.cats.result = null;
+    state.cats.books = [];
+    state.cats.error = null;
+    state.cats.errorCats = null;
+    state.cats.loadingCats = false;
+    state.cats.loadingBooks = false;
+    state.cats.loadingMore = false;
+    state.cats.hasMore = false;
+    state.cats.nextOffset = null;
+    state.cats.pageIndex = 0;
+    render();
+    await loadCatTree();
+  }
+
+  async function changeCatLabel(label) {
+    if (label === state.cats.label) return;
+    state.cats.seqCats++;
+    state.cats.seq++;
+    state.cats.label = label;
+    state.cats.rows = [];
+    state.cats.selectedId = null;
+    state.cats.selectedName = '';
+    state.cats.result = null;
+    state.cats.books = [];
+    state.cats.error = null;
+    state.cats.errorCats = null;
+    state.cats.loadingCats = false;
+    state.cats.loadingBooks = false;
+    state.cats.loadingMore = false;
+    state.cats.hasMore = false;
+    state.cats.nextOffset = null;
+    state.cats.pageIndex = 0;
+    render();
+    await loadCatTree();
+  }
+
+  async function selectCategory(id, name) {
+    const row = state.cats.rows.find(cat => String(cat.category_id) === String(id));
+    state.cats.seq++;
+    state.cats.selectedId = String(id);
+    state.cats.selectedName = row ? String(row.name || '') : String(name || '');
+    state.cats.result = null;
+    state.cats.books = [];
+    state.cats.error = null;
+    state.cats.hasMore = false;
+    state.cats.nextOffset = null;
+    state.cats.pageIndex = 0;
+    await loadCatBooks(true);
+  }
+
+  // -------------------------------------------------------------------------
+  // App 7.1.5+ 新分类页
+  // -------------------------------------------------------------------------
+  function findFirstAppCatAtom() {
+    const dims = state.appcat.dimensions || [];
+    for (let di = 0; di < dims.length; di++) {
+      const atoms = dims[di].atoms || [];
+      for (let ai = 0; ai < atoms.length; ai++) {
+        if (atoms[ai].category_id != null) {
+          return { ...atoms[ai], dimIndex: di, atomIndex: ai };
+        }
+      }
+    }
+    return null;
+  }
+
+  function appCatTabsHtml() {
+    const s = state.appcat;
+    if (!s.tabs.length) {
+      if (s.loadingTabs) return '<span class="muted small">正在读取频道 Tab…</span>';
+      if (s.errorTabs) return `<span class="inline-error">${esc(s.errorTabs)}</span>`;
+      return '';
+    }
+    return `<div class="segmented compact wrap">${s.tabs.map(tab => {
+      const active = String(tab.category_tab) === String(s.tab) ? ' active' : '';
+      return `<button type="button" class="${active.trim()}" data-action="set-appcat-tab" data-tab="${esc(tab.category_tab)}">${esc(tab.tab_name || tab.category_tab)}</button>`;
+    }).join('')}</div>`;
+  }
+
+  function appCatDimensionsHtml() {
+    const s = state.appcat;
+    if (s.loadingTabs && !s.dimensions.length) {
+      return `<div class="cat-list-loading"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line wide"></div></div>`;
+    }
+    if (s.errorTabs && !s.dimensions.length) {
+      return errorNotice(s.errorTabs, 'retry-appcat-tabs');
+    }
+    if (!s.dimensions.length) {
+      return `<div class="muted block-pad">没有拿到筛选维度。</div>`;
+    }
+    return s.dimensions.map((dim, di) => {
+      const atoms = dim.atoms || [];
+      return `<div class="appcat-dim">
+        <div class="appcat-dim-head"><strong>${esc(dim.name || '维度')}</strong><span>${atoms.length} 项</span></div>
+        <div class="rank-chips">${atoms.map((atom, ai) => {
+          const selected = s.selected && s.selected.dimIndex === di && s.selected.atomIndex === ai;
+          const title = atom.selected_items || atom.category_id || '';
+          return `<button type="button" class="rank-chip${selected ? ' active' : ''}" data-action="pick-appcat-atom" data-dim="${di}" data-atom="${ai}" title="${esc(title)}">
+            <span>${esc(atom.name || atom.selected_items || '未命名')}</span>
+          </button>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function appCatResultHtml() {
+    const s = state.appcat;
+    if (s.loadingBooks && !s.result) return skeletonGrid(8);
+    if (s.errorBooks && !s.result) return errorNotice(s.errorBooks, 'retry-appcat-books');
+    if (!s.selected) {
+      return `<section class="panel">${emptyState('选择一个分类或筛选条件', '点上方的原子后，这里会返回 App 7.1.5+ 新版分类页书目。')}</section>`;
+    }
+    const result = s.result;
+    if (!result) return skeletonGrid(8);
+    const books = s.books || [];
+    const more = s.hasMore && s.nextOffset != null
+      ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-appcat-more" ${s.loadingMore ? 'disabled' : ''}>${s.loadingMore ? '加载中…' : '加载更多'}</button></div>`
+      : '';
+    return `<section class="result-heading category-result-heading">
+        <div>
+          <span class="eyebrow">APP 7.1.5+ 分类</span>
+          <h2>${esc(s.selected.name || '未命名分类')}</h2>
+          <p class="muted">${esc(s.selectedTab && s.selectedTab.tab_name || '')} · category_type ${esc(s.selected.category_type ?? '—')} · selected_items ${esc(s.selected.selected_items || s.selected.category_id || '—')}</p>
+        </div>
+        <div class="result-count"><strong>${books.length}</strong><span>已加载</span></div>
+      </section>
+      ${s.errorBooks ? errorNotice(s.errorBooks, 'retry-appcat-books') : ''}
+      ${books.length ? bookGrid(books) : emptyState('这个条件下没有书目', '换一个分类或筛选原子试试。')}
+      ${more}`;
+  }
+
+  function renderAppCatView() {
+    setPageTitle('App 新分类');
+    const s = state.appcat;
+    return `${pageHead('APP CATEGORY 715', 'App 7.1.5+ 新分类', '男生/女生/经典/知识/有声/短剧/漫剧/漫画 8 个 Tab；每个 Tab 有 9 个筛选维度。数据来自 category_new_page_715=1，分类 ID 与旧版/Web ID 不同。', `<button type="button" class="btn ghost" data-action="refresh-appcat">${icon('refresh')} 刷新分类页</button>`)}
+      <section class="panel filter-panel">
+        <div class="filter-group grow">
+          <span class="filter-label">频道 Tab</span>
+          ${appCatTabsHtml()}
+        </div>
+        <span class="muted small">${esc((s.selectedTab && s.selectedTab.tab_name) || '')} · new_category_type ${esc(s.selectedTab ? (s.selectedTab.new_category_type ?? '') : '')}</span>
+      </section>
+      <section class="panel appcat-panel">
+        <div class="panel-heading"><div><span class="eyebrow">筛选原子</span><h2>选择分类 / 条件</h2></div></div>
+        ${appCatDimensionsHtml()}
+      </section>
+      <div class="stage">${appCatResultHtml()}</div>`;
+  }
+
+  async function loadAppCatTabs(tab) {
+    const s = state.appcat;
+    if (tab !== undefined && tab !== null) s.tab = Number(tab);
+    const seq = ++s.seqTabs;
+    s.loadingTabs = true;
+    s.errorTabs = null;
+    if (tab !== undefined && tab !== null) {
+      s.seq++;
+      s.selected = null;
+      s.result = null;
+      s.books = [];
+      s.hasMore = false;
+      s.nextOffset = null;
+      s.errorBooks = null;
+      s.loadingBooks = false;
+      s.loadingMore = false;
+    }
+    render();
+    try {
+      const params = { source: 'app', mode: 'new' };
+      if (s.tab !== null && s.tab !== undefined) params.tab = s.tab;
+      const data = await apiGet('/api/categories', params);
+      if (seq !== s.seqTabs) return;
+      s.tabs = data.tabs || [];
+      s.selectedTab = data.selected_tab || null;
+      s.dimensions = data.dimensions || [];
+      s.tab = s.selectedTab && s.selectedTab.category_tab != null
+        ? Number(s.selectedTab.category_tab) : s.tab;
+      s.loadingTabs = false;
+      if (!s.selected) {
+        const first = findFirstAppCatAtom();
+        if (first) {
+          s.selected = first;
+          await loadAppCatBooks(true);
+          return;
+        }
+      }
+      render();
+    } catch (err) {
+      if (seq !== s.seqTabs) return;
+      s.loadingTabs = false;
+      s.errorTabs = err.message;
+      render();
+    }
+  }
+
+  async function loadAppCatBooks(reset) {
+    const s = state.appcat;
+    const selected = s.selected;
+    if (!selected) return;
+    if (!reset && (s.loadingMore || s.loadingBooks || !s.hasMore || !s.result)) return;
+    const offset = reset ? 0 : Number(s.nextOffset || 0);
+    if (!reset && !(offset > 0)) return;
+    const seq = ++s.seq;
+    if (reset) {
+      s.loadingBooks = true;
+      s.loadingMore = false;
+      s.errorBooks = null;
+      s.result = null;
+      s.books = [];
+      s.hasMore = false;
+      s.nextOffset = null;
+    } else {
+      s.loadingMore = true;
+      s.errorBooks = null;
+    }
+    render();
+    try {
+      const items = selected.selected_items || String(selected.category_id != null ? selected.category_id : 0);
+      const params = {
+        source: 'app', category: String(selected.category_id != null ? selected.category_id : 0),
+        gender: 'neutral', categoryNewPage: 1,
+        selectedItems: items,
+        selectedItemFromFrontPage: selected.selected_item_from_front_page || items,
+        frontSource: selected.source || 'front_category',
+        genreType: selected.genre_type != null ? selected.genre_type : 0,
+        offset, limit: 20,
+      };
+      if (selected.category_type != null) params.categoryType = selected.category_type;
+      const data = await apiGet('/api/category/books', params);
+      if (seq !== s.seq) return;
+      cachePayload(data);
+      if (reset) {
+        s.result = data;
+        s.books = data.books || [];
+      } else {
+        s.books = uniqueBooks(s.books, data.books || []);
+        s.result = { ...(s.result || {}), ...data, books: s.books };
+      }
+      s.hasMore = !!data.has_more && data.next_offset != null;
+      s.nextOffset = data.next_offset != null ? data.next_offset : null;
+      s.loadingBooks = false;
+      s.loadingMore = false;
+    } catch (err) {
+      if (seq !== s.seq) return;
+      s.loadingBooks = false;
+      s.loadingMore = false;
+      s.errorBooks = err.message;
+    }
+    render();
+  }
+
+  async function activateAppCatView() {
+    if (!state.appcat.tabs.length && !state.appcat.loadingTabs) {
+      await loadAppCatTabs();
+    } else if (state.appcat.selected && !state.appcat.result && !state.appcat.loadingBooks) {
+      await loadAppCatBooks(true);
+    } else {
+      render();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 推荐流
+  // -------------------------------------------------------------------------
+  function moduleBookIds(module) {
+    const ids = new Set();
+    const walk = mod => {
+      if (!mod) return;
+      (mod.books || []).forEach(book => ids.add(String(book.book_id)));
+      (mod.submodules || []).forEach(walk);
+    };
+    walk(module);
+    return ids;
+  }
+
+  function renderRecModule(module, depth = 0) {
+    const name = esc(module.name || '未命名推荐');
+    const books = module.books || [];
+    const subs = (module.submodules || []).filter(sub =>
+      (sub.books && sub.books.length) || (sub.submodules && sub.submodules.some(x => (x.books || []).length)));
+    const level = Math.min(depth + 2, 6);
+    if (subs.length) {
+      const covered = new Set();
+      subs.forEach(sub => {
+        moduleBookIds(sub).forEach(id => covered.add(id));
+      });
+      const leftovers = books.filter(book => !covered.has(String(book.book_id)));
+      return `<section class="rec-section rec-depth-${depth}">
+        <div class="section-heading">
+          <div><span class="section-kicker">${depth === 0 ? '推荐模块' : '子分类'}</span><h${level}>${name}</h${level}></div>
+          <span class="section-count">${books.length} 本</span>
+        </div>
+        ${subs.map(sub => `<div class="rec-subsection">${renderRecModule(sub, depth + 1)}</div>`).join('')}
+        ${leftovers.length ? `<div class="rec-subsection"><div class="sub-heading"><h${Math.min(level + 1, 6)}>更多推荐</h${Math.min(level + 1, 6)}></div>${bookGrid(leftovers)}</div>` : ''}
+      </section>`;
+    }
+    return `<section class="rec-section rec-depth-${depth}">
+      <div class="section-heading">
+        <div><span class="section-kicker">${depth === 0 ? '推荐模块' : '推荐子模块'}</span><h${level}>${name}</h${level}></div>
+        <span class="section-count">${books.length} 本</span>
+      </div>
+      ${bookGrid(books)}
+    </section>`;
+  }
+
+  function renderRecResult() {
+    if (state.rec.loading) return skeletonGrid(10);
+    if (state.rec.error) return errorNotice(state.rec.error, 'retry-rec');
+    const result = state.rec.result;
+    if (!result) return skeletonGrid(10);
+    if (result.source === 'app_bookmall_home' || result.source === 'app_plan') {
+      const modules = result.modules || [];
+      if (!modules.length) return `<div class="panel">${emptyState('推荐为空', '稍后重试或切换到其它来源。')}</div>`;
+      return modules.map(module => renderRecModule(module, 0)).join('');
+    }
+    if (result.source === 'app_book_recommend') {
+      const books = result.books || [];
+      const title = result.book_id ? `按书推荐 · 基准书号 ${esc(result.book_id)}` : '按书推荐';
+      const more = result.has_more && result.next_offset != null
+        ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-rec-more" ${state.rec.loadingMore ? 'disabled' : ''}>${state.rec.loadingMore ? '加载中…' : '加载更多推荐'}</button></div>`
+        : '';
+      return `<section class="rec-section">
+        <div class="section-heading"><div><span class="section-kicker">按书推荐</span><h2>${title}</h2></div><span class="section-count">${books.length} 本</span></div>
+        ${books.length ? bookGrid(books) : emptyState('这本书暂时没有相关推荐', '更换基准书号或稍后再试。')}
+        ${more}
+      </section>`;
+    }
+    const tabs = (result.tabs || []).filter(tab => tab.modules && tab.modules.length);
+    if (!tabs.length) {
+      return `<div class="panel">${emptyState('这个推荐流本次没有书籍', '部分看剧/视频/商城 tab 返回的是其它内容或空模块，可换一个 tab 类型。')}</div>`;
+    }
+    return tabs.map(tab => `<section class="rec-tab-group">
+      <div class="rec-tab-heading"><span class="eyebrow">推荐 TAB</span><h2>${esc(tab.title || '')}</h2><span class="muted small">tab_type ${esc(tab.tab_type)}</span></div>
+      ${(tab.modules || []).map(module => renderRecModule(module, 0)).join('')}
+    </section>`).join('');
+  }
+
+  function renderRecView() {
+    setPageTitle('推荐流');
+    const meta = metaData();
+    const rec = state.rec;
+    const controls = `<section class="panel filter-panel">
+      <div class="filter-group">
+        <span class="filter-label">推荐来源</span>
+        <div class="segmented">
+          <button type="button" class="${rec.source === 'home' ? 'active' : ''}" data-action="set-rec-source" data-source="home">书城首页</button>
+          <button type="button" class="${rec.source === 'tab' ? 'active' : ''}" data-action="set-rec-source" data-source="tab">底部 Tab</button>
+          <button type="button" class="${rec.source === 'plan' ? 'active' : ''}" data-action="set-rec-source" data-source="plan">新书首秀</button>
+          <button type="button" class="${rec.source === 'book' ? 'active' : ''}" data-action="set-rec-source" data-source="book">按书推荐</button>
+        </div>
+      </div>
+      ${rec.source === 'tab' ? `<label class="filter-group grow">
+        <span class="filter-label">Tab 类型</span>
+        <select id="rec-tab-type">${selectOptions(meta.tab_types, rec.tabType)}</select>
+      </label>` : ''}
+      ${rec.source === 'book' ? `<label class="filter-group grow">
+        <span class="filter-label">基准书号</span>
+        <input id="rec-book-id" type="text" value="${esc(rec.bookId || '')}" placeholder="输入书号，如 7297316760233970688" inputmode="numeric">
+      </label>
+      <button type="button" class="btn primary align-end" data-action="load-rec-book">查看推荐</button>` : ''}
+      <button type="button" class="btn ghost align-end" data-action="refresh-rec">${icon('refresh')} 刷新</button>
+    </section>`;
+    return `${pageHead('RECOMMENDATION', '推荐流', 'App 书城首页、底部 tab、新书首秀与按书推荐。推荐结果由服务端按匿名设备和时间动态下发，不是固定书单。')}
+      ${controls}
+      <div class="stage">${renderRecResult()}</div>`;
+  }
+
+  async function activateRecView() {
+    try { await ensureMeta(); } catch (err) { /* 首页不依赖 meta，仍尝试加载 */ }
+    if (!state.rec.result && !state.rec.loading) {
+      await loadRec();
+    } else {
+      render();
+    }
+  }
+
+  async function loadRec(bypassCache = false) {
+    const seq = ++state.rec.seq;
+    state.rec.loading = true;
+    state.rec.error = null;
+    state.rec.result = null;
+    render();
+    const params = { source: state.rec.source };
+    if (bypassCache) params.refresh = 1;
+    if (state.rec.source === 'tab') params.tabType = state.rec.tabType;
+    if (state.rec.source === 'book') {
+      params.bookId = state.rec.bookId || '';
+      params.offset = 0;
+      params.limit = 10;
+    }
+    try {
+      const data = await apiGet('/api/recommend', params);
+      if (seq !== state.rec.seq) return;
+      cachePayload(data);
+      state.rec.result = data;
+      state.rec.loading = false;
+    } catch (err) {
+      if (seq !== state.rec.seq) return;
+      state.rec.loading = false;
+      state.rec.error = err.message;
+    }
+    render();
+  }
+
+  async function changeRecSource(source) {
+    if (source === state.rec.source) return;
+    state.rec.source = source;
+    state.rec.loadingMore = false;
+    await loadRec();
+  }
+
+  async function loadRecMore() {
+    const result = state.rec.result;
+    if (!result || result.source !== 'app_book_recommend' ||
+        !result.has_more || result.next_offset == null || state.rec.loadingMore) return;
+    const offset = Number(result.next_offset);
+    if (!Number.isFinite(offset) || offset <= 0) return;
+    const oldBooks = result.books || [];
+    state.rec.loadingMore = true;
+    render();
+    try {
+      const params = {
+        source: 'book', bookId: result.book_id || state.rec.bookId,
+        offset, limit: 10,
+      };
+      if (result.session_id) params.sessionId = result.session_id;
+      const data = await apiGet('/api/recommend', params);
+      cachePayload(data);
+      state.rec.result = {
+        ...data,
+        source: 'app_book_recommend',
+        book_id: result.book_id,
+        books: uniqueBooks(oldBooks, data.books || []),
+        session_id: data.session_id || result.session_id,
+      };
+      state.rec.loadingMore = false;
+      render();
+    } catch (err) {
+      state.rec.loadingMore = false;
+      state.rec.error = err.message;
+      render();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // App 搜索
+  // -------------------------------------------------------------------------
+  const SEARCH_TABS = [
+    { label: '综合', value: '1' }, { label: '听书', value: '2' },
+    { label: '书籍', value: '3' }, { label: '社区', value: '4' },
+    { label: '全文', value: '5' }, { label: '用户', value: '6' },
+    { label: '漫画', value: '8' }, { label: '短剧', value: '11' },
+    { label: '买书', value: '13' }, { label: '漫剧', value: '19' },
+  ];
+
+  function renderSearchResult() {
+    const s = state.search;
+    if (s.loading && !s.result) return skeletonGrid(10);
+    if (s.error) return errorNotice(s.error, 'retry-search');
+    const result = s.result;
+    if (!result) {
+      return `<div class="panel">${emptyState('输入关键词开始搜索', '支持 App 搜索联想与书籍搜索，搜索结果可继续翻页并加入下载队列。')}</div>`;
+    }
+    if (result.source === 'app_search_suggest') {
+      const suggestions = result.suggestions || [];
+      return `<section class="rec-section">
+        <div class="section-heading"><div><span class="section-kicker">搜索联想</span><h2>${esc(result.query || '')}</h2></div><span class="section-count">${suggestions.length} 条</span></div>
+        <div class="suggest-list">${suggestions.length
+          ? suggestions.map(item => `<button type="button" class="suggest-chip" data-action="search-suggestion" data-query="${esc(item.name || item.keyword || '')}"><strong>${esc(item.name || item.keyword || '')}</strong><small>${esc(item.word_type_str || '')}</small></button>`).join('')
+          : '<span class="muted">没有搜索联想</span>'}</div>
+      </section>`;
+    }
+    const books = result.books || [];
+    const more = result.has_more && result.next_offset != null
+      ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-search-more" ${s.loading ? 'disabled' : ''}>${s.loading ? '加载中…' : '加载更多搜索结果'}</button></div>`
+      : '';
+    return `<section class="rec-section">
+      <div class="section-heading"><div><span class="section-kicker">搜索结果</span><h2>${esc(result.query || '')}</h2><p class="muted small">${esc(result.tab_title || '')}${result.tab_type != null ? ` · tab_type ${esc(result.tab_type)}` : ''}</p></div><span class="section-count">${books.length} 本</span></div>
+      ${books.length ? bookGrid(books) : emptyState('没有找到书', '换一个关键词或切换搜索 Tab 试试。')}
+      ${more}
+    </section>`;
+  }
+
+  function renderSearchView() {
+    setPageTitle('搜索');
+    const s = state.search;
+    const controls = `<section class="panel filter-panel">
+      <label class="filter-group grow">
+        <span class="filter-label">关键词</span>
+        <input id="search-query" type="search" value="${esc(s.query || '')}" placeholder="输入书名、作者或关键词">
+      </label>
+      <label class="filter-group">
+        <span class="filter-label">搜索 Tab</span>
+        <select id="search-tab">${selectOptions(SEARCH_TABS, s.tabType)}</select>
+      </label>
+      <button type="button" class="btn primary align-end" data-action="do-search">${icon('search')} 搜索书籍</button>
+      <button type="button" class="btn ghost align-end" data-action="do-search-suggest">搜索联想</button>
+    </section>`;
+    return `${pageHead('SEARCH', '搜索', '匿名 App 搜索：联想与书籍搜索（默认 tab_type=3）；搜索结果可查看详情并加入下载队列。')}
+      ${controls}
+      <div class="stage">${renderSearchResult()}</div>`;
+  }
+
+  async function runSearch(mode, append = false) {
+    const input = document.getElementById('search-query');
+    const tabEl = document.getElementById('search-tab');
+    const query = (input ? input.value : state.search.query || '').trim();
+    if (!query) {
+      toast('请输入搜索关键词', 'error');
+      return;
+    }
+    state.search.query = query;
+    if (tabEl) state.search.tabType = tabEl.value;
+    if (mode === 'suggest') {
+      state.search.mode = 'suggest';
+      append = false;
+    } else if (state.search.mode !== 'suggest') {
+      state.search.mode = 'books';
+    } else if (!append) {
+      state.search.mode = 'books';
+    }
+    state.search.mode = mode;
+    const seq = ++state.search.seq;
+    const oldResult = append ? state.search.result : null;
+    const offset = append && oldResult ? Number(oldResult.next_offset || 0) : 0;
+    state.search.loading = true;
+    state.search.error = null;
+    if (!append) state.search.result = null;
+    render();
+    try {
+      const params = { q: query };
+      if (mode === 'suggest') {
+        params.suggest = '1';
+      } else {
+        params.tabType = state.search.tabType;
+        params.offset = offset;
+        if (append && oldResult) {
+          if (oldResult.search_id) params.searchId = oldResult.search_id;
+          if (oldResult.passback != null) params.passback = oldResult.passback;
+        }
+      }
+      const data = await apiGet('/api/search', params);
+      if (seq !== state.search.seq) return;
+      cachePayload(data);
+      if (append && oldResult) {
+        state.search.result = {
+          ...data,
+          books: uniqueBooks(oldResult.books || [], data.books || []),
+        };
+      } else {
+        state.search.result = data;
+      }
+      state.search.loading = false;
+    } catch (err) {
+      if (seq !== state.search.seq) return;
+      state.search.loading = false;
+      state.search.error = err.message;
+    }
+    render();
+  }
+
+  async function loadSearchMore() {
+    const result = state.search.result;
+    if (!result || result.source !== 'app_search' || !result.has_more || state.search.loading) return;
+    await runSearch('books', true);
+  }
+
+  // -------------------------------------------------------------------------
+  // 下载队列
+  // -------------------------------------------------------------------------
+  function isActiveJob(job) {
+    return job && (job.status === 'queued' || job.status === 'running');
+  }
+
+  function updateDownloadBadge() {
+    const active = (state.downloads.jobs || []).filter(isActiveJob).length;
+    if (!downloadBadge) return;
+    downloadBadge.textContent = active ? String(active) : '';
+    downloadBadge.classList.toggle('show', active > 0);
+  }
+
+  function jobStatusLabel(status) {
+    return ({
+      queued: '等待中', running: '下载中', done: '已完成',
+      partial: '部分完成', failed: '失败',
+    }[status] || status || '未知');
+  }
+
+  function jobTitle(job) {
+    const items = job.items || [];
+    const first = items.find(item => item.title);
+    if (first) {
+      return items.length > 1 ? `${first.title} 等 ${items.length} 本` : first.title;
+    }
+    return job.current_book_id ? `书号 ${job.current_book_id}` : `书号 ${(items[0] && items[0].book_id) || '—'}`;
+  }
+
+  function jobCardHtml(job) {
+    const options = job.options || {};
+    const items = job.items || [];
+    const rangeText = (options.start != null || options.end != null)
+      ? `章节 ${options.start != null ? options.start : 1}–${options.end != null ? options.end : '末章'}`
+      : '整本下载';
+    const progress = Math.max(0, Math.min(100, Number(job.progress) || 0));
+    const itemHtml = items.map((item, index) => {
+      const title = item.title || `书号 ${item.book_id}`;
+      let detail = '';
+      if (item.status === 'done') {
+        detail = `${item.chapters != null ? item.chapters : '?'} 章${item.missing && item.missing.length ? ` · 缺失 ${item.missing.length} 章` : ''}`;
+      } else if (item.status === 'failed') {
+        detail = '下载失败';
+      } else if (item.status === 'running') {
+        detail = '正在下载…';
+      } else {
+        detail = '等待中';
+      }
+      let side;
+      if (item.status === 'done' && item.file) {
+        const href = `/api/downloads/${encodeURIComponent(job.id)}/file/${index}`;
+        side = `<a class="btn btn-sm primary" href="${href}" download>${icon('download')} 保存 TXT</a>`;
+      } else if (item.status === 'failed') {
+        side = `<span class="item-error" title="${esc(item.error || '')}">${esc(item.error || '失败')}</span>`;
+      } else if (item.status === 'running') {
+        side = `<span class="item-running"><span class="tiny-spinner"></span>下载中</span>`;
+      } else {
+        side = `<span class="muted small">排队中</span>`;
+      }
+      return `<div class="job-item ${esc(item.status || '')}">
+        <div class="job-item-main">
+          <div class="job-item-title">${esc(title)}</div>
+          <div class="job-item-sub">${esc(detail)}</div>
+        </div>
+        <div class="job-item-side">${side}</div>
+      </div>`;
+    }).join('');
+    return `<article class="job-card" data-status="${esc(job.status || '')}">
+      <div class="job-head">
+        <div>
+          <div class="job-title-row"><h3>${esc(jobTitle(job))}</h3><code>#${esc(String(job.id).slice(0, 8))}</code></div>
+          <div class="job-sub">${formatTime(job.created_at)} 创建 · ${esc(rangeText)}${options.overwrite ? ' · 覆盖同名文件' : ''}</div>
+        </div>
+        <span class="status-badge ${esc(job.status || '')}">${esc(jobStatusLabel(job.status))}</span>
+      </div>
+      <div class="progress-track"><span style="width:${progress}%"></span></div>
+      <div class="job-progress-line"><span>${progress}%</span><span>完成 ${job.done_books || 0} / ${job.total_books || 0}${job.failed_books ? ` · 失败 ${job.failed_books}` : ''}</span></div>
+      <div class="job-items">${itemHtml}</div>
+    </article>`;
+  }
+
+  // -------------------------------------------------------------------------
+  // 本地书架
+  // -------------------------------------------------------------------------
+  function shelfFilteredBooks() {
+    const q = state.shelf.query.trim().toLowerCase();
+    if (!q) return state.shelf.books;
+    return state.shelf.books.filter(entry => {
+      const hay = [entry.title, entry.book_short_name, entry.author, entry.category, entry.abstract]
+        .map(x => String(x || '')).join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function shelfCardHtml(entry) {
+    const id = esc(String(entry.book_id || ''));
+    const title = esc(entry.title || '未命名');
+    const author = esc(entry.author || '未知作者');
+    const offline = entry.offline || { status: 'none' };
+    const statusClass = ['ready', 'failed', 'stale', 'queued', 'saving'].includes(offline.status) ? offline.status : 'none';
+    const statusText = offlineLabel(entry);
+    const score = displayScore(entry);
+    const word = formatWord(entry);
+    const read = formatRead(entry);
+    const busy = state.shelf.busy && state.shelf.busy.has('offline:' + String(entry.book_id));
+    const previous = previousOfflineSuccess(entry);
+    const hasSavedFile = offlineFileAvailable(entry);
+    let offlineButton = '';
+    if (hasSavedFile) {
+      const label = offline.status === 'ready' ? '下载离线 TXT' : '下载已保存 TXT';
+      offlineButton = `<a class="btn btn-sm primary shelf-txt-btn" href="/api/bookshelf/${encodeURIComponent(id)}/file" download>${icon('download')} ${label}</a>`;
+    }
+    if (offline.status === 'queued' || offline.status === 'saving') {
+      offlineButton += `<button type="button" class="btn btn-sm shelf-saving-btn" disabled><span class="tiny-spinner"></span> ${esc(statusText)}</button>`;
+    } else if (offline.status !== 'ready') {
+      const label = offline.status === 'failed' || offline.status === 'stale' ? '重新离线保存' : '离线保存全文';
+      offlineButton += `<button type="button" class="btn btn-sm ${hasSavedFile ? 'ghost' : 'primary'}" data-action="save-offline" data-book-id="${id}" ${busy ? 'disabled' : ''}>${icon('download')} ${esc(label)}</button>`;
+    }
+    let detail = '';
+    if (offline.status === 'ready') {
+      detail = `${offline.chapters != null ? esc(String(offline.chapters)) + ' 章 · ' : ''}${offline.bytes != null ? esc((Number(offline.bytes) / 1024).toFixed(1)) + ' KB' : ''}${offline.saved_at ? ' · ' + esc(formatTime(offline.saved_at)) : ''}`;
+    } else if (offline.status === 'failed' && offline.error) {
+      detail = esc(offline.error);
+    }
+    const savedInfo = previous || offline;
+    if (hasSavedFile && offline.status !== 'ready') {
+      const savedBits = [];
+      if (savedInfo.chapters != null) savedBits.push(`${esc(String(savedInfo.chapters))} 章`);
+      if (savedInfo.bytes != null) savedBits.push(`${esc((Number(savedInfo.bytes) / 1024).toFixed(1))} KB`);
+      if (savedInfo.saved_at) savedBits.push(esc(formatTime(savedInfo.saved_at)));
+      detail += `${detail ? ' · ' : ''}上次成功：${savedBits.join(' · ')}`;
+    }
+    return `<article class="shelf-card" data-book-id="${id}">
+      <a class="shelf-cover cover-wrap" href="#" data-action="open-shelf-book" data-book-id="${id}" aria-label="查看《${title}》本地快照">
+        <span class="cover-ph">${esc(String(entry.title || '书').trim().slice(0, 1) || '书')}</span>
+        ${safeCover(entry.cover) ? `<img src="${esc(safeCover(entry.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''}
+        <span class="shelf-cover-tag">本地快照</span>
+      </a>
+      <div class="shelf-card-body">
+        <div class="shelf-card-top">
+          <div class="shelf-title-wrap">
+            <span class="eyebrow">SAVED LOCALLY · ${id}</span>
+            <h3>${title}</h3>
+            <p class="shelf-author">${author}${entry.category ? ` · ${esc(entry.category)}` : ''}${entry.status ? ` · ${esc(entry.status)}` : ''}</p>
+          </div>
+          <span class="shelf-state ${statusClass}" title="${esc(detail || statusText)}">${esc(statusText)}</span>
+        </div>
+        <div class="shelf-meta">
+          ${score ? `<span class="meta-score">★ ${esc(score)}</span>` : ''}
+          ${word ? `<span>${esc(word)}</span>` : ''}
+          ${read ? `<span>${esc(read)}</span>` : ''}
+          <span>收藏于 ${esc(formatTime(entry.added_at))}</span>
+        </div>
+        <p class="shelf-abstract">${esc(entry.abstract || '已保存元数据快照；点击“查看详情”可看本地详情与书评。')}</p>
+        <div class="shelf-card-foot">
+          <div class="shelf-actions">
+            <button type="button" class="btn btn-sm" data-action="open-shelf-book" data-book-id="${id}">${icon('book')} 查看详情</button>
+            ${offlineButton}
+            <button type="button" class="btn btn-sm ghost" data-action="refresh-shelf-snapshot" data-book-id="${id}" title="从 App 详情接口重新获取并覆盖本地快照">${icon('refresh')} 更新快照</button>
+            <button type="button" class="btn btn-sm ghost shelf-remove" data-action="remove-shelf" data-book-id="${id}" title="移出书架；已下载的 TXT 仍保留在原位置">移出</button>
+          </div>
+          ${detail ? `<span class="shelf-offline-detail">${detail}</span>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderShelfView() {
+    setPageTitle('我的书架');
+    const all = state.shelf.books || [];
+    const filtered = shelfFilteredBooks();
+    const readyCount = all.filter(entry => offlineFileAvailable(entry)).length;
+    const pendingCount = all.filter(entry => ['queued', 'saving'].includes((entry.offline || {}).status)).length;
+    let body;
+    if (state.shelf.loading && !state.shelf.loaded) {
+      body = `<div class="shelf-grid">${Array.from({ length: 3 }).map(() => `<div class="shelf-card shelf-skeleton"><div class="skeleton-cover"></div><div class="shelf-card-body"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>`).join('')}</div>`;
+    } else if (!all.length) {
+      body = `<div class="panel shelf-empty-panel">${emptyState('书架还是空的', '在任意书籍卡片或详情弹窗点“加入书架”，即可把元数据快照保存到本地书架；随后可离线保存整本 TXT，即使上游下架也仍可查看本地快照与已下载正文。', 'goto-app', '去逛逛榜单')}</div>`;
+    } else if (!filtered.length) {
+      body = `<div class="panel">${emptyState('没有匹配的书', `书架里没有标题/作者/简介包含“${state.shelf.query}”的书。`, 'clear-shelf-search', '清除筛选')}</div>`;
+    } else {
+      body = `<div class="shelf-grid">${filtered.map(shelfCardHtml).join('')}</div>`;
+    }
+    return `${pageHead('LOCAL LIBRARY', '我的书架', '收藏保存在本地书架：先保存元数据快照，再按需离线保存整本 TXT。上游下架或详情失效后，本地快照仍可查看。', `<button type="button" class="btn ghost" data-action="refresh-shelf">${icon('refresh')} 刷新书架</button>`)}
+      <div class="shelf-toolbar panel">
+        <div class="shelf-summary">
+          <span class="shelf-pill"><strong>${all.length}</strong> 本收藏</span>
+          <span class="shelf-pill ready"><strong>${readyCount}</strong> 本已离线全文</span>
+          ${pendingCount ? `<span class="shelf-pill saving"><span class="tiny-spinner"></span> ${pendingCount} 本保存中</span>` : ''}
+          <span class="shelf-path">本地索引 shelf.json · snapshots/（位置由启动配置决定）</span>
+        </div>
+        <label class="search-box shelf-search">${icon('search')}<input id="shelf-search" type="search" value="${esc(state.shelf.query)}" placeholder="搜索书架：书名 / 作者 / 分类" autocomplete="off" aria-label="搜索本地书架"></label>
+      </div>
+      ${state.shelf.error ? errorNotice(state.shelf.error, 'refresh-shelf') : ''}
+      <div id="shelf-results">${body}</div>`;
+  }
+
+  function renderDownloadsView() {
+    setPageTitle('下载任务');
+    const jobs = state.downloads.jobs || [];
+    const content = jobs.length
+      ? `<div class="jobs-list">${jobs.map(jobCardHtml).join('')}</div>`
+      : `<div class="panel">${emptyState('还没有下载任务', '在榜单、分类或推荐页点击任意书籍，再点“加入下载队列”。', 'goto-app', '去看看榜单')}</div>`;
+    return `${pageHead('DOWNLOADS', '下载任务', '后台按顺序执行整本下载，完成后可直接保存 TXT；每批章节默认间隔 0.4 秒。', `<button type="button" class="btn ghost" data-action="refresh-downloads">${icon('refresh')} 刷新</button>`)}
+      ${state.downloads.error ? errorNotice(state.downloads.error, 'refresh-downloads') : ''}
+      ${content}`;
+  }
+
+  async function refreshJobs() {
+    try {
+      const data = await apiGet('/api/downloads');
+      const jobs = data.jobs || [];
+      const signature = JSON.stringify(jobs.map(job => [
+        job.id, job.status, job.progress, job.done_books, job.failed_books,
+        (job.items || []).map(item => [item.status, item.title || '', item.file || '', item.error || '', item.chapters || 0]),
+      ]));
+      const changed = signature !== state.downloads.signature;
+      const hadError = !!state.downloads.error;
+      state.downloads.jobs = jobs;
+      state.downloads.signature = signature;
+      state.downloads.error = null;
+      updateDownloadBadge();
+      if (state.view === 'downloads' && (changed || hadError)) {
+        render();
+      }
+    } catch (err) {
+      state.downloads.error = err.message;
+      if (state.view === 'downloads') render();
+    }
+    clearTimeout(state.downloads.pollTimer);
+    const active = (state.downloads.jobs || []).some(isActiveJob);
+    state.downloads.pollTimer = setTimeout(refreshJobs, active ? 1200 : 5000);
+  }
+
+  // -------------------------------------------------------------------------
+  // 书籍详情 / 下载表单
+  // -------------------------------------------------------------------------
+  function tagList(book) {
+    const values = [];
+    const add = value => {
+      String(value || '').split(/[,，|]/).map(x => x.trim()).filter(Boolean).forEach(x => {
+        if (!values.includes(x)) values.push(x);
+      });
+    };
+    if (book.category) add(book.category);
+    if (book.tags) add(book.tags);
+    return values.slice(0, 10);
+  }
+
+  function formatStat(label, value, title = '') {
+    const titleAttr = title ? ` title="${esc(title)}"` : '';
+    return `<div class="stat"${titleAttr}><span>${esc(label)}</span><strong>${esc(value || '—')}</strong></div>`;
+  }
+
+  function detailTimesHtml(modal) {
+    const detail = modal.detail;
+    if (!detail) {
+      if (modal.detailLoading) {
+        return '<div class="detail-times-loading"><span class="tiny-spinner"></span> 正在加载作品时间与更多信息…</div>';
+      }
+      if (modal.detailError) {
+        return `<div class="detail-inline-error">时间与详情加载失败：${esc(modal.detailError)} <button type="button" class="link-btn" data-action="retry-book-detail">重试</button></div>`;
+      }
+      return '';
+    }
+    const items = [
+      ['创建时间', formatDateTime(detail.created_at)],
+      ['最近更新', formatDateTime(detail.updated_at)],
+      ['末章更新', formatDateTime(detail.last_chapter_update_at)],
+      ['最早上线', formatDateTime(detail.first_online_at)],
+      ['完结时间', formatDateTime(detail.finished_at)],
+    ].filter(([, value]) => value && value !== '—');
+    if (!items.length) return '';
+    const source = detail.updated_at_source ? ` title="最近更新取自 ${esc(detail.updated_at_source)}"` : '';
+    return `<dl class="detail-times"${source}>${items.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+  }
+
+  function detailExtraHtml(detail) {
+    if (!detail) return '';
+    const bits = [];
+    if (detail.read_count_all != null) bits.push(`累计阅读 ${formatCount(detail.read_count_all)}`);
+    if (detail.all_bookshelf_count != null) bits.push(`书架收藏 ${formatCount(detail.all_bookshelf_count)}`);
+    if (detail.listen_count != null) bits.push(`听书人数 ${formatCount(detail.listen_count)}`);
+    return bits.length ? `<p class="detail-extra">${esc(bits.join(' · '))}</p>` : '';
+  }
+
+  function reviewCardHtml(item) {
+    const avatar = safeCover(item.user_avatar);
+    const name = item.user_name || '匿名读者';
+    const score = item.score != null && String(item.score).trim() !== '' ? `${item.score} 分` : '—';
+    const meta = [formatDateTime(item.created_at)];
+    if (item.score_suffix_text) meta.push(item.score_suffix_text);
+    const statBits = [
+      `赞 ${formatCount(item.digg_count != null ? item.digg_count : 0)}`,
+      `回复 ${formatCount(item.reply_count != null ? item.reply_count : 0)}`,
+    ];
+    return `<article class="review-card">
+      <div class="review-head">
+        <span class="review-avatar"><i>${esc(Array.from(name)[0] || '读')}</i>${avatar ? `<img src="${esc(avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''}</span>
+        <div class="review-author">
+          <strong>${esc(name)}</strong>
+          <span>${esc(meta.join(' · '))}</span>
+        </div>
+        <span class="review-score">${esc(score)}</span>
+      </div>
+      <p class="review-text">${esc(item.text || '（无正文）')}</p>
+      <div class="review-foot">
+        <span>${esc(statBits.join(' · '))}</span>
+        ${item.is_author_stick ? '<span class="review-pin">置顶</span>' : ''}
+      </div>
+    </article>`;
+  }
+
+  function reviewsSectionHtml() {
+    const modal = state.modal;
+    const stats = modal.commentsStats;
+    let summary = '';
+    if (stats) {
+      const bits = [];
+      if (stats.score_count != null) {
+        bits.push(`${formatCount(stats.score_count)} 人点评${stats.score_text ? `（${stats.score_text}）` : ''}`);
+      }
+      if (stats.comment_count != null) bits.push(`${formatCount(stats.comment_count)} 条书评`);
+      summary = bits.join(' · ');
+    }
+    if (modal.commentsSort !== 'smart') {
+      summary = summary ? `${summary} · 当前按最新发布排序` : '当前按最新发布排序（接口不返回统计）';
+    } else if (!summary && modal.commentsLoading) {
+      summary = '正在加载点评人数与书评…';
+    }
+    const sortButtons = `
+      <div class="segmented review-sort" role="group" aria-label="书评排序">
+        <button type="button" class="segmented-btn${modal.commentsSort === 'smart' ? ' active' : ''}" data-action="set-comment-sort" data-sort="smart" aria-pressed="${modal.commentsSort === 'smart'}">智能热门</button>
+        <button type="button" class="segmented-btn${modal.commentsSort === 'latest' ? ' active' : ''}" data-action="set-comment-sort" data-sort="latest" aria-pressed="${modal.commentsSort === 'latest'}">最新书评</button>
+      </div>`;
+    let body = '';
+    if (modal.commentsLoading && !modal.comments.length) {
+      body = '<div class="review-loading"><span class="tiny-spinner"></span> 正在加载书评…</div>';
+    } else if (modal.comments.length) {
+      body = modal.comments.map(reviewCardHtml).join('');
+    } else if (modal.commentsLoaded && !modal.commentsError) {
+      body = '<div class="review-empty">这本书暂时没有可展示的书评。</div>';
+    }
+    const error = modal.commentsError
+      ? `<div class="review-error">书评加载失败：${esc(modal.commentsError)} <button type="button" class="link-btn" data-action="retry-comments">重试</button></div>`
+      : '';
+    let footer = '';
+    if (modal.comments.length && modal.commentsHasMore) {
+      footer = `<div class="review-more-wrap"><button type="button" class="btn ghost review-more" data-action="load-more-comments" ${modal.commentsLoadingMore ? 'disabled' : ''}>${modal.commentsLoadingMore ? '<span class="tiny-spinner"></span> 加载中…' : '加载更多书评'}</button></div>`;
+    } else if (modal.comments.length && modal.commentsLoaded && !modal.commentsHasMore) {
+      footer = '<p class="review-end">已显示全部书评</p>';
+    }
+    return `<section class="reviews-section" aria-label="读者书评">
+      <div class="reviews-head">
+        <div class="reviews-title">
+          <h3>读者书评</h3>
+          <p>${esc(summary || '点评人数与书评列表来自匿名 App 书评接口')}</p>
+        </div>
+        ${sortButtons}
+      </div>
+      <div class="reviews-list">${body}${error}</div>
+      ${footer}
+    </section>`;
+  }
+
+  function shelfModalBarHtml(modal) {
+    const book = modal.book || {};
+    const id = String(book.book_id || '');
+    const saved = isOnShelf(id);
+    const entry = shelfEntryFor(id) || modal.shelfEntry || null;
+    const offline = (entry && entry.offline) || { status: 'none' };
+    const statusText = saved ? offlineLabel(entry) : '尚未收藏';
+    let actions = `<button type="button" class="btn ${saved ? 'shelf-saved' : 'primary'} shelf-toggle${saved ? ' active' : ''}" data-action="toggle-shelf" data-book-id="${esc(id)}" aria-pressed="${saved}">${icon('bookmark')}<span class="shelf-toggle-text">${saved ? '已在书架' : '加入书架'}</span></button>`;
+    let hint = '加入书架会把元数据快照保存到本地书架，之后可再离线保存整本 TXT。';
+    let buttonHint = '点击移出';
+    const previous = previousOfflineSuccess(entry);
+    const hasSavedFile = saved && offlineFileAvailable(entry);
+    if (saved) {
+      if (hasSavedFile) {
+        actions += `<a class="btn btn-sm primary" href="/api/bookshelf/${encodeURIComponent(id)}/file" download>${icon('download')} ${offline.status === 'ready' ? '下载离线 TXT' : '下载已保存 TXT'}</a>`;
+      }
+      if (offline.status === 'queued' || offline.status === 'saving') {
+        actions += `<button type="button" class="btn btn-sm" disabled><span class="tiny-spinner"></span> ${esc(statusText)}</button>`;
+        hint = hasSavedFile
+          ? '正在后台更新离线全文；上次成功保存的 TXT 仍可下载，任务不会中断。'
+          : '正在后台离线保存全文；可以关闭弹窗或切换页面，任务不会中断。';
+      } else if (offline.status !== 'ready') {
+        const label = offline.status === 'failed' || offline.status === 'stale' ? '重新离线保存' : '离线保存全文';
+        actions += `<button type="button" class="btn btn-sm ${hasSavedFile ? 'ghost' : 'primary'}" data-action="save-offline" data-book-id="${esc(id)}">${icon('download')} ${esc(label)}</button>`;
+        if (offline.status === 'failed' && offline.error) {
+          hint = hasSavedFile
+            ? `本次离线保存失败：${offline.error}。上次成功保存的 TXT 仍可下载。`
+            : `上次离线保存失败：${offline.error}。本地元数据快照仍在。`;
+        } else if (offline.status === 'stale') {
+          hint = '先前的离线 TXT 文件已不存在；本地元数据快照仍在，可重新离线保存。';
+        } else if (hasSavedFile) {
+          hint = '上次成功保存的 TXT 仍可下载；可再次更新离线全文。';
+        } else {
+          hint = '元数据快照已保存在本地；建议离线保存全文 TXT，以防作品下架后无法重新获取正文。';
+        }
+      } else {
+        hint = `离线全文已保存到本地（${offline.chapters != null ? offline.chapters + ' 章 · ' : ''}${offline.bytes != null ? (Number(offline.bytes) / 1024).toFixed(1) + ' KB' : ''}）。即使上游下架，仍可从书架取回。`;
+      }
+      actions += `<button type="button" class="btn btn-sm ghost" data-action="refresh-shelf-snapshot" data-book-id="${esc(id)}">${icon('refresh')} 更新快照</button>`;
+      actions += `<button type="button" class="btn btn-sm ghost shelf-remove" data-action="remove-shelf" data-book-id="${esc(id)}">移出书架</button>`;
+    } else {
+      buttonHint = '离线后可看全文';
+    }
+    return `<div class="shelf-bar${saved ? ' saved' : ''}">
+      <div class="shelf-bar-main">
+        <div class="shelf-bar-copy">
+          <span class="shelf-bar-state ${esc((entry && entry.offline || {}).status || 'none')}">${esc(statusText)}</span>
+          <p>${esc(hint)}</p>
+        </div>
+        <div class="shelf-bar-actions">${actions}</div>
+      </div>
+      <div class="shelf-bar-foot">
+        <span>${esc(buttonHint)} · 本地数据目录由启动配置决定</span>
+        ${modal.fromShelf ? '<span class="shelf-origin-badge">当前详情来自本地快照</span>' : ''}
+      </div>
+    </div>`;
+  }
+
+  // The modal shell is mounted once per open. Async responses only patch the
+  // regions that changed; the cover <img>, the card and the download inputs are
+  // never recreated. This avoids re-triggering `modal-in` and image decode flashes.
+  let modalMountedSeq = 0;
+
+  function modalShellHtml() {
+    return `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">${icon('close')}</button>
+      <div class="book-detail">
+        <div class="detail-cover cover-wrap" id="modal-cover"></div>
+        <div class="detail-info">
+          <span class="eyebrow" id="modal-eyebrow"></span>
+          <h2 id="modal-title"></h2>
+          <p class="detail-author" id="modal-author"></p>
+          <div id="modal-short-name"></div>
+          <div class="detail-tags" id="modal-tags"></div>
+          <div class="detail-stats" id="modal-stats"></div>
+          <div id="modal-times"></div>
+          <div id="modal-extra"></div>
+          <div id="modal-shelf"></div>
+          <div class="abstract" id="modal-abstract"></div>
+        </div>
+      </div>
+      <div id="modal-reviews"></div>
+      <div class="download-form">
+        <div class="form-heading">
+          <h3>下载为 TXT</h3>
+          <p>加入后台下载队列，可在“下载任务”中查看进度并保存文件。章节留空表示整本。</p>
+        </div>
+        <div class="form-fields">
+          <label class="field compact-field"><span>起始章（可选）</span><input id="dl-start" type="number" min="1" step="1" placeholder="1"></label>
+          <label class="field compact-field"><span>结束章（可选）</span><input id="dl-end" type="number" min="1" step="1" placeholder="全部"></label>
+          <label class="check-label"><input id="dl-overwrite" type="checkbox" checked> 覆盖同名文件</label>
+          <label class="check-label"><input id="dl-indent" type="checkbox" checked> 段落缩进</label>
+          <button type="button" class="btn primary form-submit" id="dl-submit" data-action="submit-download">${icon('download')} 加入下载队列</button>
+        </div>
+        <p id="dl-error" class="form-error" hidden></p>
+      </div>
+    </div>`;
+  }
+
+  function syncModalCover(modal) {
+    const holder = document.getElementById('modal-cover');
+    if (!holder) return;
+    const book = modal.book || {};
+    const src = safeCover(book.cover);
+    if (holder.dataset.src === src && holder.firstChild) return;
+    holder.dataset.src = src;
+    holder.innerHTML = `<span class="cover-ph">${esc(String(book.title || '书').trim().slice(0, 1))}</span>${src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''}`;
+  }
+
+  function updateModalRegions() {
+    const modal = state.modal;
+    const book = modal.book;
+    if (!book) return;
+    const detail = modal.detail || {};
+    const stats = modal.commentsStats || {};
+    const score = displayScore(book) || '—';
+    const words = formatWord(book) || '—';
+    const read = formatRead(book) || '—';
+    const chapters = detail.chapter_count != null ? `${formatCount(detail.chapter_count)} 章` : '—';
+    const statsPending = modal.commentsLoading && !modal.commentsStats;
+    const scoreCount = stats.score_count != null ? formatCount(stats.score_count) : (statsPending ? '…' : '—');
+    const commentCount = stats.comment_count != null ? formatCount(stats.comment_count) : (statsPending ? '…' : '—');
+    const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    setText('modal-eyebrow', `${modal.fromShelf ? '本地书架快照' : '书籍详情'} · ${book.book_id || ''}`);
+    setText('modal-title', book.title || '未命名');
+    setText('modal-author', `${book.author || '未知作者'}${book.status ? ` · ${book.status}` : ''}`);
+    const shortName = detail.book_short_name && String(detail.book_short_name).trim() && String(detail.book_short_name).trim() !== String(book.title || '').trim()
+      ? `<p class="detail-short">别名：${esc(detail.book_short_name)}</p>` : '';
+    setHtml('modal-short-name', shortName);
+    setHtml('modal-tags', tagList(book).map(tag => `<span class="tag">${esc(tag)}</span>`).join(''));
+    setHtml('modal-stats', `${formatStat('评分', score)}${formatStat('点评人数', scoreCount, stats.score_text || '')}${formatStat('书评条数', commentCount)}${formatStat('字数', words)}${formatStat('在读', read)}${formatStat('章节数', chapters)}`);
+    setHtml('modal-times', detailTimesHtml(modal));
+    setHtml('modal-extra', detailExtraHtml(detail));
+    setHtml('modal-shelf', shelfModalBarHtml(modal));
+    setHtml('modal-reviews', reviewsSectionHtml());
+    setText('modal-abstract', book.abstract || '暂无简介');
+    syncModalCover(modal);
+  }
+
+  function renderModal() {
+    const modal = state.modal;
+    const book = modal.book;
+    if (!book) {
+      modalRoot.innerHTML = '';
+      modalMountedSeq = 0;
+      return;
+    }
+    const card = modalRoot.querySelector('.modal-card');
+    if (!card || modalMountedSeq !== modal.seq) {
+      modalRoot.innerHTML = modalShellHtml();
+      modalMountedSeq = modal.seq;
+    }
+    updateModalRegions();
+  }
+
+  function applyModalDetail(data) {
+    if (!data) return;
+    state.modal.detail = data;
+    const { raw, ...summary } = data || {};
+    state.modal.book = { ...state.modal.book, ...summary };
+    const cached = state.books.get(String(data.book_id));
+    if (cached) state.books.set(String(data.book_id), { ...cached, ...summary });
+  }
+
+  function applyModalComments(data, append) {
+    const incoming = Array.isArray(data.comments) ? data.comments : [];
+    if (append) {
+      const seen = new Set(state.modal.comments.map(item => item.comment_id));
+      incoming.forEach(item => {
+        if (item && !seen.has(item.comment_id)) {
+          seen.add(item.comment_id);
+          state.modal.comments.push(item);
+        }
+      });
+    } else {
+      state.modal.comments = incoming.slice();
+      if (data.sort) state.modal.commentsSort = data.sort;
+    }
+    if (data.stats_available) {
+      state.modal.commentsStats = {
+        score_count: data.score_count,
+        comment_count: data.comment_count,
+        score_text: data.score_text || '',
+        score: data.score || '',
+        fetched_at: data.fetched_at || 0,
+      };
+    }
+    state.modal.commentsCursor = data.next_cursor || '';
+    state.modal.commentsHasMore = !!(data.has_more && data.next_cursor);
+    state.modal.commentsLoaded = true;
+  }
+
+  // One request: /api/book/overview returns detail + first page of reviews +
+  // local shelf entry (the server loads detail and reviews concurrently).
+  async function loadModalOverview(seq, bypassCache = false) {
+    const modal = state.modal;
+    if (!modal.book || modal.seq !== seq) return;
+    modal.detailLoading = true;
+    modal.detailError = null;
+    modal.commentsLoading = true;
+    modal.commentsError = null;
+    renderModal();
+    try {
+      const data = await apiGet('/api/book/overview', {
+        bookId: modal.book.book_id,
+        sort: modal.commentsSort,
+        count: 10,
+        cursor: '0',
+        refresh: bypassCache ? 1 : undefined,
+      });
+      if (state.modal.seq !== seq || !state.modal.book) return;
+      if (data.detail) applyModalDetail(data.detail);
+      else state.modal.detailError = data.detail_error || '详情接口未返回数据';
+      if (data.comments) applyModalComments(data.comments, false);
+      else {
+        state.modal.commentsError = data.comments_error || '书评接口未返回数据';
+        state.modal.commentsLoaded = true;
+      }
+      if (data.shelf_entry) {
+        state.modal.shelfEntry = data.shelf_entry;
+        mergeShelfEntry(data.shelf_entry);
+      }
+    } catch (err) {
+      if (state.modal.seq === seq) {
+        state.modal.detailError = err.message || String(err);
+        state.modal.commentsError = err.message || String(err);
+        state.modal.commentsLoaded = true;
+      }
+    } finally {
+      if (state.modal.seq === seq) {
+        state.modal.detailLoading = false;
+        state.modal.commentsLoading = false;
+        renderModal();
+      }
+    }
+  }
+
+  async function loadModalComments(seq, sort, append) {
+    const modal = state.modal;
+    if (!modal.book || modal.seq !== seq) return;
+    if (append && (modal.commentsLoadingMore || !modal.commentsHasMore)) return;
+    const cursor = append ? modal.commentsCursor : '0';
+    if (append) {
+      modal.commentsLoadingMore = true;
+      modal.commentsError = null;
+    } else {
+      modal.commentsSort = sort || 'smart';
+      modal.comments = [];
+      modal.commentsLoaded = false;
+      modal.commentsLoading = true;
+      modal.commentsLoadingMore = false;
+      modal.commentsError = null;
+      modal.commentsHasMore = false;
+      modal.commentsCursor = '';
+    }
+    renderModal();
+    try {
+      const data = await apiGet('/api/book/comments', {
+        bookId: modal.book.book_id,
+        sort: modal.commentsSort,
+        count: 10,
+        cursor: cursor || '0',
+      });
+      if (state.modal.seq !== seq || !state.modal.book) return;
+      applyModalComments(data, append);
+    } catch (err) {
+      if (state.modal.seq === seq) {
+        state.modal.commentsError = err.message || String(err);
+        state.modal.commentsLoaded = true;
+      }
+    } finally {
+      if (state.modal.seq === seq) {
+        state.modal.commentsLoading = false;
+        state.modal.commentsLoadingMore = false;
+        renderModal();
+      }
+    }
+  }
+
+  function openBookModal(book, options = {}) {
+    if (!book) {
+      toast('没有找到这本书的数据，请刷新后重试', 'error');
+      return;
+    }
+    const shelfDetail = options.shelfDetail || null;
+    const seq = ++modalSeqCounter;
+    state.modal = createModalState();
+    state.modal.seq = seq;
+    state.modal.book = { ...book };
+    modalMountedSeq = 0;
+    if (shelfDetail) {
+      state.modal.fromShelf = true;
+      state.modal.shelfEntry = shelfDetail.entry || null;
+      state.modal.detail = shelfDetail.book || { ...book };
+      state.modal.detailLoading = false;
+    } else {
+      state.modal.detailLoading = true;
+    }
+    state.modal.commentsLoading = true;
+    renderModal();
+    modalRoot.classList.add('open');
+    modalRoot.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    const closeBtn = modalRoot.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    if (!shelfDetail) {
+      loadModalOverview(seq);
+    } else {
+      loadModalComments(seq, 'smart', false);
+    }
+  }
+
+  async function openShelfBook(bookId) {
+    try {
+      const detail = await apiGet(`/api/bookshelf/${encodeURIComponent(bookId)}`);
+      const book = detail.book || {};
+      if (detail.entry) mergeShelfEntry(detail.entry);
+      const { raw, ...summary } = book;
+      state.books.set(String(bookId), { ...(getBook(bookId) || {}), ...summary });
+      openBookModal(book, { shelfDetail: detail });
+    } catch (err) {
+      toast('打开本地快照失败：' + (err.message || err), 'error');
+    }
+  }
+
+  async function toggleShelfBook(bookId) {
+    const id = String(bookId || '');
+    if (!id) return;
+    if (isOnShelf(id)) {
+      await removeShelfBook(id);
+      return;
+    }
+    const source = getBook(id) || (state.modal.book && String(state.modal.book.book_id) === id
+      ? state.modal.book : null) || {};
+    const { raw, ...fallback } = source;
+    try {
+      const data = await apiPost('/api/bookshelf', { book_id: id, book: fallback });
+      mergeShelfEntry(data.entry);
+      if (state.modal.book && String(state.modal.book.book_id) === id) {
+        state.modal.shelfEntry = data.entry;
+        renderModal();
+      }
+      if (state.view === 'bookshelf') render();
+      if (data.warning) toast(data.warning, 'info');
+      else toast('已加入书架 · 本地快照已保存', 'success');
+    } catch (err) {
+      toast('加入书架失败：' + (err.message || err), 'error');
+    }
+  }
+
+  async function removeShelfBook(bookId) {
+    const id = String(bookId || '');
+    try {
+      await apiDelete(`/api/bookshelf/${encodeURIComponent(id)}`);
+      state.shelf.books = state.shelf.books.filter(item => String(item.book_id) !== id);
+      state.shelf.ids.delete(id);
+      updateShelfBadges();
+      syncBookmarkButtons();
+      if (state.modal.book && String(state.modal.book.book_id) === id) {
+        state.modal.fromShelf = false;
+        state.modal.shelfEntry = null;
+        renderModal();
+      }
+      if (state.view === 'bookshelf') render();
+      toast('已移出书架；已下载的离线 TXT 仍保留在原位置。', 'info');
+    } catch (err) {
+      toast('移出书架失败：' + (err.message || err), 'error');
+    }
+  }
+
+  async function saveOfflineBook(bookId) {
+    const id = String(bookId || '');
+    try {
+      const data = await apiPost(`/api/bookshelf/${encodeURIComponent(id)}/offline`, { force: false });
+      if (data.entry) mergeShelfEntry(data.entry);
+      if (state.modal.book && String(state.modal.book.book_id) === id) {
+        state.modal.shelfEntry = data.entry || state.modal.shelfEntry;
+        renderModal();
+      }
+      if (state.view === 'bookshelf') render();
+      toast(data.already ? '离线 TXT 已存在，可在书架中取回' : '已开始后台离线保存全文，可继续浏览或关闭弹窗', 'success');
+      loadShelf(true);
+    } catch (err) {
+      if (String(err.message || '').includes('正在后台')) {
+        toast('该书正在后台离线保存，请稍候', 'info');
+        loadShelf(true);
+      } else {
+        toast('离线保存失败：' + (err.message || err), 'error');
+      }
+    }
+  }
+
+  async function refreshShelfSnapshot(bookId) {
+    const id = String(bookId || '');
+    try {
+      const detail = await apiGet(`/api/bookshelf/${encodeURIComponent(id)}`, { refresh: 1 });
+      if (detail.entry) mergeShelfEntry(detail.entry);
+      if (state.modal.book && String(state.modal.book.book_id) === id) {
+        state.modal.detail = detail.book || state.modal.detail;
+        state.modal.book = { ...state.modal.book, ...(detail.book || {}) };
+        state.modal.fromShelf = true;
+        state.modal.shelfEntry = detail.entry || state.modal.shelfEntry;
+        state.modal.detailError = null;
+        state.modal.detailLoading = false;
+        renderModal();
+      }
+      if (state.view === 'bookshelf') render();
+      if (detail.refresh_error) toast('上游暂不可用，保留本地快照：' + detail.refresh_error, 'info');
+      else toast('本地快照已更新', 'success');
+    } catch (err) {
+      toast('更新快照失败：' + (err.message || err), 'error');
+    }
+  }
+
+  function closeModal() {
+    state.modal = createModalState();
+    modalMountedSeq = 0;
+    modalRoot.classList.remove('open');
+    modalRoot.setAttribute('aria-hidden', 'true');
+    modalRoot.innerHTML = '';
+    document.body.classList.remove('modal-open');
+  }
+
+  async function submitDownload() {
+    const book = state.modal.book;
+    if (!book) return;
+    const startEl = document.getElementById('dl-start');
+    const endEl = document.getElementById('dl-end');
+    const overwriteEl = document.getElementById('dl-overwrite');
+    const indentEl = document.getElementById('dl-indent');
+    const errorEl = document.getElementById('dl-error');
+    const button = document.getElementById('dl-submit');
+    const showFormError = message => {
+      if (!errorEl) return;
+      errorEl.hidden = false;
+      errorEl.textContent = message;
+    };
+    if (errorEl) errorEl.hidden = true;
+    let start = startEl && startEl.value.trim() !== '' ? Number(startEl.value.trim()) : null;
+    let end = endEl && endEl.value.trim() !== '' ? Number(endEl.value.trim()) : null;
+    if (start !== null && (!Number.isInteger(start) || start < 1)) {
+      showFormError('起始章必须是大于等于 1 的整数。');
+      return;
+    }
+    if (end !== null && (!Number.isInteger(end) || end < 1)) {
+      showFormError('结束章必须是大于等于 1 的整数。');
+      return;
+    }
+    if (start !== null && end !== null && end < start) {
+      showFormError('结束章不能小于起始章。');
+      return;
+    }
+    if (button) {
+      button.disabled = true;
+      button.innerHTML = `${icon('download')} 正在加入…`;
+    }
+    try {
+      await apiPost('/api/downloads', {
+        bookIds: [String(book.book_id)],
+        start: start,
+        end: end,
+        overwrite: overwriteEl ? overwriteEl.checked : true,
+        indent: indentEl ? indentEl.checked : true,
+      });
+      closeModal();
+      toast(`已加入下载队列：${book.title || book.book_id}`, 'success');
+      await refreshJobs();
+    } catch (err) {
+      if (button) {
+        button.disabled = false;
+        button.innerHTML = `${icon('download')} 加入下载队列`;
+      }
+      showFormError(err.message);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 视图切换与渲染
+  // -------------------------------------------------------------------------
+  function setActiveNav(view) {
+    document.querySelectorAll('.nav-item').forEach(item => {
+      const active = item.dataset.view === view;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+  }
+
+  function render() {
+    const oldCatList = document.getElementById('cat-list');
+    const savedScroll = oldCatList ? oldCatList.scrollTop : 0;
+    switch (state.view) {
+      case 'app-ranks':
+        contentEl.innerHTML = renderAppView();
+        break;
+      case 'search':
+        contentEl.innerHTML = renderSearchView();
+        break;
+      case 'web-ranks':
+        contentEl.innerHTML = renderWebView();
+        break;
+      case 'categories':
+        contentEl.innerHTML = renderCatsView();
+        break;
+      case 'app-cats':
+        contentEl.innerHTML = renderAppCatView();
+        break;
+      case 'recommend':
+        contentEl.innerHTML = renderRecView();
+        break;
+      case 'downloads':
+        contentEl.innerHTML = renderDownloadsView();
+        break;
+      case 'bookshelf':
+        contentEl.innerHTML = renderShelfView();
+        break;
+      default:
+        contentEl.innerHTML = '';
+    }
+    const newCatList = document.getElementById('cat-list');
+    if (newCatList && savedScroll) newCatList.scrollTop = savedScroll;
+    updateDownloadBadge();
+    updateShelfBadges();
+  }
+
+  async function enterView(view) {
+    if (!['app-ranks', 'web-ranks', 'categories', 'app-cats', 'recommend', 'search', 'downloads', 'bookshelf'].includes(view)) return;
+    state.view = view;
+    setActiveNav(view);
+    if (modalRoot.classList.contains('open')) closeModal();
+    render();
+    if (view === 'app-ranks') {
+      await activateAppView();
+    } else if (view === 'web-ranks') {
+      await activateWebView();
+    } else if (view === 'categories') {
+      await activateCatsView();
+    } else if (view === 'app-cats') {
+      await activateAppCatView();
+    } else if (view === 'recommend') {
+      await activateRecView();
+    } else if (view === 'downloads') {
+      await refreshJobs();
+    } else if (view === 'bookshelf') {
+      await loadShelf(true);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 事件处理
+  // -------------------------------------------------------------------------
+  async function handleActionClick(event) {
+    const target = event.target.closest('[data-action]');
+    if (!target) return;
+    const action = target.dataset.action;
+    switch (action) {
+      case 'open-book': {
+        event.preventDefault();
+        openBookModal(getBook(target.dataset.bookId));
+        break;
+      }
+      case 'download-book': {
+        event.preventDefault();
+        openBookModal(getBook(target.dataset.bookId));
+        break;
+      }
+      case 'toggle-shelf':
+        event.preventDefault();
+        await toggleShelfBook(target.dataset.bookId);
+        break;
+      case 'open-shelf-book':
+        event.preventDefault();
+        await openShelfBook(target.dataset.bookId);
+        break;
+      case 'remove-shelf':
+        await removeShelfBook(target.dataset.bookId);
+        break;
+      case 'save-offline':
+        await saveOfflineBook(target.dataset.bookId);
+        break;
+      case 'refresh-shelf-snapshot':
+        await refreshShelfSnapshot(target.dataset.bookId);
+        break;
+      case 'refresh-shelf':
+        await loadShelf(true);
+        if (state.view === 'bookshelf') toast('书架已刷新', 'info');
+        break;
+      case 'clear-shelf-search':
+        state.shelf.query = '';
+        render();
+        break;
+      case 'close-modal':
+        closeModal();
+        break;
+      case 'retry-book-detail':
+        await loadModalOverview(state.modal.seq, true);
+        break;
+      case 'set-comment-sort': {
+        const sort = target.dataset.sort === 'latest' ? 'latest' : 'smart';
+        if (!state.modal.book) break;
+        if (sort === state.modal.commentsSort && !state.modal.commentsError && state.modal.comments.length) break;
+        await loadModalComments(state.modal.seq, sort, false);
+        break;
+      }
+      case 'retry-comments': {
+        if (!state.modal.book) break;
+        const append = state.modal.comments.length > 0;
+        await loadModalComments(state.modal.seq, state.modal.commentsSort, append);
+        break;
+      }
+      case 'load-more-comments':
+        await loadModalComments(state.modal.seq, state.modal.commentsSort, true);
+        break;
+      case 'submit-download':
+        await submitDownload();
+        break;
+      case 'pick-app-rank': {
+        event.preventDefault();
+        const key = target.dataset.key;
+        if (key && (key !== state.app.key || !state.app.result)) {
+          await loadAppRank(key);
+        }
+        break;
+      }
+      case 'load-app-more':
+        await loadMoreApp();
+        break;
+      case 'refresh-app':
+      case 'retry-app': {
+        try {
+          if (!state.meta) {
+            state.metaError = null;
+            await ensureMeta();
+          }
+          await loadAppRank(state.app.key,
+            state.app.categoryId === null ? undefined : state.app.categoryId, true);
+        } catch (err) {
+          state.metaError = err.message;
+          state.metaLoading = false;
+          render();
+        }
+        break;
+      }
+      case 'set-web-gender':
+        await changeWebGender(target.dataset.gender);
+        break;
+      case 'set-web-ranktype':
+        await changeWebType(target.dataset.type);
+        break;
+      case 'load-web-more':
+        await loadWebRank(false);
+        break;
+      case 'refresh-web':
+      case 'retry-web':
+        if (!state.web.categories.length) await loadWebCategories();
+        else await loadWebRank(true, true);
+        break;
+      case 'retry-web-cats':
+        await loadWebCategories();
+        break;
+      case 'set-cat-label':
+        await changeCatLabel(target.dataset.label);
+        break;
+      case 'set-cat-gender':
+        await changeCatGender(target.dataset.gender);
+        break;
+      case 'select-category':
+        await selectCategory(target.dataset.id, target.dataset.name);
+        break;
+      case 'set-cat-source': {
+        const source = target.dataset.source;
+        if (source && source !== state.cats.source) {
+          state.cats.source = source;
+          state.cats.result = null;
+          state.cats.books = [];
+          state.cats.error = null;
+          state.cats.hasMore = false;
+          state.cats.nextOffset = null;
+          state.cats.pageIndex = 0;
+          await loadCatBooks(true);
+        }
+        break;
+      }
+      case 'load-cat-more':
+        await loadCatBooks(false);
+        break;
+      case 'refresh-cat-tree':
+      case 'retry-cat-tree': {
+        state.cats.seqCats++;
+        state.cats.rows = [];
+        state.cats.selectedId = null;
+        state.cats.selectedName = '';
+        state.cats.result = null;
+        state.cats.books = [];
+        state.cats.error = null;
+        state.cats.errorCats = null;
+        state.cats.loadingCats = false;
+        state.cats.loadingBooks = false;
+        render();
+        await loadCatTree();
+        break;
+      }
+      case 'retry-cat-books':
+        await loadCatBooks(true);
+        break;
+      case 'set-rec-source':
+        await changeRecSource(target.dataset.source);
+        break;
+      case 'load-rec-book': {
+        const input = document.getElementById('rec-book-id');
+        const bookId = (input ? input.value : state.rec.bookId || '').trim();
+        if (!/^\d{6,}$/.test(bookId)) {
+          toast('请输入合法的数字书号', 'error');
+          break;
+        }
+        state.rec.bookId = bookId;
+        await loadRec();
+        break;
+      }
+      case 'load-rec-more':
+        await loadRecMore();
+        break;
+      case 'refresh-rec':
+      case 'retry-rec':
+        await loadRec(true);
+        break;
+      case 'set-appcat-tab':
+        await loadAppCatTabs(Number(target.dataset.tab));
+        break;
+      case 'pick-appcat-atom': {
+        const di = Number(target.dataset.dim);
+        const ai = Number(target.dataset.atom);
+        const dim = (state.appcat.dimensions || [])[di];
+        const atom = dim && (dim.atoms || [])[ai];
+        if (!atom) break;
+        state.appcat.selected = { ...atom, dimIndex: di, atomIndex: ai };
+        await loadAppCatBooks(true);
+        break;
+      }
+      case 'refresh-appcat':
+        await loadAppCatTabs(state.appcat.tab === null ? undefined : state.appcat.tab);
+        break;
+      case 'retry-appcat-tabs':
+        await loadAppCatTabs(state.appcat.tab === null ? undefined : state.appcat.tab);
+        break;
+      case 'retry-appcat-books':
+        await loadAppCatBooks(true);
+        break;
+      case 'load-appcat-more':
+        await loadAppCatBooks(false);
+        break;
+      case 'do-search':
+        await runSearch('books', false);
+        break;
+      case 'do-search-suggest':
+        await runSearch('suggest', false);
+        break;
+      case 'retry-search':
+        await runSearch(state.search.mode === 'suggest' ? 'suggest' : 'books', false);
+        break;
+      case 'load-search-more':
+        await loadSearchMore();
+        break;
+      case 'search-suggestion': {
+        const query = target.dataset.query || '';
+        const input = document.getElementById('search-query');
+        if (input) input.value = query;
+        state.search.query = query;
+        state.search.tabType = '3';
+        state.search.mode = 'books';
+        await runSearch('books', false);
+        break;
+      }
+      case 'refresh-downloads':
+        await refreshJobs();
+        break;
+      case 'goto-app':
+        await enterView('app-ranks');
+        break;
+      default:
+        break;
+    }
+  }
+
+  async function handleChange(event) {
+    const el = event.target;
+    if (!el || !el.id) return;
+    if (el.id === 'app-category') {
+      await loadAppRank(state.app.key, Number(el.value));
+      return;
+    }
+    if (el.id === 'web-category') {
+      state.web.category = el.value;
+      await loadWebRank(true);
+    } else if (el.id === 'cat-sort') {
+      state.cats.sort = el.value;
+      await loadCatBooks(true);
+    } else if (el.id === 'cat-status') {
+      state.cats.status = el.value;
+      await loadCatBooks(true);
+    } else if (el.id === 'cat-word') {
+      state.cats.wordNumber = el.value;
+      await loadCatBooks(true);
+    } else if (el.id === 'cat-web-sort') {
+      state.cats.webSort = el.value;
+      await loadCatBooks(true);
+    } else if (el.id === 'rec-tab-type') {
+      state.rec.tabType = el.value;
+      await loadRec();
+    } else if (el.id === 'rec-book-id') {
+      state.rec.bookId = el.value.trim();
+    }
+  }
+
+  function handleInput(event) {
+    const el = event.target;
+    if (el && el.id === 'search-query') {
+      state.search.query = el.value;
+      return;
+    }
+    if (el && el.id === 'cat-search') {
+      state.cats.search = el.value;
+      updateCatListOnly();
+      return;
+    }
+    if (el && el.id === 'shelf-search') {
+      state.shelf.query = el.value;
+      const grid = document.querySelector('.shelf-grid, .shelf-empty-panel, .shelf-no-match-panel');
+      const parent = document.getElementById('shelf-results');
+      if (parent) {
+        const filtered = shelfFilteredBooks();
+        parent.innerHTML = filtered.length
+          ? `<div class="shelf-grid">${filtered.map(shelfCardHtml).join('')}</div>`
+          : `<div class="panel shelf-no-match-panel">${emptyState('没有匹配的书', `书架里没有包含“${esc(state.shelf.query)}”的书。`, 'clear-shelf-search', '清除筛选')}</div>`;
+      }
+    }
+  }
+
+  function bindEvents() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-view]');
+        if (!trigger) return;
+        event.preventDefault();
+        enterView(trigger.dataset.view).catch(err => {
+          console.error(err);
+          toast(err.message || '切换页面失败', 'error');
+        });
+      });
+    }
+
+    document.addEventListener('click', event => {
+      handleActionClick(event).catch(err => {
+        console.error(err);
+        toast(err.message || '操作失败', 'error');
+      });
+    });
+
+    if (modalRoot) {
+      modalRoot.addEventListener('click', event => {
+        if (event.target === modalRoot) closeModal();
+      });
+    }
+
+    if (contentEl) {
+      contentEl.addEventListener('change', event => {
+        handleChange(event).catch(err => {
+          console.error(err);
+          toast(err.message || '筛选失败', 'error');
+        });
+      });
+      contentEl.addEventListener('input', handleInput);
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && modalRoot && modalRoot.classList.contains('open')) {
+        closeModal();
+      }
+    });
+  }
+
+  async function init() {
+    bindEvents();
+    render();
+    refreshJobs();
+    loadShelf(true);
+    await enterView('app-ranks');
+  }
+
+  init().catch(err => {
+    console.error(err);
+    render();
+  });
+})();

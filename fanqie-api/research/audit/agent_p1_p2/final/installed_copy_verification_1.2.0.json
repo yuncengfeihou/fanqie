@@ -1,0 +1,173 @@
+{
+  "evidence_id": "P1P2-installed-copy-1.2.0-final",
+  "checked_at": "2026-12-25T13:37:20+08:00",
+  "release_version": "1.2.0",
+  "mcp_version": "0.5.0",
+  "tool_count": 15,
+  "installed_path": "~/.dsh/profiles/desktop/node_modules/@local/fanqie-mcp",
+  "installed_bundle_is_symlink_to_source_bundle": true,
+  "static_file_count": 17,
+  "static_files": [
+    {
+      "file": "agent_exports.py",
+      "bytes": 26061,
+      "source_bundle_sha256": "4b2447ac646bdb624ff80a82701df3f1f5da6e356a22cd5b5b03527251b546c2",
+      "installed_sha256": "4b2447ac646bdb624ff80a82701df3f1f5da6e356a22cd5b5b03527251b546c2",
+      "match": true
+    },
+    {
+      "file": "bookshelf_store.py",
+      "bytes": 22999,
+      "source_bundle_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+      "installed_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+      "match": true
+    },
+    {
+      "file": "cordis.patch.yml",
+      "bytes": 577,
+      "source_bundle_sha256": "f732d18d56dbbdba266d1d89a9f3b84615f176defdb6c9c23669106463c5a4e8",
+      "installed_sha256": "f732d18d56dbbdba266d1d89a9f3b84615f176defdb6c9c23669106463c5a4e8",
+      "match": true
+    },
+    {
+      "file": "detail_projection.py",
+      "bytes": 11991,
+      "source_bundle_sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+      "installed_sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+      "match": true
+    },
+    {
+      "file": "docs/DETAIL.md",
+      "bytes": 8322,
+      "source_bundle_sha256": "28cde19a70c9ce42c6b3c6feb640fd7a054cab80d1e8a0115e11c0d297da3e4b",
+      "installed_sha256": "28cde19a70c9ce42c6b3c6feb640fd7a054cab80d1e8a0115e11c0d297da3e4b",
+      "match": true
+    },
+    {
+      "file": "download_jobs.py",
+      "bytes": 44864,
+      "source_bundle_sha256": "77d322507a4318130caf26ed501bfbfa9091d10533dc709800126f6732081205",
+      "installed_sha256": "77d322507a4318130caf26ed501bfbfa9091d10533dc709800126f6732081205",
+      "match": true
+    },
+    {
+      "file": "fanqie_api.py",
+      "bytes": 87757,
+      "source_bundle_sha256": "05d9c4f4a0eaa5467ce8e98de0ad00980976a77c3232c18d7b1bf22c95471932",
+      "installed_sha256": "05d9c4f4a0eaa5467ce8e98de0ad00980976a77c3232c18d7b1bf22c95471932",
+      "match": true
+    },
+    {
+      "file": "fanqie_mcp.py",
+      "bytes": 97862,
+      "source_bundle_sha256": "ed3f01a483284bbf94672cc3bd3eefab208b5e11aca6f7797efca693bf902045",
+      "installed_sha256": "ed3f01a483284bbf94672cc3bd3eefab208b5e11aca6f7797efca693bf902045",
+      "match": true
+    },
+    {
+      "file": "fanqie_paths.py",
+      "bytes": 11832,
+      "source_bundle_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+      "installed_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+      "match": true
+    },
+    {
+      "file": "icon.svg",
+      "bytes": 548,
+      "source_bundle_sha256": "9ade67e9838c2d2669be01d0e57ba19bfba104bfc2beceb65a5ca06eb6ac2701",
+      "installed_sha256": "9ade67e9838c2d2669be01d0e57ba19bfba104bfc2beceb65a5ca06eb6ac2701",
+      "match": true
+    },
+    {
+      "file": "licenses/GPL-3.0.txt",
+      "bytes": 35129,
+      "source_bundle_sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784",
+      "installed_sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784",
+      "match": true
+    },
+    {
+      "file": "locale/en.json",
+      "bytes": 329,
+      "source_bundle_sha256": "b55f065d57f7fa39e4c02a631386a8bd57a5be26488f9a2d9ebbca5fd5e83ff9",
+      "installed_sha256": "b55f065d57f7fa39e4c02a631386a8bd57a5be26488f9a2d9ebbca5fd5e83ff9",
+      "match": true
+    },
+    {
+      "file": "locale/zh.json",
+      "bytes": 326,
+      "source_bundle_sha256": "ee01984811562083b1ea4cf2d294bcdf87a52e556fe3a106091bb905d1191a27",
+      "installed_sha256": "ee01984811562083b1ea4cf2d294bcdf87a52e556fe3a106091bb905d1191a27",
+      "match": true
+    },
+    {
+      "file": "official_api.py",
+      "bytes": 59145,
+      "source_bundle_sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+      "installed_sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+      "match": true
+    },
+    {
+      "file": "package.json",
+      "bytes": 816,
+      "source_bundle_sha256": "e0748c456e52056a8c1f014ea81beb4a1f150bfeb6e8329839bc353868d87851",
+      "installed_sha256": "e0748c456e52056a8c1f014ea81beb4a1f150bfeb6e8329839bc353868d87851",
+      "match": true
+    },
+    {
+      "file": "pua_tables.json",
+      "bytes": 9818,
+      "source_bundle_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+      "installed_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+      "match": true
+    },
+    {
+      "file": "THIRD_PARTY_NOTICES.md",
+      "bytes": 930,
+      "source_bundle_sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709",
+      "installed_sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709",
+      "match": true
+    }
+  ],
+  "all_static_files_match": true,
+  "standard_skill_sync": {
+    "source": "skill/fanqie-novel/SKILL.md",
+    "installed": "~/.dsh/skills/fanqie-novel/SKILL.md",
+    "bytes": 15774,
+    "source_sha256": "2389d095e97c5c8435cb8f0efc5e7c031aa0156538ad4c85cffa46d015ae25fc",
+    "installed_sha256": "2389d095e97c5c8435cb8f0efc5e7c031aa0156538ad4c85cffa46d015ae25fc",
+    "installed_matches_source": true
+  },
+  "artifacts": [
+    {
+      "file": "fanqie-agent.zip",
+      "bytes": 128137,
+      "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+    },
+    {
+      "file": "fanqie-cli-skill.zip",
+      "bytes": 100006,
+      "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+    },
+    {
+      "file": "fanqie-agent.manifest.json",
+      "bytes": 2380,
+      "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+    },
+    {
+      "file": "fanqie-cli-skill.manifest.json",
+      "bytes": 2194,
+      "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 360,
+      "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+    }
+  ],
+  "dsh_fresh_session_evidence": "research/audit/agent_p1_p2/dsh_fresh_session/final/dsh_fresh_session_summary.json",
+  "notes": [
+    "The DSH bundle was disabled and regenerated .cache/__pycache__ data was removed after the fresh-session acceptance.",
+    "This file proves byte synchronization; the fresh DSH session evidence separately proves connector/Skill visibility and real MCP calls.",
+    "No credential, cookie, device identifier, pagination token value, user path or novel/review body is included."
+  ]
+}

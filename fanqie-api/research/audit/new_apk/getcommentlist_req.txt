@@ -1,0 +1,48 @@
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=4240224
+    STR 'com.dragon.read.saas.ugc.model.GetCommentListRequest'
+    STR 'comment_source'
+    STR 'server_channel'
+    STR 'group_id'
+    STR 'group_type'
+    STR 'comment_type'
+    STR 'sort'
+    STR 'business_param'
+    STR 'count'
+    STR 'cursor'
+    STR 'aid'
+    STR 'compliance_status'
+    STR 'NovelCommonParam'
+  METHOD <init>() -> V code=4240400
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=4240424
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=4240640
+    STR 'Lcom/dragon/read/rpc/model/GetComicItemCommentResponse;'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=4241628
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=4241652
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=4242176
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=4242204
+  METHOD <init>() -> V code=4242236
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=4242260
+### classes11.dex Lcom/dragon/read/saas/ugc/model/GetCommentListRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/saas/ugc/model/GetCommentListRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst I appID
+  FIELD inst Lcom/dragon/read/saas/ugc/model/CommentBusinessParam; businessParam
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; commentSource
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; commentType
+  FIELD inst I complianceStatus
+  FIELD inst I count
+  FIELD inst Ljava/lang/String; cursor
+  FIELD inst Ljava/lang/String; groupID
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcRelativeType; groupType
+  FIELD inst Lcom/dragon/read/saas/ugc/model/NovelCommonParam; novelCommonParam
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; serverChannel
+  FIELD inst Lcom/dragon/read/saas/ugc/model/UgcSortEnum; sort
+  METHOD <clinit>() -> V code=4242284
+  METHOD <init>() -> V code=4242328
+  METHOD <init>(I, Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum;, Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/UgcRelativeType;, Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter;, Lcom/dragon/read/saas/ugc/model/UgcSortEnum;, Lcom/dragon/read/saas/ugc/model/CommentBusinessParam;, I, Ljava/lang/String;, I, I, Lcom/dragon/read/saas/ugc/model/NovelCommonParam;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=4242384
+  METHOD <init>(Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum;, Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/UgcRelativeType;, Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter;, Lcom/dragon/read/saas/ugc/model/UgcSortEnum;, Lcom/dragon/read/saas/ugc/model/CommentBusinessParam;, I, Ljava/lang/String;, I, I, Lcom/dragon/read/saas/ugc/model/NovelCommonParam;) -> V code=4242688
+  METHOD <init>(Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum;, Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum;, Ljava/lang/String;, Lcom/dragon/read/saas/ugc/model/UgcRelativeType;, Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter;, Lcom/dragon/read/saas/ugc/model/UgcSortEnum;, Lcom/dragon/read/saas/ugc/model/CommentBusinessParam;, I, Ljava/lang/String;, I, I, Lcom/dragon/read/saas/ugc/model/NovelCommonParam;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=4242760

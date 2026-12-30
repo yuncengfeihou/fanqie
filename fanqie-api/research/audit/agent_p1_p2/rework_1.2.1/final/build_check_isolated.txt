@@ -1,0 +1,5 @@
+$ python -B -X utf8 tools/build_agent_packages.py --check
+cwd=<isolated fanqie-api>
+校验通过：fanqie-agent.zip 与 fanqie-cli-skill.zip；版本 1.2.1；MCP 0.5.1；DSH bundle/源副本一致
+
+[exit 0 in 0.164s]

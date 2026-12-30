@@ -1,0 +1,62 @@
+{
+  "time": "2026-12-25T18:41:59+08:00",
+  "sha256": {
+    "agent_exports.py": "d9600e4569dfda6b74347045fae124ac24f0c87de09880415c54079f3e7d2dfb",
+    "bookshelf_store.py": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+    "detail_projection.py": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+    "download_jobs.py": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40",
+    "fanqie_api.py": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db",
+    "fanqie_mcp.py": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e",
+    "fanqie_paths.py": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+    "official_api.py": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+    "pua_tables.json": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05"
+  },
+  "skill": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+  "skill_size": 16669,
+  "server": {
+    "name": "fanqie-api",
+    "version": "0.5.1"
+  },
+  "tools": [
+    "catalog",
+    "app_rank",
+    "web_rank",
+    "categories",
+    "app_category_books",
+    "web_category_books",
+    "recommend",
+    "search",
+    "book_detail",
+    "batch_book_detail",
+    "book_comments",
+    "export_books",
+    "local_bookshelf",
+    "download_book",
+    "download_job"
+  ],
+  "catalog": [
+    "server",
+    "counts",
+    "app_rank_groups",
+    "app_ranks",
+    "recommend_sources",
+    "recommend_tab_types",
+    "web_rank_types",
+    "web_genders",
+    "app_category_sources",
+    "app_new_tabs",
+    "search_tabs",
+    "book_comment_sorts",
+    "book_detail_fields",
+    "book_detail_projection_fields",
+    "batch_book_detail_defaults",
+    "hints"
+  ],
+  "js_check": 0,
+  "match": [
+    "source_copy",
+    "archive",
+    "bundle",
+    "installed"
+  ]
+}

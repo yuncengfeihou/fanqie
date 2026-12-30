@@ -1,0 +1,1874 @@
+{
+  "rule": null,
+  "down_category": null,
+  "hot_category": null,
+  "category_tab_config": {
+    "tab_type_list": [
+      1,
+      0,
+      9,
+      10,
+      3,
+      6,
+      11,
+      5
+    ],
+    "tab_name_list": [
+      "男生",
+      "女生",
+      "经典",
+      "知识",
+      "有声",
+      "短剧",
+      "漫剧",
+      "漫画"
+    ],
+    "default_tab": 1,
+    "tab_list": [
+      {
+        "category_tab": 1,
+        "tab_name": "男生",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 7
+      },
+      {
+        "category_tab": 0,
+        "tab_name": "女生",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 8
+      },
+      {
+        "category_tab": 9,
+        "tab_name": "经典",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 2
+      },
+      {
+        "category_tab": 10,
+        "tab_name": "知识",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 3
+      },
+      {
+        "category_tab": 3,
+        "tab_name": "有声",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 4
+      },
+      {
+        "category_tab": 6,
+        "tab_name": "短剧",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 5
+      },
+      {
+        "category_tab": 11,
+        "tab_name": "漫剧",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 9
+      },
+      {
+        "category_tab": 5,
+        "tab_name": "漫画",
+        "cell_data": null,
+        "hide_side_bar": false,
+        "sub_tabs": null,
+        "new_category_type": 6
+      }
+    ]
+  },
+  "category_tab_data": {
+    "category_tab": 1,
+    "tab_name": "男生",
+    "cell_data": [
+      {
+        "show_type": 1,
+        "cell_name": "热门",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "穿越",
+              "category_id": 326956014,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=326956014&categoryName=%E7%A9%BF%E8%B6%8A&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=326956014&selected_item_from_front_page=326956014",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "系统",
+              "category_id": 1700869633,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1700869633&categoryName=%E7%B3%BB%E7%BB%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1700869633&selected_item_from_front_page=1700869633",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "衍生",
+              "category_id": 1229709094,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1229709094&categoryName=%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1229709094&selected_item_from_front_page=1229709094",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "重生",
+              "category_id": 3432437287,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3432437287&categoryName=%E9%87%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3432437287&selected_item_from_front_page=3432437287",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "魂穿",
+              "category_id": 1308793250,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1308793250&categoryName=%E9%AD%82%E7%A9%BF&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1308793250&selected_item_from_front_page=1308793250",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "多女主",
+              "category_id": 3671130049,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3671130049&categoryName=%E5%A4%9A%E5%A5%B3%E4%B8%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3671130049&selected_item_from_front_page=3671130049",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "开局",
+              "category_id": 4189081194,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4189081194&categoryName=%E5%BC%80%E5%B1%80&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4189081194&selected_item_from_front_page=4189081194",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "同人",
+              "category_id": 2473417113,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2473417113&categoryName=%E5%90%8C%E4%BA%BA&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2473417113&selected_item_from_front_page=2473417113",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市脑洞",
+              "category_id": 1924197426,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1924197426&categoryName=%E9%83%BD%E5%B8%82%E8%84%91%E6%B4%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1924197426&selected_item_from_front_page=1924197426",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "架空",
+              "category_id": 1458991704,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1458991704&categoryName=%E6%9E%B6%E7%A9%BA&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1458991704&selected_item_from_front_page=1458991704",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市",
+              "category_id": 2425248607,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2425248607&categoryName=%E9%83%BD%E5%B8%82&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2425248607&selected_item_from_front_page=2425248607",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "男频衍生",
+              "category_id": 2797080665,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2797080665&categoryName=%E7%94%B7%E9%A2%91%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2797080665&selected_item_from_front_page=2797080665",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "动漫衍生",
+              "category_id": 3661475258,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3661475258&categoryName=%E5%8A%A8%E6%BC%AB%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3661475258&selected_item_from_front_page=3661475258",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "空间",
+              "category_id": 1755210147,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1755210147&categoryName=%E7%A9%BA%E9%97%B4&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1755210147&selected_item_from_front_page=1755210147",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "1v1",
+              "category_id": 274001880,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=274001880&categoryName=1v1&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=274001880&selected_item_from_front_page=274001880",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "单女主",
+              "category_id": 3478536696,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3478536696&categoryName=%E5%8D%95%E5%A5%B3%E4%B8%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3478536696&selected_item_from_front_page=3478536696",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "无后宫",
+              "category_id": 4096172083,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4096172083&categoryName=%E6%97%A0%E5%90%8E%E5%AE%AB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4096172083&selected_item_from_front_page=4096172083",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "多CP",
+              "category_id": 3447368486,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3447368486&categoryName=%E5%A4%9ACP&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3447368486&selected_item_from_front_page=3447368486",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "后宫",
+              "category_id": 1200229139,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1200229139&categoryName=%E5%90%8E%E5%AE%AB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1200229139&selected_item_from_front_page=1200229139",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "无女主",
+              "category_id": 3791378987,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3791378987&categoryName=%E6%97%A0%E5%A5%B3%E4%B8%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3791378987&selected_item_from_front_page=3791378987",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "历史脑洞",
+              "category_id": 3265334841,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3265334841&categoryName=%E5%8E%86%E5%8F%B2%E8%84%91%E6%B4%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3265334841&selected_item_from_front_page=3265334841",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "玄幻脑洞",
+              "category_id": 899824582,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=899824582&categoryName=%E7%8E%84%E5%B9%BB%E8%84%91%E6%B4%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=899824582&selected_item_from_front_page=899824582",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "玄幻",
+              "category_id": 3866154576,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3866154576&categoryName=%E7%8E%84%E5%B9%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3866154576&selected_item_from_front_page=3866154576",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "悬疑灵异",
+              "category_id": 2624950594,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2624950594&categoryName=%E6%82%AC%E7%96%91%E7%81%B5%E5%BC%82&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2624950594&selected_item_from_front_page=2624950594",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "悬疑脑洞",
+              "category_id": 1410202768,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1410202768&categoryName=%E6%82%AC%E7%96%91%E8%84%91%E6%B4%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1410202768&selected_item_from_front_page=1410202768",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市玄幻",
+              "category_id": 2609549772,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2609549772&categoryName=%E9%83%BD%E5%B8%82%E7%8E%84%E5%B9%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2609549772&selected_item_from_front_page=2609549772",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市修真",
+              "category_id": 1180015247,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1180015247&categoryName=%E9%83%BD%E5%B8%82%E4%BF%AE%E7%9C%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1180015247&selected_item_from_front_page=1180015247",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "主题",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "都市种田",
+              "category_id": 2653930554,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2653930554&categoryName=%E9%83%BD%E5%B8%82%E7%A7%8D%E7%94%B0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2653930554&selected_item_from_front_page=2653930554",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "玄幻仙侠",
+              "category_id": 2628771146,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2628771146&categoryName=%E7%8E%84%E5%B9%BB%E4%BB%99%E4%BE%A0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2628771146&selected_item_from_front_page=2628771146",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "体育竞技",
+              "category_id": 305130281,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=305130281&categoryName=%E4%BD%93%E8%82%B2%E7%AB%9E%E6%8A%80&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=305130281&selected_item_from_front_page=305130281",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "悬疑",
+              "category_id": 1199131376,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1199131376&categoryName=%E6%82%AC%E7%96%91&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1199131376&selected_item_from_front_page=1199131376",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "历史古代",
+              "category_id": 309240021,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=309240021&categoryName=%E5%8E%86%E5%8F%B2%E5%8F%A4%E4%BB%A3&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=309240021&selected_item_from_front_page=309240021",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "东方仙侠",
+              "category_id": 1478784667,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1478784667&categoryName=%E4%B8%9C%E6%96%B9%E4%BB%99%E4%BE%A0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1478784667&selected_item_from_front_page=1478784667",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "古风权谋",
+              "category_id": 3245100621,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3245100621&categoryName=%E5%8F%A4%E9%A3%8E%E6%9D%83%E8%B0%8B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3245100621&selected_item_from_front_page=3245100621",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市高武",
+              "category_id": 880269646,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=880269646&categoryName=%E9%83%BD%E5%B8%82%E9%AB%98%E6%AD%A6&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=880269646&selected_item_from_front_page=880269646",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "东方玄幻",
+              "category_id": 403959273,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=403959273&categoryName=%E4%B8%9C%E6%96%B9%E7%8E%84%E5%B9%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=403959273&selected_item_from_front_page=403959273",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "搞笑轻松",
+              "category_id": 268292816,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=268292816&categoryName=%E6%90%9E%E7%AC%91%E8%BD%BB%E6%9D%BE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=268292816&selected_item_from_front_page=268292816",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市日常",
+              "category_id": 1817017166,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1817017166&categoryName=%E9%83%BD%E5%B8%82%E6%97%A5%E5%B8%B8&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1817017166&selected_item_from_front_page=1817017166",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "现代",
+              "category_id": 3338145769,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3338145769&categoryName=%E7%8E%B0%E4%BB%A3&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3338145769&selected_item_from_front_page=3338145769",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "科幻末世",
+              "category_id": 2498040554,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2498040554&categoryName=%E7%A7%91%E5%B9%BB%E6%9C%AB%E4%B8%96&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2498040554&selected_item_from_front_page=2498040554",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市异能",
+              "category_id": 3973737698,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3973737698&categoryName=%E9%83%BD%E5%B8%82%E5%BC%82%E8%83%BD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3973737698&selected_item_from_front_page=3973737698",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "历史",
+              "category_id": 4050753025,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4050753025&categoryName=%E5%8E%86%E5%8F%B2&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4050753025&selected_item_from_front_page=4050753025",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "抗战谍战",
+              "category_id": 1106328632,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1106328632&categoryName=%E6%8A%97%E6%88%98%E8%B0%8D%E6%88%98&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1106328632&selected_item_from_front_page=1106328632",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "西方奇幻",
+              "category_id": 4236961267,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4236961267&categoryName=%E8%A5%BF%E6%96%B9%E5%A5%87%E5%B9%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4236961267&selected_item_from_front_page=4236961267",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "异世大陆",
+              "category_id": 2294812949,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2294812949&categoryName=%E5%BC%82%E4%B8%96%E5%A4%A7%E9%99%86&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2294812949&selected_item_from_front_page=2294812949",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "体育",
+              "category_id": 102616385,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=102616385&categoryName=%E4%BD%93%E8%82%B2&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=102616385&selected_item_from_front_page=102616385",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "宋朝",
+              "category_id": 178430794,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=178430794&categoryName=%E5%AE%8B%E6%9C%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=178430794&selected_item_from_front_page=178430794",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "奇幻仙侠",
+              "category_id": 4159280177,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4159280177&categoryName=%E5%A5%87%E5%B9%BB%E4%BB%99%E4%BE%A0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4159280177&selected_item_from_front_page=4159280177",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "规则怪谈",
+              "category_id": 282324872,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=282324872&categoryName=%E8%A7%84%E5%88%99%E6%80%AA%E8%B0%88&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=282324872&selected_item_from_front_page=282324872",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "克苏鲁",
+              "category_id": 1661445045,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1661445045&categoryName=%E5%85%8B%E8%8B%8F%E9%B2%81&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1661445045&selected_item_from_front_page=1661445045",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "轻小说",
+              "category_id": 2926702905,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2926702905&categoryName=%E8%BD%BB%E5%B0%8F%E8%AF%B4&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2926702905&selected_item_from_front_page=2926702905",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "武将",
+              "category_id": 685555916,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=685555916&categoryName=%E6%AD%A6%E5%B0%86&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=685555916&selected_item_from_front_page=685555916",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "谍战",
+              "category_id": 306439537,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=306439537&categoryName=%E8%B0%8D%E6%88%98&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=306439537&selected_item_from_front_page=306439537",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "影视小说",
+              "category_id": 1578936290,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1578936290&categoryName=%E5%BD%B1%E8%A7%86%E5%B0%8F%E8%AF%B4&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1578936290&selected_item_from_front_page=1578936290",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "仕途",
+              "category_id": 1305471605,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1305471605&categoryName=%E4%BB%95%E9%80%94&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1305471605&selected_item_from_front_page=1305471605",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "综影视",
+              "category_id": 2590677322,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2590677322&categoryName=%E7%BB%BC%E5%BD%B1%E8%A7%86&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2590677322&selected_item_from_front_page=2590677322",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "武侠",
+              "category_id": 1703936648,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1703936648&categoryName=%E6%AD%A6%E4%BE%A0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1703936648&selected_item_from_front_page=1703936648",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "末日求生",
+              "category_id": 1066028364,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1066028364&categoryName=%E6%9C%AB%E6%97%A5%E6%B1%82%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1066028364&selected_item_from_front_page=1066028364",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "第一人称",
+              "category_id": 2910914364,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2910914364&categoryName=%E7%AC%AC%E4%B8%80%E4%BA%BA%E7%A7%B0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2910914364&selected_item_from_front_page=2910914364",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "灵气复苏",
+              "category_id": 2831933392,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2831933392&categoryName=%E7%81%B5%E6%B0%94%E5%A4%8D%E8%8B%8F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2831933392&selected_item_from_front_page=2831933392",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "综漫",
+              "category_id": 3634916240,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3634916240&categoryName=%E7%BB%BC%E6%BC%AB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3634916240&selected_item_from_front_page=3634916240",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "高武世界",
+              "category_id": 3899167644,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3899167644&categoryName=%E9%AB%98%E6%AD%A6%E4%B8%96%E7%95%8C&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3899167644&selected_item_from_front_page=3899167644",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "国运",
+              "category_id": 2091193623,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2091193623&categoryName=%E5%9B%BD%E8%BF%90&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2091193623&selected_item_from_front_page=2091193623",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "第四天灾",
+              "category_id": 3667661546,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3667661546&categoryName=%E7%AC%AC%E5%9B%9B%E5%A4%A9%E7%81%BE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3667661546&selected_item_from_front_page=3667661546",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "赛博朋克",
+              "category_id": 3348819609,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3348819609&categoryName=%E8%B5%9B%E5%8D%9A%E6%9C%8B%E5%85%8B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3348819609&selected_item_from_front_page=3348819609",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "宝可梦",
+              "category_id": 3467480678,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3467480678&categoryName=%E5%AE%9D%E5%8F%AF%E6%A2%A6&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3467480678&selected_item_from_front_page=3467480678",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "古代",
+              "category_id": 376594742,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=376594742&categoryName=%E5%8F%A4%E4%BB%A3&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=376594742&selected_item_from_front_page=376594742",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "清朝",
+              "category_id": 2202649845,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2202649845&categoryName=%E6%B8%85%E6%9C%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2202649845&selected_item_from_front_page=2202649845",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "断层",
+              "category_id": 928660226,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=928660226&categoryName=%E6%96%AD%E5%B1%82&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=928660226&selected_item_from_front_page=928660226",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "情节",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "游戏体育",
+              "category_id": 3866581777,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3866581777&categoryName=%E6%B8%B8%E6%88%8F%E4%BD%93%E8%82%B2&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3866581777&selected_item_from_front_page=3866581777",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "推理",
+              "category_id": 2617848794,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2617848794&categoryName=%E6%8E%A8%E7%90%86&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2617848794&selected_item_from_front_page=2617848794",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "二次元",
+              "category_id": 2452124851,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2452124851&categoryName=%E4%BA%8C%E6%AC%A1%E5%85%83&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2452124851&selected_item_from_front_page=2452124851",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "灵异",
+              "category_id": 1252950837,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1252950837&categoryName=%E7%81%B5%E5%BC%82&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1252950837&selected_item_from_front_page=1252950837",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "娱乐圈",
+              "category_id": 2830356770,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2830356770&categoryName=%E5%A8%B1%E4%B9%90%E5%9C%88&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2830356770&selected_item_from_front_page=2830356770",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "传统玄幻",
+              "category_id": 359051282,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=359051282&categoryName=%E4%BC%A0%E7%BB%9F%E7%8E%84%E5%B9%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=359051282&selected_item_from_front_page=359051282",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "神豪",
+              "category_id": 2166318890,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2166318890&categoryName=%E7%A5%9E%E8%B1%AA&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2166318890&selected_item_from_front_page=2166318890",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "仙侠",
+              "category_id": 735774827,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=735774827&categoryName=%E4%BB%99%E4%BE%A0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=735774827&selected_item_from_front_page=735774827",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "奇幻",
+              "category_id": 1266149277,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1266149277&categoryName=%E5%A5%87%E5%B9%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1266149277&selected_item_from_front_page=1266149277",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "明朝",
+              "category_id": 3521269197,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3521269197&categoryName=%E6%98%8E%E6%9C%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3521269197&selected_item_from_front_page=3521269197",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "大唐",
+              "category_id": 1521730236,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1521730236&categoryName=%E5%A4%A7%E5%94%90&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1521730236&selected_item_from_front_page=1521730236",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "大秦",
+              "category_id": 1659299451,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1659299451&categoryName=%E5%A4%A7%E7%A7%A6&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1659299451&selected_item_from_front_page=1659299451",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "无敌",
+              "category_id": 2468322875,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2468322875&categoryName=%E6%97%A0%E6%95%8C&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2468322875&selected_item_from_front_page=2468322875",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "穿书",
+              "category_id": 2484370743,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2484370743&categoryName=%E7%A9%BF%E4%B9%A6&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2484370743&selected_item_from_front_page=2484370743",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "末世",
+              "category_id": 3593492545,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3593492545&categoryName=%E6%9C%AB%E4%B8%96&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3593492545&selected_item_from_front_page=3593492545",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "公版衍生",
+              "category_id": 1915465968,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1915465968&categoryName=%E5%85%AC%E7%89%88%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1915465968&selected_item_from_front_page=1915465968",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "三国",
+              "category_id": 3059086125,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3059086125&categoryName=%E4%B8%89%E5%9B%BD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3059086125&selected_item_from_front_page=3059086125",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "废土",
+              "category_id": 3902450824,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3902450824&categoryName=%E5%BA%9F%E5%9C%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3902450824&selected_item_from_front_page=3902450824",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "甄嬛衍生",
+              "category_id": 1689564327,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1689564327&categoryName=%E7%94%84%E5%AC%9B%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1689564327&selected_item_from_front_page=1689564327",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "红楼衍生",
+              "category_id": 3737469725,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3737469725&categoryName=%E7%BA%A2%E6%A5%BC%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3737469725&selected_item_from_front_page=3737469725",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "火影",
+              "category_id": 1554248654,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1554248654&categoryName=%E7%81%AB%E5%BD%B1&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1554248654&selected_item_from_front_page=1554248654",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "家庭",
+              "category_id": 2882121690,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2882121690&categoryName=%E5%AE%B6%E5%BA%AD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2882121690&selected_item_from_front_page=2882121690",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "黑科技",
+              "category_id": 2197000950,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2197000950&categoryName=%E9%BB%91%E7%A7%91%E6%8A%80&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2197000950&selected_item_from_front_page=2197000950",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "乡村",
+              "category_id": 3007655905,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3007655905&categoryName=%E4%B9%A1%E6%9D%91&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3007655905&selected_item_from_front_page=3007655905",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "求生",
+              "category_id": 1894792723,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1894792723&categoryName=%E6%B1%82%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1894792723&selected_item_from_front_page=1894792723",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "诸天万界",
+              "category_id": 1805094789,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1805094789&categoryName=%E8%AF%B8%E5%A4%A9%E4%B8%87%E7%95%8C&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1805094789&selected_item_from_front_page=1805094789",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "四合院",
+              "category_id": 4123706937,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4123706937&categoryName=%E5%9B%9B%E5%90%88%E9%99%A2&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4123706937&selected_item_from_front_page=4123706937",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "发家致富",
+              "category_id": 1354394429,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1354394429&categoryName=%E5%8F%91%E5%AE%B6%E8%87%B4%E5%AF%8C&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1354394429&selected_item_from_front_page=1354394429",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "升级流",
+              "category_id": 1099070472,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1099070472&categoryName=%E5%8D%87%E7%BA%A7%E6%B5%81&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1099070472&selected_item_from_front_page=1099070472",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "争霸",
+              "category_id": 4205067105,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4205067105&categoryName=%E4%BA%89%E9%9C%B8&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4205067105&selected_item_from_front_page=4205067105",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "惊悚游戏",
+              "category_id": 2132731192,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2132731192&categoryName=%E6%83%8A%E6%82%9A%E6%B8%B8%E6%88%8F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2132731192&selected_item_from_front_page=2132731192",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "无脑爽",
+              "category_id": 3777767293,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3777767293&categoryName=%E6%97%A0%E8%84%91%E7%88%BD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3777767293&selected_item_from_front_page=3777767293",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "无限流",
+              "category_id": 1324981888,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1324981888&categoryName=%E6%97%A0%E9%99%90%E6%B5%81&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1324981888&selected_item_from_front_page=1324981888",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "网游",
+              "category_id": 2701741108,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2701741108&categoryName=%E7%BD%91%E6%B8%B8&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2701741108&selected_item_from_front_page=2701741108",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "洪荒",
+              "category_id": 863740970,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=863740970&categoryName=%E6%B4%AA%E8%8D%92&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=863740970&selected_item_from_front_page=863740970",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "美食",
+              "category_id": 3920840929,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3920840929&categoryName=%E7%BE%8E%E9%A3%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3920840929&selected_item_from_front_page=3920840929",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "宠物",
+              "category_id": 775541470,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=775541470&categoryName=%E5%AE%A0%E7%89%A9&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=775541470&selected_item_from_front_page=775541470",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "囤物资",
+              "category_id": 2041121605,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2041121605&categoryName=%E5%9B%A4%E7%89%A9%E8%B5%84&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2041121605&selected_item_from_front_page=2041121605",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "基建",
+              "category_id": 3885381074,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3885381074&categoryName=%E5%9F%BA%E5%BB%BA&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3885381074&selected_item_from_front_page=3885381074",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "黑道",
+              "category_id": 3173509923,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3173509923&categoryName=%E9%BB%91%E9%81%93&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3173509923&selected_item_from_front_page=3173509923",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "天灾",
+              "category_id": 1384876602,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1384876602&categoryName=%E5%A4%A9%E7%81%BE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1384876602&selected_item_from_front_page=1384876602",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "都市江湖",
+              "category_id": 1826035797,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1826035797&categoryName=%E9%83%BD%E5%B8%82%E6%B1%9F%E6%B9%96&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1826035797&selected_item_from_front_page=1826035797",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "破案",
+              "category_id": 323803583,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=323803583&categoryName=%E7%A0%B4%E6%A1%88&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=323803583&selected_item_from_front_page=323803583",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "黑化",
+              "category_id": 1912182917,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1912182917&categoryName=%E9%BB%91%E5%8C%96&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1912182917&selected_item_from_front_page=1912182917",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "鉴宝",
+              "category_id": 227849159,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=227849159&categoryName=%E9%89%B4%E5%AE%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=227849159&selected_item_from_front_page=227849159",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "卡牌",
+              "category_id": 1541420072,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1541420072&categoryName=%E5%8D%A1%E7%89%8C&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1541420072&selected_item_from_front_page=1541420072",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "西游衍生",
+              "category_id": 1358882512,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1358882512&categoryName=%E8%A5%BF%E6%B8%B8%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1358882512&selected_item_from_front_page=1358882512",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "海贼",
+              "category_id": 2117763757,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2117763757&categoryName=%E6%B5%B7%E8%B4%BC&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2117763757&selected_item_from_front_page=2117763757",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "钓鱼",
+              "category_id": 2942854519,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2942854519&categoryName=%E9%92%93%E9%B1%BC&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2942854519&selected_item_from_front_page=2942854519",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "电竞",
+              "category_id": 4037580656,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4037580656&categoryName=%E7%94%B5%E7%AB%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4037580656&selected_item_from_front_page=4037580656",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "迪化",
+              "category_id": 1745850944,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1745850944&categoryName=%E8%BF%AA%E5%8C%96&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1745850944&selected_item_from_front_page=1745850944",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "双重生",
+              "category_id": 3670425381,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3670425381&categoryName=%E5%8F%8C%E9%87%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3670425381&selected_item_from_front_page=3670425381",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "九叔",
+              "category_id": 944919916,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=944919916&categoryName=%E4%B9%9D%E5%8F%94&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=944919916&selected_item_from_front_page=944919916",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "海贼王",
+              "category_id": 2459901292,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2459901292&categoryName=%E6%B5%B7%E8%B4%BC%E7%8E%8B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2459901292&selected_item_from_front_page=2459901292",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "灵魂互换",
+              "category_id": 1323217312,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1323217312&categoryName=%E7%81%B5%E9%AD%82%E4%BA%92%E6%8D%A2&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1323217312&selected_item_from_front_page=1323217312",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "双系统",
+              "category_id": 1932648195,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1932648195&categoryName=%E5%8F%8C%E7%B3%BB%E7%BB%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1932648195&selected_item_from_front_page=1932648195",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "奥特同人",
+              "category_id": 3700440244,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3700440244&categoryName=%E5%A5%A5%E7%89%B9%E5%90%8C%E4%BA%BA&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3700440244&selected_item_from_front_page=3700440244",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "斩神衍生",
+              "category_id": 2120209763,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2120209763&categoryName=%E6%96%A9%E7%A5%9E%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2120209763&selected_item_from_front_page=2120209763",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "斩神",
+              "category_id": 3313029660,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3313029660&categoryName=%E6%96%A9%E7%A5%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3313029660&selected_item_from_front_page=3313029660",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "封神",
+              "category_id": 1760296391,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1760296391&categoryName=%E5%B0%81%E7%A5%9E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1760296391&selected_item_from_front_page=1760296391",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "漫威",
+              "category_id": 3743582948,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3743582948&categoryName=%E6%BC%AB%E5%A8%81&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3743582948&selected_item_from_front_page=3743582948",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "神奇宝贝",
+              "category_id": 485232104,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=485232104&categoryName=%E7%A5%9E%E5%A5%87%E5%AE%9D%E8%B4%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=485232104&selected_item_from_front_page=485232104",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "海岛",
+              "category_id": 2243035923,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2243035923&categoryName=%E6%B5%B7%E5%B2%9B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2243035923&selected_item_from_front_page=2243035923",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "如懿衍生",
+              "category_id": 1408563176,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1408563176&categoryName=%E5%A6%82%E6%87%BF%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1408563176&selected_item_from_front_page=1408563176",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "龙珠",
+              "category_id": 2612931886,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2612931886&categoryName=%E9%BE%99%E7%8F%A0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2612931886&selected_item_from_front_page=2612931886",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "十日衍生",
+              "category_id": 2724968147,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2724968147&categoryName=%E5%8D%81%E6%97%A5%E8%A1%8D%E7%94%9F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2724968147&selected_item_from_front_page=2724968147",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "打脸",
+              "category_id": 3600947768,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3600947768&categoryName=%E6%89%93%E8%84%B8&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3600947768&selected_item_from_front_page=3600947768",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "直播",
+              "category_id": 2060640607,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2060640607&categoryName=%E7%9B%B4%E6%92%AD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2060640607&selected_item_from_front_page=2060640607",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "风水秘术",
+              "category_id": 1183434864,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1183434864&categoryName=%E9%A3%8E%E6%B0%B4%E7%A7%98%E6%9C%AF&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1183434864&selected_item_from_front_page=1183434864",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "副本",
+              "category_id": 1134971184,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1134971184&categoryName=%E5%89%AF%E6%9C%AC&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1134971184&selected_item_from_front_page=1134971184",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "星际",
+              "category_id": 1543525913,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1543525913&categoryName=%E6%98%9F%E9%99%85&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1543525913&selected_item_from_front_page=1543525913",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "剑修",
+              "category_id": 7406721,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=7406721&categoryName=%E5%89%91%E4%BF%AE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=7406721&selected_item_from_front_page=7406721",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "盗墓",
+              "category_id": 3560207502,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3560207502&categoryName=%E7%9B%97%E5%A2%93&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3560207502&selected_item_from_front_page=3560207502",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "剑道",
+              "category_id": 285524158,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=285524158&categoryName=%E5%89%91%E9%81%93&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=285524158&selected_item_from_front_page=285524158",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "捉鬼",
+              "category_id": 2084965398,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2084965398&categoryName=%E6%8D%89%E9%AC%BC&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2084965398&selected_item_from_front_page=2084965398",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "科举",
+              "category_id": 1639887436,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1639887436&categoryName=%E7%A7%91%E4%B8%BE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1639887436&selected_item_from_front_page=1639887436",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "职场",
+              "category_id": 2338134775,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2338134775&categoryName=%E8%81%8C%E5%9C%BA&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2338134775&selected_item_from_front_page=2338134775",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "高手下山",
+              "category_id": 3971487278,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3971487278&categoryName=%E9%AB%98%E6%89%8B%E4%B8%8B%E5%B1%B1&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3971487278&selected_item_from_front_page=3971487278",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "聊天群",
+              "category_id": 1564506032,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1564506032&categoryName=%E8%81%8A%E5%A4%A9%E7%BE%A4&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1564506032&selected_item_from_front_page=1564506032",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "外卖",
+              "category_id": 1615286613,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1615286613&categoryName=%E5%A4%96%E5%8D%96&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1615286613&selected_item_from_front_page=1615286613",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "山海经",
+              "category_id": 968872711,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=968872711&categoryName=%E5%B1%B1%E6%B5%B7%E7%BB%8F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=968872711&selected_item_from_front_page=968872711",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "角色",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "美女总裁",
+              "category_id": 3388749669,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3388749669&categoryName=%E7%BE%8E%E5%A5%B3%E6%80%BB%E8%A3%81&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3388749669&selected_item_from_front_page=3388749669",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "群像",
+              "category_id": 2101975262,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2101975262&categoryName=%E7%BE%A4%E5%83%8F&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2101975262&selected_item_from_front_page=2101975262",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "反派",
+              "category_id": 2992985600,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2992985600&categoryName=%E5%8F%8D%E6%B4%BE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2992985600&selected_item_from_front_page=2992985600",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "全能",
+              "category_id": 1823067433,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1823067433&categoryName=%E5%85%A8%E8%83%BD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1823067433&selected_item_from_front_page=1823067433",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "大佬",
+              "category_id": 191515766,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=191515766&categoryName=%E5%A4%A7%E4%BD%AC&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=191515766&selected_item_from_front_page=191515766",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "腹黑",
+              "category_id": 471290914,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=471290914&categoryName=%E8%85%B9%E9%BB%91&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=471290914&selected_item_from_front_page=471290914",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "学霸",
+              "category_id": 3241496313,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3241496313&categoryName=%E5%AD%A6%E9%9C%B8&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3241496313&selected_item_from_front_page=3241496313",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "神医",
+              "category_id": 1405341426,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1405341426&categoryName=%E7%A5%9E%E5%8C%BB&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1405341426&selected_item_from_front_page=1405341426",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "女帝",
+              "category_id": 628387344,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=628387344&categoryName=%E5%A5%B3%E5%B8%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=628387344&selected_item_from_front_page=628387344",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "特种兵",
+              "category_id": 3331933723,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3331933723&categoryName=%E7%89%B9%E7%A7%8D%E5%85%B5&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3331933723&selected_item_from_front_page=3331933723",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "战神赘婿",
+              "category_id": 3937422084,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3937422084&categoryName=%E6%88%98%E7%A5%9E%E8%B5%98%E5%A9%BF&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3937422084&selected_item_from_front_page=3937422084",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "奶爸",
+              "category_id": 2238490872,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2238490872&categoryName=%E5%A5%B6%E7%88%B8&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2238490872&selected_item_from_front_page=2238490872",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "皇帝",
+              "category_id": 881102778,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=881102778&categoryName=%E7%9A%87%E5%B8%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=881102778&selected_item_from_front_page=881102778",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "赘婿",
+              "category_id": 142647431,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=142647431&categoryName=%E8%B5%98%E5%A9%BF&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=142647431&selected_item_from_front_page=142647431",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "特工",
+              "category_id": 2896841003,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2896841003&categoryName=%E7%89%B9%E5%B7%A5&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2896841003&selected_item_from_front_page=2896841003",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "神探",
+              "category_id": 131644137,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=131644137&categoryName=%E7%A5%9E%E6%8E%A2&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=131644137&selected_item_from_front_page=131644137",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "校花",
+              "category_id": 1180739355,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1180739355&categoryName=%E6%A0%A1%E8%8A%B1&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1180739355&selected_item_from_front_page=1180739355",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "天才",
+              "category_id": 4263270868,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=4263270868&categoryName=%E5%A4%A9%E6%89%8D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=4263270868&selected_item_from_front_page=4263270868",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "大小姐",
+              "category_id": 1682591484,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1682591484&categoryName=%E5%A4%A7%E5%B0%8F%E5%A7%90&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1682591484&selected_item_from_front_page=1682591484",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "扮猪吃虎",
+              "category_id": 1075927081,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1075927081&categoryName=%E6%89%AE%E7%8C%AA%E5%90%83%E8%99%8E&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1075927081&selected_item_from_front_page=1075927081",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "宫廷侯爵",
+              "category_id": 1862372202,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1862372202&categoryName=%E5%AE%AB%E5%BB%B7%E4%BE%AF%E7%88%B5&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1862372202&selected_item_from_front_page=1862372202",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "游戏主播",
+              "category_id": 3384726341,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3384726341&categoryName=%E6%B8%B8%E6%88%8F%E4%B8%BB%E6%92%AD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3384726341&selected_item_from_front_page=3384726341",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "戏精",
+              "category_id": 2067856772,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2067856772&categoryName=%E6%88%8F%E7%B2%BE&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2067856772&selected_item_from_front_page=2067856772",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "口碑",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "已出版",
+              "category_id": 1173468379,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1173468379&categoryName=%E5%B7%B2%E5%87%BA%E7%89%88&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1173468379&selected_item_from_front_page=1173468379",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "已改短/漫剧",
+              "category_id": 3873482675,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3873482675&categoryName=%E5%B7%B2%E6%94%B9%E7%9F%AD%2F%E6%BC%AB%E5%89%A7&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3873482675&selected_item_from_front_page=3873482675",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "巅峰榜",
+              "category_id": 439179010,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=439179010&categoryName=%E5%B7%85%E5%B3%B0%E6%A6%9C&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=439179010&selected_item_from_front_page=439179010",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "口味",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "书友淘金",
+              "category_id": 2822033162,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2822033162&categoryName=%E4%B9%A6%E5%8F%8B%E6%B7%98%E9%87%91&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2822033162&selected_item_from_front_page=2822033162",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "老书虫在看",
+              "category_id": 2885084628,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=2885084628&categoryName=%E8%80%81%E4%B9%A6%E8%99%AB%E5%9C%A8%E7%9C%8B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=2885084628&selected_item_from_front_page=2885084628",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "多人催更",
+              "category_id": 3326962474,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3326962474&categoryName=%E5%A4%9A%E4%BA%BA%E5%82%AC%E6%9B%B4&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3326962474&selected_item_from_front_page=3326962474",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "“细糠”",
+              "category_id": 1689815397,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=1689815397&categoryName=%E2%80%9C%E7%BB%86%E7%B3%A0%E2%80%9D&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=1689815397&selected_item_from_front_page=1689815397",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "多人二刷",
+              "category_id": 3335670407,
+              "category_landpage_url": "dragon1967://categorySearch?categoryId=3335670407&categoryName=%E5%A4%9A%E4%BA%BA%E4%BA%8C%E5%88%B7&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=3335670407&selected_item_from_front_page=3335670407",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "状态",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "完结",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=%E5%AE%8C%E7%BB%93&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=creation_status_end&selected_item_from_front_page=creation_status_end",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "连载中",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=%E8%BF%9E%E8%BD%BD%E4%B8%AD&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=creation_status_loading&selected_item_from_front_page=creation_status_loading",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "3日内更新",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=3%E6%97%A5%E5%86%85%E6%9B%B4%E6%96%B0&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=creation_status_3day_update&selected_item_from_front_page=creation_status_3day_update",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "篇幅",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "300万字以上",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=300%E4%B8%87%E5%AD%97%E4%BB%A5%E4%B8%8A&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=word_num_gte300&selected_item_from_front_page=word_num_gte300",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "100万字以上",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=100%E4%B8%87%E5%AD%97%E4%BB%A5%E4%B8%8A&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=word_num_gte100&selected_item_from_front_page=word_num_gte100",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "50-100万字",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=50-100%E4%B8%87%E5%AD%97&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=word_num_50_100&selected_item_from_front_page=word_num_50_100",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "50万字以下",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=50%E4%B8%87%E5%AD%97%E4%BB%A5%E4%B8%8B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=word_num_under50&selected_item_from_front_page=word_num_under50",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "20万字以下",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=20%E4%B8%87%E5%AD%97%E4%BB%A5%E4%B8%8B&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=word_num_lte20&selected_item_from_front_page=word_num_lte20",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      },
+      {
+        "show_type": 1,
+        "cell_name": "时间",
+        "atom_data": [
+          {
+            "category_data": {
+              "name": "7日内上架",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=7%E6%97%A5%E5%86%85%E4%B8%8A%E6%9E%B6&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=online_time_7d&selected_item_from_front_page=online_time_7d",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          },
+          {
+            "category_data": {
+              "name": "半年内上架",
+              "category_landpage_url": "dragon1967://categorySearch?categoryName=%E5%8D%8A%E5%B9%B4%E5%86%85%E4%B8%8A%E6%9E%B6&category_type=7&category_new_page_715=1&genreType=0&gender=2&source=front_category&selected_items=online_time_half_year&selected_item_from_front_page=online_time_half_year",
+              "style": 0,
+              "recommend_tag_info": null
+            }
+          }
+        ],
+        "need_cell_change": false
+      }
+    ],
+    "hide_side_bar": false,
+    "sub_tabs": null
+  }
+}

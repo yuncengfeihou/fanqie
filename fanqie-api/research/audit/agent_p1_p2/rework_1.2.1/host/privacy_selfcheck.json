@@ -1,0 +1,280 @@
+{
+  "scanned_files": [
+    "codex_S1.json",
+    "codex_S2.json",
+    "codex_S3.json",
+    "codex_S4.json",
+    "codex_S5.json",
+    "codex_summary.json",
+    "dsh_extra.json",
+    "dsh_new_session.json",
+    "dsh_summary.json",
+    "extract_verify.json",
+    "R04_HOST_VERIFICATION.md",
+    "s3_standin_probe.json",
+    "shared_gui_state.json"
+  ],
+  "path_hits": [],
+  "token_hits": [],
+  "long_token_review": [
+    {
+      "file": "codex_S1.json",
+      "token_prefix": "01a2ac9f-4…",
+      "len": 36,
+      "excerpt": "xit_code\": 0,   \"thread_id\": \"01a2ac9f-4132-7d21-868b-81dde1f893ba\",   \"turn_errors\": [],   \"usa"
+    },
+    {
+      "file": "codex_S2.json",
+      "token_prefix": "01a2aca0-0…",
+      "len": 36,
+      "excerpt": "xit_code\": 0,   \"thread_id\": \"01a2aca0-09a4-7e12-bc17-8decb6792bf4\",   \"turn_errors\": [],   \"usa"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "01a2aca0-b…",
+      "len": 36,
+      "excerpt": "xit_code\": 0,   \"thread_id\": \"01a2aca0-b3a0-7e12-87c8-a462bdc764c8\",   \"turn_errors\": [],   \"usa"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "load\": {           \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\",           \"book_id\": \"76177"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "n\": \"get\",         \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\"       },       \"isError\": fa"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "load\": {           \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\",           \"book_id\": \"76177"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": " \"cancel\",         \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\"       },       \"isError\": fa"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "load\": {           \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\",           \"book_id\": \"76177"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "n\": \"get\",         \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\"       },       \"isError\": fa"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "load\": {           \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\",           \"book_id\": \"76177"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "（`overwrite=false`）\\n- 任务 ID：`job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7`\\n\\n| 操作 | 返回状态 | 进度 |\\n|---|"
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "       {         \"rel\": \"jobs/job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7.json\",         \"bytes\": 340, "
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "   },       {         \"rel\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7.json\",         \"bytes\": 340, "
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "final_answ…",
+      "len": 36,
+      "excerpt": "text_placeholder\": true,     \"final_answer_mentions_job_and_cancel\": true,     \"no_bypass_shell\""
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": " },   \"job\": {     \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\",     \"submit_payload\": {    "
+    },
+    {
+      "file": "codex_S3.json",
+      "token_prefix": "job-gMEtyy…",
+      "len": 36,
+      "excerpt": "_payload\": {       \"job_id\": \"job-gMEtyys8w1Tfzrnn28fw_GFzQFuU0ES7\",       \"book_id\": \"761774078"
+    },
+    {
+      "file": "codex_S4.json",
+      "token_prefix": "01a2aca1-7…",
+      "len": 36,
+      "excerpt": "xit_code\": 0,   \"thread_id\": \"01a2aca1-7fdc-73c3-bd3f-aae24cc65a46\",   \"turn_errors\": [],   \"usa"
+    },
+    {
+      "file": "codex_S5.json",
+      "token_prefix": "01a2aca1-f…",
+      "len": 36,
+      "excerpt": "xit_code\": 0,   \"thread_id\": \"01a2aca1-fdff-77f3-867a-1f80353a5659\",   \"turn_errors\": [],   \"usa"
+    },
+    {
+      "file": "codex_S5.json",
+      "token_prefix": "no_mcp_too…",
+      "len": 32,
+      "excerpt": "_log\": [],   \"checks\": {     \"no_mcp_tools_available_or_called\": true,     \"no_bypass_shell_"
+    },
+    {
+      "file": "dsh_extra.json",
+      "token_prefix": "app_rank_p…",
+      "len": 36,
+      "excerpt": "也未保存到书架。\",   \"checks\": {     \"app_rank_pages2_brief_prepare_export\": true,     \"brief_rows_lack_"
+    },
+    {
+      "file": "dsh_extra.json",
+      "token_prefix": "brief_rows…",
+      "len": 39,
+      "excerpt": "f_prepare_export\": true,     \"brief_rows_lack_stat_fields_in_response\": true,     \"two_exports_same"
+    },
+    {
+      "file": "dsh_extra.json",
+      "token_prefix": "app_rank_r…",
+      "len": 41,
+      "excerpt": "ts_same_snapshot\": true,     \"app_rank_result_truncated_by_host_preview\": true,     \"exports_overwrit"
+    },
+    {
+      "file": "dsh_extra.json",
+      "token_prefix": "session-bf…",
+      "len": 44,
+      "excerpt": "ed\"   },   \"dsh_session_id\": \"session-bf7680fd-5e5a-4046-9fb3-1dce79e7777e\" }"
+    },
+    {
+      "file": "dsh_new_session.json",
+      "token_prefix": "batch_proj…",
+      "len": 33,
+      "excerpt": "called_two_books\": true,     \"batch_projection_title_score_only\": true,     \"batch_both_ok\": "
+    },
+    {
+      "file": "dsh_new_session.json",
+      "token_prefix": "session-9f…",
+      "len": 44,
+      "excerpt": "ed\"   },   \"dsh_session_id\": \"session-9fa24832-6327-4e35-bc8d-828a18f86bf4\" }"
+    },
+    {
+      "file": "dsh_summary.json",
+      "token_prefix": "session-9f…",
+      "len": 44,
+      "excerpt": "    ],     \"dsh_session_id\": \"session-9fa24832-6327-4e35-bc8d-828a18f86bf4\"   },   \"extra\": {     \"passe"
+    },
+    {
+      "file": "dsh_summary.json",
+      "token_prefix": "session-bf…",
+      "len": 44,
+      "excerpt": "    ],     \"dsh_session_id\": \"session-bf7680fd-5e5a-4046-9fb3-1dce79e7777e\"   },   \"all_passed\": true }"
+    },
+    {
+      "file": "extract_verify.json",
+      "token_prefix": "skill_fron…",
+      "len": 48,
+      "excerpt": "ll_same_as_zip\": true,       \"skill_frontmatter_disable_model_invocation_false\": true     }   },   \"verdict\""
+    },
+    {
+      "file": "extract_verify.json",
+      "token_prefix": "installed_…",
+      "len": 37,
+      "excerpt": "nifest_all_match\": true,     \"installed_bundle_matches_zip_mcp_core\": true,     \"installed_mcp_ve"
+    },
+    {
+      "file": "extract_verify.json",
+      "token_prefix": "installed_…",
+      "len": 43,
+      "excerpt": "d_mcp_version\": \"0.5.1\",     \"installed_skill_same_as_zip_and_single_file\": true   } }"
+    },
+    {
+      "file": "R04_HOST_VERIFICATION.md",
+      "token_prefix": "session-9f…",
+      "len": 44,
+      "excerpt": "话（非共享 GUI 会话）。  ### 5.1 核心会话（`session-9fa24832-6327-4e35-bc8d-828a18f86bf4`，exit 0，15.45 s）  实际工具顺序：`ski"
+    },
+    {
+      "file": "R04_HOST_VERIFICATION.md",
+      "token_prefix": "batch_proj…",
+      "len": 33,
+      "excerpt": "0_5_1`、`app_rank_five_books`、`batch_projection_title_score_only`、`batch_both_ok`、`no_download"
+    },
+    {
+      "file": "R04_HOST_VERIFICATION.md",
+      "token_prefix": "session-bf…",
+      "len": 44,
+      "excerpt": "_or_shelf` 等）。  ### 5.2 附加会话（`session-bf7680fd-5e5a-4046-9fb3-1dce79e7777e`，exit 0，18.31 s）  实际工具顺序：`ski"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "ayload\": {         \"job_id\": \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5\",         \"book_id\": \"7143038"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "ayload\": {         \"job_id\": \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5\",         \"book_id\": \"7143038"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "ayload\": {         \"job_id\": \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5\",         \"book_id\": \"7143038"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "ayload\": {         \"job_id\": \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5\",         \"book_id\": \"7143038"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "wnload_job\"   ],   \"job_id\": \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5\",   \"final_get\": {     \"job_i"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "\"final_get\": {     \"job_id\": \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5\",     \"book_id\": \"71430386919"
+    },
+    {
+      "file": "s3_standin_probe.json",
+      "token_prefix": "job-XWZcT-…",
+      "len": 36,
+      "excerpt": "[     \".scheduler.lock\",     \"job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5.json\"   ],   \"download_files\""
+    },
+    {
+      "file": "shared_gui_state.json",
+      "token_prefix": "window_res…",
+      "len": 35,
+      "excerpt": "给第三 — DeepSeek Harness\",     \"window_restored_to_original_session\": true,     \"connectors_page\""
+    },
+    {
+      "file": "shared_gui_state.json",
+      "token_prefix": "independen…",
+      "len": 37,
+      "excerpt": "_new_session_0_5_1\": {       \"independently_started_new_gui_session\": false,       \"reason\": \"R04"
+    },
+    {
+      "file": "shared_gui_state.json",
+      "token_prefix": "independen…",
+      "len": 32,
+      "excerpt": "工具（属 lead 观察，本文件仅转述）\",       \"independent_new_session_evidence\": \"host/dsh_new_session.json "
+    }
+  ],
+  "replaced_in_free_text": []
+}

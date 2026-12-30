@@ -1,0 +1,13 @@
+.cache/
+test_output/
+downloads/
+bookshelf/
+__pycache__/
+*.pyc
+
+# Local runtime and disposable verification trees only
+/jobs/
+/exports/
+/.scratch/
+*.py[cod]
+/research/audit/fq-ver-*/

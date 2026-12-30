@@ -1,0 +1,276 @@
+{
+  "schema": "fanqie-agent-rework-1.2.1-formal-zip-live-v1",
+  "started_at": "2026-12-25T17:41:34+08:00",
+  "zip": {
+    "bytes": 131352,
+    "sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359"
+  },
+  "network": "live anonymous upstream (small sample)",
+  "server": {
+    "name": "fanqie-api",
+    "version": "0.5.1"
+  },
+  "tool_count": 15,
+  "tool_names": [
+    "catalog",
+    "app_rank",
+    "web_rank",
+    "categories",
+    "app_category_books",
+    "web_category_books",
+    "recommend",
+    "search",
+    "book_detail",
+    "batch_book_detail",
+    "book_comments",
+    "export_books",
+    "local_bookshelf",
+    "download_book",
+    "download_job"
+  ],
+  "catalog": {
+    "server_version": "0.5.1",
+    "groups": 10,
+    "rank_keys": 65,
+    "counts_app_ranks": 65
+  },
+  "app_rank_brief": {
+    "count": 2,
+    "book_ids": [
+      "7643714855316229182",
+      "7276384138653862966"
+    ],
+    "first_keys": [
+      "author",
+      "book_id",
+      "category",
+      "rank",
+      "read_count_text",
+      "score",
+      "status",
+      "title",
+      "word_count_text"
+    ],
+    "elapsed_seconds": 2.788
+  },
+  "app_rank_pages_2_export": {
+    "stop_reason": "exhausted",
+    "fetched_pages": 2,
+    "returned_count": 4,
+    "snapshot_rows": 4,
+    "snapshot_source": "app_rank",
+    "elapsed_seconds": 2.223
+  },
+  "export_brief_json": {
+    "rows": 4,
+    "bytes": 1856,
+    "receipt_source": "app_rank",
+    "word_count_is_null": true,
+    "read_count_is_null": true,
+    "book_ids_match_returned": true
+  },
+  "suggest": {
+    "omitted": {
+      "keys": [
+        "count",
+        "query",
+        "source",
+        "suggestions"
+      ],
+      "count": 10,
+      "types": {
+        "source": "str",
+        "query": "str",
+        "suggestions": "list",
+        "count": "int"
+      }
+    },
+    "pages_1": {
+      "keys": [
+        "count",
+        "query",
+        "source",
+        "suggestions"
+      ],
+      "count": 10
+    },
+    "prepare_export_false": {
+      "keys": [
+        "count",
+        "query",
+        "source",
+        "suggestions"
+      ],
+      "count": 10
+    },
+    "omitted_equals_pages_1": true,
+    "omitted_equals_false": true,
+    "elapsed_seconds": 1.871
+  },
+  "suggest_pages_2": {
+    "isError": true,
+    "mentions_pages": true
+  },
+  "suggest_prepare_true": {
+    "isError": true,
+    "mentions_prepare_export": true
+  },
+  "book_comments_pages_2": {
+    "stop_reason": "page_limit",
+    "fetched_pages": 2,
+    "received": 10,
+    "unique": 10,
+    "returned_count": 10,
+    "unique_comment_ids": true,
+    "resume_present": true,
+    "score_count": 3798,
+    "comment_count": 273,
+    "elapsed_seconds": 0.586
+  },
+  "batch_projection": {
+    "requested_count": 3,
+    "unique_count": 2,
+    "statuses": [
+      "ok",
+      "failed"
+    ],
+    "input_indices": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "first_item_keys": [
+      "book_id",
+      "score",
+      "title"
+    ],
+    "elapsed_seconds": 3.188
+  },
+  "elapsed_seconds_total": null,
+  "stderr_bytes": 0,
+  "stderr_tail_redacted": "",
+  "zip_unchanged_sha256": true,
+  "isolated_exports": [
+    "rework121-live-brief.json"
+  ],
+  "bookshelf_exists": false,
+  "downloads_exists": false,
+  "finished_at": "2026-12-25T17:41:46+08:00",
+  "checks": [
+    {
+      "check": "stdio_initialize_version_0.5.1",
+      "passed": true,
+      "detail": "0.5.1"
+    },
+    {
+      "check": "stdio_15_tools",
+      "passed": true,
+      "detail": "15"
+    },
+    {
+      "check": "catalog_version_0_5_1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "catalog_10_groups_65_keys",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "app_rank_live_nonempty",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "check": "app_rank_brief_hides_word_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "app_rank_brief_hides_read_count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "rank_pages_2_prepare_snapshot",
+      "passed": true,
+      "detail": "4/4"
+    },
+    {
+      "check": "live_brief_export_no_hidden_fields",
+      "passed": true,
+      "detail": "word_count/read_count must be null"
+    },
+    {
+      "check": "live_brief_export_ids_match",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "live_export_written_in_isolated_dir",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "suggest_omitted_and_pages_1_keys_match",
+      "passed": true,
+      "detail": "10"
+    },
+    {
+      "check": "suggest_omitted_equals_pages_1_payload",
+      "passed": true,
+      "detail": "live suggestion payload differs"
+    },
+    {
+      "check": "suggest_explicit_prepare_false_accepted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "suggest_pages_2_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "suggest_prepare_true_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comments_live_two_pages_unique_ids",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "comments_live_stop_reason_and_resume_consistent",
+      "passed": true,
+      "detail": "page_limit"
+    },
+    {
+      "check": "batch_duplicate_input_indices_and_unique_2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "batch_projection_only_selected_fields",
+      "passed": true,
+      "detail": "['book_id', 'score', 'title']"
+    },
+    {
+      "check": "zip_bytes_unchanged_after_run",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_user_bookshelf_or_download_writes",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,6 @@
+original 白天/黑夜 detail.book 白天/黑夜
+list/get titles ['白天/黑夜', '白天/黑夜', '白天/黑夜', '白天/黑夜']
+abstract,category 双视角 / 慢热，故事发生在夏天。 悬疑/推理
+unmodified private record True
+error example: 保存失败：<local-path>（本地路径已隐藏，请重试或查看当前状态）
+No private path component left: True

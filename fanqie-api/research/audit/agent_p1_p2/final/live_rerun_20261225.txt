@@ -1,0 +1,30 @@
+[PASS] App 巅峰榜 top=请活到天明时分
+[PASS] App 女频榜 top=新婚腻爱
+[PASS] App 礼物榜首页 gift=5112300
+[PASS] App 榜单翻页 unique=59 next=59
+[PASS] 扩展榜单 key=classic_classics
+[PASS] 榜单主分类过滤 categories=16
+[PASS] 分类子榜默认分类 cell=新书榜
+[PASS] Web 女频分类树 count=182
+[PASS] App 分类落地页 next_offset=2
+[PASS] Web 阅读榜 top=探花郎，她是女儿身！
+[PASS] Web 榜单 PUA 解码 
+[PASS] Web 书库 top=凡骨
+[PASS] Web 书库 PUA 解码 
+[PASS] App 书城首页 modules=['排行榜', 'banner', '高分佳作', '最新上架・热门飙升', '猜你喜欢']
+[PASS] App tab 小说推荐 books=12 selected=25
+[PASS] App 新分类页 dims=['热门', '主题', '情节', '角色', '口碑', '口味', '状态', '篇幅', '时间'] atom=穿越
+[PASS] App 新分类落地页 next_offset=2
+[PASS] App 书籍详情 title=丹经，丹道，丹圣！ raw_keys=221
+[PASS] 创建/更新时间字段 created=2023-11-04T03:15:58+08:00 updated=2025-09-16T02:25:08+08:00 via=last_publish_time
+[PASS] 详情附带点评人数与书评条数 score_count=81131 score_text=8.1万人点评 comment_count=11517
+[PASS] 匿名书评列表 score_count=81131(8.1万人点评) comment_count=11517 first=爱吃酥红豆的姜雨泽
+[PASS] 书评游标翻页 first=5 second=5 overlap=0
+[PASS] 最新书评排序（不返回统计） times=[1798168837, 1798160543, 1798157190]
+[PASS] 详情可跳过书评统计 
+[PASS] App 搜索联想 n=10
+[PASS] App 搜索书籍 n=10 top=斗气大陆：明帝
+[PASS] App 搜索翻页 first=10 second=10 overlap=0
+[PASS] 新书首秀 modules=1 books=30
+[PASS] 按书推荐 n=2 has_more=True
+ALL LIVE SMOKE TESTS PASSED

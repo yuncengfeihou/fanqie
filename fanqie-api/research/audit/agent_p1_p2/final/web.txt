@@ -1,0 +1,63 @@
+[PASS] 静态首页 bytes=5488
+[PASS] Web 搜索/App 新分类导航 
+[PASS] 前端脚本 
+[PASS] 新版 UI 与书架前端 
+[PASS] 新版主题样式 
+[PASS] 静态资源 gzip gz=30692 raw=130992
+[PASS] 静态资源 ETag 304 status=304
+[PASS] 未版本化静态资源每次重验 
+[PASS] JSON 响应 gzip 
+[PASS] meta 
+[PASS] meta 目标 APK 版本与书评排序 
+[PASS] 分类树 
+[PASS] App 榜单 
+[PASS] App 女频榜单 
+[PASS] App 榜单翻页 unique=60
+[PASS] App 新分类页 
+[PASS] App 新分类原子 
+[PASS] App 新分类落地页 API 
+[PASS] App 书籍详情 API 
+[PASS] 详情时间字段 API created=2023-11-04T03:15:58+08:00 updated=2025-09-16T02:25:08+08:00
+[PASS] 详情附带书评统计 API score_count=81132 score_text=8.1万人点评 comment_count=11517
+[PASS] 书评列表 API score_count=81132(8.1万人点评) comments=11517
+[PASS] 书评游标翻页 API first=3 second=3
+[PASS] 最新书评 API（统计为空） 
+[PASS] 书评排序参数校验 status=400
+[PASS] 书评书号参数校验 status=400
+[PASS] 前端含书评实现 reviewsSectionHtml 
+[PASS] 前端含书评实现 loadModalComments 
+[PASS] 前端含书评实现 /api/book/comments 
+[PASS] 前端含弹窗聚合/增量更新实现 /api/book/overview 
+[PASS] 前端含弹窗聚合/增量更新实现 modalShellHtml 
+[PASS] 前端含弹窗聚合/增量更新实现 updateModalRegions 
+[PASS] 详情弹窗聚合接口 detail=True reviews=3
+[PASS] 聚合接口参数校验 
+[PASS] App 搜索 API n=10
+[PASS] App 搜索翻页 API first=10 second=10
+[PASS] 分类子榜默认分类 
+[PASS] Web 榜单 
+[PASS] App 分类落地页 
+[PASS] Web 书库 
+[PASS] 书城首页推荐 
+[PASS] Tab 推荐 
+[PASS] 新书首秀推荐 
+[PASS] 按书推荐 API 
+[PASS] 本地书架初始为空 
+[PASS] 加入书架并保存本地快照 title=最后一篇日记 source=live_detail
+[PASS] 书架本地详情源 
+[PASS] 聚合接口携带本地书架状态 shelf=True
+[PASS] 书架本地搜索 
+[PASS] 书架搜索无结果 
+[PASS] 提交书架离线全文任务 job=5d0628fa
+[PASS] 书架离线全文回调落盘 status=ready error=None
+[PASS] 书架离线 TXT 取回 bytes=46319
+[PASS] 重复离线请求复用已保存文件 
+[PASS] 更新书架本地快照 
+[PASS] 移出书架并清理快照索引 offline TXT kept in downloads
+[PASS] 移出不存在书籍返回 404 
+[PASS] 加入书架参数校验 
+[PASS] 提交下载 
+[PASS] 下载任务完成 status=done error=None
+[PASS] TXT 文件取回 bytes=7106
+[PASS] 附件响应头 
+ALL WEB SMOKE TESTS PASSED

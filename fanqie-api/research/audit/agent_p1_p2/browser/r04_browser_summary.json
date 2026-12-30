@@ -1,0 +1,197 @@
+{
+  "schema": "fanqie-r05-browser-summary-v1",
+  "spec_item": "R05",
+  "delegation_label": "R05 final frozen-source browser run",
+  "spec_mapping_note": "FANQIE_AGENT_P1_P2_SPEC.md R05: real-browser ranking, detail, reviews, bookshelf and original Web queue. This final run used the frozen root source after the close/submit race fix and the verified standard ZIP build.",
+  "observed_at_utc": "2026-12-25T05:29:56.065Z",
+  "observation_window_utc": {
+    "started_at": "2026-12-25T05:24:27.685Z",
+    "exported_at": "2026-12-25T05:29:56.065Z"
+  },
+  "result": "passed_with_nonblocking_limitation",
+  "conclusion_zh": "SPEC R05 最终源码真实 Chromium 回归通过：榜单、详情、智能/最新书评、加载更多、隔离书架、书架页与本地快照弹窗均可用；原 Web 下载队列提交第 1–2 章后由 running/0% 转为 done/100%，页面显示 2 章并可点击保存 TXT。浏览器实际下载文件与同源 HTTP 取回均为 16868 字节，SHA-256 一致。控制台 0 条；两次打开分别 modal-in=1，异步排序/加载更多/加入书架未重建卡片。非阻断限制为封面 CDN 的 ORB 拦截及客户端关闭 keep-alive 时的连接重置，未影响 API、DOM 或文件取回。",
+  "source": {
+    "project": "fanqie-api",
+    "entry": "web_server.py",
+    "web_service_version": "2.1",
+    "resource_version": "20261225agent101",
+    "server_bind": "127.0.0.1",
+    "server_port": 8766,
+    "source_identity_file": "r05_source_identity.json",
+    "standard_zip": "dist/fanqie-agent.zip",
+    "standard_zip_bytes": 128137,
+    "standard_zip_sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+    "web_server_sha256": "63a9279ecd5fa7ac57c0c65c617a3f91deb36aa3209d0e44055092286330bdb6",
+    "app_js_sha256": "ca164dce177a672ac596e3619660c9922bd3340153ae1cd2380b48a9a1c0e444",
+    "runtime_isolation": {
+      "bookshelf": "isolated temporary directory",
+      "downloads": "isolated temporary directory",
+      "device_cache": "isolated temporary file via FANQIE_DEVICE_CACHE",
+      "real_user_data_touched": false,
+      "dsh_bundle_enabled": false
+    }
+  },
+  "browser": {
+    "engine": "built-in Chromium",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "chromium_version": "159.0.0.0",
+    "platform": "Win32",
+    "language": "zh-CN",
+    "viewport": {"width": 1440, "height": 900}
+  },
+  "checks": {
+    "ranking": {
+      "status": "passed",
+      "active_nav": "app-ranks",
+      "book_count": 30,
+      "first_book_id": "7617740782291651646",
+      "rank_api_http_status": 200,
+      "meta_api_http_status": 200
+    },
+    "detail": {
+      "status": "passed",
+      "book_id": "7617740782291651646",
+      "title": "请活到天明时分",
+      "stats_loaded": 6,
+      "chapter_count": 413,
+      "first_page_reviews": 10,
+      "overview_http_status": 200,
+      "detail_error": null,
+      "comments_error": null
+    },
+    "comments": {
+      "status": "passed",
+      "smart_first_page": 10,
+      "latest_first_page": 10,
+      "latest_after_load_more": 20,
+      "load_more_upstream_items": 10,
+      "client_added_after_load_more": 10,
+      "sort_switch_http_status": 200,
+      "load_more_http_status": 200,
+      "cursor_forwarded": true,
+      "review_error": false
+    },
+    "shelf": {
+      "status": "passed",
+      "add_http_status": 200,
+      "add_source": "live_detail",
+      "badge_after_add": "1",
+      "bookshelf_page_count": 1,
+      "shelf_list_http_status": 200,
+      "shelf_detail_http_status": 200,
+      "local_snapshot_badge": true,
+      "shelf_state": "仅元数据快照",
+      "shelf_detail_reviews": 10,
+      "shelf_comments_http_status": 200,
+      "offline_download_triggered": false
+    },
+    "modal_render": {
+      "status": "passed",
+      "first_open_card_id": 1,
+      "first_open_modal_in_count": 1,
+      "after_sort_load_more_shelf_add_modal_in_count": 1,
+      "first_card_identity_preserved": true,
+      "second_open_card_id": 2,
+      "second_open_modal_in_count": 1,
+      "second_card_identity_preserved": true,
+      "total_modal_in_events": 2,
+      "card_events": ["added:1", "removed:1", "added:2", "removed:2"]
+    },
+    "api": {
+      "key_request_count": 10,
+      "key_request_error_count": 0,
+      "expected_statuses": [200, 202],
+      "all_key_requests_successful": true,
+      "initial_bookshelf_http_status": 200,
+      "initial_downloads_http_status": 200
+    },
+    "web_download_queue": {
+      "status": "passed",
+      "book_id": "7617740782291651646",
+      "requested_range": {"start": 1, "end": 2},
+      "overwrite": false,
+      "submit_http_status": 202,
+      "initial_status": "running",
+      "initial_progress": 0,
+      "final_status": "done",
+      "final_progress": 100,
+      "done_books": 1,
+      "failed_books": 0,
+      "chapters": 2,
+      "missing_chapters": 0,
+      "dom_status_text": "已完成",
+      "dom_item_detail": "2 章",
+      "modal_closed_after_submit": true,
+      "ui_save_link_clicked": true,
+      "browser_download_observed": true,
+      "file_http_status": 200,
+      "file_content_type": "text/plain; charset=utf-8",
+      "file_bytes": 16868,
+      "file_sha256": "e161c50733a97305da7f2c7b1d274811ab5a4f0622a0196fb6f54377bfe6e145",
+      "browser_download_sha256": "e161c50733a97305da7f2c7b1d274811ab5a4f0622a0196fb6f54377bfe6e145",
+      "file_non_empty": true,
+      "utf8_valid": true,
+      "queue_console_errors": 0,
+      "queue_api_failed_requests": 0
+    }
+  },
+  "limitations": [
+    {
+      "type": "external_image_request_failure",
+      "scope": "ranking/detail/shelf visual path",
+      "count": 11,
+      "reason": "net::ERR_BLOCKED_BY_ORB",
+      "host": "p6-novel.byteimg.com",
+      "resource_type": "image",
+      "impact_zh": "封面显示占位图；榜单、详情、书评、书架 API 与核心 DOM 数据均正常。",
+      "blocking": false
+    },
+    {
+      "type": "keep_alive_connection_reset",
+      "scope": "server log during browser download/cleanup",
+      "count": 2,
+      "reason": "ConnectionResetError: WinError 10054",
+      "impact_zh": "客户端关闭持久连接时服务端记录连接重置；所有已观测 API 响应均为 200/202，文件取回成功。",
+      "blocking": false
+    },
+    {
+      "type": "screenshot_capture_timeout",
+      "scope": "some large viewport/element capture attempts",
+      "impact_zh": "CDP Page.captureScreenshot 偶发超时；改用已成功的小元素截图，最终证据仅收录已验证清晰的当前轮截图。",
+      "blocking": false
+    }
+  ],
+  "cleanup": {
+    "server_job_id": "pwsh-b00109e7397940e1",
+    "server_stopped": true,
+    "browser_stopped": true,
+    "temporary_runtime_removed": true,
+    "browser_download_and_shot_temporaries_removed": true,
+    "port_8766_released": true,
+    "dsh_port_54466_untouched": true,
+    "dsh_port_54466_pid": 26720
+  },
+  "privacy": {
+    "cookies_recorded": false,
+    "tokens_recorded": false,
+    "novel_or_review_body_recorded": false,
+    "downloaded_txt_body_recorded": false,
+    "private_paths_recorded": false,
+    "screenshots_cropped_or_element_scoped": true,
+    "notes_zh": "JSON 仅保留公开书号、书名、指标、计数、状态、请求关系、文件字节数与哈希；书架 POST 请求体仅投影 book_id，下载 POST 仅保留区间与选项。"
+  },
+  "evidence": [
+    {"file": "r04_browser_probe.json", "bytes": 24345, "sha256": "f7f4aa2f40605d1fda035e99b7da03024a4d490a6cedb395ed0590071749f264"},
+    {"file": "r05_web_queue_probe.json", "bytes": 3275, "sha256": "c9f0ae5722e4de16764d018f1623b23cb12b1804f7debdc3ebc6304df4ba35be"},
+    {"file": "r05_source_identity.json", "bytes": 2089, "sha256": "e051e8904b4faf4a898bb0dce13553d08aab5ff4008b248382ba69223db7f48b"},
+    {"file": "01-ranking.png", "bytes": 354790, "sha256": "31df014fac1cad5b48c03bcd13f817805e634a107a346e06b24c1470c96cad43"},
+    {"file": "02-detail-stats.png", "bytes": 24866, "sha256": "a73928bfff5e6078dc41533e3f8b1f819861f6b46dcec76eb684fc1dd0739aad"},
+    {"file": "06-shelf-detail-modal.png", "bytes": 63221, "sha256": "44523a99c330fb60ec3ff4aa98d3222862fb5158663f0e3419c7b38ad51de8d1"},
+    {"file": "07-web-queue-done.png", "bytes": 67943, "sha256": "d745378e284a91404c4920e9452028ed4733073638f1da4fb378d3ff5de3ac58"}
+  ],
+  "not_used_prior_run_files": [
+    {"file": "03-reviews-header.png", "reason": "prior-run capture; superseded by current probe observations"},
+    {"file": "04-modal-shelf.png", "reason": "prior-run capture; superseded by current 06-shelf-detail-modal.png"},
+    {"file": "05-bookshelf.png", "reason": "prior-run capture; superseded by current probe observations"}
+  ]
+}

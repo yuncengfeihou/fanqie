@@ -1,0 +1,10 @@
+$ python -B -X utf8 tools/build_agent_packages.py
+cwd=<isolated fanqie-api>
+构建完成：release=1.2.1 mcp=0.5.1
+81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359  fanqie-agent.zip
+4a98724a949eb306b015a2aecbc595a21680ee2a2cb7293389923623bb5f8b60  fanqie-cli-skill.zip
+e33927379acf9d7880e14212b1fde58fbf08f0df20f1ce0ecd0c9e31e58185aa  fanqie-agent.manifest.json
+96afb080860cef5f3b40e3c530d85794475963fdac39eedc68187256076f0556  fanqie-cli-skill.manifest.json
+fa1238bb192ac263a847270fdaaa9a8a57825ef6744976b60dbe127469229088  SHA256SUMS.txt
+
+[exit 0 in 0.191s]

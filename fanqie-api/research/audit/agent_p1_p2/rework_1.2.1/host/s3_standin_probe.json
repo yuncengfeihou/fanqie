@@ -1,0 +1,165 @@
+{
+  "script": "scripts/s3_standin_probe.py",
+  "standin_sha256": "82e35e1171c0d945631e2c4d46c195fee94eace5992ba678f340282db5486483",
+  "official_fanqie_mcp_sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e",
+  "official_download_jobs_sha256": "7532d3ec3d55b98db56b11e5f5d5beffe9581bfcc24a98b0027853c61db7ad40",
+  "steps": [
+    {
+      "step": "tools/list",
+      "count": 15,
+      "has_download_job": true
+    },
+    {
+      "step": "submit",
+      "t": 0.01,
+      "isError": false,
+      "payload": {
+        "job_id": "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5",
+        "book_id": "7143038691944959011",
+        "status": "queued",
+        "created_at": "2026-12-25T09:58:42.544735Z",
+        "started_at": null,
+        "finished_at": null,
+        "progress": null,
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "step": "get#1",
+      "t": 0.81,
+      "payload": {
+        "job_id": "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5",
+        "book_id": "7143038691944959011",
+        "status": "running",
+        "created_at": "2026-12-25T09:58:42.544735Z",
+        "started_at": "2026-12-25T09:58:42.546344Z",
+        "finished_at": null,
+        "progress": {
+          "processed": 0,
+          "total": 2
+        },
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "step": "get#2",
+      "t": 1.81,
+      "status": "running",
+      "progress": {
+        "processed": 0,
+        "total": 2
+      }
+    },
+    {
+      "step": "cancel#1",
+      "t": 1.81,
+      "payload": {
+        "job_id": "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5",
+        "book_id": "7143038691944959011",
+        "status": "cancelling",
+        "created_at": "2026-12-25T09:58:42.544735Z",
+        "started_at": "2026-12-25T09:58:42.546344Z",
+        "finished_at": null,
+        "progress": {
+          "processed": 0,
+          "total": 2
+        },
+        "result": null,
+        "error": null
+      }
+    },
+    {
+      "step": "poll-terminal",
+      "t": 2.21,
+      "status": "cancelled"
+    },
+    {
+      "step": "cancel#2 (idempotent)",
+      "t": 2.21,
+      "payload": {
+        "job_id": "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5",
+        "book_id": "7143038691944959011",
+        "status": "cancelled",
+        "created_at": "2026-12-25T09:58:42.544735Z",
+        "started_at": "2026-12-25T09:58:42.546344Z",
+        "finished_at": "2026-12-25T09:58:44.551196Z",
+        "progress": {
+          "processed": 0,
+          "total": 2
+        },
+        "result": null,
+        "error": {
+          "code": "cancelled",
+          "message": "任务已取消"
+        }
+      }
+    },
+    {
+      "step": "get-after-repeat-cancel",
+      "status": "cancelled",
+      "finished_at": "2026-12-25T09:58:44.551196Z",
+      "progress": {
+        "processed": 0,
+        "total": 2
+      }
+    }
+  ],
+  "server_info": {
+    "name": "fanqie-api",
+    "version": "0.5.1"
+  },
+  "tool_count": 15,
+  "tools": [
+    "catalog",
+    "app_rank",
+    "web_rank",
+    "categories",
+    "app_category_books",
+    "web_category_books",
+    "recommend",
+    "search",
+    "book_detail",
+    "batch_book_detail",
+    "book_comments",
+    "export_books",
+    "local_bookshelf",
+    "download_book",
+    "download_job"
+  ],
+  "job_id": "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5",
+  "final_get": {
+    "job_id": "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5",
+    "book_id": "7143038691944959011",
+    "status": "cancelled",
+    "created_at": "2026-12-25T09:58:42.544735Z",
+    "started_at": "2026-12-25T09:58:42.546344Z",
+    "finished_at": "2026-12-25T09:58:44.551196Z",
+    "progress": {
+      "processed": 0,
+      "total": 2
+    },
+    "result": null,
+    "error": {
+      "code": "cancelled",
+      "message": "任务已取消"
+    }
+  },
+  "list_count": 1,
+  "job_files": [
+    ".scheduler.lock",
+    "job-XWZcT-AMBMN7RTnGu-YtlV1Lyrgr7Jl5.json"
+  ],
+  "download_files": [],
+  "exit_code": 0,
+  "stderr_excerpt": "",
+  "checks": {
+    "tools_15": true,
+    "submit_ok": true,
+    "running_observed": true,
+    "final_cancelled": true,
+    "no_download_file": true,
+    "job_record_present": true
+  }
+}

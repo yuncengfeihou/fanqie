@@ -1,0 +1,12 @@
+[
+  "R03 overall=通过 source_stable=True dist_stable=True",
+  "reproducible_build: 通过",
+  "tamper_check: 通过",
+  "isolated_standard_startup: 通过",
+  "compat_independent_startup: 通过",
+  "upgrade_and_rollback: 通过",
+  "source_and_dist_untouched: 通过",
+  "temporary_cleanup: 通过",
+  "evidence_privacy: 通过",
+  "evidence=research/audit/agent_p1_p2/rework_1.2.1/migration/rework121_results.json"
+]

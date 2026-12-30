@@ -1,0 +1,425 @@
+
+
+---- 内流评分卡 ----	classes18.dex
+
+    评论发表: %3d / %d	classes18.dex
+
+    进评论区: %3d / %d	classes18.dex
+
+---- 评论区评分卡 ----	classes18.dex
+
+评论区: 当前剧%d/%d次	classes18.dex
+ 小于最大展示评论index=	classes26.dex
+ 的书评	classes25.dex
+ 评论失败: 	classes11.dex
+ 评论成功: 	classes11.dex
+#红果短剧# 评论“	classes7.dex
+%s评论失败: %s	classes11.dex
+%s评论成功: %s	classes11.dex
+, 书评请求完成	classes9.dex
+, 远端更新时间: 	classes4.dex
+30天内在作者书籍中发表评论超过10条	classes11.dex
+[tryShowFeedScoreCardV741] 已发表评论	classes18.dex
+[tryShowFeedScoreCardV741] 评论tab已经展示了打星卡，Feed场景不展示	classes18.dex
+[短剧评论广告]	classes26.dex
+activity 为null，无法打开wiki评论列表	classes9.dex
+activity 为null，无法打开帖子评论详情弹窗	classes9.dex
+AppWidget_red_packet, 用户已经读到最后一章，且无章节更新，不展示最近阅读浮窗	classes26.dex
+bookCommentHelper 未初始化，忽略书评状态刷新, bookId=	classes11.dex
+bookId:$s, 展示有评论封面 BookCoverWithCommentLayout	classes9.dex
+calculateUpdateRecordCalendar: 更新时间戳=	classes3.dex
+CommunityReaderDispatcher 未就绪，不补发菜单书评请求, bookId=	classes9.dex
+getProvider 书评需要使用 IBookCommentCSVProvider	classes25.dex
+getTopicPost,当前帖子书单没有评论正文缓存,bookListId = %s	classes8.dex
+getWatchNewVideoContinueTimeSecond 时跨天了，更新时间	classes9.dex
+getWatchNewVideoLimitTimeSecond 时跨天了，更新时间	classes9.dex
+isAvailableFirstScreenReuqest()： 剧好逛场景，不发起首屏评论广告请求	classes26.dex
+isAvailableInsertStrategy()： 开关关闭未开启评论广告	classes26.dex
+isAvailableInsertStrategy()： 未开启评论广告	classes26.dex
+isAvailablePreReuqest()： 剧好逛场景，不发起评论广告预请求	classes26.dex
+isAvailablePreReuqest()： 评论面板打开，不发起预请求	classes26.dex
+isAvailableRequestStrategy()： 剧好逛场景，不发起评论广告请求	classes26.dex
+isAvailableRequestStrategy()：check failed, 命中反转，短剧评论区不出广告	classes26.dex
+KMP 短剧评论发布器样式	classes6.dex
+onDestroy()： 未开启评论广告	classes26.dex
+onFirstScreenDataParseEndBeforeSet() 剧好逛场景，不插入首屏评论广告	classes26.dex
+onShortComplete 当前在展示评论弹窗，重播本集	classes18.dex
+setThemeConfig 书评全屏详情页头部需要使用 BookDetailPageHeaderThemeConfig	classes25.dex
+setThemeConfig 书评需要使用 BookCommentCSVThemeConfig 或其子类	classes25.dex
+setWatchNewVideoContinueTimeSecond 时跨天了，更新时间	classes4.dex
+setWatchNewVideoLimitTimeSecond 时跨天了，更新时间	classes4.dex
+unifiedInsertAdItem 剧好逛场景，不插入评论广告	classes26.dex
+V737 - 下架书不弹书评弹窗	classes9.dex
+V737 - 书评模块禁用	classes9.dex
+V737 - 未登录不弹书评弹窗	classes9.dex
+V737 - 本地书不弹书评弹窗	classes9.dex
+V743 互动 MPack 统一实验：评论迁移与弹幕首拉时机	classes18.dex
+V745 章末发书评入口	classes5.dex
+V747 视频评论区右上角去圈子入口	classes6.dex
+V747 视频评论区集评话题投稿条位置	classes6.dex
+web收到书评同步广播action_social_comment_sync	classes11.dex
+web收到书评回复同步广播action_social_reply_sync	classes11.dex
+、更新时间=	classes3.dex
+一级回复点赞同步失败，缺少主评论 ID：replyId=	classes25.dex
+一键开启或隐藏评论内容	classes11.dex
+万人点评	classes11.dex
+万条书评	classes9.dex
+上报主评论作者曝光失败，主评论为空	classes25.dex
+上报主评论作者曝光失败，作者用户 ID 为空：commentId=	classes25.dex
+上报主评论关注事件失败，主评论为空：event=	classes25.dex
+上报主评论关注事件失败，作者用户 ID 为空：event=	classes25.dex
+上报评论开关失败: 	classes13.dex
+上报评论开关成功: %s	classes13.dex
+下架书不弹书评弹窗	classes9.dex
+不喜欢该评论	classes25.dex
+不足50人点评	classes11.dex
+专业短剧评分体系	classes25.dex
+为最后一章，不请求书评数据	classes11.dex
+为本剧打分、评价剧情/演员/制作	classes7.dex
+主评论个人主页 userId 无效：commentId=	classes25.dex
+主评论为空，忽略点赞状态同步	classes25.dex
+主评论为空，忽略点踩状态同步	classes25.dex
+主评论为空，无法打开一级回复发布弹窗	classes25.dex
+主评论为空，无法打开个人主页	classes25.dex
+主评论为空，无法打开短剧	classes25.dex
+主评论为空，无法执行点赞操作	classes25.dex
+主评论互动同步失败，seriesId 为空：commentId=	classes25.dex
+主评论点赞	classes25.dex
+主评论点赞同步失败，主评论为空	classes25.dex
+主评论点赞目标不是 PlayletComment	classes25.dex
+书末书评分数监听失败, bookId=	classes11.dex
+书末书评状态监听失败, bookId=	classes11.dex
+书末收到书评同步广播 type = 	classes11.dex
+书荒生产卡片收到话题帖评论新增广播	classes9.dex
+书评	classes11.dex
+书评 %s %s	classes11.dex
+书评 · 	classes6.dex
+书评 ∙ 	classes6.dex
+书评作者埋点缺少评论数据	classes25.dex
+书评作者阅读时长不可用	classes25.dex
+书评内容	classes11.dex
+书评列表加载失败，error=	classes25.dex
+书评列表加载成功	classes25.dex
+书评列表加载更多失败，error=	classes25.dex
+书评加载失败，请重试	classes6.dex
+书评加载更多失败: %s	classes11.dex
+书评发表成功，但回包userComment为null	classes25.dex
+书评发表成功，更新阅读器书评状态, bookId=%s, editorSource=%s	classes9.dex
+书评发表结果无效或书籍不匹配，忽略状态更新, bookId=%s	classes9.dex
+书评回复缺少本次发布快照	classes25.dex
+书评总结	classes6.dex
+书评推荐理由 AB 请求失败: %s	classes25.dex
+书评数据为空, 不展示章末热门书评, bookId = 	classes11.dex
+书评曝光，当前累计曝光次数=	classes11.dex
+书评更新成功，但回包userComment为null	classes25.dex
+书评模块禁用	classes9.dex
+书评热搜词需要	classes11.dex
+书评状态响应无效或书籍不匹配, bookId=%s	classes9.dex
+书评编辑器，数据加载异常 error = %s	classes25.dex
+书评详情数据透传	classes25.dex
+书评请求失败	classes9.dex
+书评请求成功, chapterId=	classes11.dex
+书评，用户取消发表	classes25.dex
+人点评	classes11.dex
+人评分	classes18.dex
+亿人点评	classes11.dex
+亿条书评	classes9.dex
+仅发表评分	classes11.dex
+从中间加载更多书评回复的回复失败: %s	classes11.dex
+从中间加载更多书评失败: %s	classes11.dex
+从中间加载更多评论回复的回复失败: %s	classes11.dex
+从中间加载更多评论失败: %s	classes11.dex
+以下为折叠评论	classes25.dex
+你多次发布低俗评论被禁言，%s天后解禁	classes4.dex
+你对当前评论区不太满意的原因是？	classes25.dex
+你最喜欢哪本书？评论区告诉我吧	classes11.dex
+你最喜欢哪本书？评论区告诉我吧 	classes2.dex
+保存普通分组更新时间失败：	classes8.dex
+修复视频评论富文本截断崩溃	classes6.dex
+修改书评	classes6.dex
+做兜底，如果不能展示章末评论肯定不能加载ChapterRewardLayout	classes11.dex
+全部书评	classes3.dex
+全部书评入口暂未接入	classes7.dex
+全部评论	classes25.dex
+共%s个书评	classes11.dex
+写书评	classes6.dex
+写评论...	classes13.dex
+分钟即可参与评分	classes25.dex
+分钟，即可参与评分	classes25.dex
+剧评仅评分发表同步失败: 	classes11.dex
+剧评仅评分发表失败: 	classes11.dex
+剧评仅评分确认弹窗展示失败: 	classes11.dex
+剧评仅评分结果事件同步失败: 	classes11.dex
+剧评评论列表加载失败，error=	classes25.dex
+剧评评论列表加载成功	classes25.dex
+剧评评论列表更多加载失败，error=	classes25.dex
+剧评评论列表更多加载成功	classes25.dex
+剧评详情主评论个人主页能力关闭：isSelf=	classes25.dex
+剧评详情打开主评论个人主页时用户信息为空	classes25.dex
+加入黑名单后，将自动取消关注并屏蔽对方发表的任何内容，且无法评论和点赞对方，是否确定？	classes6.dex
+压缩书评 - 行数，index=	classes11.dex
+压缩书评 - 边界，index=	classes11.dex
+去点评	classes3.dex
+发条评论，和大家一起讨论	classes5.dex
+发表书评失败: 	classes25.dex
+发表评论	classes13.dex
+发表评论...	classes25.dex
+发评论，和书友过过招	classes5.dex
+发送评论转图文预请求事件: from=episode_comment, commentLength=	classes2.dex
+可在操作栏开启评论内容	classes11.dex
+同步发表话题评论	classes25.dex
+后点评	classes6.dex
+含有关键词的评论将不再展示	classes25.dex
+命中书评引导弹窗反转实验,不弹追加书评弹窗	classes9.dex
+命中书评引导弹窗反转实验，不弹书评弹窗	classes9.dex
+命中评论列表请求优化，不请求章末书评, chapterId=	classes11.dex
+回复评论...	classes11.dex
+固定书评入口本人评价不可用	classes11.dex
+固定书评入口正在处理中	classes11.dex
+固定书评入口状态不可用	classes11.dex
+在computing layout和scrolling状态中调用notifyDataSetChanged()导致错误了，在最后更新	classes17.dex
+在书末点击书评跳转书评详情页	classes11.dex
+基于真实书评汇总	classes6.dex
+复制该评论	classes25.dex
+尝试压缩书评，child:	classes11.dex
+屏蔽评论	classes25.dex
+展示有评论封面 BookCoverWithCommentLayout	classes13.dex
+展示评论区loading show=%s	classes11.dex
+已为你折叠评论	classes25.dex
+已为你折叠该评论	classes25.dex
+已为你隐藏不可见评论	classes25.dex
+已修改评分	classes6.dex
+已展示全部段落评论	classes25.dex
+已展示精选段落评论	classes25.dex
+已折叠与书籍关联不大的评论，原因请查看	classes25.dex
+已折叠，将为你优化后续评论展示	classes25.dex
+已显示评论内容	classes11.dex
+已显示评论内容，可在菜单栏选择关闭	classes11.dex
+已有置顶评论，继续置顶会替换当前评论	classes25.dex
+已点评	classes6.dex
+已移除神评论	classes11.dex
+已评分	classes18.dex
+已送上神评论	classes11.dex
+已隐藏评论内容	classes11.dex
+开启成功，可在操作栏隐藏评论内容	classes11.dex
+开启章末评论失败，ReaderClient 为空，bookId=	classes6.dex
+开启评论	classes6.dex
+当前为最后一章，不要展示书评	classes11.dex
+当前章节为只读章节，不显示评论，chapterId=	classes25.dex
+当前缓存的评论复制数据与剪切板数据一致，返回复制数据	classes25.dex
+当前缓存的评论复制数据与剪切板数据不一致，清除复制缓存	classes25.dex
+待评分	classes11.dex
+很期待你的评论 	classes2.dex
+忽略异常更新时间：lastPublishTime=	classes7.dex
+忽略重复主评论作者曝光	classes25.dex
+忽略重复主评论关注入口曝光	classes25.dex
+打开主评论更多操作	classes25.dex
+打开了别的故事评论，清除掉上一个评论的缓存	classes13.dex
+打开推送提醒，及时获取最新章节更新，还能获取500{coin_name}奖励	classes4.dex
+指定评论被删除: %s.	classes11.dex
+提交评分:	classes8.dex
+插入发表评论View失败 markingInfo is null	classes17.dex
+收到广播修改评论后，评论列表为空，拉取评论更新评论列表	classes11.dex
+收到广播删除评论后，评论列表为空，拉取评论更新评论列表	classes11.dex
+收到广播屏蔽评论后，评论列表为空，拉取评论更新评论列表	classes11.dex
+收到更新评论面板的状态改变, commentPanelStatus: %s	classes26.dex
+新版阅读器详情页插入书评模块	classes5.dex
+无需展示书评数据, 三天内同本书曝光超过	classes11.dex
+无需请求书评数据, 三天内同本书曝光超过	classes11.dex
+是否不再置顶该评论？	classes25.dex
+是否置顶该评论？	classes25.dex
+显示神评论与作者段评	classes6.dex
+显示该评论	classes25.dex
+暂不支持点评	classes3.dex
+暂无评分	classes11.dex
+暂无评论	classes25.dex
+更多书评	classes6.dex
+更新时间超过一年，不显示	classes13.dex
+更新时间间隔未达设定值，本次请求不触发gecko更新	classes26.dex
+最近更新	classes3.dex
+最近更新 	classes9.dex
+最近更新 今天 	classes3.dex
+最近更新 昨天 	classes3.dex
+有爱评论，说点儿好听的	classes5.dex
+有趣评论千千万，不如你也来一条？	classes2.dex
+期待你的第一条评论	classes25.dex
+未登录不弹书评弹窗	classes9.dex
+未评分	classes18.dex
+本书评分	classes11.dex
+本地书不弹书评弹窗	classes9.dex
+本地书不请求书评状态, bookId=%s	classes9.dex
+本段为你发表的评论，仅为效果示意	classes6.dex
+条书评	classes11.dex
+条评论	classes17.dex
+条，评论=	classes6.dex
+构建评论转图文预请求事件参数失败: 	classes2.dex
+查看全部%s条评论	classes11.dex
+查看全部书评	classes6.dex
+段尾评论引导不可见, chapterId = 	classes11.dex
+段尾评论引导可见, chapterId = 	classes11.dex
+消息中心，targetReplyReply，剧评评论列表加载成功	classes25.dex
+消息中心，targetReply，剧评评论列表加载失败，error=	classes25.dex
+消息中心，定位到回复，视频评论列表加载成功	classes25.dex
+消息跳转书评详情失败: %s	classes11.dex
+消息跳转评论详情失败: %s	classes11.dex
+添加书评, index=	classes11.dex
+添加书评热搜词 left=	classes11.dex
+满足弹窗条件，显示书评弹窗	classes9.dex
+点击底部发表评论按钮	classes18.dex
+点击星星即可评分	classes25.dex
+点击查看%s条书评	classes11.dex
+点击进入「评论」页后发表好评	classes23.dex
+点评	classes11.dex
+点评此书	classes9.dex
+点评能获得更多共鸣，是否要补充？	classes11.dex
+热门书评	classes6.dex
+爱评论的人，运气不会差	classes5.dex
+用于番茄免费小说读取/修改/删除/保存/上传/下载图片、文件、视频等信息，以便于选取照片设置头像、发表话题、发表评论上传/保存图片或视频、以及实名验证等目的。	classes26.dex
+用户已经读到最后一章，且无章节更新，不展示最近阅读浮窗	classes5.dex
+用户开始发表不带文字的评论	classes25.dex
+用户开始发表带有文字/图片的评论	classes25.dex
+用户开始发表带有文字的评论	classes25.dex
+用户开始更新不带文字的评论	classes25.dex
+用户手动关掉了段尾评论引导, chapterId = 	classes11.dex
+用户手动打开了段尾评论引导, chapterId = 	classes11.dex
+用户更新发表带有文字/图片的评论	classes25.dex
+用户更新发表带有文字的评论	classes25.dex
+用户点击继续编辑书评	classes25.dex
+用户点评列表为空	classes11.dex
+用户粘贴了最近复制的相同评论类型的评论内容, commentId=	classes25.dex
+用该视频发评论	classes25.dex
+登录后拉取书评列表失败，error = %s	classes11.dex
+登录后获取书评状态失败, bookId=	classes11.dex
+的书评	classes11.dex
+的章节更新	classes11.dex
+监听书末书评样式失败, bookId=	classes11.dex
+监听书评状态失败, bookId=	classes11.dex
+监听共享书评状态失败, bookId=	classes9.dex
+监听章末书评发表状态失败, bookId=	classes11.dex
+看评论	classes25.dex
+短剧免广权益生效，移除评论区广告数=%s, seriesId=%s	classes26.dex
+短剧评分卡展示	classes17.dex
+短剧评论广告，预请求 errorCode = 0, errorMsg = 	classes26.dex
+短剧评论广告，预请求成功	classes26.dex
+社区书评功能不可用	classes6.dex
+神评论	classes6.dex
+移除未展示的最热书评模块, chapterId = 	classes11.dex
+移除神评论	classes11.dex
+章末或书末书评入口登录未完成, bookId=	classes11.dex
+章末数据未请求完成，先不展示章末热门书评	classes11.dex
+章节更新	classes6.dex
+章节更新提醒	classes4.dex
+章节更新暂不可打开，请稍后重试	classes6.dex
+章节更新距离现在	classes25.dex
+精彩评论	classes8.dex
+结束详情页埋点会话失败，主评论为空	classes25.dex
+结果本书没有用户评论, bookId: %s	classes11.dex
+给lynx page 发送评论点赞事件 commentId = 	classes2.dex
+给web发送帖子评论删除事件 postId = 	classes11.dex
+给web发送帖子评论新增事件 postId = 	classes11.dex
+给web发送评论修改事件 commentId = 	classes11.dex
+给web发送评论删除事件 commentId = 	classes11.dex
+给web发送评论删除事件 commentId = %s	classes11.dex
+给web发送评论回复删除事件 replyId = 	classes11.dex
+给web发送评论回复删除事件 replyId = %s	classes11.dex
+给web发送评论回复新增事件 commentId = 	classes11.dex
+给web发送评论回复新增事件 replyId = %s	classes11.dex
+给web发送评论屏蔽事件 commentId = %s	classes11.dex
+给web发送评论新增事件 commentId =	classes11.dex
+给web发送评论新增事件 commentId = 	classes2.dex
+给web发送评论新增事件(TYPE_ADD_TOPIC) commentId =	classes11.dex
+给web发送评论点赞事件 commentId = 	classes11.dex
+给web发送话题评论新增事件 commentId = 	classes2.dex
+给本剧评分	classes25.dex
+置顶评论	classes25.dex
+翻页或评论导致误触	classes9.dex
+获取不到章节更新时间，默认缓存有效时间=	classes25.dex
+获取书籍评论出错，error = %s	classes11.dex
+获取书评信息出错: %s	classes9.dex
+获取书评推荐上下文失败，error = %s	classes11.dex
+获取书评推荐上下文失败，error=	classes25.dex
+获取帖子书单详情页评论正文数据异常, error = %s	classes8.dex
+获取评论uid出错: 	classes11.dex
+获取评论数异常，error = %s, logId = %s	classes18.dex
+获取评论详情失败: %s	classes11.dex
+补充评论	classes25.dex
+视频评论列表加载失败，定位到评论:	classes25.dex
+视频评论列表加载成功，是否为消息中心定位到评论：	classes25.dex
+视频评论列表更多加载失败, 	classes25.dex
+视频评论列表更多加载失败，error=	classes25.dex
+视频评论列表更多加载成功	classes25.dex
+记录帖子直接评论失败	classes11.dex
+评分	classes3.dex
+评分\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*分	classes5.dex
+评分人数不足	classes11.dex
+评分数量变化count:%d	classes8.dex
+评分积累中	classes11.dex
+评论	classes13.dex
+评论 dislike 外展位置	classes6.dex
+评论 icon 优先使用详情评论数	classes6.dex
+评论、点赞第一时间通知你	classes9.dex
+评论人数	classes6.dex
+评论加载失败，请点击重试	classes6.dex
+评论加载更多失败: %s	classes11.dex
+评论包括书评、章评、段评，以及书圈内发表的内容	classes11.dex
+评论区广告命中短剧免广权益，seriesId=%s	classes26.dex
+评论区广告命中短剧免广权益，不请求、不插入广告，seriesId=%s	classes26.dex
+评论区广告响应阶段命中短剧免广权益，丢弃广告结果，seriesId=%s	classes26.dex
+评论区广告插入阶段命中短剧免广权益，seriesId=%s	classes26.dex
+评论区接入中	classes25.dex
+评论占位页添加BookMarkView	classes9.dex
+评论反馈成功	classes25.dex
+评论发布框接入中	classes25.dex
+评论发表太频繁
+请稍候再试	classes11.dex
+评论图片压缩Settings配置: %s	classes11.dex
+评论头像身份标识样式	classes6.dex
+评论已删除	classes6.dex
+评论引导上报失败，非视频数据：key=	classes7.dex
+评论引导曝光时间距离上次不足, timeInterval = 	classes9.dex
+评论我	classes6.dex
+评论暂不可打开，请稍后重试	classes6.dex
+评论最多输入{max}个字	classes26.dex
+评论框替换短剧锚点实验,bookCardReplaceComment=%s	classes11.dex
+评论设置	classes13.dex
+话题贴评论加载更多失败: %s	classes11.dex
+该评论已无法查看	classes25.dex
+该评论已被删除	classes25.dex
+该评论被折叠	classes25.dex
+该评论被折叠  	classes25.dex
+该评论被折叠，已选择「	classes25.dex
+请先选择打分等级	classes25.dex
+请求书末书评	classes9.dex
+请求书末书评实验移除 e=	classes11.dex
+请求书评失败, bookId = 	classes11.dex
+请点击选择评分	classes7.dex
+请评分后再提交	classes6.dex
+请输入评论正文并移除图片/语音	classes25.dex
+请选择评分	classes11.dex
+贴子评论加载更多失败: %s	classes11.dex
+贴子评论首进加载失败: %s	classes11.dex
+跳过未知主评论关注事件：event=	classes25.dex
+轻按星星发表首条书评	classes25.dex
+轻按星星发表首条点评	classes11.dex
+轻按星星点评此书	classes25.dex
+轻按星星点评此剧	classes25.dex
+轻按星星点评此短篇	classes11.dex
+轻点评分	classes6.dex
+轻触评分	classes8.dex
+这里缺个灵魂评论	classes5.dex
+进入评论	classes13.dex
+送上神评论	classes25.dex
+通知书评检查完成失败: 	classes9.dex
+通过神想法引导打开评论开关，删除掉idea接口本章其他神想法，chapter = 	classes11.dex
+阅读%s后点评	classes11.dex
+阅读40分钟后点评	classes6.dex
+阅读中入口跟随评论开关隐藏，bookId=	classes11.dex
+阅读器已销毁，忽略书评状态请求	classes9.dex
+阅读器退出加书架弹窗：跳过后进入评论退出逻辑，reason=%s, bookId=%s	classes9.dex
+阅读章节更新：	classes18.dex
+需要高亮的评论不在屏幕中，滚动到目标评论最终位置	classes25.dex
+需要高亮的评论不在数据列表中，commentId is 	classes25.dex
+需要高亮的评论已在屏幕中，尽可能将评论顶部滚动到目标位置	classes25.dex
+页面绑定的下一页是插入页，数据上的下一页是评论页，下一页需要更新为评论页	classes25.dex
+高评分	classes17.dex
+高评分优先	classes17.dex

@@ -1,0 +1,16 @@
+# Root .gitignore: keep local runtime data, the large original APK, and raw
+# third-party UGC captures out of the public repository.
+*.apk
+.cache/
+bookshelf/
+downloads/
+jobs/
+exports/
+.scratch/
+backups/
+__pycache__/
+*.py[cod]
+# Raw API responses and probe logs containing public UGC/user identifiers.
+fanqie-api/research/audit/new_apk/raw/
+fanqie-api/research/audit/new_apk/comment_matrix_probe.txt
+fanqie-api/research/audit/new_apk/comment_book2_probe.txt

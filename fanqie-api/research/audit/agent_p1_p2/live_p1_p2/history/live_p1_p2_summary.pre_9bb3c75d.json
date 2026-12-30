@@ -1,0 +1,791 @@
+{
+  "audit_id": "supplement_formal_zip_live",
+  "started_at": "2026-12-25T04:43:33+00:00",
+  "overall": "pass",
+  "method": {
+    "transport": "stdio JSON-RPC 2.0",
+    "launch": "extracted package root via .mcp.json",
+    "inter_tool_delay_seconds": 0.7,
+    "poll_interval_seconds": 1.0,
+    "parallel_network_calls": false,
+    "tool_call_count": 12,
+    "jsonrpc_request_count": 15,
+    "environment": {
+      "sanitization_applied": true,
+      "inherited_fanqie_prefix_present": false,
+      "inherited_pythonpath_present": false,
+      "fanqie_prefix_removed_count": 0,
+      "pythonpath_removed": false,
+      "fanqie_prefix_remaining_count": 0,
+      "pythonpath_remaining": false,
+      "pythonioencoding": "utf-8",
+      "pythonnousersite": "1"
+    },
+    "launch_command": "python",
+    "launch_args": [
+      "-X",
+      "utf8",
+      "mcp/fanqie_mcp.py"
+    ],
+    "shutdown": {
+      "returncode": 0,
+      "stderr_empty": true,
+      "stderr_line_count": 0,
+      "stdout_line_count": 15,
+      "non_json_stdout_line_count": 0
+    }
+  },
+  "package": {
+    "artifact": "fanqie-agent.zip",
+    "bytes": 124825,
+    "sha256": "919d91bf29523a883c2807aa80b8a736206de1f752c323213d7e15e3f5492cd2",
+    "root": "fanqie-agent",
+    "zip_entry_count": 15,
+    "extracted_regular_file_count": 15,
+    "unsafe_zip_entry_count": 0,
+    "manifest_file_count": 14,
+    "manifest_entries_verified": 14,
+    "all_manifest_hashes_match": true,
+    "release_version": "1.2.0",
+    "mcp_version": "0.5.0"
+  },
+  "checks": [
+    {
+      "id": "package_identity",
+      "status": "pass",
+      "release_version": "1.2.0",
+      "mcp_version": "0.5.0",
+      "manifest_entries_verified": 14,
+      "all_manifest_hashes_match": true,
+      "unsafe_zip_entry_count": 0
+    },
+    {
+      "id": "isolated_launch",
+      "status": "pass",
+      "cwd_is_package_root": true,
+      "imported_module_count": 8,
+      "all_imports_within_package": true,
+      "imported_server_version": "0.5.0",
+      "fanqie_prefix_remaining_count": 0,
+      "pythonpath_remaining": false
+    },
+    {
+      "id": "stdio_initialize_and_tools",
+      "status": "pass",
+      "protocol_version": "2025-11-25",
+      "server_name": "fanqie-api",
+      "server_version": "0.5.0",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "instructions_present": true,
+      "tool_count": 15,
+      "tool_names": [
+        "catalog",
+        "app_rank",
+        "web_rank",
+        "categories",
+        "app_category_books",
+        "web_category_books",
+        "recommend",
+        "search",
+        "book_detail",
+        "batch_book_detail",
+        "book_comments",
+        "export_books",
+        "local_bookshelf",
+        "download_book",
+        "download_job"
+      ],
+      "all_tool_schemas_additional_properties_false": true
+    },
+    {
+      "id": "catalog",
+      "status": "pass",
+      "server": {
+        "name": "fanqie-api",
+        "version": "0.5.0",
+        "transport": "stdio"
+      },
+      "counts": {
+        "app_ranks": 65,
+        "groups": 10,
+        "app_new_tabs": 11,
+        "search_tabs": 10
+      },
+      "app_rank_group_count": 10,
+      "app_rank_count": 65,
+      "unique_app_rank_key_count": 65,
+      "top_level_field_set": [
+        "app_category_sources",
+        "app_new_tabs",
+        "app_rank_groups",
+        "app_ranks",
+        "batch_book_detail_defaults",
+        "book_comment_sorts",
+        "book_detail_fields",
+        "book_detail_projection_fields",
+        "counts",
+        "hints",
+        "recommend_sources",
+        "recommend_tab_types",
+        "search_tabs",
+        "server",
+        "web_genders",
+        "web_rank_types"
+      ]
+    },
+    {
+      "id": "search_pages_2",
+      "status": "pass",
+      "parameters": {
+        "query_present": true,
+        "query_character_count": 2,
+        "mode": "books",
+        "tab_type": 3,
+        "offset": 0,
+        "pages": 2,
+        "prepare_export": true,
+        "detail": "brief"
+      },
+      "source": "app_search",
+      "top_level_field_set": [
+        "actual_tab_type",
+        "books",
+        "count",
+        "export_snapshot",
+        "has_more",
+        "next_offset",
+        "page_summary",
+        "passback",
+        "query",
+        "search_id",
+        "source",
+        "tab_title",
+        "tab_type",
+        "tabs"
+      ],
+      "state_presence": {
+        "search_id_present": true,
+        "passback_present": true,
+        "next_offset_present": true,
+        "has_more": true
+      },
+      "page_summary": {
+        "present": true,
+        "field_set": [
+          "duplicates",
+          "error",
+          "failed_page",
+          "observed_at",
+          "pages_fetched",
+          "pages_requested",
+          "partial",
+          "received",
+          "resume",
+          "source",
+          "stop_reason",
+          "unique"
+        ],
+        "pages_requested": 2,
+        "pages_fetched": 2,
+        "received": 20,
+        "duplicates": 0,
+        "unique": 20,
+        "stop_reason": "page_limit",
+        "partial": false,
+        "failed_page": null,
+        "source": "app_search",
+        "error_code": null,
+        "resume_present": true,
+        "resume_field_set": [
+          "detail",
+          "mode",
+          "offset",
+          "passback",
+          "query",
+          "search_id",
+          "tab_type"
+        ]
+      },
+      "resume_contract_ok": true,
+      "books": {
+        "count": 20,
+        "book_id_present_count": 20,
+        "unique_book_id_count": 20,
+        "duplicate_book_id_count": 0,
+        "book_field_sets": [
+          [
+            "author",
+            "book_id",
+            "category",
+            "read_count_text",
+            "score",
+            "status",
+            "title",
+            "word_count_text"
+          ]
+        ]
+      },
+      "export_snapshot": {
+        "present": true,
+        "field_set": [
+          "created_at",
+          "expires_at",
+          "failed_items",
+          "failed_pages",
+          "observed_at",
+          "partial",
+          "partial_items",
+          "row_count",
+          "rows",
+          "snapshot_id",
+          "source",
+          "unknown_remaining"
+        ],
+        "source": "app_search",
+        "rows": 20,
+        "row_count": 20,
+        "partial": false,
+        "failed_pages": 0,
+        "failed_items": 0,
+        "partial_items": 0,
+        "unknown_remaining": null
+      }
+    },
+    {
+      "id": "book_comments_pages_2",
+      "status": "pass",
+      "parameters": {
+        "book_id_category": "provided_fixture",
+        "sort": "smart",
+        "count": 10,
+        "pages": 2,
+        "include_raw": false
+      },
+      "source": "app_book_comments",
+      "channel": "anonymous_app_post",
+      "top_level_field_set": [
+        "book_id",
+        "book_name",
+        "channel",
+        "comment_count",
+        "comments",
+        "count",
+        "cursor",
+        "fetched_at",
+        "has_more",
+        "next_cursor",
+        "page_summary",
+        "score",
+        "score_count",
+        "score_text",
+        "sort",
+        "sort_value",
+        "source",
+        "stats_available",
+        "total"
+      ],
+      "stats_available": true,
+      "score_count": 81131,
+      "comment_count": 11517,
+      "total": 11517,
+      "has_more": true,
+      "next_cursor_present": true,
+      "page_summary": {
+        "present": true,
+        "field_set": [
+          "duplicates",
+          "error",
+          "failed_page",
+          "observed_at",
+          "pages_fetched",
+          "pages_requested",
+          "partial",
+          "received",
+          "resume",
+          "source",
+          "stop_reason",
+          "unique"
+        ],
+        "pages_requested": 2,
+        "pages_fetched": 2,
+        "received": 20,
+        "duplicates": 0,
+        "unique": 20,
+        "stop_reason": "page_limit",
+        "partial": false,
+        "failed_page": null,
+        "source": "app_book_comments",
+        "error_code": null,
+        "resume_present": true,
+        "resume_field_set": [
+          "book_id",
+          "count",
+          "cursor",
+          "sort"
+        ]
+      },
+      "resume_contract_ok": true,
+      "comments": {
+        "count": 20,
+        "comment_id_present_count": 20,
+        "unique_comment_id_count": 20,
+        "duplicate_comment_id_count": 0,
+        "comment_field_sets": [
+          [
+            "comment_id",
+            "created_at",
+            "created_ts",
+            "digg_count",
+            "forwarded_count",
+            "is_author_stick",
+            "read_book_count",
+            "read_duration_ms",
+            "reply_count",
+            "reply_show_count",
+            "score",
+            "score_suffix_text",
+            "score_value",
+            "show_pv",
+            "text",
+            "user_avatar",
+            "user_description",
+            "user_digg",
+            "user_disagree",
+            "user_id",
+            "user_name"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "book_detail_title_score",
+      "status": "pass",
+      "parameters": {
+        "book_id_category": "provided_fixture",
+        "fields": [
+          "title",
+          "score"
+        ]
+      },
+      "top_level_field_set": [
+        "book",
+        "source"
+      ],
+      "book_field_set": [
+        "book_id",
+        "score",
+        "title"
+      ],
+      "nonnull_field_set": [
+        "book_id",
+        "score",
+        "title"
+      ],
+      "field_type_names": [
+        "str"
+      ],
+      "score_positive": true,
+      "score_count": null,
+      "comment_count": null,
+      "warnings_present": false
+    },
+    {
+      "id": "book_detail_stats",
+      "status": "pass",
+      "parameters": {
+        "book_id_category": "provided_fixture",
+        "fields": [
+          "score_count",
+          "comment_count"
+        ]
+      },
+      "top_level_field_set": [
+        "book",
+        "source"
+      ],
+      "book_field_set": [
+        "book_id",
+        "comment_count",
+        "score_count"
+      ],
+      "nonnull_field_set": [
+        "book_id",
+        "comment_count",
+        "score_count"
+      ],
+      "field_type_names": [
+        "int",
+        "str"
+      ],
+      "score_positive": false,
+      "score_count": 81131,
+      "comment_count": 11517,
+      "warnings_present": false
+    },
+    {
+      "id": "batch_book_detail_dedup",
+      "status": "pass",
+      "parameters": {
+        "book_id_input_count": 3,
+        "unique_book_id_count": 2,
+        "duplicate_input_indices": [
+          0,
+          2
+        ],
+        "fields": [
+          "title",
+          "score",
+          "score_count",
+          "comment_count"
+        ]
+      },
+      "source": "app_book_detail",
+      "top_level_field_set": [
+        "failed_count",
+        "items",
+        "observed_at",
+        "ok_count",
+        "partial",
+        "partial_count",
+        "requested_count",
+        "source",
+        "unique_count"
+      ],
+      "counts": {
+        "requested_count": 3,
+        "unique_count": 2,
+        "ok_count": 2,
+        "partial_count": 0,
+        "failed_count": 0,
+        "partial": false
+      },
+      "items": [
+        {
+          "ordinal": 1,
+          "input_indices": [
+            0,
+            2
+          ],
+          "status": "ok",
+          "book_field_set": [
+            "book_id",
+            "comment_count",
+            "score",
+            "score_count",
+            "title"
+          ],
+          "nonnull_field_set": [
+            "book_id",
+            "comment_count",
+            "score",
+            "score_count",
+            "title"
+          ],
+          "score_positive": true,
+          "score_count_nonnull": true,
+          "comment_count_nonnull": true,
+          "error_code": null
+        },
+        {
+          "ordinal": 2,
+          "input_indices": [
+            1
+          ],
+          "status": "ok",
+          "book_field_set": [
+            "book_id",
+            "comment_count",
+            "score",
+            "score_count",
+            "title"
+          ],
+          "nonnull_field_set": [
+            "book_id",
+            "comment_count",
+            "score",
+            "score_count",
+            "title"
+          ],
+          "score_positive": true,
+          "score_count_nonnull": true,
+          "comment_count_nonnull": true,
+          "error_code": null
+        }
+      ],
+      "ordered_identity_match": true,
+      "input_indices_contract_ok": true,
+      "reference_stats_match": true
+    },
+    {
+      "id": "export_json_csv_overwrite",
+      "status": "pass",
+      "snapshot_source": "app_search",
+      "snapshot_partial": false,
+      "json_rows": 20,
+      "json_column_count": 19,
+      "json_bytes": 9356,
+      "json_sha256": "629bf0d016131b83c2838d3e45d18f3ba94b067dbcf200e0ffa99e00a7df7d8c",
+      "default_overwrite_refused": true,
+      "default_overwrite_error_category": "target_exists",
+      "sentinel_preserved": true,
+      "sentinel_sha256": "f2393fb8b39baba219183a270a1ddd5d2f7f96d99d115e07dd46f1875c10c465",
+      "explicit_overwrite_succeeded": true,
+      "explicit_overwrite_restored_original": true,
+      "csv_rows": 20,
+      "csv_column_count": 19,
+      "csv_bytes": 3646,
+      "csv_sha256": "f0144107f1efa1d41ef4424ae4c3608ab060343522c8f0f7e7d305142bc8b8a8",
+      "csv_utf8_bom_present": true
+    },
+    {
+      "id": "download_job_short_book",
+      "status": "pass",
+      "parameters": {
+        "book_id_category": "provided_short_fixture",
+        "start_chapter": 1,
+        "end_chapter": 2,
+        "indent": true,
+        "output_dir_category": "explicit_temporary_directory",
+        "overwrite": false
+      },
+      "submit_status": "queued",
+      "job_id_present": true,
+      "statuses_observed": [
+        "queued",
+        "succeeded"
+      ],
+      "terminal_status": "succeeded",
+      "poll_count": 1,
+      "progress": {
+        "processed": 2,
+        "total": 2
+      },
+      "result_field_set": [
+        "bytes",
+        "chapters",
+        "filename",
+        "missing",
+        "requested_range"
+      ],
+      "error_code": null,
+      "filename_present": true,
+      "filename_sha256": "f8d33c15a75ced5f0cc085cd8607991ec05b26882af9ece97eb6310c57e92b85",
+      "filename_extension": ".txt",
+      "requested_range": {
+        "start": 1,
+        "end": 2
+      },
+      "chapters": 2,
+      "missing": 0,
+      "bytes": 6920,
+      "bytes_match_receipt": true,
+      "sha256": "36d7a66b1444dd9d40988ebbf19d01f7c21f4c79db41ab03f342483ab6b294a2",
+      "utf8_valid": true,
+      "chapter_1_marker_present": true,
+      "chapter_2_marker_present": true,
+      "txt_file_count": 1
+    },
+    {
+      "id": "final_ping",
+      "status": "pass",
+      "result_empty_object": true
+    },
+    {
+      "id": "clean_shutdown",
+      "status": "pass",
+      "returncode": 0,
+      "stderr_empty": true,
+      "stderr_line_count": 0,
+      "stdout_line_count": 15,
+      "non_json_stdout_line_count": 0
+    }
+  ],
+  "artifacts": {
+    "exports": [
+      {
+        "kind": "json_initial",
+        "field_set": [
+          "bytes",
+          "escaped_cells",
+          "failed_items",
+          "failed_pages",
+          "filename",
+          "format",
+          "location",
+          "observed_at",
+          "partial",
+          "partial_items",
+          "rows_written",
+          "source",
+          "unknown_remaining"
+        ],
+        "filename": "r05_search_metadata.json",
+        "format": "json",
+        "rows_written": 20,
+        "bytes": 9356,
+        "source": "app_search",
+        "partial": false,
+        "escaped_cells": 0,
+        "failed_pages": 0,
+        "failed_items": 0,
+        "partial_items": 0,
+        "unknown_remaining": null,
+        "sha256": "629bf0d016131b83c2838d3e45d18f3ba94b067dbcf200e0ffa99e00a7df7d8c",
+        "row_count_parsed": 20,
+        "columns": [
+          "source",
+          "observed_at",
+          "book_id",
+          "title",
+          "author",
+          "category",
+          "status",
+          "rank",
+          "score",
+          "score_count",
+          "comment_count",
+          "word_count",
+          "word_count_text",
+          "read_count",
+          "read_count_text",
+          "read_count_all",
+          "all_bookshelf_count",
+          "chapter_count",
+          "updated_at"
+        ],
+        "all_rows_same_columns": true
+      },
+      {
+        "kind": "json_explicit_overwrite",
+        "field_set": [
+          "bytes",
+          "escaped_cells",
+          "failed_items",
+          "failed_pages",
+          "filename",
+          "format",
+          "location",
+          "observed_at",
+          "partial",
+          "partial_items",
+          "rows_written",
+          "source",
+          "unknown_remaining"
+        ],
+        "filename": "r05_search_metadata.json",
+        "format": "json",
+        "rows_written": 20,
+        "bytes": 9356,
+        "source": "app_search",
+        "partial": false,
+        "escaped_cells": 0,
+        "failed_pages": 0,
+        "failed_items": 0,
+        "partial_items": 0,
+        "unknown_remaining": null,
+        "sha256": "629bf0d016131b83c2838d3e45d18f3ba94b067dbcf200e0ffa99e00a7df7d8c"
+      },
+      {
+        "kind": "csv_initial",
+        "field_set": [
+          "bytes",
+          "escaped_cells",
+          "failed_items",
+          "failed_pages",
+          "filename",
+          "format",
+          "location",
+          "observed_at",
+          "partial",
+          "partial_items",
+          "rows_written",
+          "source",
+          "unknown_remaining"
+        ],
+        "filename": "r05_search_metadata.csv",
+        "format": "csv",
+        "rows_written": 20,
+        "bytes": 3646,
+        "source": "app_search",
+        "partial": false,
+        "escaped_cells": 0,
+        "failed_pages": 0,
+        "failed_items": 0,
+        "partial_items": 0,
+        "unknown_remaining": null,
+        "sha256": "f0144107f1efa1d41ef4424ae4c3608ab060343522c8f0f7e7d305142bc8b8a8",
+        "utf8_bom_present": true,
+        "columns": [
+          "source",
+          "observed_at",
+          "book_id",
+          "title",
+          "author",
+          "category",
+          "status",
+          "rank",
+          "score",
+          "score_count",
+          "comment_count",
+          "word_count",
+          "word_count_text",
+          "read_count",
+          "read_count_text",
+          "read_count_all",
+          "all_bookshelf_count",
+          "chapter_count",
+          "updated_at"
+        ],
+        "row_count_parsed": 20,
+        "all_rows_column_count_match": true
+      }
+    ],
+    "download": {
+      "submit_status": "queued",
+      "job_id_present": true,
+      "statuses_observed": [
+        "queued",
+        "succeeded"
+      ],
+      "terminal_status": "succeeded",
+      "poll_count": 1,
+      "progress": {
+        "processed": 2,
+        "total": 2
+      },
+      "result_field_set": [
+        "bytes",
+        "chapters",
+        "filename",
+        "missing",
+        "requested_range"
+      ],
+      "error_code": null,
+      "filename_present": true,
+      "filename_sha256": "f8d33c15a75ced5f0cc085cd8607991ec05b26882af9ece97eb6310c57e92b85",
+      "filename_extension": ".txt",
+      "requested_range": {
+        "start": 1,
+        "end": 2
+      },
+      "chapters": 2,
+      "missing": 0,
+      "bytes": 6920,
+      "bytes_match_receipt": true,
+      "sha256": "36d7a66b1444dd9d40988ebbf19d01f7c21f4c79db41ab03f342483ab6b294a2",
+      "utf8_valid": true,
+      "chapter_1_marker_present": true,
+      "chapter_2_marker_present": true,
+      "txt_file_count": 1
+    }
+  },
+  "limitations": [
+    "Single finite anonymous live sample; dynamic values are not App UI ground truth.",
+    "No review text, novel text, device data, cookies, tokens, or private paths retained."
+  ],
+  "finished_at": "2026-12-25T04:43:49+00:00"
+}

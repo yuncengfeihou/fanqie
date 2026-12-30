@@ -1,0 +1,12 @@
+{
+  "start": "2026-12-25T18:58:06+08:00",
+  "seconds": 31.143,
+  "exit": 0,
+  "tests": 62,
+  "skips": 0,
+  "cases": [],
+  "summary": [
+    "ALL WEB SMOKE TESTS PASSED"
+  ],
+  "same_dist": true
+}

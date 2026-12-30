@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-25T17:57:44+0800",
+  "zip_sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+  "core": {
+    "passed": true,
+    "exit_code": 0,
+    "elapsed_s": 15.45,
+    "tool_sequence": [
+      "skill",
+      "mcp__fanqie__catalog",
+      "mcp__fanqie__app_rank",
+      "mcp__fanqie__batch_book_detail"
+    ],
+    "dsh_session_id": "session-9fa24832-6327-4e35-bc8d-828a18f86bf4"
+  },
+  "extra": {
+    "passed": true,
+    "exit_code": 0,
+    "elapsed_s": 18.31,
+    "tool_sequence": [
+      "skill",
+      "mcp__fanqie__app_rank",
+      "mcp__fanqie__export_books",
+      "mcp__fanqie__export_books",
+      "mcp__fanqie__search",
+      "mcp__fanqie__search",
+      "mcp__fanqie__search"
+    ],
+    "dsh_session_id": "session-bf7680fd-5e5a-4046-9fb3-1dce79e7777e"
+  },
+  "all_passed": true
+}

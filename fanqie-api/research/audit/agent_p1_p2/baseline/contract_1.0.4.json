@@ -1,0 +1,1754 @@
+{
+  "baseline_release": "1.0.4",
+  "baseline_mcp": "0.3.4",
+  "captured_at_local": "2026-12-25T12:00:06+08:00",
+  "source": "live anonymous stdio from 1.0.4 source; response bodies not retained",
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "serverInfo": {
+        "name": "fanqie-api",
+        "version": "0.3.4"
+      },
+      "instructions": "Anonymous Fanqie novel API (rankings, categories, search, book details, book reviews/rating counts, recommendations, TXT download). Call `catalog` first to discover rank keys, groups and hints. `book_comments` returns score_count (点评人数), comment_count (书评条数) and concrete reviews; `book_detail` also includes created_at/updated_at and optional counts. Prefer detail='brief' for lists. Pagination is stateful for some sources: pass back next_offset/session_id (rank, recommendations), search_id+passback+offset (search), or next_cursor (book_comments). Data is live and dynamic. `local_bookshelf` manages a local persistent shelf (list/add/get/remove/save_offline), saving metadata snapshots locally before a title may disappear. Respect copyright; personal backup/study only."
+    }
+  },
+  "tools_list": [
+    {
+      "name": "catalog",
+      "description": "Discover this server: all 65 App ranking keys/groups (including extended and category sub-ranks), valid tab maps, sources and pagination hints. Call this first when you need a rank key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "app_rank",
+      "description": "Fetch books from an App ranking (65 entries). `rank` takes a key from catalog (e.g. app_recommend, app_completed, classic_classics, category_new_108). Use pages>1 or offset+session_id from the previous result to paginate; for lossless pagination keep limit=30 (the server page size) because a smaller limit only truncates a page while next_offset still advances by the server page. category_id filters main categories where supported; default depends on rank (0 normally, 37 for category sub-ranks). Gift/other groups work by key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "string",
+            "description": "Rank key or unique label, e.g. app_recommend, category_new_108"
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female",
+              "pub",
+              "gift",
+              "audio_male",
+              "audio_female",
+              "knowledge",
+              "classic",
+              "special",
+              "category"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 30,
+            "description": "Keep 30 for lossless pagination; smaller values only truncate the displayed server page while next_offset advances by 30."
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 1,
+            "description": "Sequential pages to fetch (up to 10) and merge/dedupe; default 1. Gift ranks use page_index."
+          },
+          "page_index": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Gift ranks only (0-based)"
+          },
+          "category_id": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Main category ID; omit for rank default (37 for category sub-ranks); 0=all"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          },
+          "include_categories": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "rank"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "web_rank",
+      "description": "Fetch a Web ranking: gender male/female, rank_type reading or new, within one main category (numeric category_id or Chinese name). Returns total and next_offset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Main category ID (e.g. 1140) or Chinese name (e.g. 古风世情)"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "default": "male"
+          },
+          "rank_type": {
+            "type": "string",
+            "enum": [
+              "reading",
+              "new"
+            ],
+            "default": "reading"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "rank_version": {
+            "type": "string",
+            "default": ""
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "categories",
+      "description": "List categories. source=web: full Web tree by gender (male 155 / female 182; filter with label='主分类' etc). source=app_legacy: 194 legacy App category cards. source=app_new: App 7.1.5+ page config (8 default tabs, 9 dimensions each); specify tab (name or ID) and dimension to get atoms, or include_atoms=true for all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "web",
+              "app_legacy",
+              "app_new"
+            ],
+            "default": "web"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "default": "male",
+            "description": "source=web only"
+          },
+          "label": {
+            "type": "string",
+            "description": "source=web: filter by tag label, e.g. 主分类"
+          },
+          "tab": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "app_new: 0女生 1男生 2出版 3有声 4视频 5漫画 6短剧 8全部 9经典 10知识 11漫剧"
+          },
+          "dimension": {
+            "type": "string",
+            "description": "app_new: e.g. 热门/主题/情节/角色/口碑/口味/状态/篇幅/时间; app_legacy filters by dim too"
+          },
+          "include_atoms": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_urls": {
+            "type": "boolean",
+            "default": false
+          },
+          "need_hot": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_descriptions": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "app_category_books",
+      "description": "Fetch books from App category landing pages. Legacy mode takes old App IDs or Web category IDs/names. New 7.1.5+ mode requires new_page=true plus a numeric category from categories(source=app_new), with category_type and selected_items from the atom. Supports offset/limit pagination; pass session_id if returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Numeric category ID; Chinese name allowed only for legacy mode with male/female"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female",
+              "neutral"
+            ],
+            "description": "Default neutral for new_page, otherwise male"
+          },
+          "new_page": {
+            "type": "boolean",
+            "default": false
+          },
+          "category_type": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "new_page: new_category_type of the tab (7男生,8女生,2经典,3知识,4有声,5短剧,6漫画,9漫剧)"
+          },
+          "selected_items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "new_page: atom selected_items or filter token(s); defaults to category ID"
+          },
+          "selected_item_from_front_page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "front_source": {
+            "type": "string",
+            "default": "front_category"
+          },
+          "genre_type": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "App sort: default/0, hot/24, new/76, score/12 (Chinese names accepted)"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "App status: all/2, completed/0, ongoing/1, updated/3"
+          },
+          "word_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "App word filter: all/0, u100/1, 100-300/2, 300plus/3"
+          },
+          "sub_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "algo_type": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "web_category_books",
+      "description": "Fetch books from a Web library category. category accepts numeric ID or Chinese main category name; returns has_more/total_count and supports page_index pagination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Main category ID or Chinese name, e.g. 1140 / 东方仙侠"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "default": "male"
+          },
+          "page_index": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 18
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Web sort: hot/0, new/1, word/2"
+          },
+          "creation_status": {
+            "type": "integer",
+            "default": -1,
+            "description": "-1=all, others passed through"
+          },
+          "word_count": {
+            "type": "integer",
+            "default": -1
+          },
+          "book_type": {
+            "type": "integer",
+            "default": -1
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "recommend",
+      "description": "Fetch recommendations. source=home: bookstore home modules; source=tab: bottom tab (optional tab_type such as 推荐/小说/经典); source=plan: 新书首秀; source=book: recommendations by book_id with offset/limit pagination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "home",
+              "tab",
+              "plan",
+              "book"
+            ],
+            "default": "home"
+          },
+          "tab_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "source=tab: name or number, e.g. 推荐(2), 小说(25), 经典(11), 知识(12), 听书(5)"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "source=book: base book ID"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "source=book only"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "source=book only; default 10"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "search",
+      "description": "App search. mode=books searches books (tab_type default 3; returns books, has_more, next_offset, search_id, passback). For the next page pass offset=next_offset plus the previous search_id and passback. mode=suggest returns 10 keyword suggestions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keyword, e.g. 斗破"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "books",
+              "suggest"
+            ],
+            "default": "books"
+          },
+          "tab_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Default 3=书籍; accepts numeric or 综合/听书/书籍/社区/全文/用户/漫画/短剧/买书/漫剧"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "search_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "From previous search result; required for real pagination"
+          },
+          "passback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "From previous search result; required for real pagination"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "book_detail",
+      "description": "Get normalized book details by book_id: author, score, abstract, word count, chapters, first/last chapter, related IDs, created_at, updated_at (last_publish_time), last_chapter_update_at, first_online_at, finished_at. By default also fetches the anonymous book-review summary: score_count (点评人数), score_text (e.g. 8.1万人点评) and comment_count (书评条数); set include_comments=false to skip that extra request. include_raw=true adds the raw 218-field detail response; include_recommendations=true adds reader recommendations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Book ID"
+          },
+          "include_raw": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_comments": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include score_count/score_text/comment_count from the anonymous book-review list"
+          },
+          "include_recommendations": {
+            "type": "boolean",
+            "default": false
+          },
+          "rec_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          },
+          "rec_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "brief",
+              "full"
+            ],
+            "default": "brief",
+            "description": "brief 只返回核心字段；full 返回归一化后的全部字段"
+          }
+        },
+        "required": [
+          "book_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "book_comments",
+      "description": "Fetch anonymous book reviews (书评) for a book. Returns score_count (点评人数, extra.score_cnt), score_text (e.g. 8.1万人点评), comment_count/total (书评条数, common_list_info.total, not deduplicated unique users), and concrete comments with text, user_name, score, score_suffix_text, created_at, digg_count, reply_count and reading time. sort=smart (default) includes counts; paginate by passing the previous next_cursor as cursor. sort=latest returns newest reviews but the upstream omits counts (score_count/comment_count are null).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Book ID"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "smart",
+              "latest"
+            ],
+            "default": "smart",
+            "description": "smart=SmartHot, includes counts; latest=TimeDesc, no counts"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Reviews per page"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Pagination cursor; omit/0 for the first page, then pass next_cursor"
+          },
+          "include_raw": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include raw data object from upstream"
+          }
+        },
+        "required": [
+          "book_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "local_bookshelf",
+      "description": "Manage the local persistent bookshelf (本地书架). Locations follow explicit startup config > FANQIE_BOOKSHELF_DIR > default bookshelf/ beside the service; relative env values resolve against process cwd. action=list returns saved entries plus an accurate storage hint and storage_id; add saves a full metadata snapshot via the anonymous detail API; get returns the local snapshot even if upstream is later unavailable; remove deletes the entry/snapshot (already downloaded TXT files remain in place); save_offline downloads the full TXT using output_dir > FANQIE_DOWNLOAD_DIR > default downloads/ (default overwrite=true). status reflects the latest attempt; last_success keeps the last verified TXT metadata/path association downloadable after a failed retry, without exposing private paths in public results. Metadata snapshot and offline TXT are separate saves. This is a local personal library, not someone else's shelf and not a way to fetch unpublished/delisted content; only use for personal backup/study.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "add",
+              "get",
+              "remove",
+              "save_offline"
+            ],
+            "default": "list"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Book ID; required for add/get/remove/save_offline"
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional local search for action=list (title/author/category/abstract)"
+          },
+          "output_dir": {
+            "type": "string",
+            "description": "save_offline TXT target directory; explicit relative values resolve against the server/package directory; fallback is FANQIE_DOWNLOAD_DIR then the server's downloads/ default"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": true,
+            "description": "save_offline overwrite existing TXT"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "download_book",
+      "description": "Download a whole book as UTF-8 TXT locally using the verified anonymous official reading chain. May take from seconds to minutes for long books; limit with start_chapter/end_chapter for partial downloads. Writes a file under output_dir (default: FANQIE_DOWNLOAD_DIR when set, else the server's downloads/ directory). Only for personal backup/study; respect copyright. Default overwrite=false; set overwrite=true only when replacing an existing file is explicitly allowed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "description": "Book ID"
+          },
+          "output_dir": {
+            "type": "string",
+            "description": "Directory path; explicit relative values resolve against the server/package directory; default FANQIE_DOWNLOAD_DIR or the server's downloads/ directory"
+          },
+          "start_chapter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_chapter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "indent": {
+            "type": "boolean",
+            "default": true
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          },
+          "preview_chars": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "default": 0,
+            "description": "Optionally include the first N characters of the saved TXT"
+          }
+        },
+        "required": [
+          "book_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "catalog": {
+    "server": {
+      "name": "fanqie-api",
+      "version": "0.3.4",
+      "transport": "stdio"
+    },
+    "counts": {
+      "app_ranks": 65,
+      "groups": 10,
+      "app_new_tabs": 11,
+      "search_tabs": 10
+    },
+    "app_rank_groups": [
+      {
+        "group": "male",
+        "label": "男频榜单",
+        "count": 11
+      },
+      {
+        "group": "female",
+        "label": "女频榜单",
+        "count": 11
+      },
+      {
+        "group": "pub",
+        "label": "出版物榜单",
+        "count": 9
+      },
+      {
+        "group": "gift",
+        "label": "礼物榜",
+        "count": 4
+      },
+      {
+        "group": "audio_male",
+        "label": "听书榜（男频）",
+        "count": 5
+      },
+      {
+        "group": "audio_female",
+        "label": "听书榜（女频）",
+        "count": 5
+      },
+      {
+        "group": "knowledge",
+        "label": "知识榜",
+        "count": 9
+      },
+      {
+        "group": "classic",
+        "label": "经典榜",
+        "count": 7
+      },
+      {
+        "group": "special",
+        "label": "特色榜",
+        "count": 1
+      },
+      {
+        "group": "category",
+        "label": "分类子榜",
+        "count": 3
+      }
+    ],
+    "app_ranks": [
+      {
+        "key": "app_recommend",
+        "group": "male",
+        "label": "推荐榜",
+        "algo_type": 101
+      },
+      {
+        "key": "app_completed",
+        "group": "male",
+        "label": "完本榜",
+        "algo_type": 100
+      },
+      {
+        "key": "app_chasing",
+        "group": "male",
+        "label": "追更榜",
+        "algo_type": 109
+      },
+      {
+        "key": "app_darkhorse",
+        "group": "male",
+        "label": "黑马榜",
+        "algo_type": 102
+      },
+      {
+        "key": "app_peak",
+        "group": "male",
+        "label": "巅峰榜",
+        "algo_type": 200
+      },
+      {
+        "key": "app_reading",
+        "group": "male",
+        "label": "阅读榜",
+        "algo_type": 111
+      },
+      {
+        "key": "app_reputation",
+        "group": "male",
+        "label": "口碑榜",
+        "algo_type": 104
+      },
+      {
+        "key": "app_highscore",
+        "group": "male",
+        "label": "高分榜",
+        "algo_type": 115
+      },
+      {
+        "key": "app_popular",
+        "group": "male",
+        "label": "人气榜",
+        "algo_type": 146
+      },
+      {
+        "key": "app_comments",
+        "group": "male",
+        "label": "热评榜",
+        "algo_type": 110
+      },
+      {
+        "key": "app_hotsearch",
+        "group": "male",
+        "label": "热搜榜",
+        "algo_type": 103
+      },
+      {
+        "key": "female_recommend",
+        "group": "female",
+        "label": "推荐榜",
+        "algo_type": 101
+      },
+      {
+        "key": "female_completed",
+        "group": "female",
+        "label": "完本榜",
+        "algo_type": 100
+      },
+      {
+        "key": "female_chasing",
+        "group": "female",
+        "label": "追更榜",
+        "algo_type": 109
+      },
+      {
+        "key": "female_darkhorse",
+        "group": "female",
+        "label": "黑马榜",
+        "algo_type": 102
+      },
+      {
+        "key": "female_peak",
+        "group": "female",
+        "label": "巅峰榜",
+        "algo_type": 200
+      },
+      {
+        "key": "female_reading",
+        "group": "female",
+        "label": "阅读榜",
+        "algo_type": 111
+      },
+      {
+        "key": "female_reputation",
+        "group": "female",
+        "label": "口碑榜",
+        "algo_type": 104
+      },
+      {
+        "key": "female_highscore",
+        "group": "female",
+        "label": "高分榜",
+        "algo_type": 115
+      },
+      {
+        "key": "female_popular",
+        "group": "female",
+        "label": "人气榜",
+        "algo_type": 146
+      },
+      {
+        "key": "female_comments",
+        "group": "female",
+        "label": "热评榜",
+        "algo_type": 110
+      },
+      {
+        "key": "female_hotsearch",
+        "group": "female",
+        "label": "热搜榜",
+        "algo_type": 103
+      },
+      {
+        "key": "pub_recommend",
+        "group": "pub",
+        "label": "推荐榜",
+        "algo_type": 112
+      },
+      {
+        "key": "pub_reading",
+        "group": "pub",
+        "label": "阅读榜",
+        "algo_type": 113
+      },
+      {
+        "key": "pub_classics",
+        "group": "pub",
+        "label": "名著榜",
+        "algo_type": 114
+      },
+      {
+        "key": "pub_favorite",
+        "group": "pub",
+        "label": "收藏榜",
+        "algo_type": 129
+      },
+      {
+        "key": "pub_new",
+        "group": "pub",
+        "label": "新书榜",
+        "algo_type": 131
+      },
+      {
+        "key": "pub_collection",
+        "group": "pub",
+        "label": "典藏榜",
+        "algo_type": 196
+      },
+      {
+        "key": "pub_film",
+        "group": "pub",
+        "label": "影视榜",
+        "algo_type": 165
+      },
+      {
+        "key": "pub_highscore",
+        "group": "pub",
+        "label": "出版物·高分榜",
+        "algo_type": 166
+      },
+      {
+        "key": "pub_rising",
+        "group": "pub",
+        "label": "飙升榜",
+        "algo_type": 197
+      },
+      {
+        "key": "audio_male_recommend",
+        "group": "audio_male",
+        "label": "听书·推荐榜",
+        "algo_type": 105
+      },
+      {
+        "key": "audio_male_popular",
+        "group": "audio_male",
+        "label": "听书·热播榜",
+        "algo_type": 132
+      },
+      {
+        "key": "audio_male_highscore",
+        "group": "audio_male",
+        "label": "听书·高分榜",
+        "algo_type": 133
+      },
+      {
+        "key": "audio_male_completed",
+        "group": "audio_male",
+        "label": "听书·完本榜",
+        "algo_type": 134
+      },
+      {
+        "key": "audio_male_hot",
+        "group": "audio_male",
+        "label": "听书·听书榜",
+        "algo_type": 201
+      },
+      {
+        "key": "audio_female_recommend",
+        "group": "audio_female",
+        "label": "听书·推荐榜",
+        "algo_type": 105
+      },
+      {
+        "key": "audio_female_popular",
+        "group": "audio_female",
+        "label": "听书·热播榜",
+        "algo_type": 132
+      },
+      {
+        "key": "audio_female_highscore",
+        "group": "audio_female",
+        "label": "听书·高分榜",
+        "algo_type": 133
+      },
+      {
+        "key": "audio_female_completed",
+        "group": "audio_female",
+        "label": "听书·完本榜",
+        "algo_type": 134
+      },
+      {
+        "key": "audio_female_hot",
+        "group": "audio_female",
+        "label": "听书·听书榜",
+        "algo_type": 201
+      },
+      {
+        "key": "knowledge_recommend",
+        "group": "knowledge",
+        "label": "知识·推荐榜",
+        "algo_type": 123
+      },
+      {
+        "key": "knowledge_highscore",
+        "group": "knowledge",
+        "label": "知识·高分榜",
+        "algo_type": 124
+      },
+      {
+        "key": "knowledge_reading",
+        "group": "knowledge",
+        "label": "知识·阅读榜",
+        "algo_type": 125
+      },
+      {
+        "key": "knowledge_rising",
+        "group": "knowledge",
+        "label": "知识·飙升榜",
+        "algo_type": 126
+      },
+      {
+        "key": "knowledge_favorite",
+        "group": "knowledge",
+        "label": "知识·收藏榜",
+        "algo_type": 127
+      },
+      {
+        "key": "knowledge_hotsearch",
+        "group": "knowledge",
+        "label": "知识·热搜榜",
+        "algo_type": 128
+      },
+      {
+        "key": "knowledge2_recommend",
+        "group": "knowledge",
+        "label": "知识·推荐榜V2",
+        "algo_type": 185
+      },
+      {
+        "key": "knowledge2_reading",
+        "group": "knowledge",
+        "label": "知识·阅读榜V2",
+        "algo_type": 186
+      },
+      {
+        "key": "knowledge2_new",
+        "group": "knowledge",
+        "label": "知识·新书榜V2",
+        "algo_type": 187
+      },
+      {
+        "key": "classic_recommend",
+        "group": "classic",
+        "label": "经典·推荐榜",
+        "algo_type": 179
+      },
+      {
+        "key": "classic_reading",
+        "group": "classic",
+        "label": "经典·阅读榜",
+        "algo_type": 180
+      },
+      {
+        "key": "classic_classics",
+        "group": "classic",
+        "label": "经典·名著榜",
+        "algo_type": 181
+      },
+      {
+        "key": "classic_film",
+        "group": "classic",
+        "label": "经典·影视榜",
+        "algo_type": 182
+      },
+      {
+        "key": "classic_highscore",
+        "group": "classic",
+        "label": "经典·高分榜",
+        "algo_type": 183
+      },
+      {
+        "key": "classic_new",
+        "group": "classic",
+        "label": "经典·新书榜",
+        "algo_type": 184
+      },
+      {
+        "key": "classic2_recommend",
+        "group": "classic",
+        "label": "经典·推荐榜V2",
+        "algo_type": 202
+      },
+      {
+        "key": "special_douyin",
+        "group": "special",
+        "label": "抖音榜",
+        "algo_type": 156
+      },
+      {
+        "key": "category_new_108",
+        "group": "category",
+        "label": "分类·新书榜",
+        "algo_type": 108
+      },
+      {
+        "key": "category_completed_116",
+        "group": "category",
+        "label": "分类·完本榜",
+        "algo_type": 116
+      },
+      {
+        "key": "category_recommend_135",
+        "group": "category",
+        "label": "分类·推荐榜",
+        "algo_type": 135
+      },
+      {
+        "key": "gift_male",
+        "group": "gift",
+        "label": "男频礼物榜",
+        "algo_type": null
+      },
+      {
+        "key": "gift_female",
+        "group": "gift",
+        "label": "女频礼物榜",
+        "algo_type": null
+      },
+      {
+        "key": "gift_male_book",
+        "group": "gift",
+        "label": "男频礼物·书籍",
+        "algo_type": null
+      },
+      {
+        "key": "gift_female_book",
+        "group": "gift",
+        "label": "女频礼物·书籍",
+        "algo_type": null
+      }
+    ],
+    "recommend_sources": [
+      {
+        "source": "home",
+        "description": "App 书城首页模块（排行榜/高分佳作/猜你喜欢）"
+      },
+      {
+        "source": "tab",
+        "description": "底部 Tab 推荐流，可选 tab_type"
+      },
+      {
+        "source": "plan",
+        "description": "新书首秀（plan/v1）"
+      },
+      {
+        "source": "book",
+        "description": "按书推荐（reader/recommend/book），支持 offset"
+      }
+    ],
+    "recommend_tab_types": [
+      "2",
+      "5",
+      "8",
+      "9",
+      "11",
+      "12",
+      "15",
+      "16",
+      "25",
+      "31",
+      "103"
+    ],
+    "web_rank_types": [
+      "reading",
+      "new"
+    ],
+    "web_genders": [
+      "male",
+      "female"
+    ],
+    "app_category_sources": [
+      "app_legacy",
+      "app_new"
+    ],
+    "app_new_tabs": {
+      "女生": 0,
+      "男生": 1,
+      "出版": 2,
+      "有声": 3,
+      "视频": 4,
+      "漫画": 5,
+      "短剧": 6,
+      "全部": 8,
+      "经典": 9,
+      "知识": 10,
+      "漫剧": 11
+    },
+    "search_tabs": {
+      "综合": 1,
+      "听书": 2,
+      "书籍": 3,
+      "社区": 4,
+      "全文": 5,
+      "用户": 6,
+      "漫画": 8,
+      "短剧": 11,
+      "买书": 13,
+      "漫剧": 19
+    },
+    "book_comment_sorts": [
+      {
+        "value": "smart",
+        "description": "智能热门书评；返回点评人数 score_count、书评条数 total 及书评列表"
+      },
+      {
+        "value": "latest",
+        "description": "最新书评；只取书评列表，不返回统计（统计字段为 null）"
+      }
+    ],
+    "book_detail_fields": [
+      "score",
+      "score_count",
+      "score_text",
+      "comment_count",
+      "created_at",
+      "updated_at",
+      "updated_at_source",
+      "last_chapter_update_at",
+      "first_online_at",
+      "finished_at"
+    ],
+    "hints": [
+      "App 榜单 rank 传 key（推荐 app_recommend、完本 app_completed、经典·名著 classic_classics、分类·新书 category_new_108 ...）。",
+      "分类子榜 108/116/135 默认 category_id=37（穿越）；显式传 category_id=0 可能为空。",
+      "App 榜单翻页：pages=1 返回 next_offset/session_id；下一次传 offset=next_offset 和 session_id；或增大 pages。无损翻页请保持 limit=30；limit 更小只会截断服务端按 30 本切好的当页，next_offset 仍按 30 前进。",
+      "Web 榜单/书库需先选主分类；可用 categories(source=web) 查 ID/名称。",
+      "搜索翻页必须带上一页返回的 search_id 与 passback；只传 offset 会重复第一页。",
+      "新分类页：categories(source=app_new, tab=女生) 给维度摘要；指定 dimension 获取原子；把原子的 category_id/category_type/selected_items/selected_item_from_front_page 传给 app_category_books(new_page=true, ...)。",
+      "书籍详情 include_raw=true 才会返回 218 个字段原文；默认还会附带点评人数/书评条数（include_comments=false 可关闭）。",
+      "书评：book_comments 默认 sort=smart 返回统计；续页把上一页 next_cursor 传回 cursor。sort=latest 不返回统计。comment_count 是书评条数（接口 total），score_count 是点评人数（extra.score_cnt），两者不是同一指标。",
+      "download_book 会写入本地文件，整本可能耗时数分钟。",
+      "local_bookshelf 是本地持久化书架（索引 shelf.json + snapshots/；位置按显式启动配置 > FANQIE_BOOKSHELF_DIR > 服务旁默认 bookshelf/ 解析，相对环境值基于进程 cwd）：action=list/add/get/remove/save_offline；加入时保存完整元数据快照，save_offline 再下载 TXT 并关联；失败时 status=failed 且 last_success 保留上次成功文件信息，不把失败冒充成功；不访问他人书架，也不能读取未公开的下架内容。",
+      "数据是匿名动态下发的；榜单/推荐/书评会随时间与设备变化，只用于个人学习、研究与备份。"
+    ]
+  },
+  "typical_single_page_shapes": {
+    "search": {
+      "source": {
+        "type": "str"
+      },
+      "query": {
+        "type": "str"
+      },
+      "tab_type": {
+        "type": "int"
+      },
+      "tab_title": {
+        "type": "str"
+      },
+      "books": {
+        "type": "array",
+        "count": 10,
+        "item_shape": {
+          "book_id": {
+            "type": "str"
+          },
+          "title": {
+            "type": "str"
+          },
+          "author": {
+            "type": "str"
+          },
+          "category": {
+            "type": "str"
+          },
+          "status": {
+            "type": "str"
+          },
+          "score": {
+            "type": "str"
+          },
+          "word_count_text": {
+            "type": "str"
+          },
+          "read_count_text": {
+            "type": "str"
+          }
+        }
+      },
+      "count": {
+        "type": "int"
+      },
+      "has_more": {
+        "type": "bool"
+      },
+      "next_offset": {
+        "type": "int"
+      },
+      "search_id": {
+        "type": "str"
+      },
+      "passback": {
+        "type": "str"
+      },
+      "tabs": {
+        "type": "array",
+        "count": 10,
+        "item_shape": {
+          "tab_type": {
+            "type": "int"
+          },
+          "title": {
+            "type": "str"
+          },
+          "has_more": {
+            "type": "bool"
+          },
+          "next_offset": {
+            "type": "int"
+          },
+          "search_id": {
+            "type": "str"
+          }
+        }
+      }
+    },
+    "book_comments": {
+      "source": {
+        "type": "str"
+      },
+      "channel": {
+        "type": "str"
+      },
+      "book_id": {
+        "type": "str"
+      },
+      "book_name": {
+        "type": "str"
+      },
+      "score": {
+        "type": "str"
+      },
+      "sort": {
+        "type": "str"
+      },
+      "sort_value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "comment_count": {
+        "type": "int"
+      },
+      "score_count": {
+        "type": "int"
+      },
+      "score_text": {
+        "type": "str"
+      },
+      "stats_available": {
+        "type": "bool"
+      },
+      "has_more": {
+        "type": "bool"
+      },
+      "next_cursor": {
+        "type": "str"
+      },
+      "cursor": {
+        "type": "str"
+      },
+      "comments": {
+        "type": "array",
+        "count": 2,
+        "item_shape": {
+          "comment_id": {
+            "type": "str"
+          },
+          "text": {
+            "type": "str"
+          },
+          "score": {
+            "type": "str"
+          },
+          "score_value": {
+            "type": "int"
+          },
+          "score_suffix_text": {
+            "type": "str"
+          },
+          "created_at": {
+            "type": "str"
+          },
+          "created_ts": {
+            "type": "int"
+          },
+          "user_id": {
+            "type": "str"
+          },
+          "user_name": {
+            "type": "str"
+          },
+          "user_avatar": {
+            "type": "str"
+          },
+          "user_description": {
+            "type": "str"
+          },
+          "digg_count": {
+            "type": "int"
+          },
+          "reply_count": {
+            "type": "int"
+          },
+          "forwarded_count": {
+            "type": "int"
+          },
+          "read_duration_ms": {
+            "type": "int"
+          },
+          "read_book_count": {
+            "type": "int"
+          },
+          "show_pv": {
+            "type": "int"
+          },
+          "is_author_stick": {
+            "type": "bool"
+          },
+          "user_digg": {
+            "type": "bool"
+          },
+          "user_disagree": {
+            "type": "bool"
+          },
+          "reply_show_count": {
+            "type": "int"
+          }
+        }
+      },
+      "fetched_at": {
+        "type": "int"
+      }
+    },
+    "book_detail_brief": {
+      "source": {
+        "type": "str"
+      },
+      "book": {
+        "book_id": {
+          "type": "str"
+        },
+        "title": {
+          "type": "str"
+        },
+        "author": {
+          "type": "str"
+        },
+        "author_id": {
+          "type": "str"
+        },
+        "category": {
+          "type": "str"
+        },
+        "status": {
+          "type": "str"
+        },
+        "creation_status": {
+          "type": "str"
+        },
+        "score": {
+          "type": "str"
+        },
+        "word_count": {
+          "type": "int"
+        },
+        "word_count_text": {
+          "type": "str"
+        },
+        "read_count": {
+          "type": "str"
+        },
+        "read_count_text": {
+          "type": "str"
+        },
+        "read_count_all": {
+          "type": "int"
+        },
+        "all_bookshelf_count": {
+          "type": "int"
+        },
+        "listen_count": {
+          "type": "int"
+        },
+        "abstract": {
+          "type": "str"
+        },
+        "chapter_count": {
+          "type": "int"
+        },
+        "first_chapter_title": {
+          "type": "str"
+        },
+        "last_chapter_title": {
+          "type": "str"
+        },
+        "last_chapter_update_time": {
+          "type": "str"
+        },
+        "last_chapter_update_at": {
+          "type": "str"
+        },
+        "created_at": {
+          "type": "str"
+        },
+        "updated_at": {
+          "type": "str"
+        },
+        "updated_at_source": {
+          "type": "str"
+        },
+        "first_online_at": {
+          "type": "str"
+        }
+      }
+    }
+  },
+  "single_page_counts": {
+    "search_books": 10,
+    "book_comments": 2,
+    "book_detail_comment_count": null
+  },
+  "stderr_empty": true,
+  "notes": [
+    "Pagination state values are redacted; only key/type shapes and counts are retained.",
+    "The existing tests/fixtures/mcp_baseline_0.2.0.json remains unchanged."
+  ]
+}

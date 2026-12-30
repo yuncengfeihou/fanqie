@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-25T18:52:13+08:00",
+  "hashes": {
+    "fanqie-agent.manifest.json": "e33927379acf9d7880e14212b1fde58fbf08f0df20f1ce0ecd0c9e31e58185aa",
+    "fanqie-agent.zip": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+    "fanqie-cli-skill.manifest.json": "96afb080860cef5f3b40e3c530d85794475963fdac39eedc68187256076f0556",
+    "fanqie-cli-skill.zip": "4a98724a949eb306b015a2aecbc595a21680ee2a2cb7293389923623bb5f8b60",
+    "SHA256SUMS.txt": "fa1238bb192ac263a847270fdaaa9a8a57825ef6744976b60dbe127469229088"
+  },
+  "probes": {
+    "compare_live.py": "951e5e22c7527c09a4a845c7f11f0c35e231c010cb191093dc5b3bbf003f0f61",
+    "gift_export.py": "27f0fcf7662e3955253be55b974bfb2ebaa037136da27f8f8d100861fde653b0",
+    "rank_live.py": "c20fd9406371c1c97e64586be4da6febd25587567effb474b050479dfdf1553c",
+    "resume_optional.py": "9c2440712590f91e3cf5574261e63a190cf1e06e4d13fcf88d239c178570689f",
+    "adapt.py": "f1b9b16d4b7e6242f51691a5c156dfe09b05a771811f1bec38c3a3b837724158",
+    "probe.py": "ac2faea84dbfe528345ce3094569678bb27cf2ab2fc3420ab0a7a0b4c5689e0d",
+    "sources.py": "1d2ebaf95377e664551d01aadd8c8c50cef2e6dacee4d0e09618d3300b21a422"
+  }
+}

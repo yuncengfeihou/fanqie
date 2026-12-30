@@ -1,0 +1,28 @@
+test_all_nonterminal_records_are_retained_beside_100_terminal (__main__.DownloadJobsTests.test_all_nonterminal_records_are_retained_beside_100_terminal) ... ok
+test_atomic_record_write_failure_leaves_no_partial_job (__main__.DownloadJobsTests.test_atomic_record_write_failure_leaves_no_partial_job) ... ok
+test_atomic_replace_failure_preserves_previous_record (__main__.DownloadJobsTests.test_atomic_replace_failure_preserves_previous_record) ... ok
+test_cancel_after_commit_reports_real_success (__main__.DownloadJobsTests.test_cancel_after_commit_reports_real_success) ... ok
+test_cancel_before_commit_keeps_original_file (__main__.DownloadJobsTests.test_cancel_before_commit_keeps_original_file) ... ok
+test_cancel_queued_never_creates_client_or_downloads (__main__.DownloadJobsTests.test_cancel_queued_never_creates_client_or_downloads) ... ok
+test_cancel_running_is_cooperative_and_idempotent (__main__.DownloadJobsTests.test_cancel_running_is_cooperative_and_idempotent) ... ok
+test_cleanup_keeps_newest_100_terminal_records (__main__.DownloadJobsTests.test_cleanup_keeps_newest_100_terminal_records) ... ok
+test_client_factory_failure_is_a_safe_failed_job (__main__.DownloadJobsTests.test_client_factory_failure_is_a_safe_failed_job) ... ok
+test_close_timeout_marks_uncertain_job_interrupted_and_releases_lock (__main__.DownloadJobsTests.test_close_timeout_marks_uncertain_job_interrupted_and_releases_lock) ... ok
+test_forced_process_termination_is_recovered_as_interrupted (__main__.DownloadJobsTests.test_forced_process_termination_is_recovered_as_interrupted) ... ok
+test_list_limit_order_and_same_timestamp_tie_break (__main__.DownloadJobsTests.test_list_limit_order_and_same_timestamp_tie_break) ... ok
+test_normal_close_cancels_queued_and_running_and_releases_lock (__main__.DownloadJobsTests.test_normal_close_cancels_queued_and_running_and_releases_lock) ... ok
+test_progress_is_counts_only_and_100_percent_is_not_commit (__main__.DownloadJobsTests.test_progress_is_counts_only_and_100_percent_is_not_commit) ... ok
+test_restart_preserves_terminal_result_and_timestamps (__main__.DownloadJobsTests.test_restart_preserves_terminal_result_and_timestamps) ... ok
+test_second_instance_is_read_only_and_does_not_interrupt_live_job (__main__.DownloadJobsTests.test_second_instance_is_read_only_and_does_not_interrupt_live_job) ... ok
+test_semantic_defaults_and_resubmit_after_terminal (__main__.DownloadJobsTests.test_semantic_defaults_and_resubmit_after_terminal) ... ok
+test_single_worker_queue_limit_dedupe_and_conflict (__main__.DownloadJobsTests.test_single_worker_queue_limit_dedupe_and_conflict) ... ok
+test_stale_lock_is_taken_over_and_leftovers_become_interrupted (__main__.DownloadJobsTests.test_stale_lock_is_taken_over_and_leftovers_become_interrupted) ... ok
+test_storage_unwritable_refuses_submit_without_network (__main__.DownloadJobsTests.test_storage_unwritable_refuses_submit_without_network) ... ok
+test_submit_persists_first_and_foreground_controls_stay_responsive (__main__.DownloadJobsTests.test_submit_persists_first_and_foreground_controls_stay_responsive) ... ok
+test_success_partial_empty_upstream_conflict_and_write_failure (__main__.DownloadJobsTests.test_success_partial_empty_upstream_conflict_and_write_failure) ... ok
+test_validation_happens_before_factory_or_storage_writes (__main__.DownloadJobsTests.test_validation_happens_before_factory_or_storage_writes) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.138s
+
+OK

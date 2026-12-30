@@ -1,0 +1,37 @@
+{
+  "schema": "fanqie-r05-source-identity-v1",
+  "spec_item": "R05",
+  "observed_at_utc": "2026-12-25T05:23:47.901Z",
+  "source_root": "fanqie-api",
+  "entry": "web_server.py",
+  "web_service_version": "2.1",
+  "resource_version": "20261225agent101",
+  "server_bind": "127.0.0.1",
+  "server_port": 8766,
+  "source_files": [
+    {"path": "web_server.py", "bytes": 55682, "sha256": "63a9279ecd5fa7ac57c0c65c617a3f91deb36aa3209d0e44055092286330bdb6"},
+    {"path": "web/app.js", "bytes": 130992, "sha256": "ca164dce177a672ac596e3619660c9922bd3340153ae1cd2380b48a9a1c0e444"},
+    {"path": "web/index.html", "bytes": 5488, "sha256": "1c4216280c0b6ed4cf1f27c79ce49410a4fb7444fb0742051a2e542ef7dfd978"},
+    {"path": "web/style.css", "bytes": 38009, "sha256": "252ff5563202d89e4cecb2b325469f0922e03e6bba20155cf9187ab5b5c56303"},
+    {"path": "web/theme.css", "bytes": 32424, "sha256": "46b4a60ff98e55225bad33db237ba59b50712b845c2fc4b28ce87f49d0831122"},
+    {"path": "fanqie_api.py", "bytes": 87757, "sha256": "05d9c4f4a0eaa5467ce8e98de0ad00980976a77c3232c18d7b1bf22c95471932"},
+    {"path": "bookshelf_store.py", "bytes": 22999, "sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e"}
+  ],
+  "distribution": {
+    "standard_zip": "dist/fanqie-agent.zip",
+    "bytes": 128137,
+    "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+    "matches_frozen_build_notification": true,
+    "cli_skill_zip": "dist/fanqie-cli-skill.zip",
+    "cli_skill_zip_bytes": 100006,
+    "cli_skill_zip_sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+  },
+  "runtime_isolation": {
+    "bookshelf": "isolated temporary directory",
+    "downloads": "isolated temporary directory",
+    "device_cache": "isolated temporary file via FANQIE_DEVICE_CACHE",
+    "real_user_data_touched": false,
+    "dsh_bundle_enabled": false
+  },
+  "notes": "Hashes were computed from the frozen root source and dist archives immediately before the R05 browser run. The standard ZIP is the MCP agent package; Web source identity is recorded separately above."
+}

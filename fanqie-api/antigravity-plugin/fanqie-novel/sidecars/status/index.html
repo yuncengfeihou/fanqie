@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄小说 · 状态与快捷入口</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div class="panel">
+    <header class="panel-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <rect width="36" height="36" rx="9" fill="#fff4ed"/>
+            <path d="M18 9.5c4.6 0 8 3.1 8 7.7 0 4.8-3.5 8.7-8 10.2-4.5-1.5-8-5.4-8-10.2 0-4.6 3.4-7.7 8-7.7Z" fill="#e85d2a"/>
+            <path d="M18 9.5c1.5-1.7 3.6-2.2 5.8-1.6-.7 2-2.4 3.3-5.8 3.6-3.4-.3-5.1-1.6-5.8-3.6 2.2-.6 4.3-.1 5.8 1.6Z" fill="#3d8b5c"/>
+            <path d="M13 18.3h10M13 21.3h10M15 24.2h6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>番茄小说</h1>
+          <p class="subtitle">MCP 状态 · 本地书架 · 下载任务 · 快捷入口</p>
+        </div>
+      </div>
+      <button id="btn-refresh" class="icon-btn" type="button" title="立即刷新状态" aria-label="刷新状态">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="card">
+      <div class="pill-row">
+        <span class="pill neutral" id="pill-mcp">MCP 检测中…</span>
+        <span class="pill neutral" id="pill-web">Web 检测中…</span>
+        <span class="pill neutral" id="pill-skill">Skill 检测中…</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="meta-label">插件版本</span><span class="meta-value" id="plugin-version">--</span></div>
+        <div class="meta-item"><span class="meta-label">MCP 版本</span><span class="meta-value" id="mcp-version">--</span></div>
+        <div class="meta-item"><span class="meta-label">工具数量</span><span class="meta-value" id="tool-count">--</span></div>
+        <div class="meta-item"><span class="meta-label">服务名</span><span class="meta-value" id="server-name">fanqie</span></div>
+      </div>
+      <div class="tool-chips" id="tool-chips"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>快捷入口</h2>
+        <button id="btn-open-web" class="link-btn" type="button">打开本地 Web UI (8766) ↗</button>
+      </div>
+      <div class="quick-grid" id="quick-grid"></div>
+      <form id="prompt-form" class="prompt-form">
+        <input id="prompt-input" type="text" placeholder="输入给 Agent 的番茄小说任务，例如：查女频阅读榜前 10 本" autocomplete="off">
+        <button type="submit" class="primary-btn">发送</button>
+      </form>
+      <p class="hint">快捷入口会把指令发送到当前对话（无当前对话时新建对话），由 Agent 调用 fanqie MCP 完成。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>本地数据位置</h2>
+        <span class="muted" id="data-init-state"></span>
+      </div>
+      <div class="path-list" id="path-list"></div>
+      <p class="hint">以上为 Antigravity 插件（MCP）实际解析目录；项目 CLI/Web 默认使用各自目录（如 fanqie-api/bookshelf、fanqie-api/downloads），除非通过 FANQIE_*_DIR 指向同一路径。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>本地书架</h2>
+        <span class="muted" id="bookshelf-summary">--</span>
+      </div>
+      <div id="bookshelf-list" class="item-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>下载状态</h2>
+        <span class="muted" id="jobs-summary">--</span>
+      </div>
+      <div class="job-stats" id="job-stats"></div>
+      <div id="jobs-list" class="item-list"></div>
+      <div class="sub-head">
+        <span>下载目录 TXT</span>
+        <span class="muted" id="downloads-summary">--</span>
+      </div>
+      <div id="downloads-list" class="item-list"></div>
+    </section>
+
+    <footer class="panel-footer">
+      <span id="last-updated">尚未刷新</span>
+      <span>面板只读本地数据，不直接修改书架或任务</span>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

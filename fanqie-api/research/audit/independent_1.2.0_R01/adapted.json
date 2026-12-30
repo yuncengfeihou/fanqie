@@ -1,0 +1,139 @@
+[
+  {
+    "tag": "adapt_test_offline",
+    "at": "2026-12-25T16:31:17+08:00",
+    "command": [
+      "adapt.py",
+      "test_offline.py"
+    ],
+    "exit": 0,
+    "seconds": 4.503,
+    "summary": [
+      "Ran 14 tests in 0.574s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_test_agent_p1",
+    "at": "2026-12-25T16:31:21+08:00",
+    "command": [
+      "adapt.py",
+      "test_agent_p1.py"
+    ],
+    "exit": 0,
+    "seconds": 4.068,
+    "summary": [
+      "Ran 59 tests in 1.110s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_test_agent_p2",
+    "at": "2026-12-25T16:31:25+08:00",
+    "command": [
+      "adapt.py",
+      "test_agent_p2.py"
+    ],
+    "exit": 0,
+    "seconds": 3.412,
+    "summary": [
+      "[COST] {\"common_fields_equal\": true, \"compact_batch\": {\"errors\": 0, \"logical_detail\": 10, \"logical_summary\": 0, \"mcp_calls\": 1, \"retries\": 0, \"transport_attempts\": 10, \"utf8_bytes\": 2148}, \"default_batch\": {\"errors\": 0, \"logical_detail\": 10, \"logical_summary\": 10, \"mcp_calls\": 1, \"retries\": 0, \"transport_attempts\": 20, \"utf8_bytes\": 3548}, \"individual\": {\"errors\": 0, \"logical_detail\": 12, \"logical_summary\": 12, \"mcp_calls\": 12, \"retries\": 0, \"transport_attempts\": 24, \"utf8_bytes\": 4452}}",
+      "Ran 31 tests in 0.319s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_test_agent_exports_unit",
+    "at": "2026-12-25T16:31:29+08:00",
+    "command": [
+      "adapt.py",
+      "test_agent_exports_unit.py"
+    ],
+    "exit": 0,
+    "seconds": 4.956,
+    "summary": [
+      "Ran 19 tests in 1.844s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_test_download_jobs_unit",
+    "at": "2026-12-25T16:31:34+08:00",
+    "command": [
+      "adapt.py",
+      "test_download_jobs_unit.py"
+    ],
+    "exit": 0,
+    "seconds": 17.543,
+    "summary": [
+      "Ran 29 tests in 14.905s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_test_detail_projection_unit",
+    "at": "2026-12-25T16:31:51+08:00",
+    "command": [
+      "adapt.py",
+      "test_detail_projection_unit.py"
+    ],
+    "exit": 0,
+    "seconds": 2.603,
+    "summary": [
+      "Ran 35 tests in 0.012s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_test_mcp",
+    "at": "2026-12-25T16:31:54+08:00",
+    "command": [
+      "adapt.py",
+      "test_mcp.py"
+    ],
+    "exit": 0,
+    "seconds": 21.719,
+    "summary": [
+      "Ran 6 tests in 19.604s",
+      "OK"
+    ],
+    "passes": 0
+  },
+  {
+    "tag": "adapt_web_smoke",
+    "at": "2026-12-25T16:32:15+08:00",
+    "command": [
+      "adapt.py",
+      "web_smoke.py"
+    ],
+    "exit": 0,
+    "seconds": 40.709,
+    "summary": [
+      "ALL WEB SMOKE TESTS PASSED"
+    ],
+    "passes": 62
+  },
+  {
+    "tag": "adapt_test_agent_delivery",
+    "at": "2026-12-25T16:32:56+08:00",
+    "command": [
+      "adapt.py",
+      "test_agent_delivery.py"
+    ],
+    "exit": 1,
+    "seconds": 160.155,
+    "summary": [
+      "ERROR: test_A04_tool_contract_and_catalog_variants (__main__.AgentDeliveryTests.test_A04_tool_contract_and_catalog_variants)",
+      "FileNotFoundError: [Errno 2] No such file or directory: '<redacted>",
+      "Ran 23 tests in 157.333s",
+      "FAILED (errors=1)"
+    ],
+    "passes": 0
+  }
+]

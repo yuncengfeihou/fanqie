@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>番茄书库 · 本地阅读工作台</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=20261225agent101">
+  <link rel="stylesheet" href="/static/theme.css?v=20261225agent101">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="app-ranks" aria-label="番茄书库首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 12c10.5 0 18 6.4 18 14.8C42 36 34.2 42 24 42S6 36 6 26.8C6 18.4 13.5 12 24 12Z" fill="#E85D2A"/>
+            <path d="M25 12c.2-4.2 2.3-7.1 6-8.7 1.2-.5 2.5.7 2 2-1.6 3.8-4.2 5.6-8 6.7Z" fill="#76A76D"/>
+            <path d="M24 12c-1.1-3.1-3.4-5.2-7-6.2-1.2-.3-2.2 1-1.5 2.1 1.8 3 4.5 4.5 8.5 4.1Z" fill="#4D8C57"/>
+            <path d="M17.3 24.6c1.1-2 3.7-3.2 6.1-2.2" stroke="#FFD8C9" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>番茄书库</strong>
+          <small>本地阅读工作台</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item" type="button" data-view="app-ranks">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm10 1h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+          <span>App 榜单</span>
+        </button>
+        <button class="nav-item" type="button" data-view="search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+          <span>搜索</span>
+        </button>
+        <button class="nav-item" type="button" data-view="bookshelf">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
+          <span>我的书架</span>
+          <span class="nav-badge" id="nav-shelf-badge"></span>
+        </button>
+        <button class="nav-item" type="button" data-view="web-ranks">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 19a2 2 0 0 1 2-2h14"/></svg>
+          <span>Web 榜单</span>
+        </button>
+        <button class="nav-item" type="button" data-view="categories">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+          <span>分类书库</span>
+        </button>
+        <button class="nav-item" type="button" data-view="app-cats">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M4 12h16M4 18h10"/><circle cx="17" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <span>App 新分类</span>
+        </button>
+        <button class="nav-item" type="button" data-view="recommend">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3Zm6 10 .9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9L18 13ZM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15Z"/></svg>
+          <span>推荐流</span>
+        </button>
+        <button class="nav-item" type="button" data-view="downloads">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+          <span>下载任务</span>
+          <span class="nav-badge" id="nav-download-badge"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status"><span class="pulse"></span><span>本地服务已连接</span></div>
+        <p>数据实时取自官方接口，图文版权归原作者与平台所有。仅用于个人学习、浏览与备份。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="content" class="content" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <noscript>
+    <div class="noscript">这个页面需要启用 JavaScript 才能加载书籍数据。</div>
+  </noscript>
+  <script src="/static/app.js?v=20261225agent101"></script>
+</body>
+</html>

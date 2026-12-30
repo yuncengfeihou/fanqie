@@ -1,0 +1,217 @@
+{
+  "schema": "fanqie-agent-rework-1.2.1-isolated-suites-v1",
+  "started_at": "2026-12-25T18:07:02+08:00",
+  "finished_at": "2026-12-25T18:08:53+08:00",
+  "timezone": "中国标准时间",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "isolated_source": "<rework_1.2.1>/isolated/fanqie-api",
+  "isolated_source_file_count": 399,
+  "isolated_source_tree_sha256": "3175255dc34fce485c410be340cda9373ec7ec8e132402898d15307c73bdc580",
+  "environment": {
+    "fanqie_and_pythonpath_variables_removed": true,
+    "remaining_fanqie_variable_count": 0,
+    "pythonpath_present": false
+  },
+  "commands": {
+    "build": {
+      "command": "python -B -X utf8 tools/build_agent_packages.py",
+      "cwd": "<isolated fanqie-api>",
+      "exit_code": 0,
+      "duration_seconds": 0.191
+    },
+    "build_check": {
+      "command": "python -B -X utf8 tools/build_agent_packages.py --check",
+      "cwd": "<isolated fanqie-api>",
+      "exit_code": 0,
+      "duration_seconds": 0.164
+    }
+  },
+  "suites": [
+    {
+      "suite": "offline",
+      "script": "tests/test_offline.py",
+      "command": "python -B -X utf8 tests/test_offline.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:07:06+08:00",
+      "duration_seconds": 0.483,
+      "exit_code": 0,
+      "test_count": 14,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/offline.txt"
+    },
+    {
+      "suite": "live",
+      "script": "tests/live_smoke.py",
+      "command": "python -B -X utf8 tests/live_smoke.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:07:06+08:00",
+      "duration_seconds": 21.855,
+      "exit_code": 0,
+      "test_count": 29,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/live.txt"
+    },
+    {
+      "suite": "web",
+      "script": "tests/web_smoke.py",
+      "command": "python -B -X utf8 tests/web_smoke.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:07:28+08:00",
+      "duration_seconds": 21.654,
+      "exit_code": 0,
+      "test_count": 62,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/web.txt"
+    },
+    {
+      "suite": "mcp",
+      "script": "tests/test_mcp.py",
+      "command": "python -B -X utf8 tests/test_mcp.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:07:50+08:00",
+      "duration_seconds": 6.809,
+      "exit_code": 0,
+      "test_count": 6,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/mcp.txt"
+    },
+    {
+      "suite": "agent_delivery",
+      "script": "tests/test_agent_delivery.py",
+      "command": "python -B -X utf8 tests/test_agent_delivery.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:07:57+08:00",
+      "duration_seconds": 51.518,
+      "exit_code": 0,
+      "test_count": 23,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/agent_delivery.txt"
+    },
+    {
+      "suite": "agent_p1",
+      "script": "tests/test_agent_p1.py",
+      "command": "python -B -X utf8 tests/test_agent_p1.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:08:48+08:00",
+      "duration_seconds": 0.756,
+      "exit_code": 0,
+      "test_count": 74,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/agent_p1.txt"
+    },
+    {
+      "suite": "agent_p2",
+      "script": "tests/test_agent_p2.py",
+      "command": "python -B -X utf8 tests/test_agent_p2.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:08:49+08:00",
+      "duration_seconds": 0.341,
+      "exit_code": 0,
+      "test_count": 31,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/agent_p2.txt"
+    },
+    {
+      "suite": "exports_unit",
+      "script": "tests/test_agent_exports_unit.py",
+      "command": "python -B -X utf8 tests/test_agent_exports_unit.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:08:49+08:00",
+      "duration_seconds": 0.453,
+      "exit_code": 0,
+      "test_count": 20,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/exports_unit.txt"
+    },
+    {
+      "suite": "jobs_unit",
+      "script": "tests/test_download_jobs_unit.py",
+      "command": "python -B -X utf8 tests/test_download_jobs_unit.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:08:50+08:00",
+      "duration_seconds": 3.386,
+      "exit_code": 0,
+      "test_count": 30,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/jobs_unit.txt"
+    },
+    {
+      "suite": "projection_unit",
+      "script": "tests/test_detail_projection_unit.py",
+      "command": "python -B -X utf8 tests/test_detail_projection_unit.py",
+      "cwd": "<isolated fanqie-api>",
+      "started_at": "2026-12-25T18:08:53+08:00",
+      "duration_seconds": 0.2,
+      "exit_code": 0,
+      "test_count": 35,
+      "skipped_count": 0,
+      "status": "passed",
+      "evidence": "final/projection_unit.txt"
+    }
+  ],
+  "total_test_count": 324,
+  "skipped_count": 0,
+  "all_passed": true,
+  "artifact_hashes": {
+    "isolated": {
+      "fanqie-agent.zip": {
+        "bytes": 131352,
+        "sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359"
+      },
+      "fanqie-cli-skill.zip": {
+        "bytes": 100387,
+        "sha256": "4a98724a949eb306b015a2aecbc595a21680ee2a2cb7293389923623bb5f8b60"
+      },
+      "fanqie-agent.manifest.json": {
+        "bytes": 2381,
+        "sha256": "e33927379acf9d7880e14212b1fde58fbf08f0df20f1ce0ecd0c9e31e58185aa"
+      },
+      "fanqie-cli-skill.manifest.json": {
+        "bytes": 2194,
+        "sha256": "96afb080860cef5f3b40e3c530d85794475963fdac39eedc68187256076f0556"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 360,
+        "sha256": "fa1238bb192ac263a847270fdaaa9a8a57825ef6744976b60dbe127469229088"
+      }
+    },
+    "root": {
+      "fanqie-agent.zip": {
+        "bytes": 131352,
+        "sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359"
+      },
+      "fanqie-cli-skill.zip": {
+        "bytes": 100387,
+        "sha256": "4a98724a949eb306b015a2aecbc595a21680ee2a2cb7293389923623bb5f8b60"
+      },
+      "fanqie-agent.manifest.json": {
+        "bytes": 2381,
+        "sha256": "e33927379acf9d7880e14212b1fde58fbf08f0df20f1ce0ecd0c9e31e58185aa"
+      },
+      "fanqie-cli-skill.manifest.json": {
+        "bytes": 2194,
+        "sha256": "96afb080860cef5f3b40e3c530d85794475963fdac39eedc68187256076f0556"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 360,
+        "sha256": "fa1238bb192ac263a847270fdaaa9a8a57825ef6744976b60dbe127469229088"
+      }
+    },
+    "byte_identical": true
+  },
+  "notes": [
+    "All listed commands ran sequentially in a fresh isolated copy without rework_1.2.1 evidence, runtime data, caches or previous dist; read-only baseline/acceptance fixtures under research/ were copied because historical delivery tests read them.",
+    "Logs replace local root/home/temp/isolated prefixes; dynamic live data is asserted by shape/relations, not fixed ranks.",
+    "Skipped counts are parsed from unittest skipped=; zero means none reported."
+  ]
+}

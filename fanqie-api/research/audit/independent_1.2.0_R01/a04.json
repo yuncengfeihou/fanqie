@@ -1,0 +1,16 @@
+{
+  "tag": "a04",
+  "at": "2026-12-25T16:37:16+08:00",
+  "command": [
+    "adapt.py",
+    "test_agent_delivery.py",
+    "AgentDeliveryTests.test_A04_tool_contract_and_catalog_variants"
+  ],
+  "exit": 0,
+  "seconds": 16.31,
+  "summary": [
+    "Ran 1 test in 14.801s",
+    "OK"
+  ],
+  "passes": 0
+}

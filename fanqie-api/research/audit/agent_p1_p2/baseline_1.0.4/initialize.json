@@ -1,0 +1,17 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "fanqie-api",
+      "version": "0.3.4"
+    },
+    "instructions": "Anonymous Fanqie novel API (rankings, categories, search, book details, book reviews/rating counts, recommendations, TXT download). Call `catalog` first to discover rank keys, groups and hints. `book_comments` returns score_count (点评人数), comment_count (书评条数) and concrete reviews; `book_detail` also includes created_at/updated_at and optional counts. Prefer detail='brief' for lists. Pagination is stateful for some sources: pass back next_offset/session_id (rank, recommendations), search_id+passback+offset (search), or next_cursor (book_comments). Data is live and dynamic. `local_bookshelf` manages a local persistent shelf (list/add/get/remove/save_offline), saving metadata snapshots locally before a title may disappear. Respect copyright; personal backup/study only."
+  }
+}

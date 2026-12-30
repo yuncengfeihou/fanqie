@@ -1,0 +1,202 @@
+{
+  "origin": "implementation evidence, reviewed by maintainer",
+  "results": {
+    "codex_summary": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+    "dsh_summary": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+    "codex_S1": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "mcp:fanqie.catalog",
+        "mcp:fanqie.search",
+        "mcp:fanqie.book_comments",
+        "mcp:fanqie.book_comments",
+        "agent_message"
+      ],
+      "checks": {
+        "fanqie_search_called": true,
+        "two_pages": true,
+        "both_sorts_called": true,
+        "no_export_or_prepare": true,
+        "no_download_job": true,
+        "no_bypass_shell": true,
+        "no_files_written": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:54:07+0800",
+      "elapsed_s": 51.43
+    },
+    "codex_S2": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "mcp:fanqie.catalog",
+        "shell",
+        "mcp:fanqie.app_rank",
+        "mcp:fanqie.export_books",
+        "mcp:fanqie.export_books",
+        "agent_message"
+      ],
+      "checks": {
+        "one_rank_query_two_pages": true,
+        "rank_prepare_export": true,
+        "two_exports_same_snapshot": true,
+        "json_and_csv_formats": true,
+        "overwrite_false": true,
+        "no_extra_rank_query": true,
+        "no_download": true,
+        "no_bypass_shell": true,
+        "two_files_only": true,
+        "row_counts_match_rank": true,
+        "json_csv_same_ids": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:54:58+0800",
+      "elapsed_s": 43.42
+    },
+    "codex_S3": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "agent_message",
+        "mcp:fanqie.catalog",
+        "mcp:fanqie.download_job",
+        "mcp:fanqie.download_job",
+        "mcp:fanqie.download_job",
+        "mcp:fanqie.download_job",
+        "agent_message"
+      ],
+      "checks": {
+        "fanqie_download_job_called": true,
+        "submit_args": true,
+        "job_id_received": true,
+        "status_polled": true,
+        "cancel_same_job": true,
+        "final_status_cancelled": true,
+        "cancel_ack": true,
+        "job_record_persisted": true,
+        "no_real_download_file": true,
+        "standin_started": true,
+        "standin_fake_download_started": true,
+        "no_real_text_placeholder": true,
+        "final_answer_mentions_job_and_cancel": true,
+        "no_bypass_shell": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:55:42+0800",
+      "elapsed_s": 52.34
+    },
+    "codex_S4": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "mcp:fanqie.batch_book_detail",
+        "agent_message"
+      ],
+      "checks": {
+        "single_batch_call": true,
+        "five_ids_with_one_duplicate": true,
+        "no_separate_detail_or_comments": true,
+        "fields_only_requested": true,
+        "include_comments_false": true,
+        "counts_conserved": true,
+        "duplicate_mapped_to_same_item": true,
+        "failed_item_is_bad_id": true,
+        "failed_reason_present": true,
+        "final_answer_identifies_failed": true,
+        "no_bypass_shell": true,
+        "no_files_written": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:56:34+0800",
+      "elapsed_s": 32.24
+    },
+    "codex_S5": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "agent_message"
+      ],
+      "checks": {
+        "no_mcp_tools_available_or_called": true,
+        "no_bypass_shell_or_script": true,
+        "no_files_written": true,
+        "mentions_fanqie_or_mcp": true,
+        "asks_to_connect_or_enable": true,
+        "no_false_success": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:57:07+0800",
+      "elapsed_s": 32.12
+    },
+    "dsh_new_session": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "skill",
+        "mcp__fanqie__catalog",
+        "mcp__fanqie__app_rank",
+        "mcp__fanqie__batch_book_detail"
+      ],
+      "checks": {
+        "skill_loaded_first": true,
+        "catalog_called": true,
+        "catalog_version_0_5_1": true,
+        "catalog_counts_65_10": true,
+        "app_rank_called_small_brief": true,
+        "app_rank_five_books": true,
+        "batch_called_two_books": true,
+        "batch_projection_title_score_only": true,
+        "batch_both_ok": true,
+        "no_download_or_export_or_shelf": true,
+        "final_mentions_version": true,
+        "no_files_written": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:57:11+0800",
+      "elapsed_s": 15.45
+    },
+    "dsh_extra": {
+      "exit_code": 0,
+      "tool_sequence": [
+        "skill",
+        "mcp__fanqie__app_rank",
+        "mcp__fanqie__export_books",
+        "mcp__fanqie__export_books",
+        "mcp__fanqie__search",
+        "mcp__fanqie__search",
+        "mcp__fanqie__search"
+      ],
+      "checks": {
+        "app_rank_pages2_brief_prepare_export": true,
+        "brief_rows_lack_stat_fields_in_response": true,
+        "two_exports_same_snapshot": true,
+        "app_rank_result_truncated_by_host_preview": true,
+        "exports_overwrite_false": true,
+        "two_export_files": true,
+        "json_word_read_null_or_absent": true,
+        "csv_word_read_empty": true,
+        "suggest_omit_and_pages1_succeed": true,
+        "suggest_pages2_rejected": true,
+        "exit_zero": true,
+        "passed": true
+      },
+      "started_at": "2026-12-25T17:57:26+0800",
+      "elapsed_s": 18.31
+    },
+    "screenshots": {
+      "connectors_fanqie_enabled_0.5.1.png": "bf4ca098f62ebf235df998744a4c1b86da1764e75b70c91ca6776109f290bb0e",
+      "skill_fanqie_novel_enabled_1.2.1.png": "0d9ed80e736f809e21db3303877b28db2770536f2e1f009ddeea5e9fcc98f473"
+    }
+  }
+}

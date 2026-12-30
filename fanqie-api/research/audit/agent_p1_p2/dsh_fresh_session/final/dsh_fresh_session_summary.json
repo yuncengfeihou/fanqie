@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "evidence_type": "dsh_fresh_session_readonly_probe",
+  "generated_at": "2026-12-25T13:33:34+08:00",
+  "session": {
+    "dsh_session_id": "session-8aff8166-c6e4-4039-a515-219a7d5f2133",
+    "workspace_label": "番茄小说",
+    "timezone": "Asia/Shanghai",
+    "turn_time_sampled_at": "2026-12-25T13:28:06+08:00",
+    "environment_sampled_at": "2026-12-25T13:29:57+08:00",
+    "fresh_subsession": true
+  },
+  "scope": {
+    "read_only": true,
+    "source_modified": false,
+    "dist_modified": false,
+    "existing_reports_modified": false,
+    "configuration_modified": false,
+    "plugins_modified": false,
+    "plugin_manager_called": false,
+    "novel_text_downloaded": false,
+    "bookshelf_written": false,
+    "fanqie_mcp_calls": 3,
+    "fanqie_mcp_call_order": [
+      "catalog",
+      "app_rank",
+      "batch_book_detail"
+    ],
+    "other_fanqie_mcp_calls": 0
+  },
+  "skill_load": {
+    "name": "fanqie-novel",
+    "loaded_first": true,
+    "result": "visible_and_loaded"
+  },
+  "mcp": {
+    "server": {
+      "name": "fanqie-api",
+      "version": "0.5.0",
+      "transport_reported_by_catalog": "stdio"
+    },
+    "release_version_from_standard_manifest": "1.2.0",
+    "tool_count_model_visible": 15,
+    "tool_names_model_visible": [
+      "app_category_books",
+      "app_rank",
+      "batch_book_detail",
+      "book_comments",
+      "book_detail",
+      "catalog",
+      "categories",
+      "download_book",
+      "download_job",
+      "export_books",
+      "local_bookshelf",
+      "recommend",
+      "search",
+      "web_category_books",
+      "web_rank"
+    ],
+    "calls": [
+      {
+        "sequence": 1,
+        "tool": "mcp__fanqie__catalog",
+        "parameters": {},
+        "result": "success"
+      },
+      {
+        "sequence": 2,
+        "tool": "mcp__fanqie__app_rank",
+        "parameters": {
+          "rank": "app_recommend",
+          "limit": 3,
+          "detail": "brief"
+        },
+        "result": "success"
+      },
+      {
+        "sequence": 3,
+        "tool": "mcp__fanqie__batch_book_detail",
+        "parameters": {
+          "book_ids": [
+            "7297316760233970688",
+            "7350599113370520638"
+          ],
+          "fields": [
+            "title",
+            "score"
+          ]
+        },
+        "result": "success"
+      }
+    ]
+  },
+  "catalog_result": {
+    "server_name": "fanqie-api",
+    "server_version": "0.5.0",
+    "transport": "stdio",
+    "counts": {
+      "app_ranks": 65,
+      "groups": 10,
+      "app_new_tabs": 11,
+      "search_tabs": 10
+    },
+    "rank_key_verified": {
+      "key": "app_recommend",
+      "group": "male",
+      "label": "推荐榜",
+      "algo_type": 101
+    },
+    "dynamic_values_recorded": false
+  },
+  "app_rank_result": {
+    "source": "app_rank",
+    "identity": {
+      "rank_key": "app_recommend",
+      "group": "male",
+      "label": "推荐榜",
+      "algo_type": 101,
+      "category_id": 0
+    },
+    "parameters": {
+      "rank": "app_recommend",
+      "limit": 3,
+      "detail": "brief"
+    },
+    "counts": {
+      "returned": 3,
+      "unique_book_ids": 3,
+      "duplicates": 0
+    },
+    "pagination": {
+      "has_more": true,
+      "next_offset": 30,
+      "offset": 0,
+      "limit": 3,
+      "session_id_recorded": false
+    },
+    "parameter_relationship": "limit=3 truncates the server's normal 30-item page; next_offset remains 30, so this is a three-item sample rather than a complete ranking page.",
+    "dynamic_titles_scores_and_book_ids_recorded": false
+  },
+  "batch_book_detail_result": {
+    "source": "app_book_detail",
+    "observed_at": "2026-12-25T13:28:36+08:00",
+    "parameters": {
+      "book_ids": [
+        "7297316760233970688",
+        "7350599113370520638"
+      ],
+      "fields": [
+        "title",
+        "score"
+      ]
+    },
+    "counts": {
+      "requested": 2,
+      "unique": 2,
+      "ok": 2,
+      "partial": 0,
+      "failed": 0
+    },
+    "partial": false,
+    "items": [
+      {
+        "input_index": 0,
+        "status": "ok",
+        "error": null,
+        "book_id_retained": true,
+        "projected_fields_present": [
+          "title",
+          "score"
+        ]
+      },
+      {
+        "input_index": 1,
+        "status": "ok",
+        "error": null,
+        "book_id_retained": true,
+        "projected_fields_present": [
+          "title",
+          "score"
+        ]
+      }
+    ],
+    "parameter_relationship": "Two string book IDs avoid integer precision loss; first-occurrence order is preserved through input_indices; book_id is retained automatically even though only title and score were requested.",
+    "dynamic_titles_and_scores_recorded": false
+  },
+  "dsh_ui": {
+    "observation_method": "current-session DSH window accessibility tree plus visual screenshot",
+    "connector_page": {
+      "fanqie_connector_row_count": 1,
+      "fanqie_enabled": true,
+      "toggle_observation": "visible on-state",
+      "claim_scope": "exactly one connector row named fanqie; other connector rows are outside this check"
+    },
+    "skill_center": {
+      "skill_name": "fanqie-novel",
+      "visible": true,
+      "category": "用户技能",
+      "status_text": "已启用：模型可调用（点击禁用）",
+      "frontmatter_disable_model_invocation": false
+    },
+    "original_conversation_view_restored": true
+  },
+  "host_protocol_visibility": {
+    "initialize_and_tools_list_owner": "DSH host",
+    "host_log_inspection": {
+      "performed": true,
+      "scope": "accessible DSH desktop-profile logs",
+      "search_terms": [
+        "fanqie",
+        "MCP",
+        "initialize",
+        "tools/list"
+      ],
+      "relevant_host_entries_found": false
+    },
+    "direct_stdio_performed_by_model": false,
+    "model_visible_fanqie_tool_count": 15,
+    "statement": "The model invoked host-exposed mcp__fanqie__* tools; it did not independently initialize a stdio process or call tools/list."
+  },
+  "hash_verification": {
+    "algorithm": "SHA-256",
+    "computed_at": "2026-12-25T13:33:34+08:00",
+    "scope": {
+      "installed_static_package_files": 17,
+      "installed_skill_files": 1,
+      "source_skill_comparison_files": 1,
+      "dist_artifacts": 5,
+      "standard_zip_whole_file": true,
+      "standard_zip_entry_inventory": true,
+      "standard_zip_content_comparisons": 10,
+      "excluded": [
+        "__pycache__",
+        ".cache",
+        "runtime bookshelf data",
+        "runtime jobs",
+        "downloads",
+        "dynamic API responses"
+      ]
+    },
+    "installed_bundle_is_symlink_to_source_bundle": true,
+    "installed_static_package_files": [
+      {
+        "file": "package.json",
+        "bytes": 816,
+        "sha256": "e0748c456e52056a8c1f014ea81beb4a1f150bfeb6e8329839bc353868d87851",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "cordis.patch.yml",
+        "bytes": 577,
+        "sha256": "f732d18d56dbbdba266d1d89a9f3b84615f176defdb6c9c23669106463c5a4e8",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "fanqie_mcp.py",
+        "bytes": 97862,
+        "sha256": "ed3f01a483284bbf94672cc3bd3eefab208b5e11aca6f7797efca693bf902045",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "fanqie_api.py",
+        "bytes": 87757,
+        "sha256": "05d9c4f4a0eaa5467ce8e98de0ad00980976a77c3232c18d7b1bf22c95471932",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "official_api.py",
+        "bytes": 59145,
+        "sha256": "df2e32f88f91676ed81864c8fc508c1fc1d79396c54755948e9b5080272501a1",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "pua_tables.json",
+        "bytes": 9818,
+        "sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "bookshelf_store.py",
+        "bytes": 22999,
+        "sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "fanqie_paths.py",
+        "bytes": 11832,
+        "sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "THIRD_PARTY_NOTICES.md",
+        "bytes": 930,
+        "sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "licenses/GPL-3.0.txt",
+        "bytes": 35129,
+        "sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "locale/zh.json",
+        "bytes": 326,
+        "sha256": "ee01984811562083b1ea4cf2d294bcdf87a52e556fe3a106091bb905d1191a27",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "locale/en.json",
+        "bytes": 329,
+        "sha256": "b55f065d57f7fa39e4c02a631386a8bd57a5be26488f9a2d9ebbca5fd5e83ff9",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "docs/DETAIL.md",
+        "bytes": 8322,
+        "sha256": "28cde19a70c9ce42c6b3c6feb640fd7a054cab80d1e8a0115e11c0d297da3e4b",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "icon.svg",
+        "bytes": 548,
+        "sha256": "9ade67e9838c2d2669be01d0e57ba19bfba104bfc2beceb65a5ca06eb6ac2701",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "agent_exports.py",
+        "bytes": 26061,
+        "sha256": "4b2447ac646bdb624ff80a82701df3f1f5da6e356a22cd5b5b03527251b546c2",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "download_jobs.py",
+        "bytes": 44864,
+        "sha256": "77d322507a4318130caf26ed501bfbfa9091d10533dc709800126f6732081205",
+        "matches_source_bundle": true
+      },
+      {
+        "file": "detail_projection.py",
+        "bytes": 11991,
+        "sha256": "abeff1923d07b5d7867f1643a7114ea1e815b0bf986bdde18951823a5515f1c4",
+        "matches_source_bundle": true
+      }
+    ],
+    "all_installed_static_files_match_source_bundle": true,
+    "skill": {
+      "file": "SKILL.md",
+      "bytes": 15774,
+      "installed_sha256": "2389d095e97c5c8435cb8f0efc5e7c031aa0156538ad4c85cffa46d015ae25fc",
+      "source_sha256": "2389d095e97c5c8435cb8f0efc5e7c031aa0156538ad4c85cffa46d015ae25fc",
+      "installed_matches_source": true,
+      "disable_model_invocation": false
+    },
+    "dist_artifacts": [
+      {
+        "file": "fanqie-agent.zip",
+        "bytes": 128137,
+        "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+      },
+      {
+        "file": "fanqie-cli-skill.zip",
+        "bytes": 100006,
+        "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+      },
+      {
+        "file": "fanqie-agent.manifest.json",
+        "bytes": 2380,
+        "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+      },
+      {
+        "file": "fanqie-cli-skill.manifest.json",
+        "bytes": 2194,
+        "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 360,
+        "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+      }
+    ],
+    "standard_zip": {
+      "file": "fanqie-agent.zip",
+      "bytes": 128137,
+      "expected_sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+      "actual_sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+      "matches_expected": true,
+      "entry_count": 15,
+      "content_comparisons": [
+        "fanqie-agent/mcp/agent_exports.py",
+        "fanqie-agent/mcp/bookshelf_store.py",
+        "fanqie-agent/mcp/detail_projection.py",
+        "fanqie-agent/mcp/download_jobs.py",
+        "fanqie-agent/mcp/fanqie_api.py",
+        "fanqie-agent/mcp/fanqie_mcp.py",
+        "fanqie-agent/mcp/fanqie_paths.py",
+        "fanqie-agent/mcp/official_api.py",
+        "fanqie-agent/mcp/pua_tables.json",
+        "fanqie-agent/skills/fanqie-novel/SKILL.md"
+      ],
+      "all_compared_contents_match_installed_copies": true
+    }
+  },
+  "conclusion": {
+    "passed": true,
+    "checks": {
+      "fresh_session_mcp_sequence": true,
+      "server_version_and_tool_count": true,
+      "rank_identity_count_and_pagination_semantics": true,
+      "batch_identity_counts_and_projection": true,
+      "single_enabled_fanqie_connector": true,
+      "standard_skill_visible_and_model_invocable": true,
+      "installed_static_hashes_match_source_bundle": true,
+      "standard_zip_hash_matches_expected": true,
+      "standard_zip_core_contents_match_installed": true
+    },
+    "limitations": [
+      "No relevant initialize/tools/list host-log entry was available in the accessible DSH desktop-profile logs.",
+      "The model did not directly inspect or speak the MCP stdio transport; it used host-exposed fanqie tools.",
+      "Dynamic ranking and detail values were intentionally omitted from this evidence."
+    ]
+  },
+  "redactions": {
+    "dynamic_titles": "omitted",
+    "dynamic_scores": "omitted",
+    "pagination_session_id": "omitted",
+    "tokens_and_credentials": "not recorded",
+    "private_filesystem_paths": "not recorded",
+    "screenshot_attachment_path": "not recorded"
+  }
+}

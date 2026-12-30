@@ -1,0 +1,116 @@
+{
+  "observed_at": "2026-12-24T17:13:52+08:00",
+  "base": "http://127.0.0.1:8766",
+  "book_id": "7297316760233970688",
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "client": "http.client.HTTPConnection keep-alive (same connection, browser-like)",
+  "note": "本机回环观测；冷=refresh=1 绕过缓存，热=同一服务进程内 TTL 命中。",
+  "rows": [
+    {
+      "label": "App 推荐榜",
+      "path": "/api/ranks/app",
+      "params": {
+        "rank": "app_recommend",
+        "limit": 20
+      },
+      "cold_status": 200,
+      "cold_s": 1.0838,
+      "warm_median_s": 0.0006,
+      "warm_min_s": 0.0006,
+      "warm_max_s": 0.0007,
+      "cold_bytes": 30964,
+      "warm_bytes": 30964,
+      "warm_runs": 3
+    },
+    {
+      "label": "书籍详情",
+      "path": "/api/book",
+      "params": {
+        "bookId": "7297316760233970688"
+      },
+      "cold_status": 200,
+      "cold_s": 0.2311,
+      "warm_median_s": 0.0006,
+      "warm_min_s": 0.0006,
+      "warm_max_s": 0.0006,
+      "cold_bytes": 33436,
+      "warm_bytes": 33436,
+      "warm_runs": 3
+    },
+    {
+      "label": "书评 smart",
+      "path": "/api/book/comments",
+      "params": {
+        "bookId": "7297316760233970688",
+        "sort": "smart",
+        "count": 10
+      },
+      "cold_status": 200,
+      "cold_s": 0.3603,
+      "warm_median_s": 0.0005,
+      "warm_min_s": 0.0004,
+      "warm_max_s": 0.0006,
+      "cold_bytes": 10203,
+      "warm_bytes": 10203,
+      "warm_runs": 3
+    },
+    {
+      "label": "搜索 斗破",
+      "path": "/api/search",
+      "params": {
+        "q": "斗破",
+        "tabType": "3"
+      },
+      "cold_status": 200,
+      "cold_s": 1.4723,
+      "warm_median_s": 0.0006,
+      "warm_min_s": 0.0005,
+      "warm_max_s": 0.0007,
+      "cold_bytes": 14095,
+      "warm_bytes": 14095,
+      "warm_runs": 3
+    },
+    {
+      "label": "书城首页推荐",
+      "path": "/api/recommend",
+      "params": {
+        "source": "home"
+      },
+      "cold_status": 200,
+      "cold_s": 2.0896,
+      "warm_median_s": 0.0014,
+      "warm_min_s": 0.0013,
+      "warm_max_s": 0.0015,
+      "cold_bytes": 114805,
+      "warm_bytes": 114805,
+      "warm_runs": 3
+    },
+    {
+      "label": "弹窗聚合 overview",
+      "path": "/api/book/overview",
+      "params": {
+        "bookId": "7297316760233970688",
+        "sort": "smart",
+        "count": 10
+      },
+      "cold_status": 200,
+      "cold_s": 0.3932,
+      "warm_median_s": 0.0016,
+      "warm_min_s": 0.0015,
+      "warm_max_s": 0.0016,
+      "cold_bytes": 43768,
+      "warm_bytes": 43768,
+      "warm_runs": 3
+    }
+  ],
+  "modal": {
+    "legacy_requests": "GET /api/book 然后 GET /api/book/comments（串行）",
+    "overview_requests": "GET /api/book/overview（服务端并行加载 detail+comments）",
+    "cold_legacy_sum_s": 0.5734,
+    "cold_overview_s": 0.3924,
+    "warm_legacy_sum_median_s": 0.001,
+    "warm_overview_median_s": 0.0016,
+    "warm_runs": 3
+  }
+}

@@ -1,0 +1,1 @@
+校验通过：fanqie-agent.zip 与 fanqie-cli-skill.zip；版本 1.1.0；MCP 0.4.0；DSH bundle/源副本一致

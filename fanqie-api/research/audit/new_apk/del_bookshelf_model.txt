@@ -1,0 +1,27 @@
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserDelBookshelfData$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetUserDelBookshelfData$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=11645088
+    STR 'com.dragon.read.rpc.model.GetUserDelBookshelfData'
+    STR 'del_bookshelf_list'
+  METHOD <init>() -> V code=11645152
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=11645176
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=11645224
+    STR 'JinGangWei'
+    STR '(IIIII'
+    STR 'DICTIONARY_NOT_SECURE_ERROR'
+    STR '>;ZJZ'
+    STR 'KnowledgeRankListRecommend'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=11645392
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=11645416
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=11645520
+### classes19.dex Lcom/dragon/read/rpc/model/GetUserDelBookshelfData; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/GetUserDelBookshelfData$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; delBookshelfList
+  METHOD <clinit>() -> V code=11645628
+  METHOD <init>() -> V code=11645704
+  METHOD <init>(I, Ljava/util/List;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=11645732
+  METHOD <init>(Ljava/util/List;) -> V code=11645804
+  METHOD <init>(Ljava/util/List;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=11645832

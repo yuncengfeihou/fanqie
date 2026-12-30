@@ -1,0 +1,20 @@
+{
+  "baseline_release": "1.0.4",
+  "baseline_mcp": "0.3.4",
+  "captured_at_local": "2026-12-25T11:59:48+08:00",
+  "artifacts": [
+    {
+      "file": "fanqie-agent.zip",
+      "bytes": 95028,
+      "sha256": "7a53163bff9d74076aa3d57a8e5ba0114e6086be03e279f81b6862f3c5e05f7d",
+      "rollback_copy": "research\\audit\\agent_p1_p2\\baseline\\fanqie-agent.zip"
+    },
+    {
+      "file": "fanqie-cli-skill.zip",
+      "bytes": 98227,
+      "sha256": "61fbd9a8ec41f15ae07d4b687ca2a03ddea2b91fd641de874e8d9dc9c5a3bece",
+      "rollback_copy": "research\\audit\\agent_p1_p2\\baseline\\fanqie-cli-skill.zip"
+    }
+  ],
+  "note": "Rollback copies of the signed 1.0.4 artifacts; no user data copied."
+}

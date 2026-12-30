@@ -1,0 +1,451 @@
+{
+  "name": "extra",
+  "host": {
+    "name": "DeepSeek Harness (DSH)",
+    "version": "0.4.0-alpha.1",
+    "mode": "headless --json, isolated DSH_HOME (new session)",
+    "invocation": "ELECTRON_RUN_AS_NODE=1 '<install>/DeepSeek Harness.exe' --expose-internals <app.asar>/dsh/.../dsh-desktop-host/lib/cli.js --profile fanqie_host --json <prompt>"
+  },
+  "prompt": "继续只通过 fanqie MCP 工具做一次导出与参数对照验证：1) 调用 app_rank(rank='app_recommend', pages=2, detail='brief', prepare_export=true)，告诉我返回几条、是否带 word_count/read_count 字段；2) 用返回的同一 snapshot_id 分别导出 JSON 和 CSV（文件名 dsh_rank_brief.json、dsh_rank_brief.csv，overwrite=false）；3) 依次调用 search(query='赘婿', mode='suggest')、search(query='赘婿', mode='suggest', pages=1)、search(query='赘婿', mode='suggest', pages=2)，汇报前两次是否成功、第三次是否被拒绝及错误信息摘要。不要下载正文或保存到书架。最后用简短中文列出每步结果。",
+  "started_at": "2026-12-25T17:57:26+0800",
+  "elapsed_s": 18.31,
+  "exit_code": 0,
+  "stderr_excerpt": "[llm-deepseek-api-key] model listing from http<abs-path-redacted> loaded 2 model(s), skipped 0 row(s)\n",
+  "tool_calls": [
+    {
+      "t": 3.97,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-b4f0e3d98af0b2ed",
+      "tool": "skill",
+      "input": {
+        "name": "fanqie-novel"
+      },
+      "status": "completed",
+      "result": {
+        "t": 3.99,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-b4f0e3d98af0b2ed",
+        "status": "completed",
+        "truncated": true,
+        "skill": "fanqie-novel",
+        "result_bytes": 8192,
+        "result_sha256": "df2e0c0327936ac6f222f53058b1b0cbaabbeeec0875f541da5927e647aebc5c",
+        "contains_skill_content": true
+      },
+      "isError": false
+    },
+    {
+      "t": 5.57,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-8b14549ffbb10635",
+      "tool": "mcp__fanqie__app_rank",
+      "input": {
+        "detail": "brief",
+        "pages": 2,
+        "prepare_export": true,
+        "rank": "app_recommend"
+      },
+      "status": "completed",
+      "result": {
+        "t": 7.69,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-8b14549ffbb10635",
+        "status": "completed",
+        "truncated": true,
+        "result": {
+          "text_excerpt": "{\"source\": \"app_rank\", \"rank\": {\"key\": \"app_recommend\", \"group\": \"male\", \"label\": \"推荐榜\", \"cell_name\": \"推荐榜\", \"algo_type\": 101, \"cell_id\": \"7012498777642631182\", \"genre_type\": 0, \"gender_list_type\": 2}, \"category_id\": 0, \"books\": [{\"book_id\": \"7692412234982493208\", \"title\": \"皮嫁骨！三世镜！天拜我！烂肉佛\", \"author\": \"芝士黑桃\", \"category\": \"悬疑脑洞\", \"status\": \"连载中\", \"score\": \"9.3\", \"word_count_text\": \"827524\", \"read_count_text\": \"205.2万人在读\", \"rank\": 1}, {\"book_id\": \"7628458509469764632\", \"title\": \"截教签到十万年：体内微粒皆成圣\", \"author\": \"桃枝药药\", \"category\": \"玄幻脑洞\", \"status\": \"连载中\", \"score\": \"8.7\", \"word_count_text\": \"1302368\", \"read_count_text\": \"27.5万人在读\", \"rank\": 2}, {\"book_id\": \"7081535608648109069\", \"title\": \"异兽迷城\", \"author\": \"彭湃\", \"category\": \"都市高武\", \"status\": \"已完结\", \"score\": \"9.7\", \"word_count_text\": \"2959073\", \"read_count_text\": \"4956.8万人读过\", \"rank\": 3}, {\"book_id\": \"7143038691944959011\", \"title\": \"十日终焉\", \"author\": \"杀虫队队员\", \"category\": \"悬疑脑洞\", \"status\": \"已完结\", \"score\": \"9.9\", \"word_count_text\": \"3201288\", \"read_count_text\": \"164.1万人在读\", \"rank\": 4}, {\"book_id\": \"7595968114089544728\", \"title\": \"穿成杂灵根？复制词条后我无敌了\", \"author\": \"不孬\", \"category\": \"玄幻脑洞\", \"status\": \"连载中\", \"score\": \"8.5\", \"word_count_text\": \"2061728\", \"read_count_text\": \"12.4万人在读\", \"rank\": 5}, {\"book_id\": \"7545654566646189080\", \"title\": \"网游：法师追求法伤？我狂叠暴击\", \"author\": \"怪多非\", \"category\": \"游戏体育\", \"status\": \"连载中\", \"score\": \"7.9\", \"word_count_text\": \"2065695\", \"read_count_text\": \"7.1万人在读\", \"rank\": 6}, {\"book_id\": \"7598500561507322904\", \"title\": \"我都一百岁了，",
+          "tool_result_chars": 6530,
+          "tool_result_truncated": true
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 10.52,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-aaa942bde130a977",
+      "tool": "mcp__fanqie__export_books",
+      "input": {
+        "allow_partial": false,
+        "filename": "dsh_rank_brief.json",
+        "format": "json",
+        "overwrite": false,
+        "snapshot_id": "<redacted-snapshot-id:sha256:fe0e8301>"
+      },
+      "status": "completed",
+      "result": {
+        "t": 10.53,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-aaa942bde130a977",
+        "status": "completed",
+        "truncated": null,
+        "result": {
+          "result_type": "dict",
+          "keys": [
+            "bytes",
+            "escaped_cells",
+            "failed_items",
+            "failed_pages",
+            "filename",
+            "format",
+            "location",
+            "observed_at",
+            "partial",
+            "partial_items",
+            "rows_written",
+            "source",
+            "unknown_remaining"
+          ],
+          "receipt": {
+            "filename": "dsh_rank_brief.json",
+            "format": "json",
+            "rows_written": 60,
+            "bytes": 27911,
+            "source": "app_rank",
+            "observed_at": "2026-12-25T17:57:34+08:00",
+            "partial": false,
+            "escaped_cells": 0,
+            "failed_pages": 0,
+            "failed_items": 0,
+            "partial_items": 0,
+            "unknown_remaining": null,
+            "location": "dsh_rank_brief.json"
+          },
+          "tool_result_truncated": false,
+          "tool_result_chars": 313
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 10.53,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-bb1debf9733e8f1b",
+      "tool": "mcp__fanqie__export_books",
+      "input": {
+        "allow_partial": false,
+        "filename": "dsh_rank_brief.csv",
+        "format": "csv",
+        "overwrite": false,
+        "snapshot_id": "<redacted-snapshot-id:sha256:fe0e8301>"
+      },
+      "status": "completed",
+      "result": {
+        "t": 10.54,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-bb1debf9733e8f1b",
+        "status": "completed",
+        "truncated": null,
+        "result": {
+          "result_type": "dict",
+          "keys": [
+            "bytes",
+            "escaped_cells",
+            "failed_items",
+            "failed_pages",
+            "filename",
+            "format",
+            "location",
+            "observed_at",
+            "partial",
+            "partial_items",
+            "rows_written",
+            "source",
+            "unknown_remaining"
+          ],
+          "receipt": {
+            "filename": "dsh_rank_brief.csv",
+            "format": "csv",
+            "rows_written": 60,
+            "bytes": 10241,
+            "source": "app_rank",
+            "observed_at": "2026-12-25T17:57:34+08:00",
+            "partial": false,
+            "escaped_cells": 0,
+            "failed_pages": 0,
+            "failed_items": 0,
+            "partial_items": 0,
+            "unknown_remaining": null,
+            "location": "dsh_rank_brief.csv"
+          },
+          "tool_result_truncated": false,
+          "tool_result_chars": 310
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 11.5,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-80009422caf30bc4",
+      "tool": "mcp__fanqie__search",
+      "input": {
+        "mode": "suggest",
+        "query": "赘婿"
+      },
+      "status": "completed",
+      "result": {
+        "t": 12.11,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-80009422caf30bc4",
+        "status": "completed",
+        "truncated": null,
+        "result": {
+          "result_type": "dict",
+          "keys": [
+            "count",
+            "query",
+            "source",
+            "suggestions"
+          ],
+          "count": 10,
+          "mode": null,
+          "query": "赘婿",
+          "page_summary": null,
+          "pagination": null,
+          "export_snapshot": null,
+          "first_book_ids": [],
+          "tool_result_truncated": false,
+          "tool_result_chars": 2668
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 13.31,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-878f4fa948751df4",
+      "tool": "mcp__fanqie__search",
+      "input": {
+        "mode": "suggest",
+        "pages": 1,
+        "query": "赘婿"
+      },
+      "status": "completed",
+      "result": {
+        "t": 14.05,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-878f4fa948751df4",
+        "status": "completed",
+        "truncated": null,
+        "result": {
+          "result_type": "dict",
+          "keys": [
+            "count",
+            "query",
+            "source",
+            "suggestions"
+          ],
+          "count": 10,
+          "mode": null,
+          "query": "赘婿",
+          "page_summary": null,
+          "pagination": null,
+          "export_snapshot": null,
+          "first_book_ids": [],
+          "tool_result_truncated": false,
+          "tool_result_chars": 2647
+        }
+      },
+      "isError": false
+    },
+    {
+      "t": 15.5,
+      "kind": "tool_call",
+      "call_id": "chatcmpl-tool-bc35dbdd20f313b0",
+      "tool": "mcp__fanqie__search",
+      "input": {
+        "mode": "suggest",
+        "pages": 2,
+        "query": "赘婿"
+      },
+      "status": "error",
+      "result": {
+        "t": 15.5,
+        "kind": "tool_result",
+        "call_id": "chatcmpl-tool-bc35dbdd20f313b0",
+        "status": "error",
+        "truncated": null,
+        "result": {
+          "text_excerpt": "Error: 参数错误：search(mode=suggest) 仅支持单页：pages 只能省略或为 1",
+          "tool_result_chars": 53,
+          "tool_result_truncated": false
+        }
+      },
+      "isError": true
+    }
+  ],
+  "tool_sequence": [
+    "skill",
+    "mcp__fanqie__app_rank",
+    "mcp__fanqie__export_books",
+    "mcp__fanqie__export_books",
+    "mcp__fanqie__search",
+    "mcp__fanqie__search",
+    "mcp__fanqie__search"
+  ],
+  "final_answer": "1. **app_rank(app_recommend, pages=2, brief, prepare_export=true)**：返回 **60 条**（去重后 60 条，无重复，`stop_reason=exhausted`），`snapshot_id` 为 `<redacted-token:sha256:fe0e8301>`。每条记录包含 `word_count_text`、`read_count_text`，**不包含** `word_count`、`read_count` 这两个数值字段。\n2. **导出**：使用同一 snapshot 分别导出：\n   - `dsh_rank_brief.json`：60 行，27911 字节\n   - `dsh_rank_brief.csv`：60 行，10241 字节\n   均 `overwrite=false`，导出成功。\n3. **search(mode=suggest)**：\n   - 省略 `pages`：成功，返回 10 条联想词。\n   - `pages=1`：成功，返回 10 条联想词。\n   - `pages=2`：被拒绝，错误摘要：`参数错误：search(mode=suggest) 仅支持单页：pages 只能省略或为 1`。\n\n未下载正文，也未保存到书架。",
+  "checks": {
+    "app_rank_pages2_brief_prepare_export": true,
+    "brief_rows_lack_stat_fields_in_response": true,
+    "two_exports_same_snapshot": true,
+    "app_rank_result_truncated_by_host_preview": true,
+    "exports_overwrite_false": true,
+    "two_export_files": true,
+    "json_word_read_null_or_absent": true,
+    "csv_word_read_empty": true,
+    "suggest_omit_and_pages1_succeed": true,
+    "suggest_pages2_rejected": true,
+    "exit_zero": true,
+    "passed": true
+  },
+  "export_files": [
+    {
+      "filename": "dsh_rank_brief.csv",
+      "bytes": 10241,
+      "sha256": "5d7be7607d407d43ec8b30da8f6bd93e0f3736e28000ecec6a5315576f6c6503",
+      "header": [
+        "source",
+        "observed_at",
+        "book_id",
+        "title",
+        "author",
+        "category",
+        "status",
+        "rank",
+        "score",
+        "score_count",
+        "comment_count",
+        "word_count",
+        "word_count_text",
+        "read_count",
+        "read_count_text",
+        "read_count_all",
+        "all_bookshelf_count",
+        "chapter_count",
+        "updated_at"
+      ],
+      "rows": 60,
+      "word_count_col_all_empty": true,
+      "read_count_col_all_empty": true
+    },
+    {
+      "filename": "dsh_rank_brief.json",
+      "bytes": 27911,
+      "sha256": "1911abeaebedacd769ed66d19a24b76587d9c4e8e32091e8c4614597019f2bbd",
+      "json_top": "list",
+      "rows": 60,
+      "first_keys": [
+        "all_bookshelf_count",
+        "author",
+        "book_id",
+        "category",
+        "chapter_count",
+        "comment_count",
+        "observed_at",
+        "rank",
+        "read_count",
+        "read_count_all",
+        "read_count_text",
+        "score",
+        "score_count",
+        "source",
+        "status",
+        "title",
+        "updated_at",
+        "word_count",
+        "word_count_text"
+      ],
+      "has_word_count": true,
+      "has_read_count": true,
+      "word_count_all_null": true,
+      "read_count_all_null": true
+    }
+  ],
+  "search_summary": [
+    {
+      "input": {
+        "mode": "suggest",
+        "query": "赘婿"
+      },
+      "status": "completed",
+      "isError": false,
+      "keys": [
+        "count",
+        "query",
+        "source",
+        "suggestions"
+      ],
+      "count": 10,
+      "page_summary": null,
+      "error_excerpt": ""
+    },
+    {
+      "input": {
+        "mode": "suggest",
+        "pages": 1,
+        "query": "赘婿"
+      },
+      "status": "completed",
+      "isError": false,
+      "keys": [
+        "count",
+        "query",
+        "source",
+        "suggestions"
+      ],
+      "count": 10,
+      "page_summary": null,
+      "error_excerpt": ""
+    },
+    {
+      "input": {
+        "mode": "suggest",
+        "pages": 2,
+        "query": "赘婿"
+      },
+      "status": "error",
+      "isError": true,
+      "keys": null,
+      "count": null,
+      "page_summary": null,
+      "error_excerpt": "Error: 参数错误：search(mode=suggest) 仅支持单页：pages 只能省略或为 1"
+    }
+  ],
+  "app_rank_summaries": [
+    {
+      "keys": null,
+      "count": null,
+      "page_summary": null,
+      "export_snapshot": null,
+      "first_book_ids": null
+    }
+  ],
+  "home": {
+    "dsh_home": "<scratch>/dsh_home_final (fresh, isolated)",
+    "profile": "fanqie_host (copied headless + isolated overlay)",
+    "skills_dir": "<official-zip>/skills (standard 1.2.1 Skill, not source bundle / not installed copy)",
+    "visible_skills": [
+      {
+        "rel": "fanqie-novel/SKILL.md",
+        "bytes": 16669,
+        "sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7"
+      }
+    ],
+    "mcp_cwd": "<official-zip>/mcp",
+    "mcp_args": [
+      "-B",
+      "-X",
+      "utf8",
+      "fanqie_mcp.py"
+    ],
+    "mcp_env_dirs": [
+      "FANQIE_EXPORT_DIR",
+      "FANQIE_JOB_DIR",
+      "FANQIE_DOWNLOAD_DIR",
+      "FANQIE_BOOKSHELF_DIR"
+    ],
+    "credentials": "shared store referenced in place via profile config; not copied, contents never read/printed"
+  },
+  "dsh_session_id": "session-bf7680fd-5e5a-4046-9fb3-1dce79e7777e"
+}

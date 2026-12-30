@@ -1,0 +1,20 @@
+{
+  "version": "0.5.2",
+  "rank": "gift_male",
+  "first": 16,
+  "stop": "page_limit",
+  "partial": false,
+  "resume_page": 1,
+  "json": {
+    "count": 16,
+    "ids_titles_match": true,
+    "brief_ok": true
+  },
+  "csv": {
+    "count": 16,
+    "ids_titles_match": true,
+    "brief_ok": true
+  },
+  "second": 17,
+  "different": true
+}

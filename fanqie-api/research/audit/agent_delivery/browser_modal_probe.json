@@ -1,0 +1,59 @@
+{
+  "evidence_id": "A15-browser-r1r2",
+  "checked_at_local": "2026-12-25T01:49:00+08:00",
+  "browser": "real Chromium browser tools on the desktop; viewport 1440×900",
+  "url": "http://127.0.0.1:8766/?v=agent101b",
+  "asset_version_loaded": "/static/app.js?v=20261225agent101",
+  "server": "isolated local Web runtime on 127.0.0.1:8766; temporary bookshelf/downloads under research/audit/agent_delivery/a15_runtime (stopped and removed after evidence collection)",
+  "rank_flow": {
+    "cards": 30,
+    "first_book_id_seen": "7617740782291651646",
+    "page_title": "App 榜单 · 番茄书库",
+    "asset_version_loaded": "/static/app.js?v=20261225agent101"
+  },
+  "detail_flow": {
+    "book_id": "7617740782291651646",
+    "detail_stats_observed": "评分 9.6 · 点评人数 167,225 · 书评条数 50,908 · 字数 87.3万字 · 在读 357.8万人在读 · 章节数 411 章",
+    "smart_review_cards": 10,
+    "active_sort_before": "smart",
+    "latest_review_cards": 10,
+    "active_sort_after_latest": "latest",
+    "review_cards_after_load_more": 20,
+    "active_sort_after_load_more": "latest"
+  },
+  "modal_identity_and_animation": {
+    "instrumentation": "capture-phase animationstart listener on #modal-root plus MutationObserver on #modal-root subtree",
+    "modal_in_animation_starts": 1,
+    "modal_card_identity_changes_observed": 0,
+    "modal_card_rebuilt_by_observer": false,
+    "same_modal_node_after_detail": true,
+    "same_modal_node_after_latest_sort": true,
+    "same_modal_node_after_load_more": true,
+    "modal_node_connected_at_final": true,
+    "uncaught_errors": 0,
+    "unhandled_rejections": 0
+  },
+  "shelf_r1_regression": {
+    "fixture": "isolated temporary shelf; metadata added through the live Web API; a local 123-byte non-copyrighted fixture TXT was attached with BookshelfStore.mark_offline_done, then mark_offline_queued → mark_offline_failed to reproduce a failed retry after a previous success",
+    "status_badge_text": "本次重存失败 · 旧 TXT 可用",
+    "download_link_label": "下载已保存 TXT",
+    "download_href": "/api/bookshelf/7617740782291651646/file",
+    "download_link_bytes_fetched_in_browser": 123,
+    "download_link_sha256": "0744c7766c5e5ef94255e9a61fcff8b01fb39f6e7844d5fecc181bab04aa28ee",
+    "old_txt_sha256_matches_before_after": true,
+    "offline_status": "failed",
+    "last_success_file": "a15_regression_old.txt",
+    "last_success": {"file": "a15_regression_old.txt", "bytes": 123, "chapters": 411},
+    "retry_control_present": true,
+    "public_bookshelf_json_has_underscore_private_keys": false,
+    "storage_label_observed": "research/audit/agent_delivery/a15_runtime/bookshelf/shelf.json",
+    "storage_id_observed": "local_bookshelf.index",
+    "note": "This browser check used a temporary fixture to exercise the real browser-driven Web UI. No novel or review text was copied into this JSON. Success→failure→restart→overwrite branches are covered by permanent automated tests."
+  },
+  "screenshots": {
+    "rank": "research/audit/agent_delivery/web_rank_round_r1r2_1440.png",
+    "modal_after_latest_and_load_more": "research/audit/agent_delivery/web_modal_reviews_round_r1r2_1440.png",
+    "shelf_failed_retry_old_txt_still_available": "research/audit/agent_delivery/web_shelf_round_r1r2_1440.png"
+  },
+  "note": "Dynamic text and counts are point-in-time observations from the local Web UI. The updated app.js was cache-busted by changing the three ?v= strings in web/index.html; the first capture with the old cached bundle was discarded and the whole probe repeated."
+}

@@ -1,0 +1,10 @@
+R03 audit started 2026-12-25T13:21:31+08:00
+[PASS] reproducible_build: 两次重建字节/SHA 一致，与正式 dist 一致；合成运行数据未被构建改动；清理临时哨兵后 --check 通过；标准包无 CLI/Web/脚本副本
+[PASS] tamper_check: 7 类篡改/禁用成员均被只读 --check 拒绝并定位；正式 dist 未参与写入
+[PASS] isolated_standard_startup: 中文+空格目录安全解压；清空 FANQIE_*/PYTHONPATH 后按包根 .mcp.json 从包根及无关 cwd 启动；标准 Skill 仅 SKILL.md
+[PASS] compat_independent_startup: 兼容包在中文+空格目录独立解压；清空 FANQIE_*/PYTHONPATH 后从无关 cwd 运行 --help/ranks，导入均来自包内
+[PASS] upgrade_and_rollback: 真实 1.0.4 基线包升级到 1.2.0 再回滚；旧书架/TXT 全程字节不变，新 jobs/exports/TXT 保留，旧版恢复可读，无重复 Skill/服务
+[CLEANUP] temporary_directory_removed=True
+[SOURCE] stable=True aggregate=4843718a9f2522847c05a7e10c608c328fd0f8cddee6a5f27abcbced27cb960f
+[DIST] stable=True
+[PRIVACY] findings=0

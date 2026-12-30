@@ -1,0 +1,160 @@
+{
+  "schema": "fanqie-agent-p1-p2-final-suites-v1",
+  "started_at": "2026-12-25T13:21:20+08:00",
+  "finished_at": "2026-12-25T13:23:29+08:00",
+  "timezone": "中国标准时间",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "environment": {
+    "fanqie_and_pythonpath_variables_removed": [],
+    "remaining_fanqie_variable_count": 0,
+    "pythonpath_present": false
+  },
+  "suites": [
+    {
+      "suite": "offline",
+      "script": "tests/test_offline.py",
+      "started_at": "2026-12-25T13:21:20+08:00",
+      "duration_seconds": 0.502,
+      "exit_code": 0,
+      "test_count": 14,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/offline.txt"
+    },
+    {
+      "suite": "live",
+      "script": "tests/live_smoke.py",
+      "started_at": "2026-12-25T13:21:20+08:00",
+      "duration_seconds": 20.378,
+      "exit_code": 0,
+      "test_count": 29,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/live.txt"
+    },
+    {
+      "suite": "web",
+      "script": "tests/web_smoke.py",
+      "started_at": "2026-12-25T13:21:40+08:00",
+      "duration_seconds": 24.434,
+      "exit_code": 0,
+      "test_count": 62,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/web.txt"
+    },
+    {
+      "suite": "mcp",
+      "script": "tests/test_mcp.py",
+      "started_at": "2026-12-25T13:22:05+08:00",
+      "duration_seconds": 7.76,
+      "exit_code": 0,
+      "test_count": 6,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/mcp.txt"
+    },
+    {
+      "suite": "agent_delivery",
+      "script": "tests/test_agent_delivery.py",
+      "started_at": "2026-12-25T13:22:13+08:00",
+      "duration_seconds": 67.83,
+      "exit_code": 0,
+      "test_count": 23,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/agent_delivery.txt"
+    },
+    {
+      "suite": "agent_p1",
+      "script": "tests/test_agent_p1.py",
+      "started_at": "2026-12-25T13:23:20+08:00",
+      "duration_seconds": 1.311,
+      "exit_code": 0,
+      "test_count": 59,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/agent_p1.txt"
+    },
+    {
+      "suite": "agent_p2",
+      "script": "tests/test_agent_p2.py",
+      "started_at": "2026-12-25T13:23:22+08:00",
+      "duration_seconds": 1.057,
+      "exit_code": 0,
+      "test_count": 31,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/agent_p2.txt"
+    },
+    {
+      "suite": "exports_unit",
+      "script": "tests/test_agent_exports_unit.py",
+      "started_at": "2026-12-25T13:23:23+08:00",
+      "duration_seconds": 1.081,
+      "exit_code": 0,
+      "test_count": 19,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/exports_unit.txt"
+    },
+    {
+      "suite": "jobs_unit",
+      "script": "tests/test_download_jobs_unit.py",
+      "started_at": "2026-12-25T13:23:24+08:00",
+      "duration_seconds": 3.9,
+      "exit_code": 0,
+      "test_count": 29,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/jobs_unit.txt"
+    },
+    {
+      "suite": "projection_unit",
+      "script": "tests/test_detail_projection_unit.py",
+      "started_at": "2026-12-25T13:23:28+08:00",
+      "duration_seconds": 0.818,
+      "exit_code": 0,
+      "test_count": 35,
+      "status": "passed",
+      "private_path_scan_pass": true,
+      "evidence": "research/audit/agent_p1_p2/final/projection_unit.txt"
+    }
+  ],
+  "forced_suite_count": 224,
+  "unit_suite_count": 83,
+  "all_passed": true,
+  "artifacts": [
+    {
+      "file": "fanqie-agent.zip",
+      "bytes": 128137,
+      "sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445"
+    },
+    {
+      "file": "fanqie-cli-skill.zip",
+      "bytes": 100006,
+      "sha256": "508a3403d049e1fb00631ccf22300c6d856bd0c930842dd1df544d9ebe5e5398"
+    },
+    {
+      "file": "fanqie-agent.manifest.json",
+      "bytes": 2380,
+      "sha256": "0f7d08f74d073d106e559b83ec126c46b191f04866b9827eea38e91e407fab3f"
+    },
+    {
+      "file": "fanqie-cli-skill.manifest.json",
+      "bytes": 2194,
+      "sha256": "ae1e91623401d65195a144b0c62e70c587ccc82828ded692814331accc3e3565"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 360,
+      "sha256": "2f2a3766925657f61a6845139d0b644da7aec2143d6ca60d78876c1a92fe9006"
+    }
+  ],
+  "notes": [
+    "Dynamic live data is asserted by identity, shape and pagination relationships, not fixed ranks or counts.",
+    "Logs replace local root/home/temp prefixes before retention; no credentials or response bodies are added by this runner."
+  ],
+  "total_test_count": 307
+}

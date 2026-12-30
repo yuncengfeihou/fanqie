@@ -1,0 +1,40 @@
+Lcom/dragon/read/component/audio/impl/ui/detail/AudioBookDetailViewModel;	c3	classes3.dex	暂不支持点评
+Lcom/dragon/read/component/audio/impl/ui/detail/widgets/a1;	a	classes3.dex	全部书评
+Lcom/dragon/read/component/audio/impl/ui/detail/widgets/x0;	g	classes3.dex	去点评
+Lcom/dragon/read/kmp/community/bookcomment/c6;	a	classes6.dex	查看全部书评
+Lcom/dragon/read/kmp/community/bookcomment/c6;	c	classes6.dex	轻按星星点评此书
+Lcom/dragon/read/kmp/community/bookcomment/c6;	d	classes6.dex	全部书评
+Lcom/dragon/read/kmp/community/bookcomment/g5;	invoke	classes6.dex	查看全部书评
+Lcom/dragon/read/kmp/community/bookcomment/r2;	a	classes6.dex	全部书评
+Lcom/dragon/read/kmp/community/bookcomment/r;	b	classes6.dex	轻按星星点评此书
+Lcom/dragon/read/kmp/community/bookcomment/r;	c	classes6.dex	轻点评分 | 已点评
+Lcom/dragon/read/kmp/community/profile/entry/data/storytalk/ProfileStoryTalkMode;	<clinit>	classes6.dex	点评
+Lcom/dragon/read/kmp/community/profile/search/ProfileSearchViewModel;	h	classes6.dex	点评
+Lcom/dragon/read/kmp/community/profile/search/ui/ProfileSearchResultsKt;	b	classes6.dex	点评
+Lcom/dragon/read/kmp/community/util/a;	a	classes6.dex	不足50人点评 | 人点评 | 万人点评
+Lp26/i;	a	classes6.dex	点评 | 后点评
+Lci6/a;	a	classes8.dex	点评
+Lcom/dragon/read/pbrpc/ShopData;	toString	classes8.dex	, score_text=
+Lcom/dragon/read/pbrpc/VideoAlbumDetailInfo;	toString	classes8.dex	, hot_score_text=
+Lpy6/g0;	<init>	classes9.dex	点评此书
+Lc97/l;	d	classes11.dex	用户点评列表为空
+Lcom/dragon/read/social/bookcomment/i;	a	classes11.dex	score_and_score_cnt_text_opt
+Lcom/dragon/read/social/bookcomment/i;	c	classes11.dex	score_and_score_cnt_text_opt
+Lcom/dragon/read/social/playletreview/BasePlayletReviewEditorFragment;	rk	classes11.dex	点评能获得更多共鸣，是否要补充？
+Lcom/dragon/read/social/playletreview/w1;	e	classes11.dex	score_text
+Lcom/dragon/read/social/profile/comment/o;	a	classes11.dex	阅读%s后点评
+Lcom/dragon/read/social/urgeupdate/urgecombinev2/comment/a;	f	classes11.dex	人点评
+Lh97/l;	c	classes11.dex	不足50人点评
+Lh97/l;	e	classes11.dex	不足50人点评
+Lmg7/l;	a	classes11.dex	不足50人点评 | 人点评 | 万人点评
+Lmg7/l;	b	classes11.dex	人点评 | 万人点评 | 亿人点评
+Lvf7/c;	onBind	classes11.dex	共%s个书评
+Lx27/a;	d	classes11.dex	点评
+Lx27/a;	e	classes11.dex	轻按星星点评此短篇 | 轻按星星发表首条点评
+Lcom/dragon/community/impl/comment/playlet/editor/CSSPlayletCommentEditorFragment;	Ui	classes25.dex	score_text
+Lcom/dragon/community/impl/comment/playlet/editor/CSSPlayletCommentEditorFragment;	Zi	classes25.dex	轻按星星点评此剧
+Lcom/dragon/community/impl/editor/CSSBookCommentEditorFragment;	Mi	classes25.dex	轻按星星点评此书
+Lcom/dragon/community/impl/list/view/StarHeaderView;	u3	classes25.dex	人点评 | 万人点评 | 亿人点评
+Lcom/dragon/community/impl/list/view/StarHeaderView;	v3	classes25.dex	轻按星星点评此书
+Lwt2/d;	D	classes25.dex	点评
+Lcom/dragon/read/base/share2/view/cardshare/o1;	e	classes26.dex	人点评 | 万人点评 | 亿人点评

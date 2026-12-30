@@ -1,0 +1,4 @@
+a20bd6f1fbfd14834d36fd87295a6d8958c90df9ffaaee6359378d5a650ea9a8  fanqie-agent.zip
+94e3f24f7e6e03d3534b8d9eeab82cf50d9db21606fb4f2bcbb0499c9a2b1dc4  fanqie-cli-skill.zip
+d9c81f1a8e208f447f2160848cf1870f16d963f5065a7671e366bab8a73d29ae  fanqie-agent.manifest.json
+c3a0371d9d3a96d50699825550a10a5c56e39b1fd8ab8a1240011bdc03745329  fanqie-cli-skill.manifest.json

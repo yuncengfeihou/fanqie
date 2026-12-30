@@ -1,0 +1,133 @@
+{
+  "evidence_id": "A13-installed-copy-1.0.4",
+  "checked_at_local": "2026-12-25T06:02:34+08:00",
+  "release_version": "1.0.4",
+  "mcp_version": "0.3.4",
+  "bundle": {
+    "target": "@local/fanqie-mcp",
+    "installed_path": "~/.dsh/profiles/desktop/node_modules/@local/fanqie-mcp",
+    "installed_is_symlink_to_bundle_source": true,
+    "source": "dsh-bundle/fanqie-mcp",
+    "package_version": "0.3.4",
+    "set_enabled_false": {
+      "changed": true,
+      "application": "applied",
+      "warnings": []
+    },
+    "set_enabled_true": {
+      "changed": true,
+      "application": "applied",
+      "warnings": []
+    },
+    "core_files": [
+      {
+        "file": "fanqie_mcp.py",
+        "source_sha256": "7ac5e63a7e32c32ac9b629a020453eb3e9bed25a967d8f086f490b3c37094e5b",
+        "bundle_sha256": "7ac5e63a7e32c32ac9b629a020453eb3e9bed25a967d8f086f490b3c37094e5b",
+        "installed_sha256": "7ac5e63a7e32c32ac9b629a020453eb3e9bed25a967d8f086f490b3c37094e5b",
+        "all_match": true
+      },
+      {
+        "file": "fanqie_api.py",
+        "source_sha256": "ef27fc2142ce416f82a598717cda2c5aee05223e8d7a5e3bf153f58b91328452",
+        "bundle_sha256": "ef27fc2142ce416f82a598717cda2c5aee05223e8d7a5e3bf153f58b91328452",
+        "installed_sha256": "ef27fc2142ce416f82a598717cda2c5aee05223e8d7a5e3bf153f58b91328452",
+        "all_match": true
+      },
+      {
+        "file": "official_api.py",
+        "source_sha256": "68c801fbd4b6682486a29bb4adb610857a0bedf58f9834ab43b0a5d25744823c",
+        "bundle_sha256": "68c801fbd4b6682486a29bb4adb610857a0bedf58f9834ab43b0a5d25744823c",
+        "installed_sha256": "68c801fbd4b6682486a29bb4adb610857a0bedf58f9834ab43b0a5d25744823c",
+        "all_match": true
+      },
+      {
+        "file": "bookshelf_store.py",
+        "source_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+        "bundle_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+        "installed_sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e",
+        "all_match": true
+      },
+      {
+        "file": "fanqie_paths.py",
+        "source_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+        "bundle_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+        "installed_sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5",
+        "all_match": true
+      },
+      {
+        "file": "pua_tables.json",
+        "source_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+        "bundle_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+        "installed_sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05",
+        "all_match": true
+      }
+    ],
+    "all_core_files_match": true
+  },
+  "real_host_tool_calls": {
+    "catalog": {
+      "available": true,
+      "called_as": "mcp__fanqie__catalog in this DSH session after the final bundle reload",
+      "server": {
+        "name": "fanqie-api",
+        "version": "0.3.4",
+        "transport": "stdio"
+      },
+      "counts": {
+        "app_ranks": 65,
+        "groups": 10,
+        "app_new_tabs": 11,
+        "search_tabs": 10
+      },
+      "note": "No pagination token value is included."
+    }
+  },
+  "direct_installed_stdio": {
+    "method": "launched the installed bundle's fanqie_mcp.py through a real stdio JSON-RPC client from the installed cwd",
+    "initialize_server": {
+      "name": "fanqie-api",
+      "version": "0.3.4"
+    },
+    "tool_count": 12,
+    "catalog_server": {
+      "name": "fanqie-api",
+      "version": "0.3.4",
+      "transport": "stdio"
+    },
+    "catalog_counts": {
+      "app_ranks": 65,
+      "groups": 10,
+      "app_new_tabs": 11,
+      "search_tabs": 10
+    },
+    "app_rank": {
+      "arguments": {
+        "rank": "app_recommend",
+        "limit": 3,
+        "pages": 1,
+        "detail": "brief"
+      },
+      "source": "app_rank",
+      "count": 3,
+      "pagination_has_more": true,
+      "pagination_next_offset": 30,
+      "session_id_value_omitted": true
+    },
+    "stderr_empty": true
+  },
+  "standard_skill_sync": {
+    "source": "skill/fanqie-novel/SKILL.md",
+    "installed": "~/.dsh/skills/fanqie-novel/SKILL.md",
+    "source_sha256": "1b5869fa7130efd98e50922c346ce9b9774e89b7f03be23dc733d5ba601a168e",
+    "installed_sha256": "1b5869fa7130efd98e50922c346ce9b9774e89b7f03be23dc733d5ba601a168e",
+    "installed_matches_source": true,
+    "bytes": 11586,
+    "method": "atomically replaced the installed standard Skill with the source and verified SHA-256; no other skill changed"
+  },
+  "notes": [
+    "The 1.0.1 real DSH connector/Skill UI evidence remains historical in host_dsh_verification.json; this record verifies the 1.0.4 installed copies and the final same-session catalog version.",
+    "The installed bundle is a symlink to the rebuilt source bundle; all six core files and package metadata were compared.",
+    "No credential, cookie, device identifier, pagination token value, user path or novel/review body is included."
+  ]
+}

@@ -1,0 +1,35 @@
+### classes8.dex Lcom/dragon/read/origin/rpc/model/BookStatus$Companion$1; extends Lkotlin/jvm/internal/Lambda; src=SourceFile
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus$Companion$1; INSTANCE
+  METHOD <clinit>() -> V code=6790788
+  METHOD <init>() -> V code=6790820
+  METHOD invoke() -> Ljava/lang/Object; code=6790848
+### classes8.dex Lcom/dragon/read/origin/rpc/model/BookStatus$a; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=6790872
+  METHOD <init>() -> V code=6790904
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=6790928
+### classes8.dex Lcom/dragon/read/origin/rpc/model/BookStatus; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/origin/rpc/model/BookStatus; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus; AUDIT
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus$a; Companion
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus; FAILED
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus; NONE
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus; OFFLINE
+  FIELD static Lcom/dragon/read/origin/rpc/model/BookStatus; ONLINE
+  FIELD inst I value
+  METHOD <clinit>() -> V code=6790964
+    STR 'NONE'
+    STR 'ONLINE'
+    STR 'AUDIT'
+    STR 'OFFLINE'
+    STR 'FAILED'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=6791160
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/origin/rpc/model/BookStatus; code=6791212
+  METHOD values() -> [Lcom/dragon/read/origin/rpc/model/BookStatus; code=6791248
+  METHOD getValue() -> I code=6791188
+### classes23.dex Lcom/bytedance/novel/data/request/BookShelfStatus; extends Ljava/lang/Object; src=SourceFile
+  FIELD inst I status
+  METHOD <clinit>() -> V code=7049620
+  METHOD <init>() -> V code=7049652
+  METHOD getStatus() -> I code=7049676
+  METHOD setStatus(I) -> V code=7049700

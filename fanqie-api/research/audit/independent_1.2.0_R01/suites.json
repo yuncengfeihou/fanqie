@@ -1,0 +1,225 @@
+[
+  {
+    "tag": "received_check",
+    "at": "2026-12-25T16:30:22+08:00",
+    "command": [
+      "tools/build_agent_packages.py",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 3.07,
+    "summary": [],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "build1",
+    "at": "2026-12-25T16:30:26+08:00",
+    "command": [
+      "tools/build_agent_packages.py"
+    ],
+    "exit": 0,
+    "seconds": 2.977,
+    "summary": [],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "build2",
+    "at": "2026-12-25T16:30:29+08:00",
+    "command": [
+      "tools/build_agent_packages.py"
+    ],
+    "exit": 0,
+    "seconds": 1.824,
+    "summary": [],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "rebuilt_check",
+    "at": "2026-12-25T16:30:30+08:00",
+    "command": [
+      "tools/build_agent_packages.py",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 1.656,
+    "summary": [],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_offline",
+    "at": "2026-12-25T16:30:32+08:00",
+    "command": [
+      "tests/test_offline.py"
+    ],
+    "exit": 1,
+    "seconds": 3.661,
+    "summary": [
+      "ERROR: test_shelf_metadata_fallback_and_validation (__main__.OfflineTests.test_shelf_metadata_fallback_and_validation)",
+      "ERROR: test_shelf_snapshot_and_offline_lifecycle (__main__.OfflineTests.test_shelf_snapshot_and_offline_lifecycle)",
+      "FAILED (errors=2)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_agent_p1",
+    "at": "2026-12-25T16:30:36+08:00",
+    "command": [
+      "tests/test_agent_p1.py"
+    ],
+    "exit": 1,
+    "seconds": 5.113,
+    "summary": [
+      "ERROR: test_empty_page_is_partial_and_has_no_resume (__main__.CommentsPaginationContractTests.test_empty_page_is_partial_and_has_no_resume)",
+      "ERROR: test_first_comment_identity_mismatch_is_tool_error (__main__.CommentsPaginationContractTests.test_first_comment_identity_mismatch_is_tool_error)",
+      "ERROR: test_include_raw_multi_page_rejected_and_single_page_raw_preserved (__main__.CommentsPaginationContractTests.test_include_raw_multi_page_rejected_and_single_page_raw_preserved)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_agent_p2",
+    "at": "2026-12-25T16:30:41+08:00",
+    "command": [
+      "tests/test_agent_p2.py"
+    ],
+    "exit": 1,
+    "seconds": 3.699,
+    "summary": [
+      "ERROR: test_all_failed_is_error_but_keeps_parseable_batch_json_and_no_snapshot (__main__.BatchProjectionTests.test_all_failed_is_error_but_keeps_parseable_batch_json_and_no_snapshot)",
+      "ERROR: test_book_id_count_boundaries (__main__.BatchProjectionTests.test_book_id_count_boundaries)",
+      "ERROR: test_budget_exhaustion_marks_every_unstarted_item (__main__.BatchProjectionTests.test_budget_exhaustion_marks_every_unstarted_item)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_agent_exports_unit",
+    "at": "2026-12-25T16:30:45+08:00",
+    "command": [
+      "tests/test_agent_exports_unit.py"
+    ],
+    "exit": 1,
+    "seconds": 3.762,
+    "summary": [
+      "ERROR: test_commit_failure_preserves_original_and_cleans_temp (__main__.ExportStoreTests.test_commit_failure_preserves_original_and_cleans_temp)",
+      "ERROR: test_commit_failure_preserves_original_and_cleans_temp (__main__.ExportStoreTests.test_commit_failure_preserves_original_and_cleans_temp)",
+      "ERROR: test_commit_race_does_not_clobber_other_writer (__main__.ExportStoreTests.test_commit_race_does_not_clobber_other_writer)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_download_jobs_unit",
+    "at": "2026-12-25T16:30:48+08:00",
+    "command": [
+      "tests/test_download_jobs_unit.py"
+    ],
+    "exit": 1,
+    "seconds": 7.204,
+    "summary": [
+      "ERROR: test_all_nonterminal_records_are_retained_beside_100_terminal (__main__.DownloadJobsTests.test_all_nonterminal_records_are_retained_beside_100_terminal)",
+      "ERROR: test_all_nonterminal_records_are_retained_beside_100_terminal (__main__.DownloadJobsTests.test_all_nonterminal_records_are_retained_beside_100_terminal)",
+      "ERROR: test_atomic_record_write_failure_leaves_no_partial_job (__main__.DownloadJobsTests.test_atomic_record_write_failure_leaves_no_partial_job)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_detail_projection_unit",
+    "at": "2026-12-25T16:30:56+08:00",
+    "command": [
+      "tests/test_detail_projection_unit.py"
+    ],
+    "exit": 0,
+    "seconds": 1.811,
+    "summary": [
+      "Ran 35 tests in 0.030s",
+      "OK"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_mcp",
+    "at": "2026-12-25T16:30:57+08:00",
+    "command": [
+      "tests/test_mcp.py"
+    ],
+    "exit": 1,
+    "seconds": 55.698,
+    "summary": [
+      "ERROR: test_local_bookshelf_tool_with_isolated_store (__main__.McpTests.test_local_bookshelf_tool_with_isolated_store)",
+      "FAILED (errors=1)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "live_smoke",
+    "at": "2026-12-25T16:31:53+08:00",
+    "command": [
+      "tests/live_smoke.py"
+    ],
+    "exit": 0,
+    "seconds": 26.34,
+    "summary": [
+      "ALL LIVE SMOKE TESTS PASSED"
+    ],
+    "passes": 29,
+    "hashes_equal": true
+  },
+  {
+    "tag": "web_smoke",
+    "at": "2026-12-25T16:32:19+08:00",
+    "command": [
+      "tests/web_smoke.py"
+    ],
+    "exit": 1,
+    "seconds": 1.967,
+    "summary": [
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "test_agent_delivery",
+    "at": "2026-12-25T16:32:21+08:00",
+    "command": [
+      "tests/test_agent_delivery.py"
+    ],
+    "exit": 1,
+    "seconds": 28.915,
+    "summary": [
+      "ERROR: test_A02_check_rejects_tampering_and_keeps_formal_dist (__main__.AgentDeliveryTests.test_A02_check_rejects_tampering_and_keeps_formal_dist)",
+      "ERROR: test_A03_standard_package_extracted_chinese_space_self_contained (__main__.AgentDeliveryTests.test_A03_standard_package_extracted_chinese_space_self_contained)",
+      "ERROR: test_A04_tool_contract_and_catalog_variants (__main__.AgentDeliveryTests.test_A04_tool_contract_and_catalog_variants)",
+      "Windows 临时目录权限异常，详见适配后复跑"
+    ],
+    "passes": 0,
+    "hashes_equal": true
+  },
+  {
+    "tag": "appendix",
+    "at": "2026-12-25T16:32:50+08:00",
+    "command": [
+      "a16.py"
+    ],
+    "exit": 0,
+    "seconds": 6.135,
+    "summary": [],
+    "passes": 0,
+    "hashes_equal": true
+  }
+]

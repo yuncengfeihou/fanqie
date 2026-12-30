@@ -1,0 +1,15 @@
+{
+  "tag": "with_baseline",
+  "at": "2026-12-25T16:38:22+08:00",
+  "command": [
+    "adapt.py",
+    "test_agent_delivery.py"
+  ],
+  "exit": 0,
+  "seconds": 109.067,
+  "summary": [
+    "Ran 23 tests in 107.985s",
+    "OK"
+  ],
+  "passes": 0
+}

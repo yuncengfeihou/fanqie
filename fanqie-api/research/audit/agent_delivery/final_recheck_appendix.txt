@@ -1,0 +1,3 @@
+Web detail storage fields: []
+Absolute path in errors (MCP list/get, Web list/detail): [False, False, False, False]
+old, HTTP 200 bytes, last_success.bytes: 246 246 246 status: failed

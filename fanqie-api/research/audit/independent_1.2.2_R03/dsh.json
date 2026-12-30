@@ -1,0 +1,22 @@
+{
+  "exit_code": 1,
+  "tool_sequence": [],
+  "checks": {
+    "skill_loaded_first": false,
+    "catalog_called": false,
+    "catalog_version_0_5_2": false,
+    "catalog_counts_65_10": false,
+    "app_rank_called_small_brief": false,
+    "app_rank_five_books": false,
+    "batch_called_two_books": false,
+    "batch_projection_title_score_only": false,
+    "batch_both_ok": false,
+    "no_download_or_export_or_shelf": true,
+    "final_mentions_version": false,
+    "no_files_written": true,
+    "exit_zero": false,
+    "passed": false
+  },
+  "elapsed_s": 23.39,
+  "started_at": "2026-12-25T18:58:34+0800"
+}

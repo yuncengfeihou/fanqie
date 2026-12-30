@@ -1,0 +1,14 @@
+{
+  "query": "合成",
+  "requests": 4,
+  "same_route_params": true,
+  "valid_contract": true,
+  "counts": [
+    10,
+    10,
+    10,
+    10
+  ],
+  "differing_fields": [],
+  "identical_input_dynamic": false
+}

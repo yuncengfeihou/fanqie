@@ -1,0 +1,66 @@
+{
+  "manifest_version": 1,
+  "artifact_type": "agent-standard",
+  "release_version": "1.0.4",
+  "release_date": "2026-12-25",
+  "files": [
+    {
+      "path": ".mcp.json",
+      "bytes": 148,
+      "sha256": "055276a994dee20bb4dbdd8f50e39221165579c384200b5ecdcb87e3fce2ad78"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10065,
+      "sha256": "292d07531d1023fc761edf8a12c5474644251b5d699c9562e5b4427a80a4a4f2"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 930,
+      "sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709"
+    },
+    {
+      "path": "licenses/GPL-3.0.txt",
+      "bytes": 35129,
+      "sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784"
+    },
+    {
+      "path": "mcp/bookshelf_store.py",
+      "bytes": 22999,
+      "sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e"
+    },
+    {
+      "path": "mcp/fanqie_api.py",
+      "bytes": 81864,
+      "sha256": "ef27fc2142ce416f82a598717cda2c5aee05223e8d7a5e3bf153f58b91328452"
+    },
+    {
+      "path": "mcp/fanqie_mcp.py",
+      "bytes": 66903,
+      "sha256": "7ac5e63a7e32c32ac9b629a020453eb3e9bed25a967d8f086f490b3c37094e5b"
+    },
+    {
+      "path": "mcp/fanqie_paths.py",
+      "bytes": 11832,
+      "sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5"
+    },
+    {
+      "path": "mcp/official_api.py",
+      "bytes": 57674,
+      "sha256": "68c801fbd4b6682486a29bb4adb610857a0bedf58f9834ab43b0a5d25744823c"
+    },
+    {
+      "path": "mcp/pua_tables.json",
+      "bytes": 9818,
+      "sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05"
+    },
+    {
+      "path": "skills/fanqie-novel/SKILL.md",
+      "bytes": 11586,
+      "sha256": "1b5869fa7130efd98e50922c346ce9b9774e89b7f03be23dc733d5ba601a168e"
+    }
+  ],
+  "mcp_version": "0.3.4",
+  "root": "fanqie-agent",
+  "file_count": 11
+}

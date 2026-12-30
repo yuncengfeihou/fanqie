@@ -1,0 +1,38 @@
+{
+  "search": [
+    3,
+    20,
+    2,
+    "page_limit",
+    20
+  ],
+  "smart": [
+    2,
+    20,
+    20,
+    2966,
+    12749,
+    "page_limit"
+  ],
+  "latest": [
+    2,
+    20,
+    20,
+    null,
+    null,
+    "page_limit"
+  ],
+  "indices": [
+    [
+      0,
+      2
+    ],
+    [
+      1
+    ]
+  ],
+  "matches": [
+    true,
+    true
+  ]
+}

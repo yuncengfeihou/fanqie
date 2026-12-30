@@ -1,0 +1,4 @@
+﻿source,observed_at,book_id,title,author,category,status,rank,score,score_count,comment_count,word_count,word_count_text,read_count,read_count_text,read_count_all,all_bookshelf_count,chapter_count,updated_at
+app_search,2026-12-25T16:54:44+08:00,0001234567890123456,'=合成/书,,,,,,,,12345,12345,6789,,,,,
+app_search,2026-12-25T16:54:44+08:00,100002,'=合成/书,,,,,,,,12345,12345,6789,,,,,
+app_search,2026-12-25T16:54:44+08:00,100003,'=合成/书,,,,,,,,12345,12345,6789,,,,,

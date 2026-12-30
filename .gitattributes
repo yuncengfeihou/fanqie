@@ -1,0 +1,3 @@
+# Keep repository bytes identical to the working tree so reproducible builds
+# and committed dist hashes do not drift across Windows/Linux checkouts.
+* -text

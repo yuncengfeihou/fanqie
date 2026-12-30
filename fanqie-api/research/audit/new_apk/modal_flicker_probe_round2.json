@@ -1,0 +1,39 @@
+{
+  "probe": "real built-in Chrome, 1440x900 viewport, http://127.0.0.1:8766/?v=studio5",
+  "time": "2026-12-24T17:10:00+08:00 (approx; manual browser tool run)",
+  "method": "Before clicking the first .book-main[data-action=open-book] card, install window.addEventListener('animationstart', ...) capturing events inside #modal-root, a MutationObserver on #modal-root childList, and keep a reference to .modal-card. Then wait 3.5s and read animation names, card identity, review count and stats.",
+  "book": "请活到天明时分",
+  "before_fix": {
+    "animations": [
+      {"name": "modal-in", "t_ms": 16014},
+      {"name": "spin", "t_ms": 16014},
+      {"name": "spin", "t_ms": 16014},
+      {"name": "modal-in", "t_ms": 16463},
+      {"name": "spin", "t_ms": 16463},
+      {"name": "modal-in", "t_ms": 16667}
+    ],
+    "modal_in_count": 3,
+    "conclusion": "Each modalRoot.innerHTML rebuild creates a new .modal-card and re-triggers the CSS modal-in animation (opacity 0 -> 1 + translateY): visible flicker on opening a work."
+  },
+  "after_fix": {
+    "animations": [
+      {"name": "modal-in", "t_ms": 11104},
+      {"name": "spin", "t_ms": 11104},
+      {"name": "spin", "t_ms": 11104}
+    ],
+    "modal_in_count": 1,
+    "same_card_node_after_3_5s": true,
+    "title": "请活到天明时分",
+    "review_cards": 10,
+    "detail_stats": ["评分 9.6", "点评人数 166,123", "书评条数 50,622", "字数 87.3万字", "在读 356.9万人在读", "章节数 411 章"],
+    "after_switching_to_latest_sort": {"modal_in_count": 1, "same_card_node": true, "review_cards": 10, "active_sort": "最新书评"},
+    "after_load_more": {"modal_in_count": 1, "same_card_node": true, "review_cards": 20},
+    "after_add_to_shelf_and_remove": {"modal_in_count": 1, "same_card_node": true, "shelf_state_cycles": ["尚未收藏", "仅元数据快照", "尚未收藏"]},
+    "note": "Stats values are dynamic live data observed at probe time; they were not hardcoded in tests. The bookshelf was restored to empty after the probe."
+  },
+  "files": {
+    "frontend": "web/app.js",
+    "styles_reference": "web/style.css (.modal-card animation: modal-in)",
+    "regression_markers": "tests/web_smoke.py asserts modalShellHtml, updateModalRegions, /api/book/overview"
+  }
+}

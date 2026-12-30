@@ -1,0 +1,72 @@
+{
+  "suggest": [
+    [
+      {},
+      false,
+      1
+    ],
+    [
+      {
+        "pages": 1
+      },
+      false,
+      1
+    ],
+    [
+      {
+        "pages": 2
+      },
+      true,
+      0
+    ]
+  ],
+  "app_rank_brief": {
+    "json": [],
+    "csv": []
+  },
+  "app_rank_full": {
+    "json": [],
+    "csv": []
+  },
+  "web_rank_brief": {
+    "json": [],
+    "csv": []
+  },
+  "web_rank_full": {
+    "json": [],
+    "csv": []
+  },
+  "app_category_books_brief": {
+    "json": [],
+    "csv": []
+  },
+  "app_category_books_full": {
+    "json": [],
+    "csv": []
+  },
+  "web_category_books_brief": {
+    "json": [],
+    "csv": []
+  },
+  "web_category_books_full": {
+    "json": [],
+    "csv": []
+  },
+  "recommend_brief": {
+    "json": [],
+    "csv": []
+  },
+  "recommend_full": {
+    "json": [],
+    "csv": []
+  },
+  "search_brief": {
+    "json": [],
+    "csv": []
+  },
+  "search_full": {
+    "json": [],
+    "csv": []
+  },
+  "private_path_absent": true
+}

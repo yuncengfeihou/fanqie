@@ -1,0 +1,14 @@
+{
+  "start": "2026-12-25T18:39:47+08:00",
+  "seconds": 11.632,
+  "exit": 0,
+  "tests": 1,
+  "skips": 0,
+  "cases": [
+    "test_A11_shared_bookshelf_cli_mcp_web_sequence"
+  ],
+  "summary": [
+    "OK"
+  ],
+  "same_dist": true
+}

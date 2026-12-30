@@ -1,0 +1,17 @@
+- insert:
+    - id: mcp-server-fanqie
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: fanqie
+        transport: stdio
+        command: python
+        args:
+          - '-B'
+          - '-X'
+          - 'utf8'
+          - 'fanqie_mcp.py'
+        # DSH Host 的工作目录是 profile 根目录；bundle 会被安装（链接）到该根下的
+        # node_modules/@local/fanqie-mcp。核心代码已随包 vendored，所以这里全部相对。
+        cwd: 'node_modules/@local/fanqie-mcp'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 600000

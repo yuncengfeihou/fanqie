@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-25T18:37:01+08:00",
+  "seconds": 1.092,
+  "exit": 0,
+  "tests": 14,
+  "skips": 0,
+  "cases": [
+    "test_catalog_counts",
+    "test_collect_ids_dedupes",
+    "test_comment_sort_validation",
+    "test_discovery_cache_and_refresh",
+    "test_gender_values",
+    "test_normalize_book",
+    "test_normalize_comment",
+    "test_parse_book_ids",
+    "test_pua_decode",
+    "test_rank_resolution",
+    "test_safe_filename",
+    "test_shelf_metadata_fallback_and_validation",
+    "test_shelf_snapshot_and_offline_lifecycle",
+    "test_timestamp_and_book_time_fields"
+  ],
+  "summary": [
+    "OK"
+  ],
+  "same_dist": true
+}

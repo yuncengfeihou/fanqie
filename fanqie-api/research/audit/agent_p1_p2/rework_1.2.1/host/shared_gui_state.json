@@ -1,0 +1,113 @@
+{
+  "observed_at": "2026-12-25T17:57:52+0800",
+  "final_zip": {
+    "path": "fanqie-api/dist/fanqie-agent.zip",
+    "bytes": 131352,
+    "sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359"
+  },
+  "installed_bundle": {
+    "version": "0.5.1",
+    "path": "<home>/.dsh/profiles/desktop/node_modules/@local/fanqie-mcp -> <project>/dsh-bundle/fanqie-mcp",
+    "fanqie_mcp_sha256": "a9040ba435e8965a9c99d3ed0149c0118ea7d3b044e1b524a19deeeb62ddf11e"
+  },
+  "installed_skill": {
+    "path": "<home>/.dsh/skills/fanqie-novel/SKILL.md",
+    "bytes": 16669,
+    "sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+    "single_file_only": true
+  },
+  "fanqie_mcp_processes": [
+    {
+      "pid": 31416,
+      "started": "2026-12-25T17:39:25",
+      "cmdline": "python -B -X utf8 fanqie_mcp.py"
+    }
+  ],
+  "screenshots": [
+    {
+      "output": "connectors_fanqie_enabled_0.5.1.png",
+      "bytes": 127093,
+      "width": 1560,
+      "height": 1054,
+      "sha256": "bf4ca098f62ebf235df998744a4c1b86da1764e75b70c91ca6776109f290bb0e",
+      "crop_box": [
+        348,
+        62,
+        1908,
+        1000
+      ],
+      "raw_source": "connectors_final_raw.png",
+      "redaction": "crop excludes account/workspace sidebar; skill crop excludes the absolute SKILL.md path line; caption bar contains only measured facts"
+    },
+    {
+      "output": "skill_fanqie_novel_enabled_1.2.1.png",
+      "bytes": 90460,
+      "width": 1560,
+      "height": 265,
+      "sha256": "0d9ed80e736f809e21db3303877b28db2770536f2e1f009ddeea5e9fcc98f473",
+      "crop_box": [
+        350,
+        590,
+        1910,
+        739
+      ],
+      "raw_source": "skills_final_raw2.png",
+      "redaction": "crop excludes account/workspace sidebar; skill crop excludes the absolute SKILL.md path line; caption bar contains only measured facts"
+    }
+  ],
+  "shared_gui_observations": {
+    "window_title_observed": "把下面这段指令直接发给第三 — DeepSeek Harness",
+    "window_restored_to_original_session": true,
+    "connectors_page": {
+      "fanqie_rows_visible": 1,
+      "fanqie_switch_visually_on": true,
+      "other_connector_rows_visible": [
+        "kylinread",
+        "rea",
+        "playwright-ext",
+        "飞书",
+        "企业微信"
+      ],
+      "note": "只核对 fanqie 行；同页其他连接器未逐一状态核验，未改动任何开关/配置",
+      "editor": {
+        "name": "fanqie",
+        "transport": "本地命令",
+        "command": "python",
+        "args": [
+          "-B",
+          "-X",
+          "utf8",
+          "fanqie_mcp.py"
+        ],
+        "env_visible": "无（界面显示“添加环境变量”）",
+        "cwd": "node_modules/@local/fanqie-mcp",
+        "cwd_is_relative": true
+      },
+      "screenshot": "connectors_fanqie_enabled_0.5.1.png"
+    },
+    "skill_center_page": {
+      "section": "用户技能（~/.dsh/skills）",
+      "fanqie_novel_row": {
+        "name": "fanqie-novel",
+        "tags": [
+          "文件系统"
+        ],
+        "callable": "模型 / 用户",
+        "status_text": "已启用：模型可调用（点击禁用）",
+        "switch_on": true,
+        "path_line_redacted_by_crop": true,
+        "measured_installed_bytes": 16669,
+        "measured_installed_sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+        "matches_official_zip_skills": true
+      },
+      "screenshot": "skill_fanqie_novel_enabled_1.2.1.png"
+    },
+    "shared_gui_new_session_0_5_1": {
+      "independently_started_new_gui_session": false,
+      "reason": "R04 不重启共享 DSH GUI、不向用户会话发送消息；共享窗口当前会话为正在使用的用户/lead 会话，仅切换页面后还原。",
+      "evidence_from_lead_session": "lead 报告其在共享 GUI 当前会话调用 mcp__fanqie__catalog 返回 server.version=0.5.1、10 组、65 key、15 工具（属 lead 观察，本文件仅转述）",
+      "independent_new_session_evidence": "host/dsh_new_session.json + host/dsh_extra.json：隔离 DSH_HOME 的 headless 新会话，标准 ZIP 的 mcp/ + 1.2.1 skills/，先 skill(fanqie-novel) 再真实调用 fanqie 工具",
+      "process_evidence": "共享 GUI fanqie MCP PID 31416（17:39:25 启动，python -B -X utf8 fanqie_mcp.py），早于本次查看且持续存在；旧 PID 25492 已不在。"
+    }
+  }
+}

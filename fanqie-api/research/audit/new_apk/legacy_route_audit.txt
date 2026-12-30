@@ -1,0 +1,72 @@
+Lcom/dragon/read/base/ssconfig/template/GiftRankUiOptV727$a;	classes2.dex
+Lcom/dragon/read/base/ssconfig/template/GiftRankUiOptV727;	classes2.dex
+Lcom/dragon/read/base/ssconfig/template/IGiftRankUiOptV727$$Impl$a;	classes2.dex
+Lcom/dragon/read/base/ssconfig/template/IGiftRankUiOptV727$$Impl$b;	classes2.dex
+Lcom/dragon/read/base/ssconfig/template/IGiftRankUiOptV727$$Impl;	classes2.dex
+Lcom/dragon/read/base/ssconfig/template/IGiftRankUiOptV727;	classes2.dex
+com.dragon.read.base.ssconfig.template.GiftRankUiOptV727	classes2.dex
+get settings key = gift_rank_ui_opt_v727	classes2.dex
+gift-rank-v2	classes2.dex
+gift_rank	classes2.dex
+gift_rank_ui_opt_v727	classes2.dex
+gift_rank_ui_opt_v727_com.dragon.read.base.ssconfig.template.IGiftRankUiOptV727	classes2.dex
+://webview?url=http%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fgift-rank.html&hideStatusBar=1&hideNavigationBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fgift-rank-v2.html&loadingButHideByFront=1&bounceDisable=1&hideStatusBar=1&hideNavigationBar=1	classes3.dex
+Lcom/dragon/read/rpc/model/GetBookMallHomePageResponse;	classes4.dex
+not_in_bookmall_home	classes4.dex
+null cannot be cast to non-null type com.dragon.read.rpc.model.GetBookMallHomePageResponse	classes5.dex
+gift_or_fans_rank	classes6.dex
+assertPlan(Lcom/dragon/read/rpc/model/GetBookMallHomePageResponse;)Lcom/dragon/read/rpc/model/GetBookMallHomePageResponse;	classes7.dex
+$GET /reading/bookapi/bookmall/homepage/v:version/	classes10.dex
+$GET /reading/ugc/praise/get_message/v:version/	classes10.dex
+$GET /reading/ugc/praise/list/v:version/	classes10.dex
+$GET /reading/ugc/praise/motivate/v:version/	classes10.dex
+$GET /reading/ugc/praise/rank/v:version/	classes10.dex
+$GET /reading/ugc/praise/rank_record/v:version/	classes10.dex
+$GET /reading/ugc/praise/status/v:version/	classes10.dex
+$GET /reading/ugc/praise/user/record/v:version/	classes10.dex
+Lcom/dragon/read/rpc/model/GetBookMallHomePageRequest;	classes10.dex
+Lcom/dragon/read/rpc/model/GetBookMallHomePageResponse$b;	classes10.dex
+getBookMallHomePageRxJava	classes10.dex
+Lcom/dragon/read/rpc/model/BookGiftsRankInfo;	classes11.dex
+Lcom/dragon/read/rpc/model/GiftsRankInfo;	classes11.dex
+Lcom/dragon/read/rpc/model/GiverGiftsRankInfo;	classes11.dex
+Lcom/dragon/read/rpc/model/GiverGiftsRanking;	classes11.dex
+Lcom/dragon/read/rpc/model/BookGiftsRankInfo$a;	classes19.dex
+Lcom/dragon/read/rpc/model/BookGiftsRankInfo$b;	classes19.dex
+Lcom/dragon/read/rpc/model/GetBookMallHomePageRequest$a;	classes19.dex
+Lcom/dragon/read/rpc/model/GetBookMallHomePageRequest$b;	classes19.dex
+Lcom/dragon/read/rpc/model/GetBookMallHomePageResponse$a;	classes19.dex
+Lcom/dragon/read/rpc/model/GiftsRankInfo$a;	classes19.dex
+Lcom/dragon/read/rpc/model/GiftsRankInfo$b;	classes19.dex
+Lcom/dragon/read/rpc/model/GiverGiftsRankInfo$a;	classes19.dex
+Lcom/dragon/read/rpc/model/GiverGiftsRankInfo$b;	classes19.dex
+Lcom/dragon/read/rpc/model/GiverGiftsRanking$a;	classes19.dex
+Lcom/dragon/read/rpc/model/GiverGiftsRanking$b;	classes19.dex
+com.dragon.read.rpc.model.BookGiftsRankInfo	classes19.dex
+com.dragon.read.rpc.model.GetBookMallHomePageRequest	classes19.dex
+com.dragon.read.rpc.model.GetBookMallHomePageResponse	classes19.dex
+com.dragon.read.rpc.model.GiftsRankInfo	classes19.dex
+com.dragon.read.rpc.model.GiverGiftsRankInfo	classes19.dex
+com.dragon.read.rpc.model.GiverGiftsRanking	classes19.dex
+Lcom/bytedance/kmp/reading/model/BookGiftsRankInfo$a;	classes22.dex
+Lcom/bytedance/kmp/reading/model/BookGiftsRankInfo$b;	classes22.dex
+Lcom/bytedance/kmp/reading/model/BookGiftsRankInfo;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GetBookMallHomePageResponse$a;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GetBookMallHomePageResponse$b;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GetBookMallHomePageResponse;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiftsRankInfo$a;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiftsRankInfo$b;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiftsRankInfo;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiverGiftsRankInfo$a;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiverGiftsRankInfo$b;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiverGiftsRankInfo;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiverGiftsRanking$a;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiverGiftsRanking$b;	classes22.dex
+Lcom/bytedance/kmp/reading/model/GiverGiftsRanking;	classes22.dex
+com.bytedance.kmp.reading.model.BookGiftsRankInfo	classes22.dex
+com.bytedance.kmp.reading.model.GetBookMallHomePageResponse	classes22.dex
+com.bytedance.kmp.reading.model.GiftsRankInfo	classes22.dex
+com.bytedance.kmp.reading.model.GiverGiftsRankInfo	classes22.dex
+com.bytedance.kmp.reading.model.GiverGiftsRanking	classes22.dex
+com.dragon.read.base.ssconfig.template.IGiftRankUiOptV727	classes23.dex

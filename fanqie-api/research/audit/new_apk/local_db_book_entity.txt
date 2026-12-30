@@ -1,0 +1,107 @@
+### classes8.dex Lcom/dragon/read/local/db/entity/Book; extends Ljava/lang/Object; src=SourceFile
+  FIELD inst Ljava/lang/String; abstraction
+  FIELD inst Ljava/lang/String; audioThumbUri
+  FIELD inst Ljava/lang/String; audioThumbUrlHd
+  FIELD inst Ljava/lang/String; author
+  FIELD inst Ljava/lang/String; authorId
+  FIELD inst Ljava/lang/String; authorizeType
+  FIELD inst Ljava/lang/String; bookId
+  FIELD inst Ljava/lang/String; bookName
+  FIELD inst Z bookOnlyTts
+  FIELD inst Ljava/lang/String; bookRankInfoList
+  FIELD inst Ljava/lang/String; bookShortName
+  FIELD inst Ljava/lang/String; bookStatus
+  FIELD inst Ljava/lang/String; category
+  FIELD inst Ljava/lang/String; categorySchema
+  FIELD inst Ljava/lang/String; colorAudioDominate
+  FIELD inst Ljava/lang/String; colorDominate
+  FIELD inst Ljava/lang/String; coverUrl
+  FIELD inst J createTime
+  FIELD inst I creationStatus
+  FIELD inst Ljava/lang/String; firstChapterId
+  FIELD inst Z flightUserSelected
+  FIELD inst Ljava/lang/String; gender
+  FIELD inst Ljava/lang/String; genre
+  FIELD inst I genreType
+  FIELD inst Ljava/lang/String; horizThumbUrl
+  FIELD inst Ljava/lang/String; iconTag
+  FIELD inst Ljava/lang/String; isEbook
+  FIELD inst Z isExclusive
+  FIELD inst Z isFinish
+  FIELD inst Z isInBookshelf
+  FIELD inst Z isPubPay
+  FIELD inst Ljava/lang/String; lastChapterTitle
+  FIELD inst Ljava/lang/String; lastChapterUpdateTime
+  FIELD inst Ljava/lang/String; lastSerialCount
+  FIELD inst Ljava/lang/String; lengthType
+  FIELD inst Ljava/lang/String; listenBookshelfName
+  FIELD inst Ljava/lang/String; listenCount
+  FIELD inst Ljava/lang/String; opTag
+  FIELD inst I payType
+  FIELD inst Ljava/lang/String; platform
+  FIELD inst Ljava/lang/String; posterId
+  FIELD inst Ljava/lang/String; readCount
+  FIELD inst Ljava/lang/String; recommendGroupId
+  FIELD inst Ljava/lang/String; recommendInfo
+  FIELD inst Ljava/lang/String; relativePostId
+  FIELD inst Ljava/lang/String; relativePostSchema
+  FIELD inst Ljava/lang/String; score
+  FIELD inst Ljava/lang/String; serialCount
+  FIELD inst Z showVipTag
+  FIELD inst Ljava/lang/String; smallCoverUrl
+  FIELD inst Ljava/lang/String; source
+  FIELD inst Ljava/lang/String; tags
+  FIELD inst Ljava/lang/String; titlePageTags
+  FIELD inst I ttsStatus
+  FIELD inst Ljava/lang/String; updateStatus
+  FIELD inst J updateTime
+  FIELD inst Z validInCnRegion
+  FIELD inst I wordNumber
+  METHOD <clinit>() -> V code=6478268
+  METHOD <init>(Ljava/lang/String;) -> V code=6478300
+  METHOD equals(Ljava/lang/Object;) -> Z code=6478340
+  METHOD hashCode() -> I code=6478416
+  METHOD toString() -> Ljava/lang/String; code=6478460
+    STR "Book{author='"
+    STR "', bookId='"
+    STR "', bookName='"
+    STR "', listenBookshelfName='"
+    STR "', coverUrl='"
+    STR "', createTime="
+    STR ', genreType='
+    STR ", genre='"
+    STR "', lengthType='"
+    STR "', isFinish="
+    STR ", lastSerialCount='"
+    STR "', serialCount='"
+    STR "', ttsStatus="
+    STR ", updateStatus='"
+    STR "', updateTime="
+    STR ', isExclusive='
+    STR ", iconTag='"
+    STR "', recommendInfo='"
+    STR "', recommendGroupId='"
+    STR "', bookStatus='"
+    STR "', lastChapterTitle='"
+    STR "', lastChapterUpdateTime='"
+    STR "', authorId='"
+    STR "', abstraction='"
+    STR "', readCount='"
+    STR "', score='"
+    STR "', creationStatus="
+    STR ", authorizeType='"
+    STR "', firstChapterId='"
+    STR "', bookRankInfoList='"
+    STR "', categorySchema='"
+    STR "', titlePageTags='"
+    STR "', source='"
+    STR "', isEbook='"
+    STR "', audioThumbUri='"
+    STR "', tags='"
+    STR "', listenCount='"
+    STR "', horizThumbUrl='"
+    STR "', flight_user_selected='"
+    STR "', relativePostSchema='"
+    STR "', relativePostId='"
+    STR "', bookOnlyTts='"
+    STR "'}"

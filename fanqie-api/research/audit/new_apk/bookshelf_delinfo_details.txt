@@ -1,0 +1,61 @@
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoRequest$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoRequest$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10611604
+    STR 'com.dragon.read.rpc.model.GetBookShelfUpdateInfoRequest'
+    STR 'UserID'
+    STR 'UidType'
+    STR 'Data'
+  METHOD <init>() -> V code=10611688
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10611712
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10611780
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10612044
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10612068
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10612192
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoRequest$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10612220
+  METHOD <init>() -> V code=10612252
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10612276
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoRequest; extends Ljava/lang/Object; src=SourceFile
+  FIELD static [Lkotlinx/serialization/KSerializer; $childSerializers
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoRequest$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/util/List; data
+  FIELD inst S uidType
+  FIELD inst J userID
+  METHOD <clinit>() -> V code=10612300
+  METHOD <init>() -> V code=10612388
+  METHOD <init>(I, J, S, Ljava/util/List;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10612428
+  METHOD <init>(J, S, Ljava/util/List;) -> V code=10612536
+  METHOD <init>(J, S, Ljava/util/List;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10612572
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoResponse$a; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoResponse$a; a
+  FIELD static Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor
+  METHOD <clinit>() -> V code=10612628
+    STR 'com.dragon.read.rpc.model.GetBookShelfUpdateInfoResponse'
+    STR 'UpdateNum'
+    STR 'Desc'
+    STR 'SchemaUrl'
+  METHOD <init>() -> V code=10612712
+  METHOD childSerializers() -> [Lkotlinx/serialization/KSerializer; code=10612736
+  METHOD deserialize(Lkotlinx/serialization/encoding/Decoder;) -> Ljava/lang/Object; code=10612804
+    STR 'Lcom/dragon/read/rpc/model/HeatingPlanAliveData;'
+  METHOD getDescriptor() -> Lkotlinx/serialization/descriptors/SerialDescriptor; code=10613056
+  METHOD serialize(Lkotlinx/serialization/encoding/Encoder;, Ljava/lang/Object;) -> V code=10613080
+  METHOD typeParametersSerializers() -> [Lkotlinx/serialization/KSerializer; code=10613232
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoResponse$b; extends Ljava/lang/Object; src=SourceFile
+  METHOD <clinit>() -> V code=10613260
+  METHOD <init>() -> V code=10613292
+  METHOD serializer() -> Lkotlinx/serialization/KSerializer; code=10613316
+### classes19.dex Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoResponse; extends Ljava/lang/Object; src=SourceFile
+  FIELD static Lcom/dragon/read/rpc/model/GetBookShelfUpdateInfoResponse$b; Companion
+  FIELD static J serialVersionUID
+  FIELD inst Ljava/lang/String; desc
+  FIELD inst Ljava/lang/String; schemaUrl
+  FIELD inst S updateNum
+  METHOD <clinit>() -> V code=10613340
+    STR '$VALUES'
+  METHOD <init>() -> V code=10613384
+  METHOD <init>(I, S, Ljava/lang/String;, Ljava/lang/String;, Lkotlinx/serialization/internal/SerializationConstructorMarker;) -> V code=10613420
+  METHOD <init>(S, Ljava/lang/String;, Ljava/lang/String;) -> V code=10613528
+  METHOD <init>(S, Ljava/lang/String;, Ljava/lang/String;, I, Lkotlin/jvm/internal/DefaultConstructorMarker;) -> V code=10613564

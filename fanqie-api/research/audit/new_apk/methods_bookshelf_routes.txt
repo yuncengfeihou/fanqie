@@ -1,0 +1,3 @@
+Lcom/dragon/read/base/ssconfig/model/QueryParameterConfig;	<clinit>	classes2.dex	/reading/bookapi/bookshelf/push/bookinfo/v
+Lcom/dragon/read/rpc/rpc/f1;	w	classes10.dex	$GET /reading/bookapi/bookshelf/del/info/v:version/
+Lf74/q;	d	classes17.dex	https://reading.snssdk.com/reading/bookapi/bookshelf/info

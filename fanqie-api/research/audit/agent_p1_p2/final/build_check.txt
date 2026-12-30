@@ -1,0 +1,6 @@
+checked_at=2026-12-25T13:21:06+08:00
+校验通过：fanqie-agent.zip 与 fanqie-cli-skill.zip；版本 1.2.0；MCP 0.5.0；DSH bundle/源副本一致
+冻结说明：本次构建前已完成 close/submit 线性化、并发 close 等待、commit_lock 与 state.lock 分离、关闭超时后的延迟目录锁释放、NaN/Inf 拒绝及 A04 旧 schema 默认值恢复；构建后不再修改运行源码或测试。
+post_suite_check=passed；307/307 回归后再次执行 --check，正式 dist 与 DSH bundle/源副本仍一致。
+post_dsh_check=passed；新会话验收后停用 bundle，删除可再生成 .cache/device.json 与 7 个 __pycache__/*.pyc，再次 --check 通过。
+final_enabled_check=passed；重新启用 @local/fanqie-mcp 后清除启用生成的 7 个字节码缓存，服务保持启用且 --check 通过。

@@ -1,0 +1,15 @@
+{
+  "case": 3,
+  "start": "2026-12-25T16:40:37+08:00",
+  "exit": 1,
+  "events": [],
+  "tools": [],
+  "answer": false,
+  "asks_connection": false,
+  "initialization_denied": true,
+  "issues": [
+    "failed",
+    "error"
+  ],
+  "seconds": 2.34
+}

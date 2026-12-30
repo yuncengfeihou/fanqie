@@ -1,0 +1,92 @@
+{
+  "evidence_id": "A13-dsh-host-r1r2",
+  "checked_at_local": "2026-12-25T01:33:43+08:00",
+  "updated_at_local": "2026-12-25T01:54:00+08:00",
+  "host": "DeepSeek Harness desktop (Windows), active profile after the R1/R2 rebuild and bundle reload",
+  "release_version": "1.0.1",
+  "mcp_version": "0.3.1",
+  "bundle": {
+    "target": "@local/fanqie-mcp",
+    "source": "dsh-bundle/fanqie-mcp",
+    "installed_path": "~/.dsh/profiles/desktop/node_modules/@local/fanqie-mcp",
+    "installed_is_symlink_to_bundle_source": true,
+    "installed_fanqie_mcp_sha256": "f712ae882d62820b5fb03a1681260b701e4cd412e2225b8c3e89a182ba6102b1",
+    "source_fanqie_mcp_sha256": "f712ae882d62820b5fb03a1681260b701e4cd412e2225b8c3e89a182ba6102b1",
+    "version": "0.3.1",
+    "set_enabled_false": {
+      "changed": true,
+      "application": "applied",
+      "warnings": []
+    },
+    "set_enabled_true": {
+      "changed": true,
+      "application": "applied",
+      "warnings": []
+    },
+    "observed_after_reload_version": "0.3.1"
+  },
+  "real_host_tool_calls": {
+    "catalog": {
+      "available": true,
+      "called_as": "mcp__fanqie__catalog in this DSH session after reload",
+      "server": {"name": "fanqie-api", "version": "0.3.1", "transport": "stdio"},
+      "counts": {"app_ranks": 65, "groups": 10, "app_new_tabs": 11, "search_tabs": 10},
+      "one_server_for_fanqie": true
+    },
+    "app_rank": {
+      "available": true,
+      "called_as": "mcp__fanqie__app_rank in this DSH session after reload",
+      "arguments": {"rank": "app_recommend", "limit": 3, "pages": 1, "detail": "brief"},
+      "source": "app_rank",
+      "rank_key": "app_recommend",
+      "count": 3,
+      "pagination_has_more": true,
+      "pagination_next_offset": 30,
+      "session_id_value_omitted": true,
+      "note": "原始返回含续页 session_id，未写入证据文件"
+    },
+    "same_session_version_link": "DSH catalog returned server.version=0.3.1, matching the reloaded bundle and serverInfo"
+  },
+  "skill_host_state": {
+    "catalog_after_reload": ["fanqie-novel"],
+    "standard_skill_listed": true,
+    "compat_skill_absent_from_catalog": true,
+    "host_skill_catalog_refresh_observed": true,
+    "standard_skill_load_succeeded": true,
+    "standard_skill_load_observed_in_same_session": true,
+    "installed_standard": "~/.dsh/skills/fanqie-novel/SKILL.md",
+    "source": "skill/fanqie-novel/SKILL.md",
+    "installed_before_sha256": "da622284288dde155fa0ab9c7b3b0be41a150429a35440afe6d35cc17a184b88",
+    "installed_after_sha256": "64ef8777118659e9bcaa176ef89553e8c18509ce91fecceb540b6b47e3232b10",
+    "source_sha256": "64ef8777118659e9bcaa176ef89553e8c18509ce91fecceb540b6b47e3232b10",
+    "installed_matches_source": true,
+    "installed_update": "copied source over existing standard Skill and verified SHA-256; no other skill changed",
+    "compat_backup": "~/.dsh/agent-delivery-backup/20261224-p0/skills/fanqie-novel-api",
+    "compat_backup_sha256": "d1200a4faa577bbb76bb495dbd26ccfac093a4173a4f86f7c2b91f29b91cc357",
+    "compat_skill_source_sha256": "d0138c533a2f46a48f950da0f463216a5fd04f888f7ccf5025f04c13e6411854",
+    "data_directories_not_deleted": true
+  },
+  "connector_ui_observation": {
+    "method": "cua.getCapabilities (unlocked), getApp → getWindow → accessibility tree and screenshot of the same DeepSeek Harness window; background invoke only for navigation",
+    "navigation": "Plugins → installed/我的 → 连接器 group",
+    "fanqie_connector_count": 1,
+    "fanqie_connector_row_label": "fanqie",
+    "fanqie_connector_row_present": true,
+    "fanqie_enable_toggle_present": true,
+    "enabled_state_observed": true,
+    "enabled_evidence": "screenshot shows the fanqie switch ON; plugin_manager set_bundle false→true returned applied; the same-session real catalog returned 0.3.1 and app_rank returned 3 books",
+    "screenshot": "research/audit/agent_delivery/dsh_connectors_fanqie_crop.png",
+    "screenshot_dimensions": [455, 310],
+    "skill_center_screenshot": "research/audit/agent_delivery/dsh_skill_fanqie_enabled_crop.png",
+    "skill_center_screenshot_dimensions": [1225, 150],
+    "privacy_crop": "screenshots cropped to the fanqie row/toggle only; account, unrelated workspaces and user-profile paths excluded; uncropped copies deleted"
+  },
+  "sources": [
+    "live mcp__fanqie__catalog response in this DSH session after bundle reload",
+    "live mcp__fanqie__app_rank response in this DSH session after bundle reload",
+    "plugin_manager set_bundle applied responses and installed symlink comparison",
+    "available-skill catalog refresh system message after updating the installed standard Skill",
+    "skill tool result loading fanqie-novel in this DSH session",
+    "cua.getAccessibilityTree and getScreenshot of DeepSeek Harness"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "manifest_version": 1,
+  "artifact_type": "agent-compat-cli",
+  "release_version": "1.0.4",
+  "release_date": "2026-12-25",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7920,
+      "sha256": "9c91732071b1a2a69ac8a296ce80d0ca37faaf5fc91e5101e09321f9350bf650"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 930,
+      "sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709"
+    },
+    {
+      "path": "fanqie-novel-api/SKILL.md",
+      "bytes": 23568,
+      "sha256": "8600fb51739e861f5d2bc3b44d947312f768a1d67a72bc69d6c58ac476caf5c9"
+    },
+    {
+      "path": "fanqie-novel-api/THIRD_PARTY_NOTICES.md",
+      "bytes": 930,
+      "sha256": "87e74477b53e9c45e1eb647351e3e038adc89c2e001d9112fae87e9121f2d709"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/bookshelf_store.py",
+      "bytes": 22999,
+      "sha256": "c39b10b150f4825c66707e67f621c6f287c359bce829c384ba85059ad16bce0e"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/fanqie.py",
+      "bytes": 1229,
+      "sha256": "f1802d2c746661b8076910f970172549a1591103f95b2513af5c5f86f373a6bd"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/fanqie_api.py",
+      "bytes": 81864,
+      "sha256": "ef27fc2142ce416f82a598717cda2c5aee05223e8d7a5e3bf153f58b91328452"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/fanqie_cli.py",
+      "bytes": 61350,
+      "sha256": "d32fad9ffe0ba8c67c1ea8985646bfd4caa4931e31309151c2b0a008a34e4a0f"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/fanqie_paths.py",
+      "bytes": 11832,
+      "sha256": "e6e3bc023ff084bd463fe021acf521326bb8d1c09f61218d5d8670ee852c29d5"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/official_api.py",
+      "bytes": 57674,
+      "sha256": "68c801fbd4b6682486a29bb4adb610857a0bedf58f9834ab43b0a5d25744823c"
+    },
+    {
+      "path": "fanqie-novel-api/scripts/pua_tables.json",
+      "bytes": 9818,
+      "sha256": "82215c36db26075ad4018040277e1b3e2f86a42cf65da37a157282c140ae8b05"
+    },
+    {
+      "path": "licenses/GPL-3.0.txt",
+      "bytes": 35129,
+      "sha256": "2fcbc59fd6474f7451a53b73bb38648034eeb71fcd3613330b0ffd6296d94784"
+    }
+  ],
+  "root": ".",
+  "file_count": 12
+}

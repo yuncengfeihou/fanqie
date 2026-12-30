@@ -1,0 +1,60 @@
+{
+  "evidence_id": "A16-final-package-hashes-1.0.4",
+  "checked_at_local": "2026-12-25T06:02:41+08:00",
+  "release_version": "1.0.4",
+  "mcp_version": "0.3.4",
+  "files": [
+    {
+      "path": "dist/fanqie-agent.zip",
+      "bytes": 95028,
+      "sha256": "7a53163bff9d74076aa3d57a8e5ba0114e6086be03e279f81b6862f3c5e05f7d",
+      "manifest_file_count": 11,
+      "root": "fanqie-agent",
+      "artifact_type": "agent-standard"
+    },
+    {
+      "path": "dist/fanqie-cli-skill.zip",
+      "bytes": 98227,
+      "sha256": "61fbd9a8ec41f15ae07d4b687ca2a03ddea2b91fd641de874e8d9dc9c5a3bece",
+      "manifest_file_count": 12,
+      "root": ".",
+      "artifact_type": "agent-compat-cli"
+    },
+    {
+      "path": "dist/fanqie-agent.manifest.json",
+      "bytes": 1908,
+      "sha256": "e4b81dc228e5ceec43def1c031990409487296e61da77d86604d39eebaa64cb8"
+    },
+    {
+      "path": "dist/fanqie-cli-skill.manifest.json",
+      "bytes": 2194,
+      "sha256": "e8e1fb873d1df2438d7d25e078739dfe6c8d95207945d8dfd24c30ae65c5755b"
+    },
+    {
+      "path": "dist/SHA256SUMS.txt",
+      "bytes": 360,
+      "sha256": "1a5f248daa57992eb36c01968f21818d7837de6c4e6a504940015825709c7767"
+    }
+  ],
+  "build_check": {
+    "exit_code": 0,
+    "scope": "read-only validation of both ZIPs, manifests, version, root-to-package copies, DSH bundle sync",
+    "result": "校验通过"
+  },
+  "source_skill": {
+    "fanqie-novel": {
+      "sha256": "1b5869fa7130efd98e50922c346ce9b9774e89b7f03be23dc733d5ba601a168e",
+      "installed_dsh_sha256": "1b5869fa7130efd98e50922c346ce9b9774e89b7f03be23dc733d5ba601a168e",
+      "installed_dsh_hash_matches": true
+    },
+    "fanqie-novel-api": {
+      "sha256": "8600fb51739e861f5d2bc3b44d947312f768a1d67a72bc69d6c58ac476caf5c9"
+    }
+  },
+  "dsh_bundle": {
+    "package": "@local/fanqie-mcp",
+    "version": "0.3.2",
+    "source_and_installed_fanqie_mcp_sha256": "7ac5e63a7e32c32ac9b629a020453eb3e9bed25a967d8f086f490b3c37094e5b",
+    "installed_matches_source": true
+  }
+}

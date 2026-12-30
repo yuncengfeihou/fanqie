@@ -1,0 +1,17 @@
+{
+  "tag": "full_delivery",
+  "at": "2026-12-25T16:36:53+08:00",
+  "command": [
+    "adapt.py",
+    "test_agent_delivery.py"
+  ],
+  "exit": 1,
+  "seconds": 79.987,
+  "summary": [
+    "ERROR: test_A04_tool_contract_and_catalog_variants (__main__.AgentDeliveryTests.test_A04_tool_contract_and_catalog_variants)",
+    "FileNotFoundError: [Errno 2] No such file or directory: '<redacted>",
+    "Ran 23 tests in 78.004s",
+    "FAILED (errors=1)"
+  ],
+  "passes": 0
+}

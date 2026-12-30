@@ -1,0 +1,32 @@
+{
+  "release_version": "1.1.0",
+  "mcp_version": "0.4.0",
+  "tool_count": 14,
+  "artifacts": [
+    {
+      "file": "fanqie-agent.zip",
+      "bytes": 118515,
+      "sha256": "a20bd6f1fbfd14834d36fd87295a6d8958c90df9ffaaee6359378d5a650ea9a8"
+    },
+    {
+      "file": "fanqie-cli-skill.zip",
+      "bytes": 99692,
+      "sha256": "94e3f24f7e6e03d3534b8d9eeab82cf50d9db21606fb4f2bcbb0499c9a2b1dc4"
+    },
+    {
+      "file": "fanqie-agent.manifest.json",
+      "bytes": 2220,
+      "sha256": "d9c81f1a8e208f447f2160848cf1870f16d963f5065a7671e366bab8a73d29ae"
+    },
+    {
+      "file": "fanqie-cli-skill.manifest.json",
+      "bytes": 2194,
+      "sha256": "c3a0371d9d3a96d50699825550a10a5c56e39b1fd8ab8a1240011bdc03745329"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 360,
+      "sha256": "b784baba39d8bcd139e23531a8683180a854c7afecc8e00d9bcd1952dfc0aba2"
+    }
+  ]
+}

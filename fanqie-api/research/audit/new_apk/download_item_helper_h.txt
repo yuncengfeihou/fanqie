@@ -1,0 +1,25 @@
+### classes5.dex Lcom/dragon/read/component/download/impl/h; extends Ljava/lang/Object; src=SourceFile
+  FIELD inst Lkl6/h; a
+  FIELD inst Lcom/dragon/read/local/db/entity/Book; b
+  FIELD inst Lcom/dragon/read/component/download/api/downloadmodel/b; c
+  METHOD <init>(Lcom/dragon/read/component/download/api/downloadmodel/b;, Lcom/dragon/read/local/db/entity/Book;, Lkl6/h;) -> V code=5217216
+  METHOD a(Landroid/widget/FrameLayout;) -> V code=5217252
+    STR '未读过'
+    STR '已读到第%d章'
+    STR '已读到最新章'
+    STR '已读完'
+    STR ''
+    STR ' '
+    STR '3'
+    STR '4'
+    STR '已下架 · 已下载%d章 · %s'
+    STR '已完结共%s章 · 全本已下载 · %s'
+    STR '已完结共%s章 · 已下载%d章 · %s'
+    STR '连载至%s章 · 全本已下载 · %s'
+    STR '连载至%s章 · 已下载%d章 · %s'
+    STR 'READER_DOWNLOAD_PROCESS'
+    STR 'download chapter >= book serial count and hide download item'
+  METHOD b() -> I code=5217968
+    STR 'READER_DOWNLOAD_PROCESS'
+    STR 'progress is null,lastReadChapterIndex:0'
+    STR 'lastReadChapterIndex:%d'

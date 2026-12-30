@@ -1,0 +1,927 @@
+{
+  "schema": "fanqie-r05-browser-probe-v1",
+  "spec_item": "R05",
+  "delegation_label": "R05 final frozen-source browser run",
+  "startedAt": "2026-12-25T05:24:27.685Z",
+  "exportedAt": "2026-12-25T05:31:04.427Z",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "chromiumVersion": "159.0.0.0",
+    "platform": "Win32",
+    "language": "zh-CN",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "probe": {
+    "modalInEvents": [
+      {
+        "at": "2026-12-25T05:25:12.795Z",
+        "stage": "open-detail",
+        "animation": "modal-in",
+        "cardId": 1,
+        "className": "modal-card"
+      },
+      {
+        "at": "2026-12-25T05:28:06.871Z",
+        "stage": "open-shelf-detail",
+        "animation": "modal-in",
+        "cardId": 2,
+        "className": "modal-card"
+      }
+    ],
+    "cardEvents": [
+      {
+        "at": "2026-12-25T05:25:10.354Z",
+        "stage": "open-detail",
+        "type": "added",
+        "cardId": 1
+      },
+      {
+        "at": "2026-12-25T05:27:26.065Z",
+        "stage": "open-bookshelf",
+        "type": "removed",
+        "cardId": 1
+      },
+      {
+        "at": "2026-12-25T05:28:06.849Z",
+        "stage": "open-shelf-detail",
+        "type": "added",
+        "cardId": 2
+      },
+      {
+        "at": "2026-12-25T05:28:41.859Z",
+        "stage": "submit-queue",
+        "type": "removed",
+        "cardId": 2
+      }
+    ],
+    "currentCardId": null,
+    "modalOpen": false
+  },
+  "observations": {
+    "initial-ranking": {
+      "at": "2026-12-25T05:24:44.516Z",
+      "stage": "initial-ranking",
+      "href": "http://127.0.0.1:8766/",
+      "title": "App 榜单 · 番茄书库",
+      "activeNav": "app-ranks",
+      "bookCount": 30,
+      "firstBookId": "7617740782291651646",
+      "modalOpen": false,
+      "bookId": null,
+      "modalTitle": null,
+      "stats": [],
+      "reviewCount": 0,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": false,
+      "activeSort": null,
+      "reviewSummary": null,
+      "shelfPressed": null,
+      "shelfText": null,
+      "shelfState": null,
+      "fromShelfBadge": false,
+      "badge": "0",
+      "badgeHidden": true,
+      "shelfCount": 0,
+      "shelfFirstBookId": null,
+      "shelfSummary": null,
+      "shelfEmpty": false,
+      "currentCardId": null,
+      "modalInTotal": 0,
+      "modalInForCurrentCard": 0,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "detail-loaded": {
+      "at": "2026-12-25T05:25:35.631Z",
+      "stage": "open-detail",
+      "href": "http://127.0.0.1:8766/",
+      "title": "App 榜单 · 番茄书库",
+      "activeNav": "app-ranks",
+      "bookCount": 30,
+      "firstBookId": "7617740782291651646",
+      "modalOpen": true,
+      "bookId": "7617740782291651646",
+      "modalTitle": "请活到天明时分",
+      "stats": [
+        {
+          "label": "评分",
+          "value": "评分9.6"
+        },
+        {
+          "label": "点评人数",
+          "value": "点评人数168,102"
+        },
+        {
+          "label": "书评条数",
+          "value": "书评条数51,103"
+        },
+        {
+          "label": "字数",
+          "value": "字数87.8万字"
+        },
+        {
+          "label": "在读",
+          "value": "在读357.8万人在读"
+        },
+        {
+          "label": "章节数",
+          "value": "章节数413 章"
+        }
+      ],
+      "reviewCount": 10,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": true,
+      "activeSort": "smart",
+      "reviewSummary": "168,102 人点评（16.8万人点评） · 51,103 条书评",
+      "shelfPressed": "false",
+      "shelfText": "加入书架",
+      "shelfState": "尚未收藏",
+      "fromShelfBadge": false,
+      "badge": "0",
+      "badgeHidden": true,
+      "shelfCount": 0,
+      "shelfFirstBookId": null,
+      "shelfSummary": null,
+      "shelfEmpty": false,
+      "currentCardId": 1,
+      "modalInTotal": 1,
+      "modalInForCurrentCard": 1,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "latest-loaded": {
+      "at": "2026-12-25T05:26:13.313Z",
+      "stage": "sort-latest",
+      "href": "http://127.0.0.1:8766/",
+      "title": "App 榜单 · 番茄书库",
+      "activeNav": "app-ranks",
+      "bookCount": 30,
+      "firstBookId": "7617740782291651646",
+      "modalOpen": true,
+      "bookId": "7617740782291651646",
+      "modalTitle": "请活到天明时分",
+      "stats": [
+        {
+          "label": "评分",
+          "value": "评分9.6"
+        },
+        {
+          "label": "点评人数",
+          "value": "点评人数168,102"
+        },
+        {
+          "label": "书评条数",
+          "value": "书评条数51,103"
+        },
+        {
+          "label": "字数",
+          "value": "字数87.8万字"
+        },
+        {
+          "label": "在读",
+          "value": "在读357.8万人在读"
+        },
+        {
+          "label": "章节数",
+          "value": "章节数413 章"
+        }
+      ],
+      "reviewCount": 10,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": true,
+      "activeSort": "latest",
+      "reviewSummary": "168,102 人点评（16.8万人点评） · 51,103 条书评 · 当前按最新发布排序",
+      "shelfPressed": "false",
+      "shelfText": "加入书架",
+      "shelfState": "尚未收藏",
+      "fromShelfBadge": false,
+      "badge": "0",
+      "badgeHidden": true,
+      "shelfCount": 0,
+      "shelfFirstBookId": null,
+      "shelfSummary": null,
+      "shelfEmpty": false,
+      "currentCardId": 1,
+      "modalInTotal": 1,
+      "modalInForCurrentCard": 1,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "latest-loaded-more": {
+      "at": "2026-12-25T05:26:43.911Z",
+      "stage": "load-more-comments",
+      "href": "http://127.0.0.1:8766/",
+      "title": "App 榜单 · 番茄书库",
+      "activeNav": "app-ranks",
+      "bookCount": 30,
+      "firstBookId": "7617740782291651646",
+      "modalOpen": true,
+      "bookId": "7617740782291651646",
+      "modalTitle": "请活到天明时分",
+      "stats": [
+        {
+          "label": "评分",
+          "value": "评分9.6"
+        },
+        {
+          "label": "点评人数",
+          "value": "点评人数168,102"
+        },
+        {
+          "label": "书评条数",
+          "value": "书评条数51,103"
+        },
+        {
+          "label": "字数",
+          "value": "字数87.8万字"
+        },
+        {
+          "label": "在读",
+          "value": "在读357.8万人在读"
+        },
+        {
+          "label": "章节数",
+          "value": "章节数413 章"
+        }
+      ],
+      "reviewCount": 20,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": true,
+      "activeSort": "latest",
+      "reviewSummary": "168,102 人点评（16.8万人点评） · 51,103 条书评 · 当前按最新发布排序",
+      "shelfPressed": "false",
+      "shelfText": "加入书架",
+      "shelfState": "尚未收藏",
+      "fromShelfBadge": false,
+      "badge": "0",
+      "badgeHidden": true,
+      "shelfCount": 0,
+      "shelfFirstBookId": null,
+      "shelfSummary": null,
+      "shelfEmpty": false,
+      "currentCardId": 1,
+      "modalInTotal": 1,
+      "modalInForCurrentCard": 1,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "shelf-added": {
+      "at": "2026-12-25T05:27:04.301Z",
+      "stage": "add-to-shelf",
+      "href": "http://127.0.0.1:8766/",
+      "title": "App 榜单 · 番茄书库",
+      "activeNav": "app-ranks",
+      "bookCount": 30,
+      "firstBookId": "7617740782291651646",
+      "modalOpen": true,
+      "bookId": "7617740782291651646",
+      "modalTitle": "请活到天明时分",
+      "stats": [
+        {
+          "label": "评分",
+          "value": "评分9.6"
+        },
+        {
+          "label": "点评人数",
+          "value": "点评人数168,102"
+        },
+        {
+          "label": "书评条数",
+          "value": "书评条数51,103"
+        },
+        {
+          "label": "字数",
+          "value": "字数87.8万字"
+        },
+        {
+          "label": "在读",
+          "value": "在读357.8万人在读"
+        },
+        {
+          "label": "章节数",
+          "value": "章节数413 章"
+        }
+      ],
+      "reviewCount": 20,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": true,
+      "activeSort": "latest",
+      "reviewSummary": "168,102 人点评（16.8万人点评） · 51,103 条书评 · 当前按最新发布排序",
+      "shelfPressed": "true",
+      "shelfText": "已在书架",
+      "shelfState": "仅元数据快照",
+      "fromShelfBadge": false,
+      "badge": "1",
+      "badgeHidden": false,
+      "shelfCount": 0,
+      "shelfFirstBookId": null,
+      "shelfSummary": null,
+      "shelfEmpty": false,
+      "currentCardId": 1,
+      "modalInTotal": 1,
+      "modalInForCurrentCard": 1,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "bookshelf-loaded": {
+      "at": "2026-12-25T05:27:44.878Z",
+      "stage": "open-bookshelf",
+      "href": "http://127.0.0.1:8766/",
+      "title": "我的书架 · 番茄书库",
+      "activeNav": "bookshelf",
+      "bookCount": 0,
+      "firstBookId": null,
+      "modalOpen": false,
+      "bookId": null,
+      "modalTitle": null,
+      "stats": [],
+      "reviewCount": 0,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": false,
+      "activeSort": null,
+      "reviewSummary": null,
+      "shelfPressed": null,
+      "shelfText": null,
+      "shelfState": null,
+      "fromShelfBadge": false,
+      "badge": "1",
+      "badgeHidden": false,
+      "shelfCount": 1,
+      "shelfFirstBookId": "7617740782291651646",
+      "shelfSummary": "1 本收藏 0 本已离线全文 本地索引 shelf.json · snapshots/（位置由启动配置决定）",
+      "shelfEmpty": false,
+      "currentCardId": null,
+      "modalInTotal": 1,
+      "modalInForCurrentCard": 0,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "shelf-detail-loaded": {
+      "at": "2026-12-25T05:28:17.574Z",
+      "stage": "open-shelf-detail",
+      "href": "http://127.0.0.1:8766/",
+      "title": "我的书架 · 番茄书库",
+      "activeNav": "bookshelf",
+      "bookCount": 0,
+      "firstBookId": null,
+      "modalOpen": true,
+      "bookId": "7617740782291651646",
+      "modalTitle": "请活到天明时分",
+      "stats": [
+        {
+          "label": "评分",
+          "value": "评分9.6"
+        },
+        {
+          "label": "点评人数",
+          "value": "点评人数168,109"
+        },
+        {
+          "label": "书评条数",
+          "value": "书评条数51,103"
+        },
+        {
+          "label": "字数",
+          "value": "字数87.8万字"
+        },
+        {
+          "label": "在读",
+          "value": "在读357.8万人在读"
+        },
+        {
+          "label": "章节数",
+          "value": "章节数413 章"
+        }
+      ],
+      "reviewCount": 10,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": true,
+      "activeSort": "smart",
+      "reviewSummary": "168,109 人点评（16.8万人点评） · 51,103 条书评",
+      "shelfPressed": "true",
+      "shelfText": "已在书架",
+      "shelfState": "仅元数据快照",
+      "fromShelfBadge": true,
+      "badge": "1",
+      "badgeHidden": false,
+      "shelfCount": 1,
+      "shelfFirstBookId": "7617740782291651646",
+      "shelfSummary": "1 本收藏 0 本已离线全文 本地索引 shelf.json · snapshots/（位置由启动配置决定）",
+      "shelfEmpty": false,
+      "currentCardId": 2,
+      "modalInTotal": 2,
+      "modalInForCurrentCard": 1,
+      "jobCount": 0,
+      "jobStatus": null,
+      "jobStatusText": null,
+      "jobProgress": null,
+      "jobRange": null,
+      "itemStatus": null,
+      "itemDetail": null,
+      "saveLink": null,
+      "saveLinkText": null
+    },
+    "web-queue-done": {
+      "at": "2026-12-25T05:29:10.611Z",
+      "stage": "open-downloads",
+      "href": "http://127.0.0.1:8766/",
+      "title": "下载任务 · 番茄书库",
+      "activeNav": "downloads",
+      "bookCount": 0,
+      "firstBookId": null,
+      "modalOpen": false,
+      "bookId": null,
+      "modalTitle": null,
+      "stats": [],
+      "reviewCount": 0,
+      "reviewLoading": false,
+      "reviewError": false,
+      "loadMorePresent": false,
+      "activeSort": null,
+      "reviewSummary": null,
+      "shelfPressed": null,
+      "shelfText": null,
+      "shelfState": null,
+      "fromShelfBadge": false,
+      "badge": "1",
+      "badgeHidden": false,
+      "shelfCount": 0,
+      "shelfFirstBookId": null,
+      "shelfSummary": null,
+      "shelfEmpty": false,
+      "currentCardId": null,
+      "modalInTotal": 2,
+      "modalInForCurrentCard": 0,
+      "jobCount": 1,
+      "jobStatus": "done",
+      "jobStatusText": "已完成",
+      "jobProgress": "100%完成 1 / 1",
+      "jobRange": "12/25 13:28 创建 · 章节 1–2",
+      "itemStatus": "job-item done",
+      "itemDetail": "2 章",
+      "saveLink": "/api/downloads/affa0ccb20894f83a49bcc435b1e3301/file/0",
+      "saveLinkText": "保存 TXT"
+    },
+    "txt-retrieved": {
+      "at": "2026-12-25T05:29:45.907Z",
+      "stage": "retrieve-txt",
+      "href": "/api/downloads/affa0ccb20894f83a49bcc435b1e3301/file/0",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "contentLength": "16868",
+      "bytes": 16868,
+      "sha256": "e161c50733a97305da7f2c7b1d274811ab5a4f0622a0196fb6f54377bfe6e145",
+      "nonEmpty": true,
+      "utf8Valid": true,
+      "chars": 6044,
+      "lines": 458
+    },
+    "queue-status-transitions": [
+      {
+        "at": "2026-12-25T05:28:41.794Z",
+        "stage": "submit-queue",
+        "status": "running",
+        "progress": 0,
+        "done_books": 0,
+        "failed_books": 0,
+        "items": [
+          {
+            "book_id": "7617740782291651646",
+            "status": "running",
+            "chapters": null,
+            "missing_count": 0,
+            "file_present": false
+          }
+        ]
+      },
+      {
+        "at": "2026-12-25T05:28:44.308Z",
+        "stage": "submit-queue",
+        "status": "done",
+        "progress": 100,
+        "done_books": 1,
+        "failed_books": 0,
+        "items": [
+          {
+            "book_id": "7617740782291651646",
+            "status": "done",
+            "chapters": 2,
+            "missing_count": 0,
+            "file_present": true
+          }
+        ]
+      }
+    ]
+  },
+  "initialApiResources": [
+    {
+      "url": "http://127.0.0.1:8766/api/downloads",
+      "status": 200,
+      "duration": 3,
+      "initiator": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8766/api/bookshelf",
+      "status": 200,
+      "duration": 8,
+      "initiator": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8766/api/meta",
+      "status": 200,
+      "duration": 7,
+      "initiator": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8766/api/ranks/app?rank=app_peak&limit=30&pageIndex=0",
+      "status": 200,
+      "duration": 6,
+      "initiator": "fetch"
+    }
+  ],
+  "keyRequests": [
+    {
+      "at": "2026-12-25T05:25:10.353Z",
+      "stage": "open-detail",
+      "method": "GET",
+      "path": "/api/book/overview",
+      "params": {
+        "bookId": "7617740782291651646",
+        "sort": "smart",
+        "count": "10",
+        "cursor_length": 1
+      },
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "book_id",
+          "source",
+          "detail",
+          "comments",
+          "detail_error",
+          "comments_error",
+          "shelf_entry",
+          "fetched_at"
+        ],
+        "book_id": "7617740782291651646",
+        "source": "book_overview",
+        "detail_book_id": "7617740782291651646",
+        "chapter_count": 413
+      }
+    },
+    {
+      "at": "2026-12-25T05:25:59.030Z",
+      "stage": "sort-latest",
+      "method": "GET",
+      "path": "/api/book/comments",
+      "params": {
+        "bookId": "7617740782291651646",
+        "sort": "latest",
+        "count": "10",
+        "cursor_length": 1
+      },
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "source",
+          "channel",
+          "book_id",
+          "book_name",
+          "score",
+          "sort",
+          "sort_value",
+          "count",
+          "total",
+          "comment_count",
+          "score_count",
+          "score_text",
+          "stats_available",
+          "has_more",
+          "next_cursor",
+          "cursor",
+          "comments",
+          "fetched_at",
+          "stats_note"
+        ],
+        "book_id": "7617740782291651646",
+        "source": "app_book_comments",
+        "sort": "latest",
+        "count": 10,
+        "has_more": true,
+        "next_cursor_present": true,
+        "comments": 10
+      }
+    },
+    {
+      "at": "2026-12-25T05:26:34.616Z",
+      "stage": "load-more-comments",
+      "method": "GET",
+      "path": "/api/book/comments",
+      "params": {
+        "bookId": "7617740782291651646",
+        "sort": "latest",
+        "count": "10",
+        "cursor_length": 2
+      },
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "source",
+          "channel",
+          "book_id",
+          "book_name",
+          "score",
+          "sort",
+          "sort_value",
+          "count",
+          "total",
+          "comment_count",
+          "score_count",
+          "score_text",
+          "stats_available",
+          "has_more",
+          "next_cursor",
+          "cursor",
+          "comments",
+          "fetched_at",
+          "stats_note"
+        ],
+        "book_id": "7617740782291651646",
+        "source": "app_book_comments",
+        "sort": "latest",
+        "count": 10,
+        "has_more": true,
+        "next_cursor_present": true,
+        "comments": 10
+      }
+    },
+    {
+      "at": "2026-12-25T05:26:55.779Z",
+      "stage": "add-to-shelf",
+      "method": "POST",
+      "path": "/api/bookshelf",
+      "params": {},
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "ok",
+          "entry",
+          "source"
+        ],
+        "source": "live_detail",
+        "ok": true,
+        "shelf_book_id": "7617740782291651646"
+      },
+      "request_body": {
+        "book_id": "7617740782291651646"
+      }
+    },
+    {
+      "at": "2026-12-25T05:27:36.143Z",
+      "stage": "open-bookshelf",
+      "method": "GET",
+      "path": "/api/bookshelf",
+      "params": {},
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "source",
+          "books",
+          "count",
+          "query",
+          "store",
+          "storage_id"
+        ],
+        "source": "local_bookshelf",
+        "count": 1,
+        "books": 1
+      }
+    },
+    {
+      "at": "2026-12-25T05:28:06.824Z",
+      "stage": "open-shelf-detail",
+      "method": "GET",
+      "path": "/api/bookshelf/7617740782291651646",
+      "params": {},
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "source",
+          "entry",
+          "book",
+          "snapshot_saved_at",
+          "snapshot_source"
+        ],
+        "source": "local_bookshelf_snapshot",
+        "shelf_book_id": "7617740782291651646"
+      }
+    },
+    {
+      "at": "2026-12-25T05:28:06.848Z",
+      "stage": "open-shelf-detail",
+      "method": "GET",
+      "path": "/api/book/comments",
+      "params": {
+        "bookId": "7617740782291651646",
+        "sort": "smart",
+        "count": "10",
+        "cursor_length": 1
+      },
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "source",
+          "channel",
+          "book_id",
+          "book_name",
+          "score",
+          "sort",
+          "sort_value",
+          "count",
+          "total",
+          "comment_count",
+          "score_count",
+          "score_text",
+          "stats_available",
+          "has_more",
+          "next_cursor",
+          "cursor",
+          "comments",
+          "fetched_at"
+        ],
+        "book_id": "7617740782291651646",
+        "source": "app_book_comments",
+        "sort": "smart",
+        "count": 10,
+        "score_count": 168109,
+        "comment_count": 51103,
+        "has_more": true,
+        "next_cursor_present": true,
+        "comments": 10
+      }
+    },
+    {
+      "at": "2026-12-25T05:28:41.794Z",
+      "stage": "submit-queue",
+      "method": "POST",
+      "path": "/api/downloads",
+      "params": {},
+      "status": 202,
+      "error": null,
+      "summary": {
+        "keys": [
+          "job"
+        ],
+        "job": {
+          "id": "affa0ccb20894f83a49bcc435b1e3301",
+          "status": "running",
+          "progress": 0,
+          "total_books": 1,
+          "done_books": 0,
+          "failed_books": 0,
+          "items": [
+            {
+              "book_id": "7617740782291651646",
+              "status": "running",
+              "chapters": null,
+              "missing_count": 0,
+              "file_present": false
+            }
+          ]
+        }
+      },
+      "request_body": {
+        "bookIds": [
+          "7617740782291651646"
+        ],
+        "start": 1,
+        "end": 2,
+        "overwrite": false,
+        "indent": true
+      }
+    },
+    {
+      "at": "2026-12-25T05:28:54.327Z",
+      "stage": "open-downloads",
+      "method": "GET",
+      "path": "/api/downloads",
+      "params": {},
+      "status": 200,
+      "error": null,
+      "summary": {
+        "keys": [
+          "jobs"
+        ],
+        "jobs": [
+          {
+            "id": "affa0ccb20894f83a49bcc435b1e3301",
+            "status": "done",
+            "progress": 100,
+            "total_books": 1,
+            "done_books": 1,
+            "failed_books": 0,
+            "items": [
+              {
+                "book_id": "7617740782291651646",
+                "status": "done",
+                "chapters": 2,
+                "missing_count": 0,
+                "file_present": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-25T05:29:45.901Z",
+      "stage": "retrieve-txt",
+      "method": "GET",
+      "path": "/api/downloads/affa0ccb20894f83a49bcc435b1e3301/file/0",
+      "params": {},
+      "status": 200,
+      "error": null,
+      "summary": null
+    }
+  ],
+  "console": {
+    "entries": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "failedRequests": {
+    "count": 11,
+    "reason": "net::ERR_BLOCKED_BY_ORB",
+    "host": "p6-novel.byteimg.com",
+    "resource_type": "image",
+    "impact": "cover placeholders only; core API and DOM data loaded",
+    "blocking": false
+  },
+  "privacy": {
+    "cookies_recorded": false,
+    "tokens_recorded": false,
+    "novel_or_review_body_recorded": false,
+    "downloaded_txt_body_recorded": false,
+    "private_paths_recorded": false,
+    "notes": "JSON retains public book ID/title, metrics, counts, statuses, request relations, file bytes/hash; request bodies are projected to safe fields."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "time": "2026-12-25T19:24:55+08:00",
+  "removed": [
+    {
+      "path": "fanqie-api/research/audit/agent_p1_p2/rework_1.2.1/before/fanqie-agent",
+      "files": 15,
+      "size": 440358,
+      "reason": "与 research/audit/agent_p1_p2/rework_1.2.1/original_1.2.0_dist/fanqie-agent.zip 逐字节一致"
+    },
+    {
+      "path": "fanqie-api/research/audit/agent_p1_p2/rework_1.2.1/after/fanqie-agent",
+      "files": 15,
+      "size": 449481,
+      "reason": "与 research/audit/independent_1.2.2_R03/original_1.2.1_dist/fanqie-agent.zip 逐字节一致"
+    },
+    {
+      "path": "fanqie-api/research/audit/agent_p1_p2/baseline_1.0.4/package/fanqie-agent",
+      "files": 12,
+      "size": 310856,
+      "reason": "与 research/audit/agent_p1_p2/baseline_1.0.4/fanqie-agent.zip 逐字节一致"
+    },
+    {
+      "path": "fanqie-api/__pycache__",
+      "files": 10,
+      "size": 630262,
+      "reason": "Python 运行缓存"
+    },
+    {
+      "path": "fanqie-api/tools/__pycache__",
+      "files": 1,
+      "size": 46765,
+      "reason": "Python 运行缓存"
+    },
+    {
+      "path": "fanqie-api/tests/__pycache__",
+      "files": 3,
+      "size": 332171,
+      "reason": "Python 运行缓存"
+    },
+    {
+      "path": "fanqie-api/research/audit/agent_p1_p2/final/__pycache__",
+      "files": 1,
+      "size": 11559,
+      "reason": "Python 运行缓存"
+    },
+    {
+      "path": "fanqie-api/research/audit/agent_p1_p2/migration/__pycache__",
+      "files": 1,
+      "size": 86762,
+      "reason": "Python 运行缓存"
+    },
+    {
+      "path": "null",
+      "files": 2,
+      "size": 6766868,
+      "reason": "JADX 临时缓存和缓存位置清单"
+    },
+    {
+      "path": "PowerShell 7.6.6",
+      "files": 1,
+      "size": 233,
+      "reason": "JADX 临时缓存和缓存位置清单"
+    },
+    {
+      "path": "research",
+      "files": 0,
+      "size": 0,
+      "reason": "误建的空目录，产品 research 保留"
+    },
+    {
+      "path": "TEMP/fq122review_R03",
+      "files": 560,
+      "size": 23358682,
+      "reason": "R03 独占的隔离副本、编译与宿主临时文件"
+    }
+  ],
+  "unchanged": true
+}

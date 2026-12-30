@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "番茄小说 MCP",
+    "description": "连接本地 fanqie-api stdio 服务：把 App 榜单、分类、搜索、书籍详情（含创建/更新时间）、点评人数与书评、本地持久化书架、推荐与 TXT 下载暴露为 mcp__fanqie__* 工具。",
+    "detail": "docs/DETAIL.md"
+  }
+}

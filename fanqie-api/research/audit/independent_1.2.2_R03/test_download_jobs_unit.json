@@ -1,0 +1,43 @@
+{
+  "start": "2026-12-25T18:57:39+08:00",
+  "seconds": 10.895,
+  "exit": 0,
+  "tests": 30,
+  "skips": 0,
+  "cases": [
+    "test_all_nonterminal_records_are_retained_beside_100_terminal",
+    "test_atomic_record_write_failure_leaves_no_partial_job",
+    "test_atomic_replace_failure_preserves_previous_record",
+    "test_cancel_after_commit_reports_real_success",
+    "test_cancel_after_final_check_before_commit_keeps_real_success",
+    "test_cancel_before_commit_keeps_original_file",
+    "test_cancel_queued_never_creates_client_or_downloads",
+    "test_cancel_running_is_cooperative_and_idempotent",
+    "test_cleanup_keeps_newest_100_terminal_records",
+    "test_client_factory_failure_is_a_safe_failed_job",
+    "test_close_timeout_does_not_wait_for_commit_lock",
+    "test_close_timeout_marks_uncertain_job_interrupted_and_releases_lock",
+    "test_close_timeout_must_be_finite",
+    "test_close_waits_for_inflight_submit_before_releasing_directory",
+    "test_concurrent_close_waits_for_first_cleanup",
+    "test_forced_process_termination_is_recovered_as_interrupted",
+    "test_list_limit_order_and_same_timestamp_tie_break",
+    "test_normal_close_cancels_queued_and_running_and_releases_lock",
+    "test_progress_is_counts_only_and_100_percent_is_not_commit",
+    "test_restart_preserves_terminal_result_and_timestamps",
+    "test_second_instance_concurrent_reads_do_not_fail_or_cancel_live_job",
+    "test_second_instance_is_read_only_and_does_not_interrupt_live_job",
+    "test_semantic_defaults_and_resubmit_after_terminal",
+    "test_single_worker_queue_limit_dedupe_and_conflict",
+    "test_slow_submit_persistence_does_not_block_foreground_controls",
+    "test_stale_lock_is_taken_over_and_leftovers_become_interrupted",
+    "test_storage_unwritable_refuses_submit_without_network",
+    "test_submit_persists_first_and_foreground_controls_stay_responsive",
+    "test_success_partial_empty_upstream_conflict_and_write_failure",
+    "test_validation_happens_before_factory_or_storage_writes"
+  ],
+  "summary": [
+    "OK"
+  ],
+  "same_dist": true
+}

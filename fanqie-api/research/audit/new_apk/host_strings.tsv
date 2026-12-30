@@ -1,0 +1,1405 @@
+.fqnovel.com	classes2.dex
+://lynxview?url=sslocal%3A%2F%2Flynxview%2F%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx%252Fecom-center%252Ftemplate.js%253F%26dr_brightness%3Dlight&hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=0	classes2.dex
+api.fqnovel.com;api-hl.fqnovel.com;api-lq.fqnovel.com;api3-normal.fqnovel.com;api3-normal-lf.fqnovel.com;api3-normal-hl.fqnovel.com;api3-normal-lq.fqnovel.com;api5-normal.fqnovel.com;api5-normal-lf.fqnovel.com;api5-normal-hl.fqnovel.com;api5-normal-lq.fqnovel.com	classes2.dex
+dragon1967://webview?customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D68a6d02431efeb00394eea8b%26title%3D%25E5%2585%258D%25E5%25B9%25BF%25E5%2591%258A%25E6%259D%2583%25E7%259B%258A%25E8%25A7%25A3%25E9%2594%2581%25E8%25A7%2584%25E5%2588%2599%26custom_brightness%3D1	classes2.dex
+dragon1967://webview?customBrightnessScheme=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D68c39e9931efeb00394eeb1c%26title%3D%25E5%2590%25AC%25E4%25B9%25A6%25E6%2597%25B6%25E9%2595%25BF%25E6%25B4%25BB%25E5%258A%25A8%25E8%25A7%2584%25E5%2588%2599%25E8%25AF%25B4%25E6%2598%258E%26custom_brightness%3D1	classes2.dex
+dragon1967://webview?hideNavigationBar=1&bounceDisable=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Fmagic%2Feco%2Fruntime%2Frelease%2F688b0813a559830882950b18%3FappType%3Ddragon%26magic_page_no%3D1	classes2.dex
+dragon1967://webview?loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&bounceDisable=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Ftopic-more.html	classes2.dex
+fqnovel.com	classes2.dex
+https://reading.snssdk.com/passport/auth_bind_conflict/index?aid=	classes2.dex
+reading.snssdk.com	classes2.dex
+sslocal://lynx_popup?pop_name=novelfm_vip_rights&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx%2Fcoin-popup%2Ftemplate.js	classes2.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx%2Fgame-coin-pendant%2Ftemplate.js&prefix=reading_offline&enter_from=coin_box	classes2.dex
+{
+  "data": {
+    "chromium_open": 1,
+    "client_key_config": {
+      "client_key_sign_enabled": 1,
+      "update_host_list": [
+        "*.snssdk.com",
+        "*.fqnovel.com"
+      ],
+      "update_path_list": [
+        "/passport/*"
+      ]
+    },
+    "http_dns_enabled": 1,
+    "https_dns": [],
+    "opaque_data_enabled": 1,
+    "request_retry_forbide_host_list": "dig.bdurl.net,dig.zjurl.cn",
+    "send_tnc_host_arrays": [
+      "tnc3-aliec2.zijieapi.com",
+      "tnc3-alisc1.zijieapi.com",
+      "tnc3-bjlgy.zijieapi.com",
+      "tnc11-aliec2.zijieapi.com",
+      "tnc3-aliec2.bytedance.com"
+    ],
+    "share_cookie_host_list": ".snssdk.com,.zijieapi.com,.ulpay.com,.fqnovel.com,.ecombdapi.com,.luckysf.net,.iluckysf.net,.awemeughun.com,.awemeugsoul.com",
+    "tnc_config": {
+      "host_replace_map": {},
+      "local_enable": 0,
+      "local_host_filter": [],
+      "probe_enable": 1,
+      "update_interval": 1800,
+      "update_random_range": 30
+    },
+    "tnc_update_interval": 3600,
+    "tt_ssl_config": {
+      "enable_file_cache": 0
+    },
+    "ttnet_enable_br": 1,
+    "ttnet_enable_cronet_request_report": 1,
+    "ttnet_dispatch_actions": [ {
+      "act_priority": 2001,
+      "action": "tc",
+      "param": {
+        "contain_group": ["/"],
+        "host_group": ["*.snssdk.com", "*.ixigua.com", "a*.bytecdn.com", "a*.bytecdn.cn", "a*.pstatp.com"],
+        "scheme_replace": "https"
+      },
+      "rule_id": 13795
+    }, {
+      "act_priority": 3091,
+      "action": "dispatch",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 1,
+        "host_group": ["frontier.snssdk.com"],
+        "service_name": "change request",
+        "strategy_info": {
+          "frontier.snssdk.com": "frontier-toutiao.snssdk.com"
+        }
+      },
+      "rule_id": 23265
+    },  {
+      "act_priority": 35020,
+      "action": "dispatch",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 1,
+        "host_group": ["*"],
+        "service_name": "minigame_default",
+        "strategy_info": {
+          "minigame.zijieapi.com": "minigame5-normal.zijieapi.com"
+        }
+      },
+      "rule_id": 84872,
+      "sign": "1cc55db817717c22f69e79a2fa90686d"
+    }, {
+      "act_priority": 40050,
+      "action": "dispatch",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 5,
+        "host_group": ["minigame5-normal.zijieapi.com"],
+        "service_name": "minigame_serial_route",
+        "strategy_info": {
+          "candidates": [{
+            "host": "minigame5-normal.zijieapi.com",
+            "threshold": 5000,
+            "weight": 0
+          }, {
+            "host": "minigame3-normal.zijieapi.com",
+            "threshold": 5000,
+            "weight": 0
+          }],
+          "scheme_option": 1,
+          "working_mode": 2
+        }
+      },
+      "rule_id": 84872,
+      "sign": "38467ad2a092f37168e557e4a861408f"
+    }, {
+      "act_priority": 45040,
+      "action": "dispatch",
+      "description": "minigame_blocklist",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 3,
+        "host_group": ["minigame5-normal.zijieapi.com", "minigame3-normal.zijieapi.com"],
+        "strategy_info": {
+          "error_code": [403, 404, 500, 502, 503, 504],
+          "forbid_duration": 300,
+          "forbid_threshold": 0.2,
+          "least_sample": 3,
+          "target_hosts": ["minigame5-normal.zijieapi.com", "minigame3-normal.zijieapi.com"]
+        }
+      },
+      "rule_id": 84872,
+      "sign": "445421217448a3d0db73f33caf9db275"
+    },  {
+      "act_priority": 35030,
+      "action": "dispatch",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 1,
+        "host_group": ["*"],
+        "service_name": "ad_default",
+        "strategy_info": {
+          "ad.zijieapi.com": "ads5-normal.zijieapi.com",
+          "ads.zijieapi.com": "ads5-normal.zijieapi.com"
+        }
+      },
+      "rule_id": 88646,
+      "sign": "f9c57fe65a93abd11abcf6e447f4c295"
+    }, {
+      "act_priority": 40060,
+      "action": "dispatch",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 5,
+        "host_group": ["ads5-normal.zijieapi.com"],
+        "service_name": "ad_serial_route",
+        "strategy_info": {
+          "candidates": [{
+            "host": "ads5-normal.zijieapi.com",
+            "threshold": 5000,
+            "weight": 0
+          }, {
+            "host": "ads3-normal.zijieapi.com",
+            "threshold": 5000,
+            "weight": 0
+          }],
+          "scheme_option": 1,
+          "working_mode": 2
+        }
+      },
+      "rule_id": 88646,
+      "sign": "b1dcc3c09fe38e6ff3197b5cadfced56"
+    }, {
+      "act_priority": 45050,
+      "action": "dispatch",
+      "description": "ad_blocklist",
+      "param": {
+        "contain_group": ["/"],
+        "dispatch_strategy": 3,
+        "host_group": ["ads5-normal.zijieapi.com", "ads3-normal.zijieapi.com"],
+        "strategy_info": {
+          "error_code": [403, 404, 500, 502, 503, 504],
+          "forbid_duration": 300,
+          "forbid_threshold": 0.2,
+          "least_sample": 3,
+          "target_hosts": ["ads5-normal.zijieapi.com", "ads3-normal.zijieapi.com"]
+        }
+      },
+      "rule_id": 88646,
+      "sign": "10635cbfc7cfd79d7977468f04f96de8"
+    }, {
+      "act_priority": 45001,
+      "action": "dispatch",
+      "param": {
+        "dispatch_strategy": 3,
+        "equal_group": ["/q"],
+        "host_group": ["dig.bdurl.net"],
+        "service_name": "tthttpdns",
+        "strategy_info": {
+          "forbid_duration": 300,
+          "forbid_threshold": 0.2,
+          "least_sample": 5,
+          "target_hosts": ["dig.bdurl.net", "dig.zjurl.cn"]
+        }
+      },
+      "rule_id": 88834,
+      "sign": "9db016b2cc58bb594e09df641ae39e97"
+    }, {
+      "act_priority": 30100,
+      "action": "tc",
+      "param": {
+        "host_group": ["*.snssdk.com"],
+        "host_replace": "api.fqnovel.com",
+        "pattern_group": ["/luckycat/novel/.*", "/feoffline/luckycat/novel/novel_fission_page/?"]
+      },
+      "rule_id": 97018,
+      "sign": "9d8ba5ca8181b5b09e8886ba323b9ca5"
+    },   {
+      "act_priority": 3095,
+      "action": "tc",
+      "param": {
+        "contain_group": ["/luckycat/activity/settings"],
+        "host_group": ["tiger.luckysf.net"],
+        "host_replace": "polaris.zijieapi.com",
+        "service_name": "tiger_to_normal"
+      },
+      "rule_id": 115230,
+      "sign": "1b7f800003fdc38b38c8f481f54b01df"
+    }, {
+      "act_priority": 30010,
+      "action": "dispatch",
+      "param": {
+        "equal_group": ["/ies/speed/"],
+        "host_group": ["*"],
+        "service_name": "ies_speed"
+      },
+      "rule_id": 118589,
+      "set_req_priority": 50000,
+      "sign": "93f6e0d4153f98eca5b0727bc58c25b5"
+    }, {
+      "act_priority": 30020,
+      "action": "tc",
+      "param": {
+        "contain_group": ["/reading/"],
+        "host_group": ["*.snssdk.com"],
+        "host_replace": "api.fqnovel.com",
+        "service_name": "api"
+      },
+      "rule_id": 118589,
+      "sign": "ef7b703c7ba07190d2ca664e80bb8724"
+    }, {
+      "act_priority": 30030,
+      "action": "dispatch",
+      "param": {
+        "contain_group": [
+          "/"
+        ],
+        "dispatch_strategy": 1,
+        "host_group": [
+          "rtlog.snssdk.com",
+          "rtlog.zijieapi.com"
+        ],
+        "service_name": "rtlog_dispatch",
+        "strategy_info": {
+          "rtlog.snssdk.com": "rtlog5-applog.fqnovel.com",
+          "rtlog.zijieapi.com": "rtlog5-applog.fqnovel.com"
+        }
+      },
+      "rule_id": 123821,
+      "sign": "d745ec6166e4b5e18ed79740a1ef5e53"
+    },
+
+      {
+        "act_priority": 30040,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 1,
+          "host_group": ["log.snssdk.com"],
+          "service_name": "log_dispatch",
+          "strategy_info": {
+            "log.snssdk.com": "log5-applog.fqnovel.com"
+          }
+        },
+        "rule_id": 118589,
+        "sign": "18fe911264b384436c18225489b1907f"
+      }, {
+        "act_priority": 30050,
+        "action": "tc",
+        "param": {
+          "contain_group": ["/"],
+          "host_group": ["p*.pstatp.com"],
+          "host_replace": "p1-reading.byteimg.com"
+        },
+        "rule_id": 118589,
+        "sign": "e800415523fb46223a5652bce78929ed"
+      }, {
+        "act_priority": 30060,
+        "action": "tc",
+        "param": {
+          "contain_group": ["/img/"],
+          "host_group": ["sf*-ttcdn-tos.pstatp.com"],
+          "host_replace": "p1-reading.byteimg.com"
+        },
+        "rule_id": 118589,
+        "sign": "b9458134e65e5782010d163ea2c10d45"
+      }, {
+        "act_priority": 30070,
+        "action": "tc",
+        "param": {
+          "contain_group": ["/"],
+          "host_group": ["sf*-ttcdn-tos.pstatp.com"],
+          "host_replace": "lf3-reading.fqnovelstatic.com"
+        },
+        "rule_id": 118589,
+        "sign": "6849bb070732af29c0df50c668a04f2e"
+      }, {
+        "act_priority": 30080,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 1,
+          "host_group": ["mon.snssdk.com"],
+          "service_name": "mon_dispatch",
+          "strategy_info": {
+            "mon.snssdk.com": "mon11-misc.fqnovel.com"
+          }
+        },
+        "rule_id": 118589,
+        "sign": "ee7702887dccefb47e8109c9b04f51a6"
+      }, {
+        "act_priority": 30090,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 1,
+          "host_group": ["bsync.snssdk.com"],
+          "service_name": "bsync_dispatch",
+          "strategy_info": {
+            "bsync.snssdk.com": "bsync3-normal.zijieapi.com"
+          }
+        },
+        "rule_id": 118589,
+        "sign": "b4d06284686bb3b3b4395df62d2adc93"
+      }, {
+        "act_priority": 30110,
+        "action": "tc",
+        "param": {
+          "host_group": ["*.com"],
+          "host_replace": "gecko.zijieapi.com",
+          "pattern_group": ["/[23]/status/[sz]f", "/api/v[23]/data/.*", "/gecko/server/.*", "/src/server/.*", "/gecko/api/.*", "/gurd/api/.*"]
+        },
+        "rule_id": 118589,
+        "sign": "ac3d2850ba1b2c8f573f9aa9abe767c1"
+      }, {
+        "act_priority": 30120,
+        "action": "tc",
+        "param": {
+          "contain_group": ["/"],
+          "host_group": ["abtest-ch.snssdk.com"],
+          "host_replace": "abtest3-misc.zijieapi.com"
+        },
+        "rule_id": 118589,
+        "sign": "9e2a738bc7d1917cc6ce502443eafdfc"
+      }, {
+        "act_priority": 30130,
+        "action": "tc",
+        "param": {
+          "contain_group": ["/"],
+          "host_group": ["mssdk.snssdk.com", "mssdk.bytedance.com"],
+          "host_replace": "mssdk.zijieapi.com"
+        },
+        "rule_id": 118589,
+        "sign": "a1f76b61752656d161e386487b0dd9b6"
+      }, {
+        "act_priority": 30140,
+        "action": "tc",
+        "param": {
+          "host_group": ["*.snssdk.com"],
+          "host_replace": "polaris.zijieapi.com",
+          "pattern_group": ["/luckycat/activity/settings/.*", "/luckycat/activity/interactive/.*", "/luckycat/crossover/.*", "/luckycat/activity/refresh_act_id/.*", "/luckycat/activity/apply_token/.*", "/luckycat/activity/share/info/.*", "/luckycat/activity/unbind_act_id/.*", "/luckycat/activity/revert_act_id/.*", "/ug_token/info/.*", "/share_strategy/v\\d+/.*"]
+        },
+        "rule_id": 118589,
+        "sign": "888187297bc5def48049b93cd030ba57"
+      }, {
+        "act_priority": 35010,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 1,
+          "host_group": ["*"],
+          "service_name": "default",
+          "strategy_info": {
+            "api.fqnovel.com": "api5-normal.fqnovel.com"
+          }
+        },
+        "rule_id": 118589,
+        "sign": "28519551023e99dafe3858fb62860795"
+      }, {
+        "act_priority": 35040,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 1,
+          "host_group": ["gecko.zijieapi.com"],
+          "service_name": "default_gecko",
+          "strategy_info": {
+            "gecko.zijieapi.com": "gecko5.zijieapi.com"
+          }
+        },
+        "rule_id": 118589,
+        "sign": "d2d0c51765b36c84a61868bfcf41403b"
+      }, {
+        "act_priority": 40010,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 5,
+          "host_group": ["api5-normal.fqnovel.com"],
+          "service_name": "fqnovel_api_serial_route",
+          "strategy_info": {
+            "candidates": [{
+              "host": "api5-normal.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }, {
+              "host": "api3-normal.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }],
+            "scheme_option": 1,
+            "working_mode": 2
+          }
+        },
+        "rule_id": 118589,
+        "sign": "25d9f32c738e6075cc17014b394dced7"
+      }, {
+        "act_priority": 40020,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 5,
+          "host_group": ["rtlog5-applog.fqnovel.com"],
+          "service_name": "fqnovel_rtlog_serial_route",
+          "strategy_info": {
+            "candidates": [{
+              "host": "rtlog5-applog.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }, {
+              "host": "rtlog3-applog.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }],
+            "scheme_option": 1,
+            "working_mode": 2
+          }
+        },
+        "rule_id": 118589,
+        "sign": "422971de95fbe724db53cc413fc0cbdb"
+      }, {
+        "act_priority": 40030,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 5,
+          "host_group": ["log5-applog.fqnovel.com"],
+          "service_name": "fqnovel_log_serial_route",
+          "strategy_info": {
+            "candidates": [{
+              "host": "log5-applog.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }, {
+              "host": "log3-applog.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }],
+            "scheme_option": 1,
+            "working_mode": 2
+          }
+        },
+        "rule_id": 118589,
+        "sign": "2fc4d260ec6477d1c2f2a3eb44423656"
+      }, {
+        "act_priority": 40040,
+        "action": "dispatch",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 5,
+          "host_group": ["mon11-misc.fqnovel.com"],
+          "service_name": "mon_serial_route",
+          "strategy_info": {
+            "candidates": [{
+              "host": "mon11-misc.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }, {
+              "host": "mon3-misc.fqnovel.com",
+              "threshold": 5000,
+              "weight": 0
+            }],
+            "scheme_option": 1,
+            "working_mode": 2
+          }
+        },
+        "rule_id": 118589,
+        "sign": "2feaf1ebb50e38a4910c9ab65a0ad3f3"
+      }, {
+        "act_priority": 45010,
+        "action": "dispatch",
+        "description": "api_blocklist",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 3,
+          "host_group": ["api5-normal.fqnovel.com", "api3-normal.fqnovel.com"],
+          "strategy_info": {
+            "error_code": [403, 404, 500, 502, 503, 504],
+            "forbid_duration": 300,
+            "forbid_threshold": 0.2,
+            "least_sample": 3,
+            "target_hosts": ["api5-normal.fqnovel.com", "api3-normal.fqnovel.com"]
+          }
+        },
+        "rule_id": 118589,
+        "sign": "f5f7403d6e2aced6a0d8573babfd29db"
+      }, {
+        "act_priority": 45020,
+        "action": "dispatch",
+        "description": "rtlog_blocklist",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 3,
+          "host_group": ["rtlog5-applog.fqnovel.com", "rtlog3-applog.fqnovel.com"],
+          "strategy_info": {
+            "error_code": [403, 404, 500, 502, 503, 504],
+            "forbid_duration": 300,
+            "forbid_threshold": 0.2,
+            "least_sample": 3,
+            "target_hosts": ["rtlog5-applog.fqnovel.com", "rtlog3-applog.fqnovel.com"]
+          }
+        },
+        "rule_id": 118589,
+        "sign": "7911fafe0921829070204509248ffefc"
+      }, {
+        "act_priority": 45030,
+        "action": "dispatch",
+        "description": "log_blocklist",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 3,
+          "host_group": ["log5-applog.fqnovel.com", "log3-applog.fqnovel.com"],
+          "strategy_info": {
+            "error_code": [403, 404, 500, 502, 503, 504],
+            "forbid_duration": 300,
+            "forbid_threshold": 0.2,
+            "least_sample": 3,
+            "target_hosts": ["log5-applog.fqnovel.com", "log3-applog.fqnovel.com"]
+          }
+        },
+        "rule_id": 118589,
+        "sign": "b301286d02a67bd522ed381faecbaa43"
+      }, {
+        "act_priority": 45060,
+        "action": "dispatch",
+        "description": "gecko_blocklist",
+        "param": {
+          "contain_group": ["/"],
+          "dispatch_strategy": 3,
+          "host_group": ["gecko5.zijieapi.com", "gecko3.zijieapi.com"],
+          "strategy_info": {
+            "error_code": [403, 404, 500, 502, 503, 504],
+            "forbid_duration": 300,
+            "forbid_threshold": 0.2,
+            "least_sample": 3,
+            "target_hosts": ["gecko5.zijieapi.com", "gecko3.zijieapi.com"]
+          }
+        },
+        "rule_id": 118589,
+        "sign": "53b4d438912d233eab2d5c0e3cc678e1"
+      }],
+    "ttnet_dispatch_actions_epoch": -247025153,
+    "ttnet_fake_network_detect_config": {
+      "bypass_httpdns": 1,
+      "detect_enable": 1,
+      "detect_hosts": [
+        "www.bytedance.com"
+      ],
+      "detect_result_timeout_ms": 3000,
+      "detect_timeout_ms": 5000,
+      "detect_types": [
+        1
+      ]
+    },
+    "ttnet_h2_config": {
+      "h2_session_check_enabled": 1,
+      "h2_session_check_interval": 65,
+      "ping_keepalive_hosts": [
+        "dig.bdurl.net:443",
+        "api3-normal-lf.fqnovel.com:443",
+        "api3-normal-hl.fqnovel.com:443",
+        "api3-normal-lq.fqnovel.com:443",
+        "api5-normal-lf.fqnovel.com:443",
+        "api5-normal-hl.fqnovel.com:443",
+        "api5-normal-lq.fqnovel.com:443",
+        "ads3-normal-lf.zijieapi.com:443",
+        "ads3-normal-hl.zijieapi.com:443",
+        "ads3-normal-lq.zijieapi.com:443",
+        "ads5-normal-lf.zijieapi.com:443",
+        "ads5-normal-hl.zijieapi.com:443",
+        "ads5-normal-lq.zijieapi.com:443"
+      ],
+      "ping_keepalive_interval": 30,
+      "ping_probe_timeout": 5,
+      "session_check_hosts": [
+        "dig.bdurl.net:443",
+        "api.fqnovel.com:443",
+        "ad.zijieapi.com:443"
+      ]
+    },
+    "ttnet_http_dns_addr": {
+      "api3-normal-hl.fqnovel.com": "220.243.141.215,220.243.141.216",
+      "api3-normal-lf.fqnovel.com": "122.14.229.102,122.14.229.7",
+      "api3-normal-lq.fqnovel.com": "122.14.229.103,220.243.141.217",
+      "api5-normal-hl.fqnovel.com": "220.243.141.215,220.243.141.216",
+      "api5-normal-lf.fqnovel.com": "122.14.229.102,122.14.229.7",
+      "api5-normal-lq.fqnovel.com": "122.14.229.103,220.243.141.217",
+      "dig.bdurl.net": "101.36.166.16,101.36.166.17,101.36.166.18,101.36.166.19",
+      "i-hl.snssdk.com": "220.243.141.223,220.243.141.224",
+      "i-lq.snssdk.com": "122.14.229.111,220.243.141.225",
+      "i.snssdk.com": "122.14.229.109,122.14.229.110",
+      "reading-hl.snssdk.com": "220.243.141.215,220.243.141.216",
+      "reading-lq.snssdk.com": "122.14.229.103,220.243.141.217",
+      "reading.snssdk.com": "122.14.229.102,122.14.229.7",
+      "tnc11-bjlgy.bytedance.com": "101.36.166.16,101.36.166.17,101.36.166.18,101.36.166.19",
+      "tnc11-bjlgy.zijieapi.com": "101.36.166.16,101.36.166.17,101.36.166.18,101.36.166.19",
+      "tnc3-bjlgy.bytedance.com": "101.36.166.16,101.36.166.17,101.36.166.18,101.36.166.19",
+      "tnc3-bjlgy.zijieapi.com": "101.36.166.16,101.36.166.17,101.36.166.18,101.36.166.19"
+    },
+    "ttnet_http_dns_enabled": 1,
+    "ttnet_http_dns_timeout": 3,
+    "ttnet_local_dns_time_out": 120,
+    "ttnet_local_dns_timeout_map": {
+      "api3-normal-hl.fqnovel.com": 3,
+      "api3-normal-lf.fqnovel.com": 3,
+      "api3-normal-lq.fqnovel.com": 3,
+      "api5-normal-hl.fqnovel.com": 3,
+      "api5-normal-lf.fqnovel.com": 3,
+      "api5-normal-lq.fqnovel.com": 3,
+      "dig.bdurl.net": 1,
+      "i-hl.snssdk.com": 3,
+      "i-lq.snssdk.com": 3,
+      "i.snssdk.com": 3,
+      "reading-hl.snssdk.com": 3,
+      "reading-lq.snssdk.com": 3,
+      "reading.snssdk.com": 3
+    },
+    "ttnet_multinetwork_config": {
+      "auto_switch": 0,
+      "cellular_to_wifi_conf": {
+        "detect_interval_ms": 3000,
+        "detect_target_hosts": [
+          "www.bytedance.com",
+          "www.toutiao.com"
+        ],
+        "recover_rtt_ms": 100,
+        "trigger_window_ms": 30000
+      },
+      "enable": 1,
+      "inter_proc_enable": 1,
+      "retry_paths_filter": [],
+      "wifi_to_cellular_conf": {
+        "poor_net_level": 3,
+        "trigger_window_ms": 7000
+      }
+    },
+    "ttnet_netlog_v1": {
+      "enable_error_log": 0,
+      "enable_normal_log": 1,
+      "error_log_cache_limit": 1000,
+      "error_log_output_interval": 600,
+      "error_log_output_limit": 3,
+      "error_targets": [],
+      "error_upload_interval": 3600,
+      "force_uploads": [],
+      "log_level": 2,
+      "split_file_log_count": 3000,
+      "split_file_log_interval": 600,
+      "temp_log_file_size_limit": 10,
+      "total_file_size_limit": 50,
+      "upload_size_limit": 10,
+      "upload_wifi": 0
+    },
+    "ttnet_preconnect_urls": {
+      "https://ad.zijieapi.com": 1,
+      "https://api.fqnovel.com": 1
+    },
+    "ttnet_prefer_dns_addr": {
+      "dig.zjurl.cn": "101.36.166.16,101.36.166.17,101.36.166.18,101.36.166.19"
+    },
+    "ttnet_request_retry_delay_interval_ms": 200,
+    "ttnet_request_retry_error_list": [
+      -21,
+      -109,
+      -7,
+      -126,
+      -100,
+      -101,
+      -106
+    ],
+    "ttnet_request_retry_max_attempts": 5,
+    "ttnet_socket_pool_param": {
+      "unused_idle_socket_timeout": 60,
+      "used_idle_socket_timeout": 90
+    },
+    "ttnet_tt_http_dns": 1,
+    "ttnet_url_dispatcher_enabled": 1
+  },
+"message": "success"
+}	classes2.dex
+://lynxview?hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=0&url=sslocal%3A%2F%2Flynxview%2F%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_monetize%252Fvip-page%252Ftemplate.js%26dr_brightness%3Dlight	classes3.dex
+://lynxview?loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&bounceDisable=1&customBrightnessScheme=1&url=sslocal%3A%2F%2Flynxview%3Fthread_strategy%3D2%26surl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx%252Fhot-topic-v1%252Ftemplate.js%253Fcell_id%253D6914906572011339784%2526cell_name%253D%25E4%25B9%25A6%25E8%258D%2592%25E5%25B9%25BF%25E5%259C%25BA%2526req_source%253Dtopic_list%2526tab_type%253D2%2526exposure_type%253D0%2526tab_child_type%253D1	classes3.dex
+://webview?hideNavigationBar=1&customBrightness=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fdevice-management.html%3Fcustom_brightness%3D1	classes3.dex
+://webview?hideNavigationBar=1&url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fdr-personal-info-list.html	classes3.dex
+://webview?hideStatusBar=1&hideNavigationBar=1&customBrightnessScheme=1&bounceDisable=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fserial%2Fpage%2Fauthor-center.html	classes3.dex
+://webview?hideStatusBar=1&hideNavigationBar=1&loadingButHideByFront=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fbook-comment-guide.html	classes3.dex
+://webview?hideStatusBar=1&hideNavigationBar=1&url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fbecome-writer.html	classes3.dex
+://webview?loadingButHideByFront=1&bounceDisable=1&hideStatusBar=1&hideNavigationBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Frank.html%3Fcell_id%3D6800923207869136909%26cell_sub_id%3D0%26cell_name%3D%25E6%258E%2592%25E8%25A1%258C%25E6%25A6%259C%26cell_gender%3D1%26has_audio_tab%3D1%26book_type%3D0%26audio_rank_names%3D%25E6%258E%25A8%25E8%258D%2590%25E6%25A6%259C%252C%25E5%25AE%258C%25E6%259C%25AC%25E6%25A6%259C%252C%25E7%2595%25AA%25E8%258C%2584%25E6%25A6%259C%252C%25E9%25BB%2591%25E9%25A9%25AC%25E6%25A6%259C%252C%25E7%2583%25AD%25E6%2590%259C%25E6%25A6%259C%26cell_id_opposite%3D6812858334333370375%26rank_names%3D%25E6%258E%25A8%25E8%258D%2590%25E6%25A6%259C%252C%25E5%25AE%258C%25E6%259C%25AC%25E6%25A6%259C%252C%25E7%2595%25AA%25E8%258C%2584%25E6%25A6%259C%252C%25E9%25BB%2591%25E9%25A9%25AC%25E6%25A6%259C%252C%25E7%2583%25AD%25E6%2590%259C%25E6%25A6%259C	classes3.dex
+://webview?loadingButHideByFront=1&bounceDisable=1&hideStatusBar=1&hideNavigationBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ftopic-hot-book.html	classes3.dex
+://webview?loadingButHideByFront=1&bounceDisable=1&hideStatusBar=1&hideNavigationBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Ffan-list.html	classes3.dex
+://webview?loadingButHideByFront=1&customBrightnessScheme=1&hideNavigationBar=1&bounceDisable=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fuser-social.html	classes3.dex
+://webview?loadingButHideByFront=1&customBrightnessScheme=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ftopic-user-invite.html	classes3.dex
+://webview?loadingButHideByFront=1&hideNavigationBar=1&bounceDisable=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fpersonal-ranking.html	classes3.dex
+://webview?loadingButHideByFront=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ftopic-with-coin-rules.html	classes3.dex
+://webview?loadingButHideByFront=1&url=https%3a%2f%2freading.snssdk.com%2freading_offline%2fdrweb%2fpage%2fserial-area.html	classes3.dex
+://webview?url=http%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fgift-rank.html&hideStatusBar=1&hideNavigationBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fmagic%2Feco%2Fruntime%2Frelease%2F63072d3a0a4dcd98df07645e%3FappType%3Ddragon%26magic_page_no%3D1%26tab_name%3D%26module_name%3D&hideNavigationBar=1&bounceDisable=1&hideStatusBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fmagic%2Feco%2Fruntime%2Frelease%2F69453cff8d882d085dc27fd6%3FappType%3Dphoenix%26magic_page_no%3D1%26magic_source%3Dmu_hgdjpfgzsm_zt6m%26activity%3D6944d083dcebfe061fe7ca5d%26entrance%3Dmessage&title=%e7%ba%a2%e6%9e%9c%e7%9f%ad%e5%89%a7%e8%af%84%e5%88%86%e8%a7%84%e5%88%99%e8%af%b4%e6%98%8e	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fblack-house.html&loadingButHideByFront=1&bounceDisable=1&hideStatusBar=1&hideNavigationBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Flogout.html&hideNavigationBar=1&hideStatusBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fmute-manage.html%3Fbook_id%3D123&loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&bounceDisable=1&customBrightnessScheme=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fchapter-end.html&loadingButHideByFront=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ffeedback-entry.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ffeedback-list.html&hideLoading=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ffeedback.html%3Fqr_id%3D74292%26parent_id%3D23681%26type%3Dappeal	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fhelp.html&hideLoading=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fmy-publish.html&loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&bounceDisable=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fnews-notice.html&loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&bounceDisable=1&customBrightnessScheme=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fserial-rank.html%3Fbook_id=__ReadingReplaceBookId__&loadingButHideByFront=1&hideNavigationBar=1&bounceDisable=1&hideStatusBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fvip-result.html&loadingButHideByFront=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Fvip.html&loadingButHideByFront=1&hideNavigationBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fcreative-income.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fgift-rank-v2.html&loadingButHideByFront=1&bounceDisable=1&hideStatusBar=1&hideNavigationBar=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fmy-follow.html&loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&bounceDisable=1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Faccount-data-usage.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fbook-operator.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fclock-in-help.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fcommunity-convention-ad.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fdr-applimit.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fdr-graph-privacy-v1.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fdr-privacy-v3-ad.html%3FfirstBasic%3D1	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fdr-sdk.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Ffans-description.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fgift-protocol-new.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fgift-protocol.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fhot-wire.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Flicense.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fonload-retain.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fpersonal-recommend.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fsavior-contract-manage.html&hideNavigationBar=0&bounceDisable=1&hideStatusBar=0	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Fteen-agreement.html	classes3.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Fwap%2Ftopic-savior.html	classes3.dex
+://webview?url=https://reading.snssdk.com/reading_offline/drweb/page/help-detail.html?id=24949&parent_id=23893	classes3.dex
+api5-normal-sinfonlineb.fqnovel.com	classes3.dex
+dragon1967://lynxview?customBrightnessScheme=1&hideLoading=1&hideNavigationBar=1&hideStatusBar=1&url=sslocal%3A%2F%2Flynxview%2F%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_monetize%252Fpublish-book-coin%252Ftemplate.js%26prefix%3Dreading_offline	classes3.dex
+dragon1967://lynxview?hideLoading=2&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=2&url=sslocal%3A%2F%2Flynxview%2F%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_monetize%252Fecom-search%252Ftemplate.js	classes3.dex
+dragon1967://webview?bounceDisable=1&needFqLogin=1&customBrightnessScheme=1&loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fcreative-task-detail.html%3Ftask_id%3D7304212942680457255%26custom_brightness%3D1%26entrance%3Dcreative_center%26task_entrance%3Dvideo_editor%26hide_task_btn%3D1	classes3.dex
+dragon1967://webview?customBrightnessScheme=0&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D6aad0537a8b8e6003b599f3b%26title%3D%25E4%25B9%25A6%25E8%25AF%2584%25E6%2580%25BB%25E7%25BB%2593%25E5%258A%259F%25E8%2583%25BD%25E4%25BD%25BF%25E7%2594%25A8%25E9%25A1%25BB%25E7%259F%25A5	classes3.dex
+dragon1967://webview?customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D67ac6d9e59bb060039d01a8f%26title%3Dai%25E4%25B9%25A6%25E8%25AF%2584%25E6%2580%25BB%25E7%25BB%2593%25E5%2590%2588%25E8%25A7%2584%25E8%25AF%25B4%25E6%2598%258E%26custom_brightness%3D1	classes3.dex
+dragon1967://webview?customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D683422ceb0572c0039bc20d9%26title%3D%25E6%25AE%25B5%25E8%25AF%2584%25E6%258C%2587%25E5%258D%2597	classes3.dex
+dragon1967://webview?enterAnim=3&loadingButHideByFront=1&hideNavigationBar=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb%2Fpage%2Ftopic-invite-answer-v2.html&enterAnim=3	classes3.dex
+dragon1967://webview?hideNavigationBar=1&bounceDisable=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Fmagic%2Feco%2Fruntime%2Frelease%2F69719c978dc44c070aa66b02%3FappType%3Ddragon%26magic_page_no%3D1%26skip_magic_redirect%3D1%26entrance%3Dpost	classes3.dex
+dragon1967://webview?hideStatusBar=1&hideNavigationBar=1&customBrightnessScheme=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Frobot-ai-list.html	classes3.dex
+dragon8662://lynxview?hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=0&url=sslocal%3A%2F%2Flynxview%2F%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fnrlynx_static%252Fvip-page%252Ftemplate.js%26dr_brightness%3Dlight	classes3.dex
+dragon8662://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D68ba973c31efeb00394eeaf7%26title%3D%25E5%25A5%25BD%25E5%2589%25A7%25E6%258A%25A2%25E5%2585%2588%25E7%259C%258B%25E6%259C%258D%25E5%258A%25A1%25E5%258D%258F%25E8%25AE%25AE%26custom_brightness%3D1%26is_multi_level_list%3D1&customBrightnessScheme=1	classes3.dex
+https://reading.snssdk.com/reading/bookapi/bookshelf	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb/page/invite-answer.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb/page/topic-create.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb/page/vip-popup.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/activity-topic-editor.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/author-popularity-rank.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/book-comment.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/book-list-post-create.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/book-wiki.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/drama-review-input.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/fan-groups.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/image-post-create-v2.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/paying-attention.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/praise-rank-list.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/reward-list.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/robot-detail.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/robot-list.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/script-detail.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/select-question-list.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/story-question-editor.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/topic-post-create-v2.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/topic-post-create-v3.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/topic.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/ugc-dynamic-detail.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/ugc-forward-editor.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/ugc-post-detail.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/ugc-story-detail.html	classes3.dex
+https://reading.snssdk.com/reading_offline/drweb_community_pia/page/robot-detail-pia.html	classes3.dex
+https://reading.snssdk.com/reading_offline/novelread/page/img-post-create.html	classes3.dex
+https://reading.snssdk.com/reading_offline/novelread/page/series-list-post-create.html	classes3.dex
+reading.snssdk.com/reading_offline/	classes3.dex
+sslocal://lynx?hideLoading=1&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=0&surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_static%2Fvip-page%2Ftemplate.js%3Fdr_brightness%3Dlight	classes3.dex
+sslocal://lynx_popup?pop_name=vip-halfpage-popup&popup_type=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fnrlynx_static%2Fvip-halfpage-popup%2Ftemplate.js	classes3.dex
+sslocal://lynx_popup?pop_name=vip-halfpage-popup&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_monetize%2Fvip-halfpage-popup%2Ftemplate.js	classes3.dex
+sslocal://lynx_popup?popup_type=1&dialog_enqueue=0&pop_name=coin-buy-book&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_monetize%2Fcoin-buy-book%2Ftemplate.js	classes3.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx%2Fcatalog-similar-booklist%2Ftemplate.js%3Fcell_id%3D7199965756308586533	classes3.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx%2Fself-excerpt%2Ftemplate.js%3Flimit%3D10%26offset%3D0%0A	classes3.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_dynamic_card%2Fecom-tabs-card%2Ftemplate.js&prefix=reading_offline	classes3.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_dynamic_card%2Fecom-tabs-card%2Ftemplate.js&prefix=reading_offline&enable_anniex=1	classes3.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_dynamic_card%2Fvip-tabs-card%2Ftemplate.js&prefix=reading_offline	classes3.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_monetize%2Fecom-search-page-card%2Ftemplate.js	classes3.dex
+sslocal://lynxview/?surl=sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_monetize%2Fbuy-book%2Ftemplate.js%3Fecom_entrance_form%3Dreal_book_prd%26feed_force_insert_items%3D2_3672879059811041393%252C2_3675161414047236116%252C2_3679419300743086323%252C2_3669108291193143436%252C2_3618194808528585389%252C2_3662473465602130176%252C2_3685307000666849601%252C2_3621857623386774551%26from%3Dorder_homepage%26enter_from%3Dorder_homepage%26page_name%3Dreal_book%26retention_popup_type%3Dstore_real_books_retain%26scene%3D3%26tab_id%3D1%26tab_name%3D%25E5%25AE%259E%25E4%25BD%2593%25E4%25B9%25A6%26history_path%3Dmine_tab_order_page__order_homepage.modulerealbook	classes3.dex
+sslocal://lynxview?customBrightnessScheme=0&hideLoading=0&hideNavigationBar=1&hideStatusBar=1&loadingButHideByFront=1&url=sslocal%3A%2F%2Flynxview%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fhglynx_creation%252Fseries-detail%252Ftemplate.js%26enable_canvas%3D1	classes3.dex
+sslocal://lynxview?customBrightnessScheme=1&surl=https://reading.snssdk.com/reading_offline/drlynx_distribution/ai-answer/template.js	classes3.dex
+sslocal://lynxview?hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=1&isClearNavigationBar=1&loadingButHideByFront=1&url=sslocal%3A%2F%2Flynxview%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_community%252Fblock-list-manager%252Ftemplate.js	classes3.dex
+sslocal://lynxview?hideLoading=1&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=1&loadingButHideByFront=0&url=sslocal%3A%2F%2Flynxview%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fhglynx_creation%252Fseries-list%252Ftemplate.js%253Fis_self%253D1%26loader_name%3Dforest%26ban_swipe_refresh%3D1%26disable_force_vertical%3D1%26enable_canvas%3D1	classes3.dex
+sslocal://lynxview?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx%2Fsearch-topic-list%2Ftemplate.js&prefix=reading_offline&thread_strategy=2	classes3.dex
+sslocal://lynxview?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fnrlynx%2Fseries-post-btn%2Ftemplate.js	classes3.dex
+sslocal://lynxview?thread_strategy=2&surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_community%2Feditor-story-template-tab%2Ftemplate.js	classes3.dex
+sslocal://operationTopic?bookId=1234&topicId=7259381523781014331&reportFrom=%7B%22topic_id%22%3A%227259381523781014331%22%2C%22book_id%22%3A%221234%22%2C%22conversation_id%22%3A%221717900201428411%22%2C%22topic_position%22%3A%22im%22%7D&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Ftopic.html%3Fneed_report_button%3D1%26topic_id%3D7259381523781014331%26book_id%3D1234%26big_title%3D%25E5%2585%25AC%25E5%2591%258A%25E8%25AF%25A6%25E6%2583%2585	classes3.dex
+sslocal://webview?customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D677cc6c3db2a990038bf453e%26title%3DAI%E6%9F%A5%E8%AF%A2%E5%8A%9F%E8%83%BD%E4%BD%BF%E7%94%A8%E9%A1%BB%E7%9F%A5%26custom_brightness%3D1	classes3.dex
+sslocal://webview?hideNavigationBar=1&bounceDisable=1&customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fnovelread%2Fpage%2Fvideo-post-create.html%3Fcustom_brightness%3D1	classes3.dex
+sslocal://webview?hideNavigationBar=1&disabledVerticalScrollBar=1&customBrightnessScheme=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fhgweb_creation%2Fpage%2Fupload-work.html%3F%26custom_brightness%3D1	classes3.dex
+sslocal://webview?hideNavigationBar=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fhgweb_creation%2Fpage%2Fseries-info-edit.html%3FdisabledVerticalScrollBar%3D1%26custom_brightness%3D1	classes3.dex
+sslocal://webview_dialog?disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fwap%2Fpage%2Fgecko-info.html	classes3.dex
+initZlink ,ZLINK_FLAG_OLD = reading.snssdk.com/z, ZLINK_HOST_OLD = reading.snssdk.com, ZLINK_HOST = zlink.fqnovel.com, ZLINK_HOST_UG = fqnovel.ugurl.cn	classes4.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fnrlynx_monetize_search%2Fecom-search-page-card%2Ftemplate.js&prefix=reading_offline	classes4.dex
+sslocal://lynxview?customBrightnessScheme=1&hideLoading=1&hideNavigationBar=1&hideStatusBar=1&loadingButHideByFront=1&url=sslocal%3A%2F%2Flynxview%3F__dev%3D1%26isMonitorEnabled%3Dtrue%26surl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_creation%252Fvideo-work-center%252Ftemplate.js%253F%26thread_strategy%3D2	classes4.dex
+https://reading.snssdk.com/reading/bookapi/	classes5.dex
+dragon1967://lynxview?hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=1&isClearNavigationBar=1&loadingButHideByFront=1&url=sslocal%3A%2F%2Flynxview%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_community_p0%252Fmy-message%252Ftemplate.js%253Fmsg_group_type%253D19	classes6.dex
+dragon1967://ugcEditor?relativeType=5&relativeId=0&origin_type=7&postType=2&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Ftopic-post-create-v2.html%3Forigin_type%3D7%26business_param%3D%257B%2522source%2522%253A4%257D%26from%3Dauthor-center	classes6.dex
+dragon1967://webview?hideStatusBar=1&hideNavigationBar=1&bounceDisable=1&customBrightnessScheme=1&disabledVerticalScrollBar=1&needFqLogin=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Fidentity-verified.html%3Fpage_scene%3D5%26enter_from%3Dauthor-center	classes6.dex
+dragon1967://webview?url=https%3A%2F%2Freading.snssdk.com%2Fmagic%2Feco%2Fruntime%2Frelease%2F6a4cb9661a06e6072157af52%3Factivity%3D6a4ca39e2c297e52c6abb210%26appType%3Ddragon%26magic_page_no%3D1%26magic_source%3Dmp_default%26module_name%3D%25E6%2596%25B0%25E5%25B9%25BF%25E5%259C%25BA%25E4%25BB%258B%25E7%25BB%258D%25E9%25A1%25B5%26tab_name%3D&hideNavigationBar=1&bounceDisable=1&hideStatusBar=1	classes6.dex
+dragon1967://webview?url=https://reading.snssdk.com/wap/fq-real-name-authentication-service-agreement.html	classes6.dex
+https://reading.snssdk.com/magic/eco/runtime/release/6969c19a577e5dbc39e5536a?appType=dragon&magic_page_no=1&skip_magic_redirect=1&entrance=editor	classes6.dex
+https://reading.snssdk.com/magic/eco/runtime/release/69719c978dc44c070aa66b02?appType=dragon&magic_page_no=1&skip_magic_redirect=1&entrance=post	classes6.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/creative-income.html?custom_brightness=1&enter_from=creative_center&page_scene=3&show_profit_analysis=1	classes6.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/ugc-post-detail.html?post_id=	classes6.dex
+https://reading.snssdk.com/reading_offline/serial/page/article-editor.html?referer=serial_center	classes6.dex
+https://reading.snssdk.com/reading_offline/serial/page/author-notice.html?enter_from=	classes6.dex
+https://reading.snssdk.com/reading_offline/serial/page/author-register.html?enter_from=	classes6.dex
+https://reading.snssdk.com/reading_offline/serial/page/chapter-manage.html?enter_from=	classes6.dex
+https://reading.snssdk.com/reading_offline/serial/page/writing-helper.html?enter_from=	classes6.dex
+$GET api.fqnovel.com/luckycat/novel/v1/task/alarm_clock/page	classes7.dex
+$GET api.fqnovel.com/luckycat/novel/v1/task/book_ecom_page	classes7.dex
+$GET api.fqnovel.com/luckycat/novel/v1/unify/bookshelf_sign_in/page_data	classes7.dex
+$GET api.fqnovel.com/luckycat/novel/v1/user/gold_box_page	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/1/task/collect_task/auto_add	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/1/task/done/daily_short_video_collect	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/1/task/done/mix_task_collect	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/consume/consumption_strategy	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/report/ad_comment	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/resource/resource_detail	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/alarm_clock/update_time	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/alarm_clock	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/alarm_clock_sign_in	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/do_multi_reward	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/excitation_ad_read_gain	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/excitation_ad_surprise_v2	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/listen_merge	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/read_merge	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/role_redpack	classes7.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/surprise_reward_v2	classes7.dex
+dragon1967://lynxview?hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=0&isClearNavigationBar=1&url=sslocal%3A%2F%2Flynxview%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_monetize%252Fecom-search%252Ftemplate.js%253Fsearch_type%253D0%2526report_info%253D%257B%2522enter_from%2522%253A%2522harmony_ecom%2522%252C%2522search_position%2522%253A%2522harmony_ecom%2522%257D&dr_brightness=light	classes7.dex
+reading.snssdk.com/z	classes7.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_monetize%2Fecom-search-page-card%2Ftemplate.js&prefix=reading_offline	classes7.dex
+zlink.fqnovel.com	classes7.dex
+dragon1967://webview?customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D691d3650284bff00385893f2%26title%3DAI%25E9%2597%25AE%25E4%25B9%25A6%25E4%25BD%25BF%25E7%2594%25A8%25E9%25A1%25BB%25E7%259F%25A5%26custom_brightness%3D1	classes9.dex
+dragon1967://webview?hideNavigationBar=1&bounceDisable=1&hideStatusBar=1&url=https%3A%2F%2Freading.snssdk.com%2Fmagic%2Feco%2Fruntime%2Frelease%2F69fae6b6330852718b560a7e%3FappType%3Ddragon%26magic_page_no%3D1	classes9.dex
+sslocal://lynx_popup?pop_name=report-feedback-popup&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx_community%2Freport-feedback-popup%2Ftemplate.js%3Fcustom_brightness%3D1%26customBrightnessScheme%3D0%26panelKey%3Dai_generated_book_reports_feedback%26panelType%3D1&soft_input_mode=16&enable_android_back=1	classes9.dex
+$GET api.fqnovel.com/luckycat/novel/1/push_switch/get	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/1/task/watch_history_short_video/detail	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/1/widget/get_ecom_info	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/bookmall/bubble_list	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/bookmall/sign_in_popup	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/feature/get_user_feature	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/icon/avatar_info	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/material/pendant	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/task/book_ecom_treasure/detail	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/task/ecom_book_shopping_earn_money/detail	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/task/read/detail	classes10.dex
+$GET api.fqnovel.com/luckycat/novel/v1/task/tab_bubbles	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/1/push_switch/set	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/1/report/resource	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/1/task/daily_short_video_collect/auto_add	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/anchor/get	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/floating_window/get	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/flow/event_report	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/privilege/low_active_ad_free	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/resource/end_chapter	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/resource/resource_plan	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/auth_aweme_cash_reward	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/book_ecom_browse_ip_product	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/book_ecom_treasure	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/browse_ip_product	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/ecom_book_shopping_earn_money	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/excitation_ad_book_ecom_treasure	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/novel_aweme_video_incentive_goldcoin	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/power_up	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/done/transfer_task	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/report/device_info	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/report/double	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/switch/single_book_random_award	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v1/task/watch_new_video_continue/renew	classes10.dex
+$POST api.fqnovel.com/luckycat/novel/v2/resource/resource_plan	classes10.dex
+://operationTopic?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrweb_community%2Fpage%2Ftopic.html%3Ftopic_id%3D7309818542025802266%26need_report_button%3D1%26book_id%3D1234%26big_title%3D%2525E5%252585%2525AC%2525E5%252591%25258A%2525E8%2525AF%2525A6%2525E6%252583%252585%26customBrightnessScheme%3D0&bookId=1234&topicId=7309818542025802266&o_key_url=&reportFrom=%7B%22topic_id%22%3A%227309818542025802266%22%2C%22book_id%22%3A%221234%22%2C%22topic_position%22%3A%22im%22%7D	classes11.dex
+://webview?url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D6638c14b3ffc05002d93eb93%26title%3D%25E4%25BA%25B2%25E5%25AF%2586%25E5%25BA%25A6%25E5%258A%259F%25E8%2583%25BD%25E4%25BB%258B%25E7%25BB%258D%26custom_brightness%3D1&customBrightnessScheme=1	classes11.dex
+https://reading.snssdk.com/	classes11.dex
+https://reading.snssdk.com/reading_offline/drweb/page/forum.html?tab=new&forum_id=	classes11.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/half-personal-ranking.html	classes11.dex
+https://reading.snssdk.com/reading_offline/novelread/page/playlet-comment.html	classes11.dex
+api.fqnovel.com	classes12.dex
+dragon1967://webview?customBrightnessScheme=1&disabledVerticalScrollBar=1&url=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlazy%2Fpage%2Fgeneral-rules.html%3Fpage_id%3D691eda0c284bff0038589427%26title%3D%25E8%25B7%25B3%25E4%25B8%2580%25E8%25B7%25B3%25E6%25B8%25B8%25E6%2588%258F%25E8%25A7%2584%25E5%2588%2599	classes13.dex
+https://api.fqnovel.com/luckycat/novel/v1/task/tab_bubbles	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/bookshelf_sign_in	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/daily_1min_earn_money	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/daily_short_video_collect	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/login_reward	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/meal	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/meal_continue_signin	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/mix_task_collect	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/open_push_permission	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/popup_redelivery	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/series_follow	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/sign_in	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/sleep	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/treasure_task	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/done/treasure_task?scene=	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/excitation_ad_right/detail	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/getLoginRewardInfo	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/get_ad_info	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/payload/series_follow	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/sign_in/detail	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/sign_in/reminder	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v1/task/sleep/page	classes13.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/v2/task/treasure_task/detail	classes13.dex
+https://reading.snssdk.com/luckycat/novel/v2/task/done/jump_jump	classes13.dex
+https://reading.snssdk.com/luckycat/novel/v2/task/payload/jump_jump	classes13.dex
+https://zlink.fqnovel.com/R67w8	classes13.dex
+aweme://lynxview?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fdrlynx%2Fgame-center%2Ftemplate.js%3F	classes17.dex
+dragon1967://lynxview?hideLoading=0&hideNavigationBar=1&hideStatusBar=1&customBrightnessScheme=1&isClearNavigationBar=1&loadingButHideByFront=1&url=sslocal%3A%2F%2Flynxview%3Fsurl%3Dhttps%253A%252F%252Freading.snssdk.com%252Freading_offline%252Fdrlynx_community_p0%252Fmy-message%252Ftemplate.js%253Fmsg_group_type%253D10	classes17.dex
+https://reading.snssdk.com/reading/bookapi/bookshelf/info	classes17.dex
+https://reading.snssdk.com/reading_offline/drweb_community/page/topic-post-detail.html	classes17.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fnrlynx%2Fseries-list-page-card%2Ftemplate.js	classes17.dex
+sslocal://lynxview/?surl=https%3A%2F%2Freading.snssdk.com%2Freading_offline%2Fnrlynx%2Fseries-list-popup-card%2Ftemplate.js	classes17.dex
+https://api-sinfonlinea.fqnovel.com	classes23.dex
+https://reading.snssdk.com	classes23.dex
+{
+  "api_config": {
+    "apis": {
+      "task_homepage": {
+        "is_main": 1,
+        "url": "https://api-sinfonlinea.fqnovel.com/toutiao/ecom/mall/task_homepage",
+        "api_type": 2,
+        "method": "GET",
+        "data": {},
+        "headers": {},
+        "params": {
+          "server_force_insert": "1",
+          "only_entrance": "0",
+          "render_purchase": "1",
+          "with_live_product": "1",
+          "count": "10",
+          "with_tabs": "1",
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "feature_version": "new_operate_resource",
+          "cursor": "0",
+          "preload": "1",
+          "fe_version": "20032",
+          "page_num": "1",
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": "1",
+          "last_actions": "",
+          "feedbacks": "",
+          "mall_fe_version": "10001"
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "seckill_filters",
+          "allowance_filters",
+          "preview_id",
+          "acquire_from",
+          "boost_first_category_id_list",
+          "client_extra_params",
+          "ec_device_score",
+          "is_new_client",
+          "dynamic_settings_version",
+          "polling_settings_version",
+          "luckydog_base",
+          "luckydog_sdk_version",
+          "static_settings_version",
+          "luckydog_token",
+          "luckydog_data",
+          "luckydog_api_version",
+          "task_mall_jump_schema",
+          "widget_list",
+          "last_scm_build_version",
+          "push_permission_status",
+          "disk_manual_clean_size",
+          "show_clear_task"
+        ]
+      },
+      "task_prefetch_homepage": {
+        "is_main": 1,
+        "url": "https://api-sinfonlinea.fqnovel.com/toutiao/ecom/mall/preload_homepage",
+        "api_type": 2,
+        "method": "GET",
+        "data": {},
+        "headers": {},
+        "params": {
+          "server_force_insert": "1",
+          "only_entrance": "0",
+          "render_purchase": "1",
+          "with_live_product": "1",
+          "count": "10",
+          "with_tabs": "1",
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "feature_version": "new_operate_resource",
+          "cursor": "0",
+          "preload": "1",
+          "fe_version": "20032",
+          "page_num": "1",
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": "1",
+          "last_actions": "",
+          "feedbacks": "",
+          "mall_fe_version": "10001"
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "seckill_filters",
+          "allowance_filters",
+          "preview_id",
+          "acquire_from",
+          "boost_first_category_id_list",
+          "client_extra_params",
+          "ec_device_score",
+          "is_new_client",
+          "is_first_launch",
+          "dynamic_settings_version",
+          "polling_settings_version",
+          "luckydog_base",
+          "luckydog_sdk_version",
+          "static_settings_version",
+          "luckydog_token",
+          "luckydog_data",
+          "luckydog_api_version",
+          "widget_list",
+          "last_scm_build_version",
+          "push_permission_status",
+          "disk_manual_clean_size",
+          "show_clear_task"
+        ]
+      },
+      "homepage": {
+        "is_main": 1,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/homepage",
+        "api_type": 2,
+        "method": "GET",
+        "params": {
+          "render_purchase": "1",
+          "with_live_product": "1",
+          "count": "10",
+          "with_tabs": "1",
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "cursor": "0",
+          "preload": "1",
+          "fe_version": "20032",
+          "page_num": "1",
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": "1",
+          "feedbacks": ""
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "seckill_filters",
+          "allowance_filters",
+          "preview_id",
+          "acquire_from",
+          "boost_first_category_id_list",
+          "client_extra_params",
+          "enter_req_id",
+          "saas_scene"
+        ]
+      },
+      "prefetch_homepage": {
+        "is_main": 1,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/prefetch/homepage",
+        "api_type": 2,
+        "method": "GET",
+        "params": {
+          "render_purchase": "1",
+          "with_live_product": "1",
+          "count": "10",
+          "with_tabs": "1",
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "cursor": "0",
+          "preload": "1",
+          "fe_version": "20032",
+          "page_num": "1",
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": "1",
+          "feedbacks": ""
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "seckill_filters",
+          "allowance_filters",
+          "preview_id",
+          "acquire_from",
+          "boost_first_category_id_list",
+          "client_extra_params"
+        ]
+      },
+      "favorite_feed": {
+        "api_type": 0,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/homepage/favorite/feed",
+        "method": "GET",
+        "params": {
+          "render_purchase": "1",
+          "with_live_product": "1",
+          "count": "10",
+          "with_tabs": "1",
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "cursor": "0",
+          "preload": "1",
+          "page_num": "1",
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": "1",
+          "feedbacks": ""
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "tab_id",
+          "seckill_filters",
+          "allowance_filters",
+          "acquire_from",
+          "client_extra_params"
+        ]
+      },
+      "tool_list": {
+        "api_type": 0,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/tool/list",
+        "method": "GET"
+      },
+      "negfeedback": {
+        "api_type": 2,
+        "url": "https://ecom5-normal-hl.ecombdapi.com/aweme/v2/commerce/negfeedback/style",
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "suggest_words": {
+        "api_type": 0,
+        "url": "https://api-sinfonlinea.fqnovel.com/ecom/v1/search_suggest",
+        "method": "GET",
+        "data": {},
+        "headers": {},
+        "params": {}
+      },
+      "search_suggest": {
+        "api_type": 0,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/search_suggest",
+        "method": "GET",
+        "data": {},
+        "headers": {},
+        "params": {}
+      },
+      "common_impression": {
+        "api_type": 0,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/common/impression",
+        "method": "POST",
+        "client_param_keys": ["feed", "scene", "block", "enter_from"]
+      },
+      "homepage_post": {
+        "is_main": 1,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/homepage",
+        "api_type": 2,
+        "method": "POST",
+        "params": {
+          "render_purchase": 1,
+          "with_live_product": 1,
+          "count": 10,
+          "with_tabs": true,
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "cursor": 0,
+          "preload": 1,
+          "fe_version": 20032,
+          "page_num": 1,
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": true,
+          "feedbacks": ""
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "seckill_filters",
+          "allowance_filters",
+          "preview_id",
+          "acquire_from",
+          "boost_first_category_id_list",
+          "client_extra_params",
+          "enter_req_id"
+        ]
+      },
+      "favorite_feed_post": {
+        "api_type": 0,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/homepage/favorite/feed",
+        "method": "POST",
+        "params": {
+          "render_purchase": 1,
+          "with_live_product": 1,
+          "count": 10,
+          "with_tabs": true,
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "cursor": 0,
+          "preload": 1,
+          "page_num": 1,
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": true,
+          "feedbacks": ""
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "tab_id",
+          "seckill_filters",
+          "allowance_filters",
+          "acquire_from",
+          "client_extra_params"
+        ]
+      },
+      "prefetch_homepage_post": {
+        "is_main": 1,
+        "url": "https://api-sinfonlinea.fqnovel.com/api/mall/bff/prefetch/homepage",
+        "api_type": 2,
+        "method": "POST",
+        "params": {
+          "render_purchase": 1,
+          "with_live_product": 1,
+          "count": 10,
+          "with_tabs": true,
+          "page_name": "order_homepage",
+          "ecom_scene_id": "1031",
+          "recommend_back_up_offset": 0,
+          "cursor": 0,
+          "preload": 1,
+          "fe_version": 20032,
+          "page_num": 1,
+          "allowance_filters": "",
+          "seckill_filters": "",
+          "filters": "",
+          "can_apply_coupon": "1",
+          "feedbacks": ""
+        },
+        "client_param_keys": [
+          "traffic_from",
+          "triggers",
+          "feedbacks",
+          "cursor",
+          "enter_from",
+          "wysiwyg_position",
+          "wysiwyg_items",
+          "wysiwyg_scene_id",
+          "wysiwyg_block_name",
+          "page_num",
+          "recommend_back_up_offset",
+          "filters",
+          "seckill_filters",
+          "allowance_filters",
+          "preview_id",
+          "acquire_from",
+          "boost_first_category_id_list",
+          "client_extra_params"
+        ]
+      }
+    }
+  }
+}	classes23.dex
+https://api.fqnovel.com/luckycat/novel/v2/resource/resource_plan	classes24.dex
+.fqnovel.com/ug/widget/get_template	classes26.dex
+https://api.fqnovel.com/	classes26.dex
+https://api.fqnovel.com/novel_ug/novel_platform/v1/douyin/share_id	classes26.dex
+https://api5-normal-sinfonlinea.fqnovel.com/	classes26.dex
+https://api5-normal-sinfonlinea.fqnovel.com/luckycat/novel/1/desktop_widget/info	classes26.dex
+https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/widgets/book/	classes26.dex
+https://reading.snssdk.com/android-app-site-association	classes26.dex
+{"update_store_idc_path_list": ["/service/*/device_register/", "/service/*/device_register_only/", "/passport/*"],"add_store_idc_host_list": ["*.snssdk.com", "*.ctobsnssdk.com", "*.fqnovel.com", "*.zijieapi.com"]}	classes26.dex

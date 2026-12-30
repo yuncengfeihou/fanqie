@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fanqie": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-X", "utf8", "mcp/fanqie_mcp.py"]
+    }
+  }
+}

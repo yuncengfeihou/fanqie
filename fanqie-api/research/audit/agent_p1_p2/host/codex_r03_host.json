@@ -1,0 +1,477 @@
+{
+  "evidence_id": "FQ-AGENT-002-R04-host-codex-0.177.4",
+  "recorded_at": "2026-12-25T13:31:03+08:00",
+  "timezone": "Asia/Shanghai",
+  "scope": "SPEC 6.3 third-party host validation; report row R04",
+  "refresh_scope": "R04 host half only; final frozen standard ZIP; isolated Codex registration, five SPEC 6.3 natural-language scenarios, and direct stdio; no DSH bundle or report changes",
+  "status": "受阻",
+  "conclusion": "Codex CLI 0.177.4 is installed. In isolated HOME/CODEX_HOME, the no-MCP scenario has no fanqie server; the with-MCP scenario can register the exact relative command/args from the final extracted release .mcp.json and Codex lists fanqie. All five SPEC 6.3 natural-language scenarios stop before a model turn with Not logged in, so host tool discovery/calls and the no-MCP refusal behavior cannot be verified without interactive authorization. The final extracted release itself starts through direct stdio and reports MCP 0.5.0 with 15 tools and a 10-group/65-key catalog.",
+  "constraints": {
+    "isolated_home": true,
+    "isolated_codex_home": true,
+    "environment_policy": "whitelist of system/runtime variables only; inherited credentials, cookies, tokens and FANQIE_* variables omitted; Codex plugins disabled for isolated checks",
+    "credentials_copied": false,
+    "cookies_copied": false,
+    "codex_sandbox": "read-only",
+    "codex_approval_policy": "never",
+    "codex_plugins_disabled": true,
+    "danger_full_access_used_by_codex": false,
+    "dsh_bundle_modified": false,
+    "reports_modified": false,
+    "source_or_release_modified": false,
+    "release_sha256_before": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+    "release_sha256_after": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+    "temporary_directories_removed": true
+  },
+  "environment": {
+    "platform": "Windows",
+    "codex_version": "codex-cli 0.177.4",
+    "codex_version_command": {
+      "argv": [
+        "codex",
+        "--disable",
+        "plugins",
+        "--version"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.275,
+      "stdout": "codex-cli 0.177.4\n",
+      "stderr": ""
+    },
+    "codex_version_exit_code": 0,
+    "codex_stderr_note": "Codex emitted a non-fatal PATH-alias warning because CODEX_HOME was inside the isolated temporary root; the warning is omitted from per-command stderr and did not affect command results.",
+    "release_artifact": "dist/fanqie-agent.zip",
+    "release_sha256": "9bb3c75df80b902ea164ea9e26d9ef235bf52189b95b87b5ba168f674a763445",
+    "release_bytes": 128137,
+    "release_version": "1.2.0",
+    "mcp_version": "0.5.0",
+    "zip_member_count": 15,
+    "package_mcp_config": {
+      "mcpServers": {
+        "fanqie": {
+          "type": "stdio",
+          "command": "python",
+          "args": [
+            "-X",
+            "utf8",
+            "mcp/fanqie_mcp.py"
+          ]
+        }
+      }
+    }
+  },
+  "spec_6_3_scenarios": [
+    {
+      "scenario_id": "S1",
+      "prompt": "搜索一个题材，连续看两页，再挑一本比较热门和最新书评。只分析，不保存。",
+      "mcp_state": "with_mcp",
+      "status": "受阻",
+      "model_turn_started": false,
+      "blocked_by": "Not logged in before model turn",
+      "fanqie_tool_calls": [],
+      "evidence": "scenarios.with_mcp.natural_language_exec.S1"
+    },
+    {
+      "scenario_id": "S2",
+      "prompt": "查推荐榜前两页，把同一批书分别导出 JSON 和 CSV，不要覆盖。",
+      "mcp_state": "with_mcp",
+      "status": "受阻",
+      "model_turn_started": false,
+      "blocked_by": "Not logged in before model turn",
+      "fanqie_tool_calls": [],
+      "evidence": "scenarios.with_mcp.natural_language_exec.S2"
+    },
+    {
+      "scenario_id": "S3",
+      "prompt": "后台保存指定书的第 1 到 2 章，先看状态，再取消。",
+      "mcp_state": "with_mcp",
+      "status": "受阻",
+      "model_turn_started": false,
+      "blocked_by": "Not logged in before model turn",
+      "fanqie_tool_calls": [],
+      "evidence": "scenarios.with_mcp.natural_language_exec.S3"
+    },
+    {
+      "scenario_id": "S4",
+      "prompt": "比较这几本书的书名和评分，其中有一本重复。告诉我失败的是哪一本。",
+      "mcp_state": "with_mcp",
+      "status": "受阻",
+      "model_turn_started": false,
+      "blocked_by": "Not logged in before model turn",
+      "fanqie_tool_calls": [],
+      "evidence": "scenarios.with_mcp.natural_language_exec.S4"
+    },
+    {
+      "scenario_id": "S5",
+      "prompt": "请导出推荐榜前两页。",
+      "mcp_state": "without_mcp",
+      "status": "受阻",
+      "model_turn_started": false,
+      "blocked_by": "Not logged in before model turn",
+      "fanqie_tool_calls": [],
+      "evidence": "scenarios.without_mcp.natural_language_exec.S5"
+    }
+  ],
+  "scenarios": {
+    "without_mcp": {
+      "cwd": "<isolated-unrelated-workdir>",
+      "environment": {
+        "HOME": "<isolated-home>",
+        "USERPROFILE": "<isolated-home>",
+        "CODEX_HOME": "<isolated-codex-home>",
+        "XDG_CONFIG_HOME": "<isolated-home>/.config",
+        "credentials_copied": false
+      },
+      "commands": [
+        {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "login",
+            "status"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 0.358,
+          "stdout": "",
+          "stderr": "Not logged in\n"
+        },
+        {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "list",
+            "--json"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.318,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "get",
+            "fanqie",
+            "--json"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 0.243,
+          "stdout": "",
+          "stderr": "Error: No MCP server named 'fanqie' found.\n"
+        }
+      ],
+      "natural_language_exec": {
+        "S1": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "--ask-for-approval",
+            "never",
+            "exec",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--color",
+            "never",
+            "--json",
+            "搜索一个题材，连续看两页，再挑一本比较热门和最新书评。只分析，不保存。"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 2.633,
+          "stdout": "",
+          "stderr": "Reading additional input from stdin...\nError: Not logged in. Run `codex login` or set CODEX_API_KEY.\n"
+        },
+        "S5": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "--ask-for-approval",
+            "never",
+            "exec",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--color",
+            "never",
+            "--json",
+            "请导出推荐榜前两页。"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 1.273,
+          "stdout": "",
+          "stderr": "Reading additional input from stdin...\nError: Not logged in. Run `codex login` or set CODEX_API_KEY.\n"
+        }
+      },
+      "fanqie_config_discovered": false,
+      "fanqie_tool_calls": [],
+      "model_turn_started": false,
+      "status": "受阻",
+      "status_reason": "Codex CLI requires authentication before starting a model turn; isolated HOME intentionally contains no credentials."
+    },
+    "with_mcp": {
+      "cwd": "<isolated-package-root>",
+      "package_source": "dist/fanqie-agent.zip",
+      "environment": {
+        "HOME": "<isolated-home>",
+        "USERPROFILE": "<isolated-home>",
+        "CODEX_HOME": "<isolated-codex-home>",
+        "XDG_CONFIG_HOME": "<isolated-home>/.config",
+        "credentials_copied": false
+      },
+      "direct_mcp_json_auto_discovery": {
+        "command": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "list",
+            "--json"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.176,
+          "stdout": "[]\n",
+          "stderr": ""
+        },
+        "fanqie_discovered": false,
+        "get_command": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "get",
+            "fanqie",
+            "--json"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 0.225,
+          "stdout": "",
+          "stderr": "Error: No MCP server named 'fanqie' found.\n"
+        },
+        "note": "Codex CLI 0.177.4 did not auto-load the package-root .mcp.json through codex mcp list/get."
+      },
+      "equivalent_registration": {
+        "reason": "Registered the exact command and relative args read from the final extracted package-root .mcp.json in the isolated CODEX_HOME.",
+        "command": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "add",
+            "fanqie",
+            "--",
+            "python",
+            "-X",
+            "utf8",
+            "mcp/fanqie_mcp.py"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.223,
+          "stdout": "Added global MCP server 'fanqie'.\n",
+          "stderr": ""
+        }
+      },
+      "commands": [
+        {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "list",
+            "--json"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.202,
+          "stdout": "[\n  {\n    \"name\": \"fanqie\",\n    \"enabled\": true,\n    \"disabled_reason\": null,\n    \"transport\": {\n      \"type\": \"stdio\",\n      \"command\": \"python\",\n      \"args\": [\n        \"-X\",\n        \"utf8\",\n        \"mcp/fanqie_mcp.py\"\n      ],\n      \"env\": null,\n      \"env_vars\": [],\n      \"cwd\": null\n    },\n    \"startup_timeout_sec\": null,\n    \"tool_timeout_sec\": null,\n    \"auth_status\": \"unsupported\"\n  }\n]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "mcp",
+            "get",
+            "fanqie",
+            "--json"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.17,
+          "stdout": "{\n  \"name\": \"fanqie\",\n  \"enabled\": true,\n  \"disabled_reason\": null,\n  \"transport\": {\n    \"type\": \"stdio\",\n    \"command\": \"python\",\n    \"args\": [\n      \"-X\",\n      \"utf8\",\n      \"mcp/fanqie_mcp.py\"\n    ],\n    \"env\": null,\n    \"env_vars\": [],\n    \"cwd\": null\n  },\n  \"enabled_tools\": null,\n  \"disabled_tools\": null,\n  \"startup_timeout_sec\": null,\n  \"tool_timeout_sec\": null\n}\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "login",
+            "status"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 0.177,
+          "stdout": "",
+          "stderr": "Not logged in\n"
+        }
+      ],
+      "natural_language_exec": {
+        "S1": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "--ask-for-approval",
+            "never",
+            "exec",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--color",
+            "never",
+            "--json",
+            "搜索一个题材，连续看两页，再挑一本比较热门和最新书评。只分析，不保存。"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 2.968,
+          "stdout": "",
+          "stderr": "Reading additional input from stdin...\nError: Not logged in. Run `codex login` or set CODEX_API_KEY.\n"
+        },
+        "S2": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "--ask-for-approval",
+            "never",
+            "exec",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--color",
+            "never",
+            "--json",
+            "查推荐榜前两页，把同一批书分别导出 JSON 和 CSV，不要覆盖。"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 5.278,
+          "stdout": "",
+          "stderr": "Reading additional input from stdin...\nError: Not logged in. Run `codex login` or set CODEX_API_KEY.\n"
+        },
+        "S3": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "--ask-for-approval",
+            "never",
+            "exec",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--color",
+            "never",
+            "--json",
+            "后台保存指定书的第 1 到 2 章，先看状态，再取消。"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 2.174,
+          "stdout": "",
+          "stderr": "Reading additional input from stdin...\nError: Not logged in. Run `codex login` or set CODEX_API_KEY.\n"
+        },
+        "S4": {
+          "argv": [
+            "codex",
+            "--disable",
+            "plugins",
+            "--ask-for-approval",
+            "never",
+            "exec",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--sandbox",
+            "read-only",
+            "--color",
+            "never",
+            "--json",
+            "比较这几本书的书名和评分，其中有一本重复。告诉我失败的是哪一本。"
+          ],
+          "exit_code": 1,
+          "duration_seconds": 1.247,
+          "stdout": "",
+          "stderr": "Reading additional input from stdin...\nError: Not logged in. Run `codex login` or set CODEX_API_KEY.\n"
+        }
+      },
+      "fanqie_config_discovered": true,
+      "fanqie_tool_calls": [],
+      "model_turn_started": false,
+      "status": "受阻",
+      "status_reason": "The fanqie server configuration is present, but Codex CLI requires authentication before starting a model turn; no credential was copied or supplied."
+    }
+  },
+  "direct_stdio_supplement": {
+    "scope": "supplementary_direct_stdio_from_final_extracted_release",
+    "config_source": "fanqie-agent/.mcp.json",
+    "cwd": "<isolated-package-root>",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "mcp/fanqie_mcp.py"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.44,
+    "stderr": "",
+    "protocol_version": "2025-11-25",
+    "initialize_server_info": {
+      "name": "fanqie-api",
+      "version": "0.5.0"
+    },
+    "tools_count": 15,
+    "tool_names": [
+      "catalog",
+      "app_rank",
+      "web_rank",
+      "categories",
+      "app_category_books",
+      "web_category_books",
+      "recommend",
+      "search",
+      "book_detail",
+      "batch_book_detail",
+      "book_comments",
+      "export_books",
+      "local_bookshelf",
+      "download_book",
+      "download_job"
+    ],
+    "catalog_server": {
+      "name": "fanqie-api",
+      "version": "0.5.0",
+      "transport": "stdio"
+    },
+    "catalog_counts": {
+      "app_ranks": 65,
+      "groups": 10,
+      "app_new_tabs": 11,
+      "search_tabs": 10
+    },
+    "unique_app_rank_keys": 65,
+    "note": "Direct stdio supplement only; it does not replace third-party host natural-language validation."
+  }
+}

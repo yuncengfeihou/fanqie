@@ -1,0 +1,67 @@
+{
+  "artifacts": [
+    {
+      "file": "fanqie-agent.zip",
+      "bytes": 95028,
+      "sha256": "7a53163bff9d74076aa3d57a8e5ba0114e6086be03e279f81b6862f3c5e05f7d"
+    },
+    {
+      "file": "fanqie-cli-skill.zip",
+      "bytes": 98227,
+      "sha256": "61fbd9a8ec41f15ae07d4b687ca2a03ddea2b91fd641de874e8d9dc9c5a3bece"
+    }
+  ],
+  "protocol": {
+    "server": {
+      "name": "fanqie-api",
+      "version": "0.3.4",
+      "transport": "stdio"
+    },
+    "tool_count": 12,
+    "tool_names": [
+      "catalog",
+      "app_rank",
+      "web_rank",
+      "categories",
+      "app_category_books",
+      "web_category_books",
+      "recommend",
+      "search",
+      "book_detail",
+      "book_comments",
+      "local_bookshelf",
+      "download_book"
+    ],
+    "catalog_counts": {
+      "app_ranks": 65,
+      "groups": 10,
+      "app_new_tabs": 11,
+      "search_tabs": 10
+    },
+    "app_rank_summary": {
+      "source": "app_rank",
+      "count": 1,
+      "has_more": null,
+      "pagination_keys": [
+        "has_more",
+        "limit",
+        "next_offset",
+        "offset",
+        "session_id"
+      ],
+      "book_keys": [
+        "author",
+        "book_id",
+        "category",
+        "rank",
+        "read_count_text",
+        "score",
+        "status",
+        "title",
+        "word_count_text"
+      ],
+      "token_values_omitted": true
+    },
+    "stderr_empty": true
+  }
+}

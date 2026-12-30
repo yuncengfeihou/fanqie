@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-25T19:26:32+08:00",
+  "end": "2026-12-25T19:27:09+08:00",
+  "result": {
+    "range": [
+      1,
+      2
+    ],
+    "animation": 1,
+    "cards": 30,
+    "smart": 10,
+    "latest": 10,
+    "more": 20,
+    "sameNode": true,
+    "saved": true,
+    "bytes": 20,
+    "http": 200,
+    "stage": "done"
+  },
+  "real_browser": true,
+  "standin": "download_book only",
+  "app_js": "ca164dce177a672ac596e3619660c9922bd3340153ae1cd2380b48a9a1c0e444",
+  "web_server": "63a9279ecd5fa7ac57c0c65c617a3f91deb36aa3209d0e44055092286330bdb6"
+}

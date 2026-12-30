@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-25T18:57:53+08:00",
+  "seconds": 12.574,
+  "exit": 0,
+  "tests": 6,
+  "skips": 0,
+  "cases": [
+    "test_initialize_list_and_catalog",
+    "test_invalid_requests_keep_server_alive",
+    "test_live_app_rank_and_search",
+    "test_live_book_comments_and_detail",
+    "test_local_bookshelf_tool_with_isolated_store",
+    "test_modern_probe_falls_back"
+  ],
+  "summary": [
+    "OK"
+  ],
+  "same_dist": true
+}

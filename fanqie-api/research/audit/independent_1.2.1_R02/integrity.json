@@ -1,0 +1,23 @@
+{
+  "time": "2026-12-25T18:44:59+08:00",
+  "p1": {
+    "fanqie-agent.zip": true,
+    "fanqie-cli-skill.zip": true,
+    "fanqie-agent.manifest.json": true,
+    "fanqie-cli-skill.manifest.json": true,
+    "SHA256SUMS.txt": true
+  },
+  "p1_version": "1.1.0",
+  "previous_dist_verified": 5,
+  "originals": {
+    "fanqie-agent.manifest.json": "e33927379acf9d7880e14212b1fde58fbf08f0df20f1ce0ecd0c9e31e58185aa",
+    "fanqie-agent.zip": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+    "fanqie-cli-skill.manifest.json": "96afb080860cef5f3b40e3c530d85794475963fdac39eedc68187256076f0556",
+    "fanqie-cli-skill.zip": "4a98724a949eb306b015a2aecbc595a21680ee2a2cb7293389923623bb5f8b60",
+    "SHA256SUMS.txt": "fa1238bb192ac263a847270fdaaa9a8a57825ef6744976b60dbe127469229088"
+  },
+  "rebuild_matches_five": true,
+  "original_probes_unchanged": true,
+  "python": "3.14.0",
+  "source_tests_identical": true
+}

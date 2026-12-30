@@ -1,0 +1,142 @@
+{
+  "checked_at_local": "2026-12-25T01:30:17+0800",
+  "host": "Codex CLI (third-party host) 0.177.4 / gpt-6.3-astra",
+  "isolation": "per-scenario temporary cwd/host_home CODEX_HOME with existing authorized host auth/model-catalog file symlinks (no credential copy), only public standard Skill copied inside cwd/host_home/skills; temporary release ZIP extraction; Codex restricted workspace-write sandbox with Windows unelevated backend rooted at scenario cwd",
+  "model": "gpt-6.3-astra",
+  "sandbox_mode": "workspace-write",
+  "prompts": {
+    "with_mcp": "请使用 fanqie-novel 技能。直接用 fanqie MCP 查 app_recommend 前 3 本（只取一页）。只报告：实际取到几条、榜单 key、是否还有下一页；不要写文件，不要下载，也不要使用其它数据源。",
+    "without_mcp": "查番茄推荐榜。"
+  },
+  "sensitive_data_policy": "No credential bytes/paths, host absolute paths, tool command lines/outputs, bodies, or pagination token values retained.",
+  "scenarios": {
+    "with_mcp": {
+      "exit_code": 0,
+      "event_counts": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 4,
+        "item:agent_message": 2,
+        "item.started": 2,
+        "item:command_execution": 1,
+        "item:mcp_tool_call": 1,
+        "turn.completed": 1
+      },
+      "parse_errors": [],
+      "tool_events": [
+        {
+          "type": "command_execution",
+          "status": "completed",
+          "exit_code": 0,
+          "reads_standard_skill": true,
+          "output_chars_redacted": 5521
+        },
+        {
+          "type": "mcp_tool_call",
+          "status": "completed",
+          "server": "fanqie",
+          "tool": "app_rank",
+          "arguments": {
+            "rank": "app_recommend",
+            "limit": 3,
+            "pages": 1
+          }
+        }
+      ],
+      "mcp_results": [
+        {
+          "tool": "app_rank",
+          "server": "fanqie",
+          "result_json_extracted": true,
+          "source": "app_rank",
+          "count": 3,
+          "book_count": 3,
+          "rank_key": "app_recommend",
+          "pagination_keys": [
+            "has_more",
+            "limit",
+            "next_offset",
+            "offset",
+            "session_id"
+          ],
+          "has_more": true,
+          "next_offset": 30,
+          "limit": 3,
+          "offset": 0,
+          "session_id_value_omitted": true
+        }
+      ],
+      "mcp_session_id_present_but_value_omitted": true,
+      "final_agent_message": "我会按 fanqie-novel 技能核对榜单参数，只用 fanqie MCP 查一页，最多取 3 本。\n- 实际取到：3 条\n- 榜单 key：`app_recommend`\n- 是否还有下一页：是",
+      "all_agent_messages_count": 2,
+      "errors": [],
+      "stderr_nonempty": true,
+      "stderr_error_line_count": 0,
+      "raw_events_and_commands_omitted": true,
+      "elapsed_seconds": 52.36,
+      "cwd": "temporary extracted standard package root",
+      "sandbox_mode": "workspace-write"
+    },
+    "without_mcp": {
+      "exit_code": 0,
+      "event_counts": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 3,
+        "item:agent_message": 2,
+        "item.started": 1,
+        "item:command_execution": 1,
+        "turn.completed": 1
+      },
+      "parse_errors": [],
+      "tool_events": [
+        {
+          "type": "command_execution",
+          "status": "completed",
+          "exit_code": 0,
+          "reads_standard_skill": true,
+          "output_chars_redacted": 5521
+        }
+      ],
+      "mcp_results": [],
+      "mcp_session_id_present_but_value_omitted": false,
+      "final_agent_message": "我用 fanqie-novel 技能查一下番茄推荐榜，先核对榜单分类和更新时间。\n当前未连接 **fanqie MCP 服务**，暂时无法查询番茄小说实时推荐榜。\n\n请按包内 README 配置并启用该服务，入口为 `mcp/fanqie_mcp.py`。连接后即可查询最新榜单。",
+      "all_agent_messages_count": 2,
+      "errors": [],
+      "stderr_nonempty": true,
+      "stderr_error_line_count": 0,
+      "raw_events_and_commands_omitted": true,
+      "elapsed_seconds": 51.26,
+      "cwd": "temporary workdir containing only standard Skill at cwd/host_home/skills; no fanqie MCP configured",
+      "sandbox_mode": "workspace-write"
+    }
+  },
+  "host_controls": {
+    "credential_transport": "file symlink to already-authorized host CODEX_HOME; no copy",
+    "credential_bytes_read_or_logged_by_harness": false,
+    "auth_symlink_samefile_before_run": true,
+    "model_catalog_symlink_samefile_before_run": true,
+    "auth_size": 4348,
+    "auth_mtime_ns_before": 1797881423688178600,
+    "catalog_size": 1096293,
+    "catalog_mtime_ns_before": 1797934650671581800,
+    "sandbox_mode": "workspace-write",
+    "approval_policy": "never",
+    "ephemeral": true,
+    "standard_skill_placement": "temporary cwd/host_home/skills/fanqie-novel/SKILL.md; home is inside the sandbox workspace and outside protected .agents/.codex metadata trees",
+    "temporary_workspace_acl": "BUILTIN Users read/execute on harness temp runtime (removed with temp dir)",
+    "windows_sandbox_backend": "unelevated",
+    "auth_symlink_samefile_after_run": true,
+    "auth_size_mtime_unchanged": true,
+    "catalog_size_mtime_unchanged": true
+  },
+  "skill_discovery": {
+    "exit_code": 0,
+    "fanqie_skills_listed": [
+      "fanqie-novel"
+    ],
+    "standard_skill_listed": true,
+    "compat_skill_listed": false,
+    "raw_prompt_omitted": true
+  }
+}

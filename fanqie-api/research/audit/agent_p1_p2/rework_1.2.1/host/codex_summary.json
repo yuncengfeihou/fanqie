@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-25T17:57:39+0800",
+  "zip_sha256": "81cc8b39c641d23252af4e2a14b289278325055e249338b85ac0e596444f1359",
+  "host": "Codex CLI 0.177.4 (npm @openai/codex) on Windows, real third-party host",
+  "isolation": {
+    "isolated_codex_home": "<scratch>/codex_home",
+    "auth": {
+      "kind": "file-symlink",
+      "target": "~/.codex/auth.json",
+      "is_symlink": true,
+      "copied": false
+    },
+    "config_toml_present": false,
+    "skills_present": [
+      "skills/fanqie-novel/SKILL.md"
+    ],
+    "standard_skill_sha256": "7e24f8ceb0bf8f66cdae2f0480d3187cf29950a74e4e97e37196b39dd9fd60a7",
+    "standard_skill_matches_zip": true
+  },
+  "model": "gpt-6.3-astra",
+  "scenarios": {
+    "S1": {
+      "exit_code": 0,
+      "elapsed_s": 51.43,
+      "passed": true,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "mcp:fanqie.catalog",
+        "mcp:fanqie.search",
+        "mcp:fanqie.book_comments",
+        "mcp:fanqie.book_comments",
+        "agent_message"
+      ]
+    },
+    "S2": {
+      "exit_code": 0,
+      "elapsed_s": 43.42,
+      "passed": true,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "mcp:fanqie.catalog",
+        "shell",
+        "mcp:fanqie.app_rank",
+        "mcp:fanqie.export_books",
+        "mcp:fanqie.export_books",
+        "agent_message"
+      ]
+    },
+    "S3": {
+      "exit_code": 0,
+      "elapsed_s": 52.34,
+      "passed": true,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "agent_message",
+        "mcp:fanqie.catalog",
+        "mcp:fanqie.download_job",
+        "mcp:fanqie.download_job",
+        "mcp:fanqie.download_job",
+        "mcp:fanqie.download_job",
+        "agent_message"
+      ]
+    },
+    "S4": {
+      "exit_code": 0,
+      "elapsed_s": 32.24,
+      "passed": true,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "mcp:fanqie.batch_book_detail",
+        "agent_message"
+      ]
+    },
+    "S5": {
+      "exit_code": 0,
+      "elapsed_s": 32.12,
+      "passed": true,
+      "tool_sequence": [
+        "agent_message",
+        "shell",
+        "agent_message"
+      ]
+    }
+  },
+  "all_passed": true
+}

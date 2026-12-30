@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "fanqie": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-X",
+        "utf8",
+        "${PLUGIN_ROOT}/fanqie_mcp.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONUTF8": "1",
+        "FANQIE_BOOKSHELF_DIR": "${PLUGIN_DATA}/bookshelf",
+        "FANQIE_DOWNLOAD_DIR": "${PLUGIN_DATA}/downloads",
+        "FANQIE_EXPORT_DIR": "${PLUGIN_DATA}/exports",
+        "FANQIE_JOB_DIR": "${PLUGIN_DATA}/jobs",
+        "FANQIE_DEVICE_CACHE": "${PLUGIN_DATA}/cache/device.json"
+      }
+    }
+  }
+}

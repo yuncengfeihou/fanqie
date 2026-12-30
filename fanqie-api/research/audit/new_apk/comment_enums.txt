@@ -1,0 +1,461 @@
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum$a; Companion
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; DynamicTabGenre
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; MeloloPlayletRatingDetail
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; MyCommentPage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; None
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelAdvertiseCreativeItemCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelAdvertiseCreativeItemList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelAudioBookList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelAudioBookListBookDetail
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelAuthorSpeak
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookEndFeedBookCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookEndUnlimitedInnerList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookExposedBookCover
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookExposedBookDetail
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookExposedBookEnd
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookExposedCatalog
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookExposedChapterEnd
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookInnerList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListBookCatalog
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListBookCover
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListBookDetail
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListBookEnd
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListChapterEnd
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListDefault
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListSearchLink
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookListShare
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookMallBookCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelBookstoreDoubleCol
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelCommentBoardPlayletComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelCommentBoardPlayletCommentCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelForumPostCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelInteractiveGameCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelItemCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelItemDanmakuList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelItemList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelItemListRecLink
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelItemResourceDanmakuList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelMsgCenterCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPUGCVideoCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPUGCVideoList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelParaUserCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPlayletCommentInnerList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPlayletCommentOutterList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPostCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPostList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelPostListRecLink
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelReaderDialogBookCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelReaderVideoBall
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelReplyDialogueLine
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelSeriesCommentEndList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelSeriesSingleFeedOutterList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelShortStoryParaList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelStorePostCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelStoryBookCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelStoryPostCommentList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelTopicCommentInnerList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelUserIMPrivateChat
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelVideoFeedItemCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelVideoSeriesEposideEnd
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelVideoSeriesPostCount
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; NovelVideoSeriesPostList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; OutShareBackflowPage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; PlayletCommentOutSharePage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; PlayletCommentTagFilterList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; PlayletJuHaoGuang
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; PlayletKepPage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; PlayletMixCommentBoardBookCommentReplyList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; SeriesCommonPugc
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; SeriesSingleColPugc
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; SeriesSubscribe
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; SeriesUserPublish
+  FIELD inst I value
+  METHOD $values() -> [Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; code=4587728
+    STR '$profileData'
+    STR '$onActionClick'
+  METHOD <clinit>() -> V code=4588580
+    STR 'None'
+    STR 'NovelBookInnerList'
+    STR 'NovelBookListBookEnd'
+    STR 'NovelBookListChapterEnd'
+    STR 'NovelBookExposedBookCover'
+    STR 'NovelBookListBookCover'
+    STR 'NovelBookExposedBookDetail'
+    STR 'NovelBookListBookDetail'
+    STR 'NovelBookExposedBookEnd'
+    STR 'NovelBookListDefault'
+    STR 'NovelBookListSearchLink'
+    STR 'NovelBookListShare'
+    STR 'NovelAudioBookList'
+    STR 'NovelBookExposedChapterEnd'
+    STR 'NovelBookMallBookCommentList'
+    STR 'NovelUserIMPrivateChat'
+    STR 'NovelItemCount'
+    STR 'NovelItemList'
+    STR 'NovelBookExposedCatalog'
+    STR 'NovelBookListBookCatalog'
+    STR 'NovelAudioBookListBookDetail'
+    STR 'NovelPostCount'
+    STR 'NovelPostList'
+    STR 'NovelItemListRecLink'
+    STR 'NovelPostListRecLink'
+    STR '(III'
+    STR '$default$keyBoardChange'
+    STR 'NovelBookEndFeedBookCommentList'
+    STR 'NovelReplyDialogueLine'
+    STR 'NovelStoryPostCommentList'
+    STR 'NovelVideoSeriesPostCount'
+    STR 'NovelVideoSeriesPostList'
+    STR 'NovelPlayletCommentOutterList'
+    STR 'NovelPlayletCommentInnerList'
+    STR 'NovelForumPostCommentList'
+    STR 'NovelTopicCommentInnerList'
+    STR 'NovelVideoFeedItemCount'
+    STR 'NovelBookEndUnlimitedInnerList'
+    STR 'NovelShortStoryParaList'
+    STR 'NovelSeriesCommentEndList'
+    STR 'NovelSeriesSingleFeedOutterList'
+    STR 'NovelStorePostCommentList'
+    STR 'NovelParaUserCommentList'
+    STR 'NovelMsgCenterCommentList'
+    STR 'NovelReaderDialogBookCommentList'
+    STR 'NovelCommentBoardPlayletComment'
+    STR 'NovelCommentBoardPlayletCommentCount'
+    STR 'NovelVideoSeriesEposideEnd'
+    STR 'NovelAuthorSpeak'
+    STR 'NovelInteractiveGameCommentList'
+    STR 'NovelStoryBookCommentList'
+    STR ' LBCount: '
+    STR 'NovelReaderVideoBall'
+    STR 'NovelBookstoreDoubleCol'
+    STR 'MeloloPlayletRatingDetail'
+    STR 'NovelItemDanmakuList'
+    STR 'NovelItemResourceDanmakuList'
+    STR 'NovelAdvertiseCreativeItemCount'
+    STR 'NovelAdvertiseCreativeItemList'
+    STR 'OutShareBackflowPage'
+    STR 'MyCommentPage'
+    STR 'DynamicTabGenre'
+    STR 'PlayletCommentOutSharePage'
+    STR 'PlayletKepPage'
+    STR 'SeriesSingleColPugc'
+    STR 'SeriesCommonPugc'
+    STR 'SeriesUserPublish'
+    STR 'SeriesSubscribe'
+    STR 'PlayletCommentTagFilterList'
+    STR 'PlayletJuHaoGuang'
+    STR 'PlayletMixCommentBoardBookCommentReplyList'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=4590372
+  METHOD findByValue(I) -> Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; code=4590400
+  METHOD fromValue(I) -> Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; code=4590436
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; code=4590568
+  METHOD values() -> [Lcom/dragon/read/saas/ugc/model/UgcCommentChannelEnum; code=4590604
+  METHOD getValue() -> I code=4590544
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Additional
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; AdvertiseCreativeItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; AiSummary
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; AudioDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; AuthorSpeak
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Book
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Bullet
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; ChapterStory
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; ComboInteractionDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter$a; Companion
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Danmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; FakeBook
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Forward
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Item
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Message
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Moment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; MuyeWeb
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; NewItem
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; OpTopic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Paragraph
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Post
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Story
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; Topic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; VideoPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; VoteInteractionDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; WikiSection
+  FIELD inst I value
+  METHOD <clinit>() -> V code=4595780
+    STR 'Item'
+    STR 'Paragraph'
+    STR 'Book'
+    STR 'FakeBook'
+    STR 'NewItem'
+    STR 'Topic'
+    STR 'OpTopic'
+    STR 'Moment'
+    STR 'Message'
+    STR 'Bullet'
+    STR 'AuthorSpeak'
+    STR 'Post'
+    STR 'MuyeWeb'
+    STR 'Additional'
+    STR 'VideoPost'
+    STR 'WikiSection'
+    STR 'Forward'
+    STR 'Story'
+    STR 'AudioDanmaku'
+    STR 'ChapterStory'
+    STR 'Danmaku'
+    STR 'VoteInteractionDanmaku'
+    STR 'ComboInteractionDanmaku'
+    STR 'AiSummary'
+    STR 'AdvertiseCreativeItem'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=4596636
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; code=4596688
+  METHOD values() -> [Lcom/dragon/read/saas/ugc/model/UgcCommentGroupTypeOutter; code=4596724
+  METHOD getValue() -> I code=4596664
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; BlockUserList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; CommentAtMentionList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum$a; Companion
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; FollowUserList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; FollowedUserList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; MutualFollowUserList
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; None
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelAdvertiseCreativeItemComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelAdvertiseCreativeItemReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelBookComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelBookCommentMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelBookLevel2Reply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelBookReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelBookReplyMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemCommentMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemDanmaku
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemDanmakuConf
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemReplyMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelItemSwitchConfig
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelParaComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelParaCommentExposed
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelParaCommentMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelParaReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelPostComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelPostCommentMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelPostMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelPostReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelReaderForumEntry
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelTopicComment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelTopicCommentLevel2Reply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelTopicCommentMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelTopicCommentReply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelTopicMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelUserIMConversation
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelUserReaderUgcConfig
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelVideoSeriesPostCommentMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; NovelVideoSeriesPostMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; OldNovelProfilePage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; SeriesProfilePage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; VideoProfilePage
+  FIELD inst I value
+  METHOD $values() -> [Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; code=4598640
+    STR '$profileData'
+  METHOD <clinit>() -> V code=4599144
+    STR 'None'
+    STR 'NovelBookComment'
+    STR 'NovelParaComment'
+    STR 'NovelParaCommentExposed'
+    STR 'NovelItemComment'
+    STR 'NovelPostComment'
+    STR 'NovelTopicComment'
+    STR 'NovelBookReply'
+    STR 'NovelParaReply'
+    STR 'NovelBookLevel2Reply'
+    STR 'NovelItemReply'
+    STR 'NovelPostReply'
+    STR 'NovelTopicCommentReply'
+    STR 'NovelTopicCommentLevel2Reply'
+    STR 'NovelItemDanmaku'
+    STR 'NovelBookCommentMessage'
+    STR 'NovelBookReplyMessage'
+    STR 'NovelParaCommentMessage'
+    STR 'NovelTopicMessage'
+    STR 'NovelTopicCommentMessage'
+    STR 'NovelPostMessage'
+    STR 'NovelPostCommentMessage'
+    STR 'NovelItemCommentMessage'
+    STR 'NovelItemReplyMessage'
+    STR 'NovelVideoSeriesPostMessage'
+    STR 'NovelVideoSeriesPostCommentMessage'
+    STR '$default$keyBoardChange'
+    STR 'NovelUserReaderUgcConfig'
+    STR 'NovelUserIMConversation'
+    STR 'NovelItemSwitchConfig'
+    STR 'SeriesProfilePage'
+    STR 'OldNovelProfilePage'
+    STR 'VideoProfilePage'
+    STR 'FollowUserList'
+    STR 'FollowedUserList'
+    STR 'BlockUserList'
+    STR 'NovelItemDanmakuConf'
+    STR 'CommentAtMentionList'
+    STR 'NovelReaderForumEntry'
+    STR 'MutualFollowUserList'
+    STR 'NovelAdvertiseCreativeItemComment'
+    STR 'NovelAdvertiseCreativeItemReply'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=4600244
+  METHOD findByValue(I) -> Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; code=4600272
+  METHOD fromValue(I) -> Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; code=4600308
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; code=4600440
+  METHOD values() -> [Lcom/dragon/read/saas/ugc/model/UgcCommentSourceEnum; code=4600476
+  METHOD getValue() -> I code=4600416
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcRelativeType; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/saas/ugc/model/UgcRelativeType; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGC
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGCCharacter
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGCCharacterDynamic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGCDoc
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGCImage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGCImageV2
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AIGCVideo
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Activity
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AdvertiseCreative
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Author
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; AuthorSpeak
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Blacklist
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Bonus
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Book
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; BookshelfBooklist
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; BookstoreVideoPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Category
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Comment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType$a; Companion
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; DouyinLiveAppointment
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; FamousScene
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Forum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Forward
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; IMGroup
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; IMMessage
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; IMRobot
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; IPCharacterForum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Item
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; LongTailCharacterForum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; MagicForum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Message
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; MixedForum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; OriginalClassroomNotice
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; OriginalTopic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; PUGC
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; PUGCAlbum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Post
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Rank
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Reply
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Report
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; ReqBookTopic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; RobotScript
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Series
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; SeriesAlbum
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; SeriesVideo
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Story
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Tag
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; TagAdmin
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Task
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Template
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Topic
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; TtsNovel
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; UgcFeature
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; UniversalCard
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; User
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; UserDislikeRule
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; UserRobotRelation
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; UserScriptRelation
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; VideoPost
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcRelativeType; Vote
+  FIELD inst I value
+  METHOD <clinit>() -> V code=4634404
+    STR 'Book'
+    STR 'Category'
+    STR 'Post'
+    STR 'Comment'
+    STR 'Forum'
+    STR 'Topic'
+    STR 'MixedForum'
+    STR 'BookshelfBooklist'
+    STR 'TtsNovel'
+    STR 'Reply'
+    STR 'VideoPost'
+    STR 'BookstoreVideoPost'
+    STR 'Forward'
+    STR 'ReqBookTopic'
+    STR 'Story'
+    STR 'Item'
+    STR 'Tag'
+    STR 'AuthorSpeak'
+    STR 'Bonus'
+    STR 'MagicForum'
+    STR 'OriginalClassroomNotice'
+    STR 'Template'
+    STR 'OriginalTopic'
+    STR 'User'
+    STR 'Author'
+    STR 'Task'
+    STR '117'
+    STR 'IMRobot'
+    STR 'RobotScript'
+    STR 'Lcom/dragon/read/plugin/common/api/im/IIMReporter;'
+    STR 'Vote'
+    STR 'Report'
+    STR 'UserRobotRelation'
+    STR 'UserScriptRelation'
+    STR 'SeriesVideo'
+    STR 'AIGC'
+    STR 'Rank'
+    STR 'Message'
+    STR 'UniversalCard'
+    STR 'PUGC'
+    STR 'AIGCImage'
+    STR 'AIGCVideo'
+    STR 'AdvertiseCreative'
+    STR 'FamousScene'
+    STR 'AIGCCharacter'
+    STR 'AIGCImageV2'
+    STR 'Series'
+    STR 'UgcFeature'
+    STR 'UserDislikeRule'
+    STR 'TagAdmin'
+    STR 'Activity'
+    STR 'IPCharacterForum'
+    STR 'LongTailCharacterForum'
+    STR 'Blacklist'
+    STR 'SeriesAlbum'
+    STR 'PUGCAlbum'
+    STR 'DouyinLiveAppointment'
+    STR 'IMMessage'
+    STR 'IMGroup'
+    STR 'AIGCDoc'
+    STR 'AIGCCharacterDynamic'
+    STR 'Lcom/dragon/read/kmp/community/ugc/topicPost/f1;'
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=4636552
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/saas/ugc/model/UgcRelativeType; code=4636604
+  METHOD values() -> [Lcom/dragon/read/saas/ugc/model/UgcRelativeType; code=4636640
+  METHOD getValue() -> I code=4636580
+### classes11.dex Lcom/dragon/read/saas/ugc/model/UgcSortEnum; extends Ljava/lang/Enum; src=SourceFile
+  FIELD static [Lcom/dragon/read/saas/ugc/model/UgcSortEnum; $VALUES
+  FIELD static Lkotlin/Lazy; $cachedSerializer$delegate
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcSortEnum$a; Companion
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcSortEnum; SmartHot
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcSortEnum; TimeAsc
+  FIELD static Lcom/dragon/read/saas/ugc/model/UgcSortEnum; TimeDesc
+  FIELD inst I value
+  METHOD <clinit>() -> V code=4644964
+    STR 'SmartHot'
+    STR 'TimeAsc'
+    STR 'TimeDesc'
+    STR ''
+  METHOD <init>(Ljava/lang/String;, I, I) -> V code=4645112
+  METHOD valueOf(Ljava/lang/String;) -> Lcom/dragon/read/saas/ugc/model/UgcSortEnum; code=4645164
+  METHOD values() -> [Lcom/dragon/read/saas/ugc/model/UgcSortEnum; code=4645200
+  METHOD getValue() -> I code=4645140

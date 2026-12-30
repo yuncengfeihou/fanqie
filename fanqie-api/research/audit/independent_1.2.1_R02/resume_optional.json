@@ -1,0 +1,78 @@
+{
+  "app_rank_absent": {
+    "stop": "page_limit",
+    "partial": false,
+    "resume_present": true,
+    "null_args": [
+      "group",
+      "session_id",
+      "category_id"
+    ],
+    "error": "参数错误：session_id 必须是字符串或整数",
+    "replay_requests": 0
+  },
+  "app_category_books_absent": {
+    "stop": "page_limit",
+    "partial": false,
+    "resume_present": true,
+    "null_args": [
+      "session_id",
+      "sort",
+      "status",
+      "word_number",
+      "sub_category",
+      "algo_type",
+      "selected_items",
+      "category_type",
+      "selected_item_from_front_page"
+    ],
+    "error": "参数错误：session_id 必须是字符串或整数",
+    "replay_requests": 0
+  },
+  "recommend_absent": {
+    "stop": "page_limit",
+    "partial": false,
+    "resume_present": true,
+    "null_args": [
+      "session_id"
+    ],
+    "error": "参数错误：session_id 必须是字符串或整数",
+    "replay_requests": 0
+  },
+  "app_rank_valid": {
+    "stop": "page_limit",
+    "partial": false,
+    "resume_present": true,
+    "null_args": [
+      "group",
+      "category_id"
+    ],
+    "error": null,
+    "replay_requests": 1
+  },
+  "app_category_books_valid": {
+    "stop": "page_limit",
+    "partial": false,
+    "resume_present": true,
+    "null_args": [
+      "sort",
+      "status",
+      "word_number",
+      "sub_category",
+      "algo_type",
+      "selected_items",
+      "category_type",
+      "selected_item_from_front_page"
+    ],
+    "error": null,
+    "replay_requests": 1
+  },
+  "recommend_valid": {
+    "stop": "page_limit",
+    "partial": false,
+    "resume_present": true,
+    "null_args": [],
+    "error": null,
+    "replay_requests": 1
+  }
+}

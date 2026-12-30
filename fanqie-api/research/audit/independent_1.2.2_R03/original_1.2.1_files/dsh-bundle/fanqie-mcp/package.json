@@ -1,0 +1,33 @@
+{
+  "name": "@local/fanqie-mcp",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Local stdio MCP connection for the anonymous Fanqie novel API tools (rankings, details, reviews/rating counts, recommendations, TXT download) with a local persistent bookshelf.",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "fanqie_mcp.py",
+    "fanqie_api.py",
+    "official_api.py",
+    "pua_tables.json",
+    "bookshelf_store.py",
+    "fanqie_paths.py",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/GPL-3.0.txt",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "agent_exports.py",
+    "download_jobs.py",
+    "detail_projection.py"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

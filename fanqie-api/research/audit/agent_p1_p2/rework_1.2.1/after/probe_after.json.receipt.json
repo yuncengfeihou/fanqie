@@ -1,0 +1,11 @@
+{
+  "executed_at": "2026-12-25T17:39:58+08:00",
+  "cwd": "<rework_1.2.1>/after/fanqie-agent",
+  "probe": "probe.py",
+  "exit_code": 0,
+  "elapsed_seconds": 0.466,
+  "stdout_bytes": 1126,
+  "stderr_bytes": 0,
+  "stdout_sha256": "a31cedeaaa12dfb7693f41ff6075da6f091ba5799e859f555e5cb18a24e0a892",
+  "cwd_note": "local absolute path sanitized to placeholder"
+}
