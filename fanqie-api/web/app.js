@@ -708,7 +708,7 @@
         : '';
       const subCells = kind === 'books' ? (result.sub_cells || []) : [];
       const subControl = subCells.length
-        ? `<div class="rank-subrow"><span class="muted small">巅峰子榜</span><div class="rank-chips">${subCells.map(cell => `<button type="button" class="rank-chip${cell.name === result.sub_cell ? ' active' : ''}" data-action="pick-peak-subcell" data-sub-cell="${esc(cell.name)}"><span>${esc(cell.name)}</span><small>${esc(cell.count)} 本</small></button>`).join('')}</div></div>`
+        ? `<div class="rank-subrow"><span class="muted small">巅峰子榜</span><div class="rank-chips">${subCells.map(cell => `<button type="button" class="rank-chip${cell.name === result.sub_cell ? ' active' : ''}" data-action="pick-peak-subcell" data-sub-cell="${esc(cell.name)}"><span>${esc(cell.name)}</span><small>${cell.count == null ? '—' : esc(cell.count) + ' 本'}</small></button>`).join('')}</div></div>`
         : '';
       const body = kind === 'authors' ? authorGrid(authors)
         : kind === 'topics' ? topicGrid(topics) : bookGrid(books);

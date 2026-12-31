@@ -121,10 +121,18 @@ class CompleteRankParsingTests(unittest.TestCase):
         self.assertEqual(result["sub_cell"], "月榜")
         self.assertEqual([b["book_id"] for b in result["books"]], ["2001"])
         self.assertEqual([s["name"] for s in result["sub_cells"]], ["月榜", "男生榜", "女生榜"])
-        self.assertEqual([s["count"] for s in result["sub_cells"]], [1, 0, 0])
+        # 一次响应只填充被选中的子榜；未观测的子榜 count 为 None，不能误报 0 本。
+        self.assertEqual([s["count"] for s in result["sub_cells"]], [1, None, None])
         male = client.app_complete_rank_books("complete_peak", sub_cell="男生榜")
         self.assertEqual(male["books"], [])
         self.assertEqual(male["sub_cell"], "男生榜")
+        self.assertEqual([s["name"] for s in male["sub_cells"] if s["selected"]], ["男生榜"])
+        self.assertEqual(client.calls[-1][1].get("specific_sub_tab_type"), 5)
+        self.assertEqual(client.calls[-1][1].get("client_req_type"), 4)
+        female = client.app_complete_rank_books("complete_peak", sub_cell="女生榜")
+        self.assertEqual(female["sub_cell"], "女生榜")
+        self.assertEqual(client.calls[-1][1].get("specific_sub_tab_type"), 4)
+        self.assertEqual(client.calls[-1][1].get("client_req_type"), 4)
         with self.assertRaises(F.FanqieError):
             client.app_complete_rank_books("complete_peak", sub_cell="不存在")
 

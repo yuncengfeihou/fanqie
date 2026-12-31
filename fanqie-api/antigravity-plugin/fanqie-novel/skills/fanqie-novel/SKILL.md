@@ -35,7 +35,7 @@ disable-model-invocation: false
 ## 2.1 App 完整榜单 / 作者作品 / 书荒（0.6.0）
 
 - **两层不混**：`complete_rank` 是 App 7.4.9.32「完整榜单」新 cell（`7098235271900037133`）的对齐层；`app_rank` 仍是旧 65 榜（另一套 cell/算法，作为扩展/历史研究层）。不要用旧 key 冒充新完整榜，也不要把新榜的 `complete_*` key 传给 `app_rank`。`complete_rank(mode="catalog")` 列出 18 个 key：小说 11（推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者）+ 出版 7（热门/热搜/影视原著/典藏/知识/名家/飙升）。
-- `complete_rank(mode="rank", rank=...)`：书籍榜 `books`；**作者榜返回 `authors`、书荒榜返回 `topics`，不是 `books`**。巅峰榜是嵌套子榜，默认月榜；需要男生/女生子榜时传 `sub_cell`（当前可能为 0 本，如实报告）。书籍榜无损翻页保持 `limit=30`；作者榜 50 位/书荒榜 14 个话题一次返回，不受默认 limit 截断。`prepare_export` 只对书籍榜有效。
+- `complete_rank(mode="rank", rank=...)`：书籍榜 `books`；**作者榜返回 `authors`、书荒榜返回 `topics`，不是 `books`**。巅峰榜是嵌套子榜：默认 `月榜`，传 `sub_cell="男生榜"` 或 `"女生榜"` 可切换（三子榜均有书，约 30 本；单次响应只填充被选子榜，未选子榜的 `sub_cells[].count` 为 `null`，不要当成 0 本）。男生/女生子榜为单页，`has_more=false` 时不要继续 offset。书籍榜无损翻页保持 `limit=30`；作者榜 50 位/书荒榜 14 个话题一次返回，不受默认 limit 截断。`prepare_export` 只对书籍榜有效。
 - **作者作品**：`author_works(author_id=...)`；`author_id` 可用作者榜的 AuthorId 或 `2_<AuthorId>`，接口内部会补 `2_`；裸数字直接拼 `user_id` 会得到 total=0。`offset/limit` 翻页，报告 `total` 与 `has_more`。
 - **书荒**：`book_topics(action="rank")` 为 14 个话题（不是书籍名次榜）；`action="detail"` 取话题正文 + 10 本热读榜；`action="posts"` 取帖子，按 `next_offset + session_id` 续页，`comment_count` 与话题的 `comment_count` 口径不同，不可混用。完整书荒广场混合流尚未接入，不要把它说成已实现。用户资料/正文按需最小引用，不批量传播。
 - 非小说媒体（短剧/漫剧/听书/短篇/漫画）不进入小说主产品；完整榜单目录里的这些 Tab 不要当作小说榜调用。

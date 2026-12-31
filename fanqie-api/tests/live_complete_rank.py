@@ -46,14 +46,21 @@ def main():
     ok("完整榜单翻页位置前进", (p2["next_offset"] or 0) > (p1["next_offset"] or 0),
        "%s -> %s" % (p1["next_offset"], p2["next_offset"]))
 
-    # 3. peak default month, nested subcells present
+    # 3. peak nested subcells: month + male + female (specific_sub_tab_type)
     peak = client.app_complete_rank_books("complete_peak", limit=30)
     names = [c["name"] for c in peak["sub_cells"]]
     ok("巅峰榜嵌套子榜", names == ["月榜", "男生榜", "女生榜"] and len(peak["books"]) == 30,
        "子榜=%s 月榜=%d" % (names, len(peak["books"])))
-    ok("巅峰男生/女生仍为空（已记录，不假装）",
-       all(c["count"] == 0 for c in peak["sub_cells"] if c["name"] != "月榜"),
-       str([(c["name"], c["count"]) for c in peak["sub_cells"]]))
+    male = client.app_complete_rank_books("complete_peak", sub_cell="男生榜", limit=30)
+    female = client.app_complete_rank_books("complete_peak", sub_cell="女生榜", limit=30)
+    ok("巅峰男生榜有书", len(male["books"]) >= 20 and male["sub_cell"] == "男生榜",
+       "books=%d" % len(male["books"]))
+    ok("巅峰女生榜有书", len(female["books"]) >= 20 and female["sub_cell"] == "女生榜",
+       "books=%d" % len(female["books"]))
+    ok("巅峰三子榜不是同一份书单",
+       {b["book_id"] for b in peak["books"]} != {b["book_id"] for b in male["books"]}
+       and {b["book_id"] for b in male["books"]} != {b["book_id"] for b in female["books"]},
+       "月=%d 男=%d 女=%d" % (len(peak["books"]), len(male["books"]), len(female["books"])))
 
     # 4. author rank -> author works with 2_ prefix
     authors = client.app_complete_rank_books("complete_author")

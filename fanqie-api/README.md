@@ -18,7 +18,7 @@
 
 | 能力 | 数据来源 | 入口 |
 |---|---|---|
-| App 完整榜单 | **App 7.4.9.32 对齐层（新 cell）**：小说 11 项 + 出版 7 项；支持巅峰嵌套子榜（月榜/男生榜/女生榜）、作者榜（authors）与书荒榜（topics） | `rank --source complete ...`、MCP `complete_rank`、Web「完整榜单」 |
+| App 完整榜单 | **App 7.4.9.32 对齐层（新 cell）**：小说 11 项 + 出版 7 项；支持巅峰嵌套子榜（月榜/男生榜/女生榜，均有书；单次只返回所选子榜）、作者榜（authors）与书荒榜（topics） | `rank --source complete ...`、MCP `complete_rank`、Web「完整榜单」 |
 | App 旧榜单（扩展/历史） | 男频 11、女频 11、出版物 9、礼物 4、听书 10、知识 9、经典 7、特色 1、分类子榜 3，共 **65** 项；支持主分类过滤与部分榜单翻页；与完整榜单是不同 cell，不混排 | `rank --source app ...`、MCP `app_rank`、Web「扩展研究榜」 |
 | Web 榜单 | 男/女频 × 阅读榜/新书榜 × 全部分类 | `rank --source web ...` |
 | 分类树 | Web 男频 155、女频 182 个分类/标签；App 7.1.5+ 新分类页 8 个 Tab、每 Tab 9 个筛选维度 | `categories ...` |

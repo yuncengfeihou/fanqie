@@ -325,8 +325,9 @@ def _render_rank_table(result):
             lines.append("cell=%s；名称=%s；%s" % (
                 rank.get("cell_id"), rank.get("cell_name"), rank.get("operation")))
             if result.get("sub_cell"):
-                cells = "、".join("%s(%s)" % (s.get("name"), s.get("count"))
-                                   for s in result.get("sub_cells") or [])
+                cells = "、".join("%s(%s)" % (
+                    s.get("name"), "—" if s.get("count") is None else s.get("count"))
+                    for s in result.get("sub_cells") or [])
                 lines.append("巅峰子榜：%s；当前=%s" % (cells, result.get("sub_cell")))
             if result.get("pages_fetched"):
                 lines.append("已抓取 %s 页，共 %d 项（去重后）；下一页 offset=%s" % (

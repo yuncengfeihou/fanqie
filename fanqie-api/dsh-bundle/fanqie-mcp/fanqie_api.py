@@ -1041,6 +1041,15 @@ class FanqieClient:
             params["session_id"] = str(session_id)
         if client_req_type is not None:
             params["client_req_type"] = int(client_req_type)
+        # 2026-12-31 真机抓包：巅峰榜的男生/女生子榜除了 rank_list_sub_tab_type，
+        # 还必须带 specific_sub_tab_type（男生=5，女生=4）与 client_req_type=4；
+        # 只传前者时服务端仍只填充月榜。App 首次进入巅峰榜也使用 client_req_type=4。
+        if spec.get("nested"):
+            sub_tab_type = {"男生榜": 5, "女生榜": 4}.get(str(sub_cell or "月榜"))
+            if sub_tab_type:
+                params["specific_sub_tab_type"] = sub_tab_type
+                if client_req_type is None:
+                    params["client_req_type"] = 4
         payload = self._app_get("/reading/bookapi/bookmall/cell/change/v1/", params)
         data = payload.get("data") or {}
         cell = data.get("cell_view") or {}
@@ -1088,19 +1097,20 @@ class FanqieClient:
         if kind == "books":
             cells = raw_cells
             if spec.get("nested"):
-                for sub in raw_cells or []:
-                    sub_cells.append({
-                        "name": str(sub.get("cell_name") or ""),
-                        "count": len(flatten_books(sub.get("cell_data") or [])),
-                        "selected": False,
-                    })
                 chosen_sub = str(sub_cell or "月榜")
                 matches = [s for s in raw_cells or [] if str(s.get("cell_name") or "") == chosen_sub]
                 if not matches:
                     names = "、".join(str(s.get("cell_name") or "") for s in raw_cells or [])
                     raise FanqieError("巅峰榜子榜「%s」不存在（可用：%s）" % (chosen_sub, names or "无"))
-                for item in sub_cells:
-                    item["selected"] = item["name"] == chosen_sub
+                # 服务端一次只填充被选中的子榜；其它子榜的 count 未被本次响应观测到，
+                # 保持 null，避免把上游空数组误报成“0 本”（2026-12-31 真机确认三者都有数据）。
+                for sub in raw_cells or []:
+                    name = str(sub.get("cell_name") or "")
+                    sub_cells.append({
+                        "name": name,
+                        "count": len(flatten_books(sub.get("cell_data") or [])) if name == chosen_sub else None,
+                        "selected": name == chosen_sub,
+                    })
                 cells = matches[0].get("cell_data") or []
             raw_books = flatten_books(cells)
             for i, book in enumerate(raw_books):
@@ -1158,7 +1168,8 @@ class FanqieClient:
             "旧 65 榜使用另一套 cell/算法，保留为扩展研究榜。"
         )
         if spec.get("nested"):
-            warning += " 巅峰榜为嵌套子榜（月榜/男生榜/女生榜），默认取月榜；本轮男生/女生子榜为空，待补参数。"
+            warning += (" 巅峰榜为嵌套子榜（月榜/男生榜/女生榜），用 sub_cell 选择；"
+                        "一次响应只返回所选子榜，未选子榜的 count 为 null；男生/女生子榜按单页，不继续翻页。")
         if kind == "authors":
             warning += " 作者榜返回 50 位作者，不是书籍列表；作者作品用 author_works（user_id=2_<AuthorId>）。"
         if kind == "topics":

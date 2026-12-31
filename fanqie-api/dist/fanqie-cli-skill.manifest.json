@@ -36,13 +36,13 @@
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_api.py",
-      "bytes": 122232,
-      "sha256": "15abb7a79167abbf6dd0a60ed37d38a76b729a06c8894bb6ba8255646ea391cb"
+      "bytes": 123162,
+      "sha256": "6706a1f0005cff5faf193222b86bab291ebfd2b8b4439e1838649757ba583a13"
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_cli.py",
-      "bytes": 74840,
-      "sha256": "e0be3ec188d36f6f508215ae7d92aca903e8e66417130b81429ea6d9d5ad2f86"
+      "bytes": 74883,
+      "sha256": "8a9504ebdc955ebf7ddc613ec0cb37f8295314fb886ee5f82903d149068fa4a1"
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_paths.py",
