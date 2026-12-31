@@ -7,7 +7,7 @@
   - 搜索筛选 `selected_items`、分类联想标签书单 `search_source_id`。
   - 作者作品 `author_book/get`（`user_id=2_<AuthorId>`）。
   - 书荒：14 话题榜、话题详情 + 10 本热读榜、帖子分页。
-- 取证与边界：[盘点报告](../research/audit/app_inventory_20261231/REPORT.md) · [MuMu 实机与抓包复核](../research/audit/independent_1.3.0_R04/emulator_20261231.md) · [用户截图对照](../research/audit/independent_1.3.0_R04/screenshots_20261230.md) · [R04 复验记录](FANQIE_AGENT_1.3.0_R04_ACCEPTANCE.md)。
+- 取证与边界：[盘点报告](../research/audit/app_inventory_20261231/REPORT.md) · [MuMu 实机与抓包复核](../research/audit/independent_1.3.0_R04/emulator_20261231.md) · [用户截图对照](../research/audit/independent_1.3.0_R04/screenshots_20261230.md) · [R04 复验记录](FANQIE_AGENT_1.3.0_R04_ACCEPTANCE.md) · [第三方复核提示词](FANQIE_AGENT_1.3.0_R04_REVIEW_PROMPT.md)。
 
 ## 新增工具与入口
 
@@ -30,7 +30,7 @@
   - A04 目录 `hints` 由 0.2.0 基线 11 条变为 15 条：在旧 0–4 后新增 complete_rank / 搜索筛选 / author+topics 三条，旧的 app_new、字段投影、batch、书评、下载、书架、动态说明全部保留；测试逐条核对新增与旧顺序。
   - A07 在首次 `app_recommend` 前加一次预热调用：全新匿名设备的首请求会初始化动态推荐，紧接着 `offset=30` 可能重放冷启动列表；预热后两页 30+30、交集 0。这是上游动态流行为，未改旧 65 榜接口；`app_rank` 的 `pages>1` 仍自动去重。
   - 旧契约测试同步：p1/p2/antigravity 的 15 工具计数与精确键集合更新为 18 工具与新增 search/suggest 键；旧键、旧顺序和旧调用参数仍逐项断言。插件状态侧栏由 15 改为 18 工具。
-- 全量 13 个套件已在 2026-12-31 18:37 复跑：12 套通过（p1 77、p2 31、exports 20、jobs 30、detail 35、offline 14、mcp 6、antigravity 4、complete_rank 11、web_smoke 62、live_smoke 29、live_complete_rank 19）；交付套件 18:37 时 Clash 已重新开启，联网段被 `log.snssdk.com` 阻断，未计为通过；17:47 关代理时 23/23 的结果保留在 `research/audit/independent_1.3.0_R04/agent_delivery.txt`。汇总见 [R04 复验记录](FANQIE_AGENT_1.3.0_R04_ACCEPTANCE.md) 与 `suite_results.json`。
+- 全量 13 个套件已复跑：12 套通过（p1 77、p2 31、exports 20、jobs 30、detail 35、offline 14、mcp 6、antigravity 4、complete_rank 11、web_smoke 62、live_smoke 29、live_complete_rank 19）；交付套件在 2026-12-31 17:47 与 20:04 关闭 Clash 时两次 23/23（18:37 代理重新开启时联网段被 `log.snssdk.com` 阻断，未计）。结果在 `research/audit/independent_1.3.0_R04/agent_delivery.txt`；汇总见 [R04 复验记录](FANQIE_AGENT_1.3.0_R04_ACCEPTANCE.md) 与 `suite_results.json`。
 - 已同步个人安装指南 `~/.dsh/skills/fanqie-novel/SKILL.md`（旧 1.2.1 备份为同目录 `SKILL.md.bak-1.2.1`）；`project_check.py` 不再报安装指南警告。
 - Web 临时回环端口人工/浏览器走查：完整榜单（推荐/出版/巅峰子榜/作者/书荒）、作者作品、书荒话题详情与帖子、搜索联想→分类书单→`selected_items` 筛选均可用；旧 65 层可切换。
 - 说明：以上是维护方复验，不等于独立第三方签收；正式签收前仍由独立方按 [SPEC](SPEC.md) 复核。

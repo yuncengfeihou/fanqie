@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-31 18:37 run: Clash transparent proxy was active again (log.snssdk.com resolved to 198.18.2.28 and TLS failed), so test_agent_delivery 6 online tests were blocked; the 17:47 run with proxy off passed 23/23 (agent_delivery.txt). Other 12 suites passed at 18:37. Smoke counts measured separately with proxy on (business domains normal).",
+  "note": "2026-12-31 17:47 and 20:04 runs (Clash off) passed test_agent_delivery 23/23. At 18:37 Clash had been re-enabled externally (log.snssdk.com fake-IP + TLS EOF); that delivery rerun was blocked and not counted, while the other 12 suites passed. The 18:37 suite rows are retained; latest delivery rerun is 20:04.",
   "runs": [
     {
       "when": "2026-12-31T17:47+08:00",
@@ -117,6 +117,16 @@
           "pass_lines": 29,
           "tail": "ALL LIVE SMOKE TESTS PASSED"
         }
+      }
+    },
+    {
+      "when": "2026-12-31T20:04+08:00",
+      "condition": "Clash off again; real DNS; registration OK",
+      "test_agent_delivery": {
+        "exit": 0,
+        "passed": 23,
+        "seconds": 57.072,
+        "evidence": "agent_delivery.txt"
       }
     }
   ]

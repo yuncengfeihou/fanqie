@@ -31,7 +31,7 @@
 | D05 | 1.3.0 | 搜索 `selected_items`、分类联想与标签书单 | 筛选生效；`女强` 分类联想 → `search_source_id` → 10 本标签书单；两页无交集 | 通过 | ../research/audit/independent_1.3.0_R04/live_complete_rank.txt、../research/audit/independent_1.3.0_R04/screenshots_20261230.md | — |
 | D06 | 1.3.0 | 旧 65 榜与旧接口默认行为 | 65 key/10 组不变；旧 `app_peak` 仍走旧 cell；旧 65 入口与默认参数未改 | 通过 | ../research/audit/independent_1.3.0_R04/live_complete_rank.txt、../research/audit/independent_1.3.0_R04/suite_results.json | — |
 | D07 | 1.3.0 | MCP 工具合同、三入口一致、插件状态 | 18 工具；catalog hints 15 条；source/标准包/DSH 干净副本一致；插件状态 18 工具 | 通过 | ../research/audit/independent_1.3.0_R04/agent_delivery.txt、../research/audit/independent_1.3.0_R04/suite_results.json | — |
-| D08 | 1.3.0 | 交付套件 A01–A16/R1/R2 | 23/23 通过，exit=0（2026-12-31 17:47 关闭 Clash 后复跑；18:37 代理重新开启后联网段被注册端点阻断，未计为通过） | 通过 | ../research/audit/independent_1.3.0_R04/agent_delivery.txt、../research/audit/independent_1.3.0_R04/suite_results.json | — |
+| D08 | 1.3.0 | 交付套件 A01–A16/R1/R2 | 23/23 通过，exit=0（2026-12-31 17:47 与 20:04 两次关闭 Clash 后复跑；18:37 代理重新开启时曾阻断，未计为通过） | 通过 | ../research/audit/independent_1.3.0_R04/agent_delivery.txt、../research/audit/independent_1.3.0_R04/suite_results.json | — |
 | D09 | 1.3.0 | 其余 12 套回归与实网自测 | p1 77、p2 31、exports 20、jobs 30、detail 35、offline 14、mcp 6、antigravity 4、complete_rank 11、web_smoke 62、live_smoke 29、live_complete_rank 19 全过 | 通过 | ../research/audit/independent_1.3.0_R04/suite_results.json、../research/audit/independent_1.3.0_R04/live_complete_rank.txt | — |
 | D10 | 1.3.0 | 用户 2026-12-30 两张截图对照 | 图1 是旧版「番茄推荐榜」（旧主分类 + 混合旧榜），不是新版完整榜单 11 项；图2 是 `女强` 搜索分类联想 + 筛选 + 标签书单，不是独立名次接口 | 通过 | ../research/audit/independent_1.3.0_R04/screenshots_20261230.md | — |
 | D11 | 1.3.0 | 当前 App 书荒广场入口 | 7.4.9.32 无入口；社区搜索结果中用户也在问“没了/找不到”；原生无 `forum/get_mixed`，旧 H5 裸匿名 101003；产品以书荒榜+话题+热读+帖子覆盖，不冒充广场混合流 | 通过 | ../research/audit/independent_1.3.0_R04/emulator_20261231.md | — |
@@ -41,11 +41,11 @@
 
 ## 套件明细
 
-2026-12-31 18:37 全量运行（Clash 已重新开启，仅注册端点受阻）；交付套件用 17:47 关闭代理时 23/23 的一次结果，二者分开记录：
+2026-12-31 18:37 全量运行（当时 Clash 被重新开启，仅注册端点受阻）；交付套件另外在 17:47 与 20:04 关代理时两次通过，分开记录：
 
 | 套件 | 通过/总数 | 失败 | 退出码 | 秒 | 说明 |
 |---|---:|---:|---:|---:|---|
-| test_agent_delivery | 23/23 | 0 | 0 | 43.748 | 17:47 关代理；18:37 复跑联网段被阻断 |
+| test_agent_delivery | 23/23 | 0 | 0 | 57.072 | 20:04 关代理复跑；17:47 曾 23/23；18:37 被阻断未计 |
 | test_agent_p1 | 77/77 | 0 | 0 | 1.37 | 1.3.0 新增搜索键/18 工具适配 |
 | test_agent_p2 | 31/31 | 0 | 0 | 0.64 | 18 工具适配 |
 | test_agent_exports_unit | 20/20 | 0 | 0 | 0.88 | — |
@@ -68,7 +68,7 @@
 
 ## 未决与边界
 
-- **独立签收未做**：本报告是维护方复验，不是第三方签收；旧正式基线仍为 1.0.4。
-- **当前代理状态**：用户关闭代理后 17:47 复测通过；18:37 再次检测到 Clash fake-IP 与 `log.snssdk.com` TLS EOF（可能代理被重新开启）。重跑交付套件需再次关闭代理或放行该端点。
+- **独立签收未做**：本报告是维护方复验，不是第三方签收；旧正式基线仍为 1.0.4。第三方复核提示词见 [R04 第三方复核提示词](FANQIE_AGENT_1.3.0_R04_REVIEW_PROMPT.md)，由独立方另写 `FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md`。
+- **网络前提**：2026-12-31 17:47、20:04 关闭 Clash 后交付套件均 23/23；18:37 曾再次检测到 Clash fake-IP 与 `log.snssdk.com` TLS EOF。若代理被重新开启，重跑交付套件会卡在匿名注册；请保持关闭或放行该端点。
 - **书荒广场旧混合流**：当前 7.4.9.32 已无入口；如需按旧版截图补齐，需旧版 APK 或真实页面会话抓包。
 - **14+ 榜**：已由原截图确认是旧版「番茄推荐榜」，不是新版完整榜单缺失；不再需要等待版本。
