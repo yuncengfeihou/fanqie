@@ -8,7 +8,7 @@
 
 本目录把逆向得到的榜单、分类、推荐、**匿名书评/点评统计**、创建/更新时间接口和已验证的正文下载链接成了纯 Python（仅标准库）命令行工具、本地 Web 界面、MCP 与 Skill。**2026-12-24 已对 7.4.9.32 新 APK 与匿名接口逐项联网实测。**
 
-**维护入口**　当前候选 1.2.2 / MCP 0.5.2，15 个工具。[交接状态](../FANQIE_ACCEPTANCE_HANDOFF.md) · [开发索引](docs/README.md) · [现行 SPEC](docs/SPEC.md) · [新版 APK 适配](docs/MAINTENANCE.md) · [R03 复验](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)
+**维护入口**　当前开发候选 1.3.0 / MCP 0.6.0，18 个工具（未独立签收；上一候选 1.2.2 / 0.5.2 保留）。[交接状态](../FANQIE_ACCEPTANCE_HANDOFF.md) · [R04 候选](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) · [开发索引](docs/README.md) · [现行 SPEC](docs/SPEC.md) · [新版 APK 适配](docs/MAINTENANCE.md) · [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)
 
 - 用户使用见 [API 说明](API_REFERENCE.md) 和 [MCP 与 Skill](MCP_AND_SKILL.md)。普通榜按偏移续页，礼物榜按页号续页。正常单页快照可直接导出，异常部分结果另需授权。
 - 开发自检在本目录运行 `python -B -X utf8 tools/project_check.py --quick`。该命令不重建发布包、不请求真实上游、不启用共享服务。
@@ -18,19 +18,22 @@
 
 | 能力 | 数据来源 | 入口 |
 |---|---|---|
-| App 榜单 | 男频 11、女频 11、出版物 9、礼物 4、听书 10、知识 9、经典 7、特色 1、分类子榜 3，共 **65** 项；支持主分类过滤与部分榜单翻页 | `rank --source app ...` |
+| App 完整榜单 | **App 7.4.9.32 对齐层（新 cell）**：小说 11 项 + 出版 7 项；支持巅峰嵌套子榜（月榜/男生榜/女生榜）、作者榜（authors）与书荒榜（topics） | `rank --source complete ...`、MCP `complete_rank`、Web「完整榜单」 |
+| App 旧榜单（扩展/历史） | 男频 11、女频 11、出版物 9、礼物 4、听书 10、知识 9、经典 7、特色 1、分类子榜 3，共 **65** 项；支持主分类过滤与部分榜单翻页；与完整榜单是不同 cell，不混排 | `rank --source app ...`、MCP `app_rank`、Web「扩展研究榜」 |
 | Web 榜单 | 男/女频 × 阅读榜/新书榜 × 全部分类 | `rank --source web ...` |
 | 分类树 | Web 男频 155、女频 182 个分类/标签；App 7.1.5+ 新分类页 8 个 Tab、每 Tab 9 个筛选维度 | `categories ...` |
 | 分类书目 | App 旧版/7.1.5+ 新版分类落地页（分页、筛选），或 Web 书库 | `category-books ...` |
 | App 分类新版 | `category_new_page_715=1`，按分类/过滤 token（状态、字数、上架时间、口碑等）取书 | `categories --source app --app-mode new` |
 | 书籍详情 | `/reading/bookapi/detail/v1/`，匿名返回 217+ 个字段；归一化创建时间 `created_at`、最近更新 `updated_at`（`last_publish_time`→回退`last_chapter_update_time`）、末章更新、最早上线、完结时间、累计阅读/书架/听书等；`include_comments` 可附带点评人数与书评条数 | `info BOOK_ID [--no-comments]`、MCP `book_detail`、`/api/book` |
 | 书评 / 点评统计 | **新 APK 匿名可用**：`POST /novel/commentapi/comment/list/<book_id>/v1/`；`score_count` 点评人数（如 81,063 / “8.1万人点评”）、`comment_count` 书评条数（`total`，非去重人数）、具体书评（正文/评分/作者/时间/点赞/回复/阅读时长）；支持 `smart` 热评、`latest` 最新、游标翻页 | CLI `comments BOOK_ID`、MCP `book_comments`、`/api/book/comments`、Web 详情弹窗 |
-| 搜索 | App 搜索联想与书籍搜索（`tab_type=3`） | `search 关键词 [--suggest]` |
+| 搜索 | App 搜索联想与书籍搜索（`tab_type=3`）；`selected_items` 过滤（状态/字数/排序）；分类联想 `search_source_id` 进入标签书单 | `search 关键词 [--suggest] [--selected-items ...]`、`category-board 女强`、MCP `search` |
+| 作者作品 | `author_book/get`，`user_id=2_<AuthorId>`；从作者榜点击或输入 AuthorId | `author AUTHOR_ID`、MCP `author_works`、Web「作者作品」 |
+| 书荒 | 书荒榜 14 话题；话题详情 + 10 本热读榜；帖子游标分页（`next_offset+session_id`）；完整广场混合流未接入 | `topics rank|detail|posts`、MCP `book_topics`、Web「书荒」 |
 | 推荐流 | App 书城首页、底部 tab、新书首秀（plan/v1）、按书推荐（reader/recommend/book） | `recommend ...` |
 | 整本下载 | 匿名设备注册 + 目录 + registerkey + batch_full 解密 | `download ...`、`--download DIR` 或 Web 下载任务 |
 | 本地 Web 界面 | 榜单/分类/推荐浏览、扩展榜、分页加载、主分类过滤、**深色工作室主题（2026-12-24 重做）**、**本地书架**（加入/移出、元数据快照、后台离线保存整本 TXT、本地详情/更新快照/搜索）、**详情弹窗异步加载时间/点评人数/书评条数/书评列表与排序翻页**、后台下载队列 | `python web_server.py` |
-| MCP 服务 | **15 个 `mcp__fanqie__*` 工具**：榜单、分类、搜索、详情、书评、本地书架、推荐、TXT 下载，以及快照导出 `export_books`、后台任务 `download_job`、批量详情 `batch_book_detail`（stdio，仅标准库，v0.5.2）；相对路径、可移植 | `fanqie_mcp.py`、`.mcp.json`、`dsh-bundle/fanqie-mcp/` |
-| Agent 标准版 | `fanqie-agent.zip`：MCP 0.5.2 + 唯一纯指南 Skill `fanqie-novel`；无 CLI/Web/源码仓库；可解压到中文+空格路径独立运行 | `dist/fanqie-agent.zip`、`skills/fanqie-novel/` |
+| MCP 服务 | **18 个 `mcp__fanqie__*` 工具**：榜单、分类、搜索、详情、书评、本地书架、推荐、TXT 下载，快照导出 `export_books`、后台任务 `download_job`、批量详情 `batch_book_detail`，以及 **1.3.0 新增** `complete_rank`、`author_works`、`book_topics`（stdio，仅标准库，v0.6.0）；相对路径、可移植 | `fanqie_mcp.py`、`.mcp.json`、`dsh-bundle/fanqie-mcp/` |
+| Agent 标准版 | `fanqie-agent.zip`：MCP 0.6.0 + 唯一纯指南 Skill `fanqie-novel`；无 CLI/Web/源码仓库；可解压到中文+空格路径独立运行 | `dist/fanqie-agent.zip`、`skills/fanqie-novel/` |
 | Agent 兼容版 | `fanqie-cli-skill.zip`：自包含 CLI Skill `fanqie-novel-api`（无 MCP、JSON/CSV、`--input-json`、书架/TXT）；仅在无 MCP 或用户明确选择 CLI 时用 | `dist/fanqie-cli-skill.zip`、`skills/fanqie-novel-api/` |
 | 发布构建 | 可复现 ZIP（固定时间戳/排序/权限）、内嵌+独立清单、SHA-256、只读 `--check`（白名单/内容/源一致性/禁止缓存） | `python -X utf8 tools/build_agent_packages.py [--check]` |
 
@@ -46,7 +49,7 @@
 
 本项目已同时打包成两种 agent 用法，详见 [MCP_AND_SKILL.md](MCP_AND_SKILL.md)：
 
-- **MCP（stdio）**：`fanqie_mcp.py` 只用标准库，不占端口；**v0.5.2**（R02 修复）在原有 12 个工具基础上新增 `export_books`、`download_job` 与 `batch_book_detail`，共 15 个工具；旧工具参数与返回字段保持兼容；1.2.2 修复礼物榜单页导出及可选续页参数，详见 [验收记录](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)。源配置包在 `dsh-bundle/fanqie-mcp/`，已装入当前 desktop profile（`serverName=fanqie`，工具名 `mcp__fanqie__*`；连接器若被关闭，在 插件→连接器→自定义 MCP 服务器 打开 `fanqie` 开关即可）。新会话先调 `mcp__fanqie__catalog` 看 65 个榜单 key、书评与本地书架提示。其他 MCP 客户端可直接用项目根的 `.mcp.json`（相对命令/参数 `python -X utf8 fanqie_mcp.py`，需要在项目根目录启动）。
+- **MCP（stdio）**：`fanqie_mcp.py` 只用标准库，不占端口；**v0.6.0** 在 1.2.2 的 15 个工具基础上新增 `complete_rank`、`author_works`、`book_topics`，共 18 个；旧工具参数/返回字段与旧 65 榜保持兼容；1.3.0 是开发候选，详见 [R04 候选记录](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) 与 [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)。源配置包在 `dsh-bundle/fanqie-mcp/`，已装入当前 desktop profile（`serverName=fanqie`，工具名 `mcp__fanqie__*`；连接器若被关闭，在 插件→连接器→自定义 MCP 服务器 打开 `fanqie` 开关即可）。新会话先调 `mcp__fanqie__catalog` 看 65 个榜单 key、书评与本地书架提示。其他 MCP 客户端可直接用项目根的 `.mcp.json`（相对命令/参数 `python -X utf8 fanqie_mcp.py`，需要在项目根目录启动）。
 - **P1 扩展**：`search`/`book_comments` 支持 `pages=1..10` 连续分页与 `resume` 续查；多页结果保留顶层 `books`/`comments`，停止原因在 `page_summary.stop_reason`。`prepare_export=true` 支持 `app_rank`、`web_rank`、`app_category_books`、`web_category_books`、`search(mode="books")`、`recommend(source="book")` 与 `batch_book_detail`，不支持 `book_comments`。`export_books(snapshot_id, format, filename, overwrite=false, allow_partial=false)` 把已授权查询快照导出 JSON/CSV；快照限 **1000 行 / 4 MiB / 8 份 / 10 分钟**，正常空结果可导出，部分结果须显式允许。`download_job` 提供非阻塞后台单书下载与持久化任务状态。
 - **P2 扩展**：`book_detail(fields=...)` 按白名单投影；`batch_book_detail` 接受 1–20 个字符串书号，去重并保留原输入索引，按需请求书评统计，返回逐项状态与批量计数。详见 [P1/P2 交付报告](docs/AGENT_P1_P2_DELIVERY_REPORT.md)（1.2.0 历史）与 [1.2.1 返工报告](docs/AGENT_P1_P2_REWORK_1.2.1.md)。
 - **标准 Skill（Agent 标准版，唯一安装）**：`skills/fanqie-novel/SKILL.md` 是**纯 MCP 指南**（目录中只有这一个文件，无 scripts/CLI/代码）。已连接 fanqie MCP 时按它操作；未连接时它只提示配置 `.mcp.json`，不运行任何 CLI/网页抓取。打包时复制 `skills/fanqie-novel/` 到宿主 Skill 根即可；当前 DSH 宿主状态见交付报告。

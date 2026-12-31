@@ -1,6 +1,6 @@
 {
   "name": "@local/fanqie-mcp",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Local stdio MCP connection for the anonymous Fanqie novel API tools (rankings, details, reviews/rating counts, recommendations, TXT download) with a local persistent bookshelf.",

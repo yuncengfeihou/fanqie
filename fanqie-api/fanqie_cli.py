@@ -271,8 +271,18 @@ def download_ids(client, ids, args, limit=0, outdir=None):
 # ---------------------------------------------------------------------------
 def cmd_ranks(client, args):
     lines = []
+    if args.source in ("all", "complete"):
+        lines.append("App 7.4.9.32 完整榜单（--source complete --rank <key>；新 cell 7098235271900037133）")
+        lines.append("key\tsection\t榜单\tkind\t参数")
+        for row in F.FanqieClient.app_complete_rank_catalog():
+            lines.append("%s\t%s\t%s\t%s\talgo_type=%s" % (
+                row["key"], row["section_label"], row["label"], row["kind"], row["algo_type"]))
+        lines.append("  小说 11 项 + 出版 7 项；作者榜返回 authors，书荒榜返回 topics（不是书籍）。")
+        lines.append("  巅峰榜为嵌套子榜，加 --sub-cell 月榜|男生榜|女生榜（默认月榜）。")
+        lines.append("  旧 65 榜保留为扩展研究层：--source app；两层不得混用。")
+        lines.append("")
     if args.source in ("all", "app"):
-        lines.append("App 榜单（--source app --rank <key>）")
+        lines.append("App 扩展/历史研究榜（--source app --rank <key>；旧 65 榜，另一套 cell）")
         lines.append("key\tgroup\t榜单\t参数")
         for row in F.FanqieClient.app_rank_catalog():
             param = ("algo_type=%s" % row["algo_type"]) if "algo_type" in row else (
@@ -308,6 +318,50 @@ def _render_rank_table(result):
             result.get("rank_version"), result.get("next_offset")))
     else:
         rank = result.get("rank") or {}
+        if result.get("source") == "app_complete_rank":
+            lines.append("榜单：%s（%s / %s / %s）" % (
+                rank.get("label"), rank.get("section_label"), rank.get("kind"),
+                rank.get("key")))
+            lines.append("cell=%s；名称=%s；%s" % (
+                rank.get("cell_id"), rank.get("cell_name"), rank.get("operation")))
+            if result.get("sub_cell"):
+                cells = "、".join("%s(%s)" % (s.get("name"), s.get("count"))
+                                   for s in result.get("sub_cells") or [])
+                lines.append("巅峰子榜：%s；当前=%s" % (cells, result.get("sub_cell")))
+            if result.get("pages_fetched"):
+                lines.append("已抓取 %s 页，共 %d 项（去重后）；下一页 offset=%s" % (
+                    result.get("pages_fetched"),
+                    len(result.get("books", [])) + len(result.get("authors", [])) + len(result.get("topics", [])),
+                    result.get("next_offset")))
+            elif result.get("next_offset") is not None:
+                lines.append("next_offset=%s；继续翻页可加 --pages N 或 --offset" %
+                             result.get("next_offset"))
+            if result.get("warning"):
+                lines.append("提示：%s" % result.get("warning"))
+            lines.append("")
+            if result.get("kind") == "authors":
+                lines.append("名次\tauthor_id\t作者\t代表作\t标签")
+                for a in result.get("authors") or []:
+                    lines.append("\t".join([
+                        _cell(a.get("rank")), _cell(a.get("author_id")),
+                        _cell(a.get("author_name")), _cell(a.get("representative_book")),
+                        _cell("、".join(a.get("tags") or [])),
+                    ]))
+                if not result.get("authors"):
+                    lines.append("（没有作者）")
+            elif result.get("kind") == "topics":
+                lines.append("名次\ttopic_id\t话题\t评论数\t带书数\t访问量")
+                for t in result.get("topics") or []:
+                    lines.append("\t".join([
+                        _cell(t.get("rank")), _cell(t.get("topic_id")),
+                        _cell(t.get("title")), _cell(t.get("comment_count")),
+                        _cell(t.get("with_book_count")), _cell(t.get("visit_count")),
+                    ]))
+                if not result.get("topics"):
+                    lines.append("（没有话题）")
+            else:
+                lines.extend(format_books_table(result.get("books", [])))
+            return lines
         lines.append("榜单：%s（%s / %s）" % (
             rank.get("label"), rank.get("group"), rank.get("key")))
         if result.get("cell_alias"):
@@ -331,7 +385,33 @@ def _render_rank_table(result):
 
 
 def cmd_rank(client, args):
-    if args.source == "app":
+    if args.source == "complete":
+        limit = args.limit if args.limit is not None else 30
+        if args.offset < 0 or limit < 1:
+            raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
+        if args.pages < 0:
+            raise F.FanqieError("--pages 必须 >= 0（0 表示翻到无更多）")
+        try:
+            spec = client.resolve_complete_rank(args.rank, section=args.section)
+        except F.FanqieError as exc:
+            raise F.FanqieError(str(exc)) from None
+        if args.pages == 1:
+            try:
+                result = client.app_complete_rank_books(
+                    spec["key"], offset=args.offset, limit=limit,
+                    sub_cell=args.sub_cell)
+            except F.FanqieError as exc:
+                raise F.FanqieError(str(exc)) from None
+        else:
+            try:
+                result = client.app_complete_rank_pages(
+                    spec["key"], pages=args.pages, offset=args.offset,
+                    limit=limit, sub_cell=args.sub_cell)
+            except F.PartialPageError as exc:
+                result = exc.result
+            except F.FanqieError as exc:
+                raise F.FanqieError(str(exc)) from None
+    elif args.source == "app":
         limit = args.limit if args.limit is not None else 30
         if args.offset < 0 or limit < 1:
             raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
@@ -906,7 +986,10 @@ def cmd_search(client, args):
     if args.pages == 1:
         result = client.search_books(
             args.query, tab_type=tab_type, offset=args.offset,
-            search_id=args.search_id, passback=args.passback)
+            search_id=args.search_id, passback=args.passback,
+            selected_items=args.selected_items,
+            search_source_id=args.search_source_id,
+            clicked_content=args.clicked_content)
     else:
         max_pages = 100 if args.pages == 0 else int(args.pages)
         result = None
@@ -921,7 +1004,10 @@ def cmd_search(client, args):
         for index in range(max_pages):
             current = client.search_books(
                 args.query, tab_type=tab_type, offset=offset,
-                search_id=search_id, passback=passback)
+                search_id=search_id, passback=passback,
+                selected_items=args.selected_items,
+                search_source_id=args.search_source_id,
+                clicked_content=args.clicked_content)
             if result is None:
                 result = current
             fetched = index + 1
@@ -964,6 +1050,123 @@ def cmd_search(client, args):
     if args.limit is not None:
         result["books"] = (result.get("books") or [])[:args.limit]
     emit(result, _render_search(result), args,
+         csv_rows=_csv_books(result.get("books") or []), csv_columns=BOOK_COLUMNS)
+    if args.download:
+        failed = download_ids(client, _collect_ids_from_payload(result), args,
+                              limit=args.max_download, outdir=args.download)
+        return 1 if failed else 0
+    return 0
+
+
+def _render_author_works(result):
+    author = result.get("author") or {}
+    lines = [
+        "来源：App 作者作品（author_book/get）",
+        "作者：%s（AuthorId=%s；请求 user_id=%s）" % (
+            author.get("user_id"), author.get("author_id"), author.get("user_id")),
+        "总数：%s；本页 %d 本；has_more=%s；next_offset=%s" % (
+            result.get("total"), len(result.get("books") or []),
+            result.get("has_more"), result.get("next_offset")),
+        "",
+    ]
+    lines.extend(format_books_table(result.get("books") or []))
+    return lines
+
+
+def cmd_author(client, args):
+    if args.offset < 0 or args.limit < 1:
+        raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
+    result = client.author_works(args.author_id, offset=args.offset, count=args.limit)
+    emit(result, _render_author_works(result), args,
+         csv_rows=_csv_books(result.get("books") or []), csv_columns=BOOK_COLUMNS)
+    if args.download:
+        failed = download_ids(client, _collect_ids_from_payload(result), args,
+                              limit=args.max_download, outdir=args.download)
+        return 1 if failed else 0
+    return 0
+
+
+def _render_topics(result):
+    source = result.get("source")
+    if source == "app_book_topics_rank":
+        lines = ["来源：书荒榜（14 个话题，不是书籍榜）",
+                 "本页/全部 %d 个话题；has_more=%s" % (
+                     len(result.get("topics") or []), result.get("has_more")), "",
+                 "名次\ttopic_id\t话题\t评论数\t带书数\t访问量"]
+        for t in result.get("topics") or []:
+            lines.append("\t".join([
+                _cell(t.get("rank")), _cell(t.get("topic_id")), _cell(t.get("title")),
+                _cell(t.get("comment_count")), _cell(t.get("with_book_count")),
+                _cell(t.get("visit_count")),
+            ]))
+        if not result.get("topics"):
+            lines.append("（没有话题）")
+        return lines
+    if source == "app_book_topic_posts":
+        lines = ["来源：书荒话题帖子", "话题：%s；评论计数=%s；本页 %d 条；has_more=%s；next_offset=%s" % (
+            result.get("topic_id"), result.get("comment_count"),
+            len(result.get("posts") or []), result.get("has_more"), result.get("next_offset")), ""]
+        for p in result.get("posts") or []:
+            text = str(p.get("text") or "").replace("\n", " ")
+            related = "、".join(b.get("title") or "" for b in p.get("related_books") or [])
+            lines.append("%s\t%s\t赞%s\t回复%s\t%s%s" % (
+                _cell(p.get("comment_id")), _cell(p.get("user_name")),
+                _cell(p.get("digg_count")), _cell(p.get("reply_count")),
+                text, ("\t书：" + related) if related else ""))
+        if not result.get("posts"):
+            lines.append("（没有帖子）")
+        return lines
+    topic = result.get("topic") or {}
+    lines = [
+        "来源：书荒话题详情",
+        "话题：%s（%s）" % (topic.get("title"), topic.get("topic_id")),
+        "正文：%s" % (topic.get("content") or ""),
+        "评论计数：%s；转发：%s；发布时间：%s" % (
+            topic.get("comment_count"), topic.get("forwarded_count"), topic.get("created_at")),
+        "", "书友热读榜（%s 本）：" % len(result.get("hot_books") or []),
+    ]
+    lines.extend(format_books_table(result.get("hot_books") or []))
+    return lines
+
+
+def cmd_topics(client, args):
+    if args.action == "rank":
+        result = client.book_topics_rank()
+        emit(result, _render_topics(result), args)
+        return 0
+    if not args.topic_id:
+        raise F.FanqieError("topics %s 需要 --topic-id" % args.action)
+    if args.action == "detail":
+        result = client.book_topic_detail(args.topic_id)
+        emit(result, _render_topics(result), args)
+        return 0
+    result = client.book_topic_posts(
+        args.topic_id, offset=args.offset, count=args.count,
+        sort=args.sort, session_id=args.session_id)
+    emit(result, _render_topics(result), args)
+    return 0
+
+
+def cmd_category_board(client, args):
+    if args.limit is not None and args.limit < 1:
+        raise F.FanqieError("--limit 必须 >= 1")
+    result = client.category_board(
+        args.query, offset=args.offset, search_source_id=args.search_source_id,
+        selected_items=args.selected_items, clicked_content=args.clicked_content)
+    if args.limit is not None:
+        result["books"] = (result.get("books") or [])[:args.limit]
+    lines = [
+        "来源：搜索分类联想 → 标签书单（非独立名次榜）",
+        "分类：%s；search_source_id=%s；clicked_content=%s" % (
+            (result.get("category") or {}).get("name"),
+            (result.get("category") or {}).get("search_source_id"),
+            (result.get("category") or {}).get("clicked_content")),
+        "本页 %d 本；has_more=%s；next_offset=%s" % (
+            len(result.get("books") or []), result.get("has_more"), result.get("next_offset")),
+        "",
+    ]
+    lines.extend(format_books_table(result.get("books") or []))
+    emit(result, lines, args,
          csv_rows=_csv_books(result.get("books") or []), csv_columns=BOOK_COLUMNS)
     if args.download:
         failed = download_ids(client, _collect_ids_from_payload(result), args,
@@ -1109,17 +1312,22 @@ def build_parser():
         ))
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("ranks", help="列出 App 榜单 key 和 Web 榜单用法")
+    p = sub.add_parser("ranks", help="列出 App 完整榜单/旧 65 榜 key 和 Web 榜单用法")
     add_common(p)
-    p.add_argument("--source", choices=["app", "web", "all"], default="all")
+    p.add_argument("--source", choices=["complete", "app", "web", "all"], default="all")
     p.set_defaults(func=cmd_ranks)
 
-    p = sub.add_parser("rank", help="按榜单抓取书籍列表（App/Web）")
+    p = sub.add_parser("rank", help="按榜单抓取：App 完整榜单/旧 65 榜/Web 榜")
     add_common(p)
     add_output_options(p)
     add_download_options(p)
-    p.add_argument("--source", choices=["app", "web"], default="app")
-    p.add_argument("--rank", default="app_recommend", help="App 榜单 key 或榜单中文名")
+    p.add_argument("--source", choices=["complete", "app", "web"], default="app",
+                   help="complete=App 7.4.9.32 完整榜单（新 cell）；app=旧 65 扩展研究榜；web=Web 分类榜")
+    p.add_argument("--rank", default="app_recommend", help="榜单 key 或榜单中文名；--source complete 用 complete_* key")
+    p.add_argument("--section", choices=["novel", "pub"], default=None,
+                   help="--source complete：小说/出版分组（中文榜名歧义时使用）")
+    p.add_argument("--sub-cell", default=None,
+                   help="--source complete：巅峰榜子榜 月榜|男生榜|女生榜（默认月榜）")
     p.add_argument("--group", choices=[
         "male", "female", "pub", "gift", "audio_male", "audio_female",
         "knowledge", "classic", "special", "category",
@@ -1241,7 +1449,45 @@ def build_parser():
     p.add_argument("--pages", type=int, default=1,
                    help="搜索连续翻页数（1=单页；0=翻到无更多/无新书，最多100页）")
     p.add_argument("--limit", type=int, default=None, help="最多显示多少本结果/联想（默认全部返回）")
+    p.add_argument("--selected-items", default=None,
+                   help="筛选：逗号分隔 selector_item_id（如 creation_status_loading,word_num_gte100,sort_score）；翻页时请保持")
+    p.add_argument("--search-source-id", default=None,
+                   help="分类书单：搜索联想分类项的 search_source_id（先 search --suggest 查看）")
+    p.add_argument("--clicked-content", default=None,
+                   help="与 --search-source-id 搭配，通常为 auto；不传时自动补 auto")
     p.set_defaults(func=cmd_search)
+
+    p = sub.add_parser("category-board", help="App 分类标签书单：搜索联想分类项 → search/tab（非独立名次榜）")
+    add_common(p)
+    add_output_options(p)
+    add_download_options(p)
+    p.add_argument("query", help="分类名，例如 女强（对应搜索联想里的「分类」标签项）")
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--limit", type=int, default=None, help="最多显示多少本（默认全部返回）")
+    p.add_argument("--selected-items", default=None, help="可选：逗号分隔筛选 selector_item_id")
+    p.add_argument("--search-source-id", default=None, help="直接传分类联想 search_source_id（跳过联想）")
+    p.add_argument("--clicked-content", default="auto")
+    p.set_defaults(func=cmd_category_board)
+
+    p = sub.add_parser("author", help="作者全部作品（author_book/get；user_id=2_<AuthorId>）")
+    add_common(p)
+    add_output_options(p)
+    add_download_options(p)
+    p.add_argument("author_id", help="作者榜返回的数字 AuthorId，或 2_<AuthorId>")
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--limit", type=int, default=10, help="每页数量 1..50")
+    p.set_defaults(func=cmd_author)
+
+    p = sub.add_parser("topics", help="书荒：书荒榜 / 话题详情+热读榜 / 帖子")
+    add_common(p)
+    add_output_options(p)
+    p.add_argument("action", choices=["rank", "detail", "posts"], nargs="?", default="rank")
+    p.add_argument("--topic-id", default=None, help="detail/posts 必填")
+    p.add_argument("--offset", type=int, default=0, help="posts 偏移")
+    p.add_argument("--count", type=int, default=10, help="posts 每页数量 1..50")
+    p.add_argument("--sort", choices=["smart_hot", "latest"], default="smart_hot")
+    p.add_argument("--session-id", default=None, help="posts 翻页会话游标")
+    p.set_defaults(func=cmd_topics)
 
     p = sub.add_parser("download", help="按书号/URL/导出 JSON 下载整本 TXT")
     add_common(p)

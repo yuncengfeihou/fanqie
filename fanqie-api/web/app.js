@@ -85,7 +85,8 @@
     metaError: null,
     books: new Map(),
     app: {
-      key: 'app_peak', categoryId: null, result: null, loading: false, error: null,
+      source: 'complete', key: 'complete_recommend', section: 'novel',
+      subCell: '月榜', categoryId: null, result: null, loading: false, error: null,
       loadingMore: false, seq: 0, zeroStreak: 0,
     },
     web: {
@@ -113,7 +114,13 @@
     },
     search: {
       query: '', tabType: '3', mode: 'books', result: null,
+      selectedItems: '', searchSourceId: '', clickedContent: '',
       loading: false, error: null, seq: 0,
+    },
+    author: { id: '', name: '', result: null, loading: false, error: null, seq: 0 },
+    topics: {
+      action: 'rank', topicId: null, rank: null, detail: null, posts: null,
+      postsLoading: false, loading: false, error: null, seq: 0,
     },
     downloads: {
       jobs: [], signature: '', pollTimer: null,
@@ -573,7 +580,76 @@
     return state.metaPromise;
   }
 
+  function authorGrid(authors) {
+    if (!authors || !authors.length) return '<div class="empty-inline">暂无可展示的作者</div>';
+    return `<div class="book-grid">${authors.map(a => {
+      const name = esc(a.author_name || '未命名作者');
+      const avatar = safeCover(a.avatar_url);
+      return `<article class="book-card author-card">
+        <a class="book-main" href="#" data-action="open-author" data-author-id="${esc(a.author_id || '')}" data-author-name="${name}" aria-label="查看作者 ${name} 的作品">
+          <div class="cover-wrap"><span class="cover-ph">${esc(String(a.author_name || '作').trim().slice(0, 1))}</span>${avatar ? `<img src="${esc(avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''}${a.rank != null ? `<span class="rank-badge">#${esc(a.rank)}</span>` : ''}</div>
+          <div class="book-body">
+            <div class="book-title">${name}</div>
+            <div class="book-author">AuthorId ${esc(a.author_id || '')}</div>
+            <div class="book-tags">${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+            <div class="book-meta">${a.representative_book ? `<span>代表作：${esc(a.representative_book)}</span>` : ''}</div>
+          </div>
+        </a>
+      </article>`;
+    }).join('')}</div>`;
+  }
+
+  function topicGrid(topics) {
+    if (!topics || !topics.length) return '<div class="empty-inline">暂无可展示的话题</div>';
+    return `<div class="book-grid">${topics.map(t => `<article class="book-card topic-card">
+      <a class="book-main" href="#" data-action="open-topic" data-topic-id="${esc(t.topic_id || '')}" aria-label="查看话题 ${esc(t.title || '')}">
+        <div class="cover-wrap"><span class="cover-ph">${esc(String(t.title || '话').trim().slice(0, 1))}</span>${t.rank != null ? `<span class="rank-badge">#${esc(t.rank)}</span>` : ''}</div>
+        <div class="book-body">
+          <div class="book-title">${esc(t.title || '')}</div>
+          <div class="book-tags"><span class="tag">评论 ${esc(t.comment_count == null ? '—' : t.comment_count)}</span><span class="tag">带书 ${esc(t.with_book_count == null ? '—' : t.with_book_count)}</span></div>
+          <div class="book-meta"><span>访问 ${esc(t.visit_count == null ? '—' : t.visit_count)}</span><span>topic ${esc(t.topic_id || '')}</span></div>
+        </div>
+      </a>
+    </article>`).join('')}</div>`;
+  }
+
+  function completePickerHtml() {
+    const ranks = (state.meta && state.meta.complete_ranks) || [];
+    const sections = (state.meta && state.meta.complete_rank_sections) || [
+      { section: 'novel', label: '小说', count: 11 }, { section: 'pub', label: '出版', count: 7 },
+    ];
+    const section = state.app.section || 'novel';
+    const tabs = ranks.filter(item => item.section === section);
+    const activeRank = ranks.find(item => item.key === state.app.key);
+    const subCells = (state.meta && state.meta.complete_peak_sub_cells) || ['月榜', '男生榜', '女生榜'];
+    const subRow = activeRank && activeRank.key === 'complete_peak'
+      ? `<div class="rank-subrow"><span class="muted small">巅峰子榜</span><div class="rank-chips">${subCells.map(name => `<button type="button" class="rank-chip${state.app.subCell === name ? ' active' : ''}" data-action="pick-peak-subcell" data-sub-cell="${esc(name)}"><span>${esc(name)}</span></button>`).join('')}</div></div>`
+      : '';
+    return `<section class="panel rank-picker">
+      <div class="rank-layer-switch">
+        <button type="button" class="btn ${state.app.source === 'complete' ? 'primary' : 'ghost'}" data-action="switch-rank-layer" data-source="complete">App 完整榜单（小说 11 + 出版 7）</button>
+        <button type="button" class="btn ${state.app.source === 'app' ? 'primary' : 'ghost'}" data-action="switch-rank-layer" data-source="app">扩展研究榜（旧 65 榜）</button>
+      </div>
+      <details class="rank-details" open>
+        <summary>
+          <span class="rank-summary-main"><span class="eyebrow">APP 对齐层</span><strong>完整榜单</strong></span>
+          <span class="rank-summary-current">当前：${esc(activeRank ? activeRank.label : state.app.key)} · ${esc(section === 'novel' ? '小说' : '出版')} ${tabs.length} 项</span>
+          <span class="rank-summary-action"><span class="when-closed">${icon('search')} 展开选择</span><span class="when-open">收起</span></span>
+        </summary>
+        <div class="rank-details-body">
+          <p class="rank-details-hint">来自 7.4.9.32 真实 App 的新 cell（7098235271900037133）；与旧 65 榜是两套，默认不再混排。短剧/漫剧/听书/短篇不进入小说主产品。</p>
+          <div class="rank-section-tabs">${sections.map(item => `<button type="button" class="rank-chip${section === item.section ? ' active' : ''}" data-action="pick-complete-section" data-section="${esc(item.section)}"><span>${esc(item.label)}</span><small>${esc(item.count)} 项</small></button>`).join('')}<span class="muted small">短剧 / 漫剧 / 听书 / 短篇：非小说媒体，不纳入</span></div>
+          <div class="rank-group"><div class="rank-group-head"><strong>${esc(section === 'novel' ? '小说榜' : '出版榜')}</strong><span>${esc(section === 'novel' ? '推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者' : '热门/热搜/影视原著/典藏/知识/名家/飙升')}</span></div>
+            <div class="rank-chips">${tabs.map(item => `<button type="button" class="rank-chip${item.key === state.app.key ? ' active' : ''}" data-action="pick-app-rank" data-key="${esc(item.key)}"><span>${esc(item.label)}</span><small>${esc(item.kind === 'authors' ? '作者' : item.kind === 'topics' ? '话题' : (item.nested ? '嵌套子榜' : 'algo ' + item.algo_type))}</small></button>`).join('')}</div>
+          </div>
+          ${subRow}
+        </div>
+      </details>
+    </section>`;
+  }
+
   function rankPickerHtml() {
+    if (state.app.source === 'complete') return completePickerHtml();
     const ranks = state.meta ? state.meta.app_ranks || [] : [];
     const groups = ['male', 'female', 'pub', 'gift', 'audio_male', 'audio_female',
       'knowledge', 'classic', 'special', 'category'].map(group => {
@@ -593,9 +669,13 @@
     }).join('');
     const activeRank = ranks.find(item => item.key === state.app.key);
     return `<section class="panel rank-picker">
+      <div class="rank-layer-switch">
+        <button type="button" class="btn ghost" data-action="switch-rank-layer" data-source="complete">App 完整榜单（小说 11 + 出版 7）</button>
+        <button type="button" class="btn primary" data-action="switch-rank-layer" data-source="app">扩展研究榜（旧 65 榜）</button>
+      </div>
       <details class="rank-details">
         <summary>
-          <span class="rank-summary-main"><span class="eyebrow">APP 榜单</span><strong>切换榜单</strong></span>
+          <span class="rank-summary-main"><span class="eyebrow">扩展/历史研究层</span><strong>旧 65 榜（另一套 cell）</strong></span>
           <span class="rank-summary-current">当前：${esc(activeRank ? activeRank.label : state.app.key)} · 共 ${ranks.length} 项</span>
           <span class="rank-summary-action"><span class="when-closed">${icon('search')} 展开选择</span><span class="when-open">收起</span></span>
         </summary>
@@ -615,6 +695,37 @@
     const result = state.app.result;
     if (!result) return skeletonGrid(10);
     const rank = result.rank || {};
+    if (result.source === 'app_complete_rank') {
+      const kind = result.kind || 'books';
+      const books = result.books || [];
+      const authors = result.authors || [];
+      const topics = result.topics || [];
+      const total = kind === 'authors' ? authors.length : kind === 'topics' ? topics.length : books.length;
+      const unit = kind === 'authors' ? '位' : kind === 'topics' ? '个' : '本';
+      const canLoad = kind === 'books' && !!result.has_more && result.next_offset != null;
+      const moreButton = canLoad
+        ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-app-more" ${state.app.loadingMore ? 'disabled' : ''}>${state.app.loadingMore ? '加载中…' : '加载更多（继续翻页）'}</button></div>`
+        : '';
+      const subCells = kind === 'books' ? (result.sub_cells || []) : [];
+      const subControl = subCells.length
+        ? `<div class="rank-subrow"><span class="muted small">巅峰子榜</span><div class="rank-chips">${subCells.map(cell => `<button type="button" class="rank-chip${cell.name === result.sub_cell ? ' active' : ''}" data-action="pick-peak-subcell" data-sub-cell="${esc(cell.name)}"><span>${esc(cell.name)}</span><small>${esc(cell.count)} 本</small></button>`).join('')}</div></div>`
+        : '';
+      const body = kind === 'authors' ? authorGrid(authors)
+        : kind === 'topics' ? topicGrid(topics) : bookGrid(books);
+      return `<div class="result-heading">
+          <div>
+            <span class="eyebrow">App 完整榜单 · ${esc(rank.section_label || '')} · ${esc(kind === 'authors' ? '作者' : kind === 'topics' ? '话题' : '书籍')}</span>
+            <h2>${esc(rank.label || '榜单')}</h2>
+            <p class="muted">新 cell 7098235271900037133 · ${esc(rank.operation || '完整榜单')}${rank.nested ? ' · 嵌套子榜' : ''}</p>
+          </div>
+          <div class="result-tools"><div class="result-count"><strong>${total}</strong><span>${unit}</span></div></div>
+        </div>
+        ${result.warning ? infoNotice(result.warning) : ''}
+        ${state.app.error ? errorNotice(state.app.error, 'load-app-more', '重试加载更多') : ''}
+        ${subControl}
+        ${body}
+        ${moreButton}`;
+    }
     const books = result.books || [];
     const canLoad = result.source === 'app_gift_rank'
       ? !!result.has_more
@@ -646,7 +757,8 @@
   }
 
   function renderAppView() {
-    setPageTitle('App 榜单');
+    const completeLayer = state.app.source === 'complete';
+    setPageTitle(completeLayer ? '完整榜单' : '扩展研究榜');
     let body;
     if (!state.meta) {
       if (state.metaError) {
@@ -657,7 +769,11 @@
     } else {
       body = rankPickerHtml() + `<div class="result-area">${appResultHtml()}</div>`;
     }
-    return `${pageHead('APP RANKING', 'App 榜单', '番茄 App 内实测可用的男频、女频、出版物、礼物、听书、知识、经典、特色与分类子榜；支持按主分类过滤、继续翻页，点击卡片查看简介并加入下载队列。', `<button type="button" class="btn ghost" data-action="refresh-app">${icon('refresh')} 刷新当前榜</button>`)}
+    const title = completeLayer ? '完整榜单' : '扩展研究榜';
+    const subtitle = completeLayer
+      ? 'App 7.4.9.32「完整榜单」App 对齐层：小说 11 榜 + 出版 7 榜（新 cell 7098235271900037133）；作者榜/书荒榜分别展示作者与话题。旧 65 榜保留为“扩展研究榜”，两层默认不混排。'
+      : '旧 65 榜（另一套 cell 与算法）作为扩展/历史研究层保留；默认已切到 App 完整榜单。分类页仍在「App 新分类」，分类标签书单在「搜索」。';
+    return `${pageHead('APP RANKING', title, subtitle, `<button type="button" class="btn ghost" data-action="refresh-app">${icon('refresh')} 刷新当前榜</button>`)}
       ${body}`;
   }
 
@@ -692,15 +808,30 @@
     state.app.zeroStreak = 0;
     state.app.error = null;
     state.app.result = null;
+    if (state.app.source === 'complete') {
+      const spec = ((state.meta && state.meta.complete_ranks) || []).find(item => item.key === key);
+      if (spec) state.app.section = spec.section;
+      if (!spec || !spec.nested) state.app.subCell = '月榜';
+    }
     render();
     try {
-      const params = { rank: key, limit: 30, pageIndex: 0 };
-      if (bypassCache) params.refresh = 1;
-      if (state.app.categoryId !== null) params.categoryId = state.app.categoryId;
-      const data = await apiGet('/api/ranks/app', params);
+      let data;
+      if (state.app.source === 'complete') {
+        const params = { rank: key, limit: 30 };
+        if (state.app.key === 'complete_peak') params.subCell = state.app.subCell || '月榜';
+        if (bypassCache) params.refresh = 1;
+        data = await apiGet('/api/ranks/complete', params);
+      } else {
+        const params = { rank: key, limit: 30, pageIndex: 0 };
+        if (bypassCache) params.refresh = 1;
+        if (state.app.categoryId !== null) params.categoryId = state.app.categoryId;
+        data = await apiGet('/api/ranks/app', params);
+      }
       if (seq !== state.app.seq) return;
       cachePayload(data);
-      state.app.categoryId = data.category_id === undefined ? 0 : Number(data.category_id);
+      if (state.app.source === 'app') {
+        state.app.categoryId = data.category_id === undefined ? 0 : Number(data.category_id);
+      }
       state.app.result = data;
       state.app.loading = false;
     } catch (err) {
@@ -714,6 +845,46 @@
   async function loadMoreApp() {
     const result = state.app.result;
     if (!result || !result.has_more || state.app.loadingMore) return;
+    if (result.source === 'app_complete_rank') {
+      if ((result.kind || 'books') !== 'books') return;
+      const oldBooks = result.books || [];
+      const oldIds = new Set(oldBooks.map(book => String(book.book_id)));
+      const offset = Number(result.next_offset);
+      if (!Number.isFinite(offset) || offset <= 0) {
+        state.app.result = { ...result, has_more: false };
+        render();
+        return;
+      }
+      const params = { rank: state.app.key, offset, limit: 30 };
+      if (result.session_id) params.sessionId = result.session_id;
+      if (state.app.key === 'complete_peak') params.subCell = state.app.subCell || '月榜';
+      const seq = ++state.app.seq;
+      state.app.loadingMore = true;
+      state.app.error = null;
+      render();
+      try {
+        const data = await apiGet('/api/ranks/complete', params);
+        if (seq !== state.app.seq) return;
+        cachePayload(data);
+        const incoming = data.books || [];
+        const newBooks = incoming.filter(book => !oldIds.has(String(book.book_id)));
+        const advanced = data.next_offset != null && Number(data.next_offset) > offset;
+        state.app.result = {
+          ...data,
+          books: uniqueBooks(oldBooks, incoming),
+          has_more: !!data.has_more && advanced,
+          next_offset: data.next_offset != null ? data.next_offset : result.next_offset,
+          session_id: data.session_id || result.session_id,
+        };
+        state.app.loadingMore = false;
+      } catch (err) {
+        if (seq !== state.app.seq) return;
+        state.app.loadingMore = false;
+        state.app.error = err.message;
+      }
+      render();
+      return;
+    }
     const isGift = result.source === 'app_gift_rank';
     const oldBooks = result.books || [];
     const oldIds = new Set(oldBooks.map(book => String(book.book_id)));
@@ -1655,6 +1826,219 @@
   }
 
   // -------------------------------------------------------------------------
+  // 作者作品 + 书荒（话题/热读榜/帖子）
+  // -------------------------------------------------------------------------
+  function renderAuthorView() {
+    setPageTitle('作者作品');
+    const a = state.author;
+    const controls = `<section class="panel filter-panel">
+      <label class="filter-group grow">
+        <span class="filter-label">AuthorId</span>
+        <input id="author-id" type="text" inputmode="numeric" value="${esc(a.id || '')}" placeholder="从完整榜单「作者榜」点击，或输入数字 AuthorId">
+      </label>
+      <button type="button" class="btn primary align-end" data-action="author-search">${icon('search')} 查看作者作品</button>
+    </section>`;
+    let body;
+    if (a.loading && !a.result) body = skeletonGrid(6);
+    else if (a.error && !a.result) body = errorNotice(a.error, 'retry-author');
+    else if (a.result) {
+      const books = a.result.books || [];
+      const author = a.result.author || {};
+      const display = a.name || (books[0] && books[0].author) || author.author_id || a.id;
+      body = `<section class="rec-section">
+        <div class="section-heading"><div><span class="section-kicker">App 作者作品</span><h2>${esc(display)}</h2><p class="muted small">AuthorId ${esc(author.author_id || '')} · 请求 user_id=${esc(author.user_id || '')} · 共 ${esc(a.result.total == null ? books.length : a.result.total)} 本</p></div><span class="section-count">${books.length} 本</span></div>
+        ${infoNotice(a.result.warning || '')}
+        ${books.length ? bookGrid(books) : emptyState('这位作者暂无作品', '可返回完整榜单作者榜换一位作者。')}
+        ${a.result.has_more ? `<p class="muted small">还有更多作品：next_offset=${esc(a.result.next_offset)}（API 可用 offset 继续取）。</p>` : ''}
+      </section>`;
+    } else {
+      body = `<div class="panel">${emptyState('选择或输入一位作者', '在「完整榜单 → 作者榜」点击作者卡片；或输入作者榜里的数字 AuthorId。')}</div>`;
+    }
+    return `${pageHead('AUTHOR', '作者作品', 'App 作者页的 author_book/get：user_id 必须是 2_<AuthorId>；从完整榜单作者榜点击作者会自动带入。', `<button type="button" class="btn ghost" data-action="open-author-rank">查看作者榜</button>`)}
+      ${controls}
+      <div class="stage">${body}</div>`;
+  }
+
+  async function loadAuthorWorks(authorId, name = '') {
+    const id = String(authorId || '').replace(/^2_/, '').trim();
+    if (!/^\d{6,25}$/.test(id)) {
+      toast('AuthorId 应为数字（作者榜返回的 AuthorId）', 'error');
+      return;
+    }
+    const seq = ++state.author.seq;
+    state.author.id = id;
+    if (name) state.author.name = name;
+    state.author.loading = true;
+    state.author.error = null;
+    state.author.result = null;
+    render();
+    try {
+      const data = await apiGet('/api/author/works', { authorId: id, offset: 0, limit: 50 });
+      if (seq !== state.author.seq) return;
+      cachePayload(data);
+      state.author.loading = false;
+      state.author.result = data;
+    } catch (err) {
+      if (seq !== state.author.seq) return;
+      state.author.loading = false;
+      state.author.error = err.message;
+    }
+    render();
+  }
+
+  function topicPostsHtml(posts) {
+    if (!posts || !posts.length) return '<div class="empty-inline">暂无帖子</div>';
+    return `<div class="post-list">${posts.map(p => {
+      const related = (p.related_books || []).map(b => b.title).filter(Boolean);
+      return `<article class="post-card">
+        <div class="post-head"><strong>${esc(p.user_name || '匿名书友')}</strong><span class="muted small">赞 ${esc(p.digg_count == null ? '—' : p.digg_count)} · 回复 ${esc(p.reply_count == null ? '—' : p.reply_count)} · ${esc(p.created_at || '')}</span></div>
+        <p class="post-text">${esc(p.text || '')}</p>
+        ${related.length ? `<p class="muted small">相关书：${related.map(esc).join('、')}</p>` : ''}
+      </article>`;
+    }).join('')}</div>`;
+  }
+
+  function renderTopicsView() {
+    setPageTitle('书荒');
+    const t = state.topics;
+    const detail = t.detail;
+    if (t.loading && !detail && !t.rank) return `${pageHead('BOOK TOPICS', '书荒', '书荒榜、话题详情、书友热读榜与帖子。')}${skeletonGrid(8)}`;
+    if (t.error && !detail) return `${pageHead('BOOK TOPICS', '书荒', '书荒榜、话题详情、书友热读榜与帖子。')}${errorNotice(t.error, t.action === 'detail' ? 'retry-topic' : 'retry-topics')}`;
+    if (t.action === 'detail' && detail) {
+      const topic = detail.topic || {};
+      const hotBooks = detail.hot_books || [];
+      const posts = (t.posts && t.posts.posts) || [];
+      const postMore = t.posts && t.posts.has_more && t.posts.next_offset != null
+        ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-topic-posts-more" ${t.postsLoading ? 'disabled' : ''}>${t.postsLoading ? '加载中…' : '加载更多帖子'}</button></div>`
+        : '';
+      return `${pageHead('BOOK TOPICS', topic.title || '话题详情', '书荒话题：正文、书友热读榜与帖子；帖子分页使用 next_offset + session_id。', `<button type="button" class="btn ghost" data-action="topics-back">${icon('refresh')} 返回书荒榜</button>`)}
+        ${infoNotice(detail.warning || '')}
+        <section class="panel topic-detail">
+          <div class="section-heading"><div><span class="section-kicker">话题 ${esc(topic.topic_id || '')}</span><h2>${esc(topic.title || '')}</h2></div><span class="section-count">评论 ${esc(topic.comment_count == null ? '—' : topic.comment_count)}</span></div>
+          <p class="topic-content">${esc(topic.content || '')}</p>
+          <p class="muted small">${esc(topic.created_at || '')} · 转发 ${esc(topic.forwarded_count == null ? '—' : topic.forwarded_count)}</p>
+        </section>
+        <section class="rec-section">
+          <div class="section-heading"><div><span class="section-kicker">书友热读榜</span><h2>热读书单</h2></div><span class="section-count">${hotBooks.length} 本</span></div>
+          ${hotBooks.length ? bookGrid(hotBooks) : emptyState('暂无热读书目', '')}
+        </section>
+        <section class="rec-section">
+          <div class="section-heading"><div><span class="section-kicker">帖子</span><h2>书荒讨论</h2><p class="muted small">评论计数 ${esc((t.posts && t.posts.comment_count) == null ? '—' : t.posts.comment_count)}</p></div><span class="section-count">${posts.length} 条</span></div>
+          ${topicPostsHtml(posts)}
+          ${postMore}
+        </section>`;
+    }
+    const topics = (t.rank && t.rank.topics) || [];
+    return `${pageHead('BOOK TOPICS', '书荒', '书荒榜 14 个话题；点话题查看正文、书友热读榜与帖子。书荒广场完整混合流尚未接入。', `<button type="button" class="btn ghost" data-action="refresh-topics">${icon('refresh')} 刷新书荒榜</button>`)}
+      ${infoNotice('书荒榜是 14 个话题的名次榜，不是书籍榜；话题下另有 10 本热读书单。')}
+      ${topics.length ? topicGrid(topics) : emptyState('暂无书荒话题', '')}`;
+  }
+
+  async function loadTopicsRank(bypassCache = false) {
+    const seq = ++state.topics.seq;
+    state.topics.action = 'rank';
+    state.topics.topicId = null;
+    state.topics.detail = null;
+    state.topics.posts = null;
+    state.topics.loading = true;
+    state.topics.error = null;
+    render();
+    try {
+      const params = { action: 'rank' };
+      if (bypassCache) params.refresh = 1;
+      const data = await apiGet('/api/topics', params);
+      if (seq !== state.topics.seq) return;
+      state.topics.loading = false;
+      state.topics.rank = data;
+    } catch (err) {
+      if (seq !== state.topics.seq) return;
+      state.topics.loading = false;
+      state.topics.error = err.message;
+    }
+    render();
+  }
+
+  async function loadTopicDetail(topicId, postsOffset = 0, append = false) {
+    const seq = append ? state.topics.seq : ++state.topics.seq;
+    if (append) {
+      state.topics.postsLoading = true;
+    } else {
+      state.topics.action = 'detail';
+      state.topics.topicId = String(topicId);
+      state.topics.detail = null;
+      state.topics.posts = null;
+      state.topics.loading = true;
+    }
+    state.topics.error = null;
+    render();
+    try {
+      let detail, posts;
+      if (append) {
+        posts = await apiGet('/api/topics', {
+          action: 'posts', topicId: String(topicId), offset: postsOffset, count: 20,
+          sort: 'smart_hot', sessionId: state.topics.posts.session_id || '',
+        });
+      } else {
+        [detail, posts] = await Promise.all([
+          apiGet('/api/topics', { action: 'detail', topicId: String(topicId) }),
+          apiGet('/api/topics', { action: 'posts', topicId: String(topicId), offset: 0, count: 20, sort: 'smart_hot' }),
+        ]);
+      }
+      if (seq !== state.topics.seq) return;
+      cachePayload(detail || {});
+      cachePayload(posts || {});
+      if (append) {
+        const oldPosts = (state.topics.posts && state.topics.posts.posts) || [];
+        const incoming = (posts && posts.posts) || [];
+        const seen = new Set(oldPosts.map(p => String(p.comment_id)));
+        state.topics.posts = {
+          ...state.topics.posts, ...posts,
+          posts: oldPosts.concat(incoming.filter(p => !seen.has(String(p.comment_id)))),
+        };
+        state.topics.postsLoading = false;
+      } else {
+        state.topics.detail = detail;
+        state.topics.posts = posts;
+        state.topics.loading = false;
+      }
+    } catch (err) {
+      if (seq !== state.topics.seq) return;
+      state.topics.loading = false;
+      state.topics.postsLoading = false;
+      state.topics.error = err.message;
+    }
+    render();
+  }
+
+  async function loadTopicPostsMore() {
+    const posts = state.topics.posts;
+    if (!posts || !posts.has_more || posts.next_offset == null || state.topics.postsLoading) return;
+    await loadTopicDetail(state.topics.topicId, Number(posts.next_offset), true);
+  }
+
+  async function activateAuthorView() {
+    if (state.author.id && !state.author.result && !state.author.loading) {
+      await loadAuthorWorks(state.author.id, state.author.name);
+    } else {
+      render();
+    }
+  }
+
+  async function activateTopicsView() {
+    if (state.topics.topicId && state.topics.action === 'detail') {
+      if (!state.topics.detail && !state.topics.loading) {
+        await loadTopicDetail(state.topics.topicId);
+      } else {
+        render();
+      }
+    } else if (!state.topics.rank && !state.topics.loading) {
+      await loadTopicsRank();
+    } else {
+      render();
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // App 搜索
   // -------------------------------------------------------------------------
   const SEARCH_TABS = [
@@ -1675,20 +2059,33 @@
     }
     if (result.source === 'app_search_suggest') {
       const suggestions = result.suggestions || [];
+      const categories = result.category_suggestions || [];
+      const normal = suggestions.filter(item => !(item.tag || []).includes('分类'));
       return `<section class="rec-section">
         <div class="section-heading"><div><span class="section-kicker">搜索联想</span><h2>${esc(result.query || '')}</h2></div><span class="section-count">${suggestions.length} 条</span></div>
-        <div class="suggest-list">${suggestions.length
-          ? suggestions.map(item => `<button type="button" class="suggest-chip" data-action="search-suggestion" data-query="${esc(item.name || item.keyword || '')}"><strong>${esc(item.name || item.keyword || '')}</strong><small>${esc(item.word_type_str || '')}</small></button>`).join('')
-          : '<span class="muted">没有搜索联想</span>'}</div>
+        ${categories.length ? `<div class="search-category-box"><p class="muted small">分类书单（App 的“分类榜”）：点击后走 search/tab + search_source_id。</p><div class="suggest-list">${categories.map(item => `<button type="button" class="suggest-chip category-chip" data-action="search-category" data-query="${esc(item.name || '')}" data-source-id="${esc(item.search_source_id || '')}"><strong>${esc(item.name || '')} <small>[分类]</small></strong><small>按算法排序的标签书单</small></button>`).join('')}</div></div>` : ''}
+        <div class="suggest-list">${normal.length
+          ? normal.map(item => `<button type="button" class="suggest-chip" data-action="search-suggestion" data-query="${esc(item.name || item.keyword || '')}"><strong>${esc(item.name || item.keyword || '')}</strong><small>${esc(item.word_type_str || '')}</small></button>`).join('')
+          : '<span class="muted">没有普通搜索联想</span>'}</div>
       </section>`;
     }
     const books = result.books || [];
     const more = result.has_more && result.next_offset != null
       ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-search-more" ${s.loading ? 'disabled' : ''}>${s.loading ? '加载中…' : '加载更多搜索结果'}</button></div>`
       : '';
+    const rows = result.selector_rows || [];
+    const selected = String(s.selectedItems || '').split(',').filter(Boolean);
+    const filters = rows.length ? `<section class="panel search-filters">
+      <div class="search-filter-head"><div><span class="section-kicker">搜索筛选</span><strong>App 搜索筛选条件</strong><p class="muted small">点击即生效（selected_items 逗号传入）；翻页保持同一组筛选。来源：当前搜索响应的 selector_rows。</p></div>${selected.length ? `<button type="button" class="btn ghost" data-action="clear-search-filters">清除筛选</button>` : ''}</div>
+      ${rows.map(row => `<div class="search-filter-row"><span class="search-filter-label">${esc(row.row_name || '')}</span><div class="rank-chips">${(row.items || []).map(it => `<button type="button" class="rank-chip${selected.includes(String(it.selector_item_id)) ? ' active' : ''}" data-action="toggle-search-filter" data-id="${esc(it.selector_item_id)}"><span>${esc(it.name || '')}</span></button>`).join('')}</div></div>`).join('')}
+    </section>` : '';
+    const categoryBadge = result.search_source_id
+      ? `<p class="muted small">分类书单：${esc((result.category && result.category.name) || result.query || '')} · search_source_id ${esc(result.search_source_id)}（算法排序，非固定名次榜）</p>` : '';
     return `<section class="rec-section">
-      <div class="section-heading"><div><span class="section-kicker">搜索结果</span><h2>${esc(result.query || '')}</h2><p class="muted small">${esc(result.tab_title || '')}${result.tab_type != null ? ` · tab_type ${esc(result.tab_type)}` : ''}</p></div><span class="section-count">${books.length} 本</span></div>
-      ${books.length ? bookGrid(books) : emptyState('没有找到书', '换一个关键词或切换搜索 Tab 试试。')}
+      <div class="section-heading"><div><span class="section-kicker">${result.search_source_id ? '分类书单（搜索分类联想）' : '搜索结果'}</span><h2>${esc(result.query || '')}</h2><p class="muted small">${esc(result.tab_title || '')}${result.tab_type != null ? ` · tab_type ${esc(result.tab_type)}` : ''}</p>${categoryBadge}</div><span class="section-count">${books.length} 本</span></div>
+      ${filters}
+      ${selected.length ? `<p class="muted small">当前筛选：${selected.map(esc).join(' · ')}</p>` : ''}
+      ${books.length ? bookGrid(books) : emptyState('没有找到书', '换一个关键词、筛选条件或搜索 Tab 试试。')}
       ${more}
     </section>`;
   }
@@ -1721,6 +2118,12 @@
       toast('请输入搜索关键词', 'error');
       return;
     }
+    const oldQuery = state.search.query || '';
+    if (mode === 'books' && !append && query !== oldQuery) {
+      state.search.selectedItems = '';
+      state.search.searchSourceId = '';
+      state.search.clickedContent = '';
+    }
     state.search.query = query;
     if (tabEl) state.search.tabType = tabEl.value;
     if (mode === 'suggest') {
@@ -1746,6 +2149,9 @@
       } else {
         params.tabType = state.search.tabType;
         params.offset = offset;
+        if (state.search.selectedItems) params.selectedItems = state.search.selectedItems;
+        if (state.search.searchSourceId) params.searchSourceId = state.search.searchSourceId;
+        if (state.search.clickedContent) params.clickedContent = state.search.clickedContent;
         if (append && oldResult) {
           if (oldResult.search_id) params.searchId = oldResult.search_id;
           if (oldResult.passback != null) params.passback = oldResult.passback;
@@ -2642,6 +3048,12 @@
       case 'search':
         contentEl.innerHTML = renderSearchView();
         break;
+      case 'author':
+        contentEl.innerHTML = renderAuthorView();
+        break;
+      case 'topics':
+        contentEl.innerHTML = renderTopicsView();
+        break;
       case 'web-ranks':
         contentEl.innerHTML = renderWebView();
         break;
@@ -2670,7 +3082,7 @@
   }
 
   async function enterView(view) {
-    if (!['app-ranks', 'web-ranks', 'categories', 'app-cats', 'recommend', 'search', 'downloads', 'bookshelf'].includes(view)) return;
+    if (!['app-ranks', 'web-ranks', 'categories', 'app-cats', 'recommend', 'search', 'author', 'topics', 'downloads', 'bookshelf'].includes(view)) return;
     state.view = view;
     setActiveNav(view);
     if (modalRoot.classList.contains('open')) closeModal();
@@ -2685,6 +3097,10 @@
       await activateAppCatView();
     } else if (view === 'recommend') {
       await activateRecView();
+    } else if (view === 'author') {
+      await activateAuthorView();
+    } else if (view === 'topics') {
+      await activateTopicsView();
     } else if (view === 'downloads') {
       await refreshJobs();
     } else if (view === 'bookshelf') {
@@ -2760,6 +3176,35 @@
       case 'submit-download':
         await submitDownload();
         break;
+      case 'switch-rank-layer': {
+        event.preventDefault();
+        const source = target.dataset.source === 'app' ? 'app' : 'complete';
+        if (source === state.app.source) break;
+        state.app.source = source;
+        state.app.key = source === 'complete' ? 'complete_recommend' : 'app_peak';
+        state.app.section = 'novel';
+        state.app.subCell = '月榜';
+        state.app.result = null;
+        state.app.error = null;
+        await loadAppRank(state.app.key);
+        break;
+      }
+      case 'pick-complete-section': {
+        event.preventDefault();
+        const section = target.dataset.section === 'pub' ? 'pub' : 'novel';
+        const ranks = (state.meta && state.meta.complete_ranks) || [];
+        const first = ranks.find(item => item.section === section);
+        state.app.section = section;
+        if (first) await loadAppRank(first.key);
+        else render();
+        break;
+      }
+      case 'pick-peak-subcell': {
+        event.preventDefault();
+        state.app.subCell = target.dataset.subCell || '月榜';
+        await loadAppRank('complete_peak');
+        break;
+      }
       case 'pick-app-rank': {
         event.preventDefault();
         const key = target.dataset.key;
@@ -2768,6 +3213,59 @@
         }
         break;
       }
+      case 'open-author': {
+        event.preventDefault();
+        const id = target.dataset.authorId || '';
+        const name = target.dataset.authorName || '';
+        state.author.id = String(id).replace(/^2_/, '');
+        state.author.name = name;
+        state.author.result = null;
+        state.author.error = null;
+        await enterView('author');
+        break;
+      }
+      case 'open-author-rank': {
+        event.preventDefault();
+        state.app.source = 'complete';
+        state.app.key = 'complete_author';
+        state.app.section = 'novel';
+        state.app.result = null;
+        await enterView('app-ranks');
+        break;
+      }
+      case 'author-search': {
+        const input = document.getElementById('author-id');
+        const id = input ? input.value.trim() : state.author.id;
+        await loadAuthorWorks(id, '');
+        break;
+      }
+      case 'retry-author':
+        await loadAuthorWorks(state.author.id, state.author.name);
+        break;
+      case 'open-topic': {
+        event.preventDefault();
+        const id = target.dataset.topicId || '';
+        state.topics.topicId = String(id);
+        state.topics.action = 'detail';
+        state.topics.detail = null;
+        state.topics.posts = null;
+        state.topics.error = null;
+        await enterView('topics');
+        break;
+      }
+      case 'topics-back':
+        await loadTopicsRank();
+        break;
+      case 'refresh-topics':
+      case 'retry-topics':
+        await loadTopicsRank(true);
+        break;
+      case 'retry-topic':
+        await loadTopicDetail(state.topics.topicId);
+        break;
+      case 'load-topic-posts-more':
+        await loadTopicPostsMore();
+        break;
       case 'load-app-more':
         await loadMoreApp();
         break;
@@ -2914,9 +3412,40 @@
         state.search.query = query;
         state.search.tabType = '3';
         state.search.mode = 'books';
+        state.search.selectedItems = '';
+        state.search.searchSourceId = '';
+        state.search.clickedContent = '';
         await runSearch('books', false);
         break;
       }
+      case 'search-category': {
+        const query = target.dataset.query || '';
+        const sourceId = target.dataset.sourceId || '';
+        const input = document.getElementById('search-query');
+        if (input) input.value = query;
+        state.search.query = query;
+        state.search.tabType = '3';
+        state.search.mode = 'books';
+        state.search.selectedItems = '';
+        state.search.searchSourceId = sourceId;
+        state.search.clickedContent = 'auto';
+        await runSearch('books', false);
+        break;
+      }
+      case 'toggle-search-filter': {
+        const id = target.dataset.id || '';
+        if (!id) break;
+        const selected = String(state.search.selectedItems || '').split(',').filter(Boolean);
+        const next = selected.includes(id)
+          ? selected.filter(x => x !== id) : selected.concat(id);
+        state.search.selectedItems = next.join(',');
+        await runSearch('books', false);
+        break;
+      }
+      case 'clear-search-filters':
+        state.search.selectedItems = '';
+        await runSearch('books', false);
+        break;
       case 'refresh-downloads':
         await refreshJobs();
         break;

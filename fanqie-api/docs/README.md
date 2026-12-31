@@ -6,7 +6,7 @@
 |---|---|
 | 使用当前产品 | [用户说明](../README.md) · [API](../API_REFERENCE.md) · [MCP 与指南](../MCP_AND_SKILL.md) |
 | 适配新版 APK | [操作顺序](MAINTENANCE.md) · [升级差异单](UPGRADE_TEMPLATE.md) · [历史工程经验](FANQIE_ENGINEERING_NOTES.md) |
-| 判断能否签收 | [R03 记录](FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md) · [P0 签收](FANQIE_AGENT_SIGNOFF_1.0.4.md) |
+| 判断能否签收 | [R04 1.3.0 开发候选](FANQIE_AGENT_1.3.0_R04_CANDIDATE.md)（未签收） · [R03 1.2.2](FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md) · [P0 签收](FANQIE_AGENT_SIGNOFF_1.0.4.md) |
 | 检查旧合同 | [P0 原规格](FANQIE_AGENT_DELIVERY_SPEC.md) · [P1/P2 原规格](FANQIE_AGENT_P1_P2_SPEC.md) |
 | 复现历史问题 | [R01](FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.0_R01.md) · [R02](FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.1_R02.md) · [R02 返工单](FANQIE_AGENT_P1_P2_REWORK_REQUEST_1.2.1_R02.md) |
 | 查历史实施证据 | [P0 实施](AGENT_DELIVERY_REPORT.md) · [1.2.0 实施](AGENT_P1_P2_DELIVERY_REPORT.md) · [1.2.1 返工](AGENT_P1_P2_REWORK_1.2.1.md) |

@@ -255,6 +255,13 @@ def build_meta():
             {"value": "latest", "label": "最新书评（不返回统计）"},
         ],
         "app_ranks": app_ranks,
+        "complete_ranks": F.FanqieClient.app_complete_rank_catalog(),
+        "complete_rank_sections": [
+            {"section": key, "label": spec["label"], "genre_tab": spec["genre_tab"],
+             "count": len(spec["algos"])}
+            for key, spec in F.COMPLETE_RANK_SECTIONS.items()
+        ],
+        "complete_peak_sub_cells": list(F.COMPLETE_PEAK_SUB_CELLS),
         "tab_types": [{"label": label, "value": value} for label, value in TAB_TYPES],
         "app_sorts": [{"label": l, "value": v} for l, v in APP_SORT_OPTIONS],
         "app_statuses": [{"label": l, "value": v} for l, v in APP_STATUS_OPTIONS],
@@ -343,6 +350,107 @@ def api_app_rank(discovery, qs):
             rank, group=group, offset=offset, limit=limit, page_index=page_index,
             session_id=session_id, client_req_type=client_req_type,
             category_id=category_id),
+        refresh=qrefresh(qs))
+
+
+def api_complete_rank(discovery, qs):
+    """App 7.4.9.32 完整榜单（新 cell）；与 /api/ranks/app 的旧 65 榜分开。"""
+    rank = qparam(qs, "rank", "complete_recommend") or "complete_recommend"
+    section = qparam(qs, "section", "") or None
+    try:
+        spec = F.FanqieClient.resolve_complete_rank(rank, section=section)
+    except F.FanqieError as exc:
+        raise ApiError(400, str(exc))
+    offset = qint(qs, "offset", 0, 0)
+    limit = qint(qs, "limit", 30, 1, 100)
+    pages = qint(qs, "pages", 1, 1, 10)
+    sub_cell = qparam(qs, "subCell", "") or None
+    session_id = qparam(qs, "sessionId", "") or None
+    discovery.ensure_device()
+    if pages > 1:
+        key = ("app_complete_rank_pages", spec["key"], offset, limit, pages, sub_cell, session_id)
+        try:
+            return discovery.cached(
+                key, 45,
+                lambda: discovery.client.app_complete_rank_pages(
+                    spec["key"], pages=pages, offset=offset, limit=limit,
+                    sub_cell=sub_cell, session_id=session_id),
+                refresh=qrefresh(qs))
+        except F.PartialPageError as exc:
+            return exc.result
+    key = ("app_complete_rank", spec["key"], offset, limit, sub_cell, session_id)
+    return discovery.cached(
+        key, 45,
+        lambda: discovery.client.app_complete_rank_books(
+            spec["key"], offset=offset, limit=limit, sub_cell=sub_cell,
+            session_id=session_id,
+            client_req_type=(1 if offset == 0 else 2)),
+        refresh=qrefresh(qs))
+
+
+def api_author_works(discovery, qs):
+    author_id = qparam(qs, "authorId", "") or qparam(qs, "author_id", "")
+    if not author_id:
+        raise ApiError(400, "缺少作者 authorId")
+    author_id = str(author_id).strip()
+    if not re.fullmatch(r"(?:2_)?\d{6,25}", author_id):
+        raise ApiError(400, "authorId 应为数字 AuthorId 或 2_<AuthorId>")
+    offset = qint(qs, "offset", 0, 0)
+    limit = qint(qs, "limit", 10, 1, 50)
+    discovery.ensure_device()
+    return discovery.cached(
+        ("app_author_works", author_id, offset, limit), 60,
+        lambda: discovery.client.author_works(author_id, offset=offset, count=limit),
+        refresh=qrefresh(qs))
+
+
+def api_topics(discovery, qs):
+    action = qparam(qs, "action", "rank") or "rank"
+    discovery.ensure_device()
+    if action == "rank":
+        return discovery.cached(
+            ("app_book_topics_rank",), 120,
+            lambda: discovery.client.book_topics_rank(), refresh=qrefresh(qs))
+    topic_id = qparam(qs, "topicId", "") or qparam(qs, "topic_id", "")
+    if not topic_id:
+        raise ApiError(400, "缺少话题 topicId")
+    topic_id = str(topic_id).strip()
+    if not topic_id.isdigit():
+        raise ApiError(400, "topicId 必须是数字")
+    if action == "detail":
+        return discovery.cached(
+            ("app_book_topic", topic_id), 120,
+            lambda: discovery.client.book_topic_detail(topic_id), refresh=qrefresh(qs))
+    if action != "posts":
+        raise ApiError(400, "action 只能是 rank、detail 或 posts")
+    offset = qint(qs, "offset", 0, 0)
+    count = qint(qs, "count", 10, 1, 50)
+    sort = qparam(qs, "sort", "smart_hot") or "smart_hot"
+    if sort not in ("smart_hot", "latest"):
+        raise ApiError(400, "sort 只能是 smart_hot 或 latest")
+    session_id = qparam(qs, "sessionId", "") or None
+    return discovery.cached(
+        ("app_book_topic_posts", topic_id, offset, count, sort, session_id), 30,
+        lambda: discovery.client.book_topic_posts(
+            topic_id, offset=offset, count=count, sort=sort,
+            session_id=session_id),
+        refresh=qrefresh(qs))
+
+
+def api_category_board(discovery, qs):
+    query = (qparam(qs, "q", "") or "").strip()
+    if not query:
+        raise ApiError(400, "缺少分类名 q")
+    offset = qint(qs, "offset", 0, 0)
+    selected_items = qparam(qs, "selectedItems", "") or None
+    search_source_id = qparam(qs, "searchSourceId", "") or None
+    clicked_content = qparam(qs, "clickedContent", "auto") or "auto"
+    discovery.ensure_device()
+    return discovery.cached(
+        ("app_category_board", query, offset, selected_items, search_source_id, clicked_content), 30,
+        lambda: discovery.client.category_board(
+            query, offset=offset, search_source_id=search_source_id,
+            selected_items=selected_items, clicked_content=clicked_content),
         refresh=qrefresh(qs))
 
 
@@ -594,13 +702,20 @@ def api_search(discovery, qs):
     passback = qparam(qs, "passback", "")
     if passback == "":
         passback = None
+    selected_items = qparam(qs, "selectedItems", "") or ""
+    search_source_id = qparam(qs, "searchSourceId", "") or ""
+    clicked_content = qparam(qs, "clickedContent", "") or ""
     discovery.ensure_device()
-    key = ("search", query, int(tab_raw), offset, search_id, passback)
+    key = ("search", query, int(tab_raw), offset, search_id, passback,
+           selected_items, search_source_id, clicked_content)
     return discovery.cached(
         key, 30,
         lambda: discovery.client.search_books(
             query, tab_type=int(tab_raw), offset=offset,
-            search_id=search_id, passback=passback),
+            search_id=search_id, passback=passback,
+            selected_items=selected_items or None,
+            search_source_id=search_source_id or None,
+            clicked_content=clicked_content or None),
         refresh=qrefresh(qs))
 
 
@@ -1163,6 +1278,18 @@ def make_handler(discovery, manager, store, verbose=False):
                 return
             if path == "/api/ranks/app":
                 self._send_json(200, api_app_rank(discovery, qs))
+                return
+            if path == "/api/ranks/complete":
+                self._send_json(200, api_complete_rank(discovery, qs))
+                return
+            if path == "/api/author/works":
+                self._send_json(200, api_author_works(discovery, qs))
+                return
+            if path == "/api/topics":
+                self._send_json(200, api_topics(discovery, qs))
+                return
+            if path == "/api/category-board":
+                self._send_json(200, api_category_board(discovery, qs))
                 return
             if path == "/api/ranks/web":
                 self._send_json(200, api_web_rank(discovery, qs))

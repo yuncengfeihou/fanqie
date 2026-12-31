@@ -414,7 +414,7 @@ class AgentDeliveryTests(unittest.TestCase):
         probe.parent.mkdir(parents=True, exist_ok=True)
         probe.write_text("synthetic runtime-data probe", encoding="utf-8")
         try:
-            errors = _check_dsh_and_sources(ROOT, "0.5.2")
+            errors = _check_dsh_and_sources(ROOT, "0.6.0")
             self.assertTrue(any("agent_delivery_probe.tmp" in error for error in errors),
                             "bundle 实际目录中的运行数据未被只读检查识别")
         finally:
@@ -543,11 +543,11 @@ class AgentDeliveryTests(unittest.TestCase):
             proc = start_package_mcp(pkg)
             try:
                 init = proc.initialize()
-                self.assertEqual(init["result"]["serverInfo"]["version"], "0.5.2")
+                self.assertEqual(init["result"]["serverInfo"]["version"], "0.6.0")
                 tools = proc.list_tools()
-                self.assertEqual(len(tools), 15)
+                self.assertEqual(len(tools), 18)
                 catalog = proc.tool("catalog")
-                self.assertEqual(catalog["server"]["version"], "0.5.2")
+                self.assertEqual(catalog["server"]["version"], "0.6.0")
                 self.assertEqual(catalog["counts"]["app_ranks"], 65)
                 rank = proc.tool("app_rank", {"rank": "app_recommend", "limit": 2,
                                               "pages": 1, "detail": "brief"})
@@ -557,7 +557,7 @@ class AgentDeliveryTests(unittest.TestCase):
             finally:
                 stderr = proc.close()
             self.assertEqual(stderr.strip(), "", "正常调用时 stderr 不应有日志：%r" % stderr[:500])
-            print("[A03] 中文+空格路径解压、无关 cwd、清空 FANQIE_*/PYTHONPATH 后 stdio 初始化/15 工具/catalog/app_rank 成功；导入均来自解压副本")
+            print("[A03] 中文+空格路径解压、无关 cwd、清空 FANQIE_*/PYTHONPATH 后 stdio 初始化/18 工具/catalog/app_rank 成功；导入均来自解压副本")
 
     def test_A04_tool_contract_and_catalog_variants(self):
         ensure_dist()
@@ -574,11 +574,11 @@ class AgentDeliveryTests(unittest.TestCase):
             # book_comments.include_raw: 1.2.1 S6 description clarifies that
             # include_raw is single-page only and incompatible with pages>1
             # (no structural/schema-type change).
-            "search": {"pages", "prepare_export"},
+            "search": {"pages", "prepare_export", "selected_items", "search_source_id", "clicked_content"},
             "book_comments": {"pages", "include_raw"},
             "book_detail": {"fields"},
         }
-        new_tool_names = {"export_books", "download_job", "batch_book_detail"}
+        new_tool_names = {"export_books", "download_job", "batch_book_detail", "complete_rank", "author_works", "book_topics"}
         expected_changed_schema_keys = {"book_detail": {"oneOf"}}
         source_catalog = None
         with tempfile.TemporaryDirectory(prefix="fanqie_variants_") as tmp:
@@ -599,7 +599,7 @@ class AgentDeliveryTests(unittest.TestCase):
                 for label, proc in variants:
                     init = proc.initialize()
                     init_results[label] = init
-                    self.assertEqual(init["result"]["serverInfo"]["version"], "0.5.2", label)
+                    self.assertEqual(init["result"]["serverInfo"]["version"], "0.6.0", label)
                     tools = proc.list_tools()
                     names = [t["name"] for t in tools]
                     self.assertEqual([n for n in names if n in base_by_name], base_names, label)
@@ -719,7 +719,7 @@ class AgentDeliveryTests(unittest.TestCase):
             finally:
                 for _, proc in variants:
                     proc.close()
-        print("[A04] source/标准包/DSH 干净副本工具契约一致；15 工具；10 组/65 唯一 key；目录与返回结构一致")
+        print("[A04] source/标准包/DSH 干净副本工具契约一致；18 工具；10 组/65 唯一 key；目录与返回结构一致")
 
     def test_A05_error_layering_and_stdout_clean(self):
         ensure_dist()
@@ -740,7 +740,7 @@ class AgentDeliveryTests(unittest.TestCase):
                 r4 = proc.tool_result("app_rank", {"rank": "no_such_rank_xyz"})
                 self.assertTrue(r4.get("isError"), r4)
                 cat = proc.tool("catalog")
-                self.assertEqual(cat["server"]["version"], "0.5.2")
+                self.assertEqual(cat["server"]["version"], "0.6.0")
                 self.assertEqual(proc.request("ping", {})["result"], {})
                 self.assertTrue(all(line.lstrip().startswith("{") for line in proc.stdout_lines))
             finally:
@@ -2098,8 +2098,8 @@ class AgentDeliveryTests(unittest.TestCase):
             self.assertIn(cells[4], ("通过", "失败", "受阻", "未执行"),
                           "验收矩阵状态不符合 SPEC：%s=%s" % (match.group(1), cells[4]))
         manifest = json.loads((DIST / STANDARD_MANIFEST).read_text(encoding="utf-8"))
-        self.assertEqual(manifest["release_version"], "1.2.2")
-        self.assertEqual(manifest["mcp_version"], "0.5.2")
+        self.assertEqual(manifest["release_version"], "1.3.0")
+        self.assertEqual(manifest["mcp_version"], "0.6.0")
         self.assertEqual(manifest["artifact_type"], "agent-standard")
         zips = {p.name for p in DIST.glob("*.zip")}
         self.assertEqual(zips, {STANDARD_ZIP, COMPAT_ZIP})

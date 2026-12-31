@@ -99,6 +99,7 @@ class McpTests(unittest.TestCase):
             "app_category_books", "web_category_books", "recommend",
             "search", "book_detail", "batch_book_detail", "book_comments",
             "export_books", "local_bookshelf", "download_book", "download_job",
+            "complete_rank", "author_works", "book_topics",
         ])
         for tool in tools:
             self.assertEqual(tool["inputSchema"]["type"], "object")

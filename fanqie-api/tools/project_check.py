@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "research" / "audit"
-CURRENT = AUDIT / "independent_1.2.2_R03"
+CURRENT = AUDIT / "independent_1.3.0_R04"
 PROBES = AUDIT / "independent_1.2.1_R02"
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
@@ -37,14 +37,15 @@ def run(cwd, args, env=None):
 
 def baseline():
     for path in ["docs/SPEC.md", "docs/MAINTENANCE.md", "docs/README.md",
-                 "docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md"]:
+                 "docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md",
+                 "docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md"]:
         require((ROOT / path).is_file(), "Missing " + path)
     expected = json.loads((CURRENT / "candidate.json").read_text(encoding="utf-8"))["hashes"]
     actual = {f.name: digest(f) for f in (ROOT / "dist").iterdir() if f.is_file()}
     require(expected == actual and len(expected) == 5,
             "Candidate differs from the R03 receipt. Inspect before any build.")
     run(ROOT, ["tools/build_agent_packages.py", "--check"])
-    print("OK 1.2.2 / MCP 0.5.2 | 5 artifacts match R03 | read-only --check")
+    print("OK 1.3.0 / MCP 0.6.0 | 5 artifacts match R04 candidate | read-only --check")
     for name in ("gift_export.py", "resume_optional.py"):
         previous = json.loads((CURRENT / "baseline.json").read_text(encoding="utf-8"))
         require(digest(PROBES / name) == previous["probes"][name], "Probe drift: " + name)

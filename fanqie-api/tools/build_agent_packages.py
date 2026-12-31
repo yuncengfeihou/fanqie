@@ -34,8 +34,8 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DIST = ROOT / "dist"
 
-RELEASE_VERSION = "1.2.2"
-RELEASE_DATE = "2026-12-25"
+RELEASE_VERSION = "1.3.0"
+RELEASE_DATE = "2026-12-31"
 STANDARD_ROOT = "fanqie-agent"
 COMPAT_SKILL_DIR = "fanqie-novel-api"
 STANDARD_ZIP = "fanqie-agent.zip"
@@ -58,7 +58,7 @@ ANTIGRAVITY_ENV_REQUIRED = {
 }
 
 # Fixed timestamps/order/modes make both ZIP files byte-reproducible.
-ZIP_TIMESTAMP = (2026, 12, 25, 0, 0, 0)
+ZIP_TIMESTAMP = (2026, 12, 31, 0, 0, 0)
 ZIP_FILE_MODE = (0o100644 & 0xFFFF) << 16
 
 MCP_CORE = (

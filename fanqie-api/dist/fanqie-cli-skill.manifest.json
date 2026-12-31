@@ -1,8 +1,8 @@
 {
   "manifest_version": 1,
   "artifact_type": "agent-compat-cli",
-  "release_version": "1.2.2",
-  "release_date": "2026-12-25",
+  "release_version": "1.3.0",
+  "release_date": "2026-12-31",
   "files": [
     {
       "path": "README.md",
@@ -36,13 +36,13 @@
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_api.py",
-      "bytes": 87803,
-      "sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db"
+      "bytes": 122232,
+      "sha256": "15abb7a79167abbf6dd0a60ed37d38a76b729a06c8894bb6ba8255646ea391cb"
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_cli.py",
-      "bytes": 61350,
-      "sha256": "d32fad9ffe0ba8c67c1ea8985646bfd4caa4931e31309151c2b0a008a34e4a0f"
+      "bytes": 74840,
+      "sha256": "e0be3ec188d36f6f508215ae7d92aca903e8e66417130b81429ea6d9d5ad2f86"
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_paths.py",

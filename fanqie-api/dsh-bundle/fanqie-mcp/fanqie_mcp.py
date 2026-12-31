@@ -35,7 +35,7 @@ from fanqie_paths import (  # noqa: E402
 )
 
 SERVER_NAME = "fanqie-api"
-SERVER_VERSION = "0.5.2"
+SERVER_VERSION = "0.6.0"
 BATCH_DETAIL_BUDGET_SECONDS = 120.0
 # The DSH bundle allows 600s per tool call.  Reserve time for one worst-case
 # client request (30s timeout x 4 attempts plus backoff) before starting each
@@ -457,6 +457,9 @@ def tool_catalog(args):
             "App 榜单翻页：pages=1 返回 next_offset/session_id；下一次传 offset=next_offset 和 session_id；或增大 pages。无损翻页请保持 limit=30；limit 更小只会截断服务端按 30 本切好的当页，next_offset 仍按 30 前进。",
             "Web 榜单/书库需先选主分类；可用 categories(source=web) 查 ID/名称。",
             "搜索翻页必须带上一页返回的 search_id 与 passback；只传 offset 会重复第一页。",
+            "App 7.4.9.32 完整榜单用 complete_rank（新 cell 7098235271900037133；小说 11 + 出版 7）；旧 65 榜继续用 app_rank 作为扩展研究层。complete_rank(mode='catalog') 列出 18 个 key，complete_rank(mode='rank', rank='complete_author') 返回 authors，rank='complete_topic' 返回 topics；巅峰榜用 sub_cell=月榜/男生榜/女生榜。",
+            "搜索筛选传 selected_items（逗号分隔 selector_item_id，来自 search 的 selector_rows）；分类榜=先 search(mode='suggest') 取 category_suggestions[].search_source_id，再 search(mode='books', query=分类名, search_source_id=..., clicked_content='auto')。",
+            "作者作品用 author_works(author_id=AuthorId 或 2_AuthorId)；书荒榜/话题/帖子用 book_topics(action=rank|detail|posts)。书荒榜是 14 个话题，不是书籍榜。",
             "新分类页：categories(source=app_new, tab=女生) 给维度摘要；指定 dimension 获取原子；把原子的 category_id/category_type/selected_items/selected_item_from_front_page 传给 app_category_books(new_page=true, ...)。",
             "书籍详情 include_raw=true 才会返回 218 个字段原文；默认还会附带点评人数/书评条数（include_comments=false 可关闭）。指定 fields 时仅允许 book_id/fields/include_comments，按字段推导是否请求书评统计。",
             "batch_book_detail 接受 1--20 个字符串书号，按首次出现顺序去重并记录 input_indices；fields 省略使用默认组，显式 include_comments=false 从默认组移除统计。全批失败仍返回可解析批量 JSON。",
@@ -1019,11 +1022,19 @@ def _page_summary(pages_requested, pages_fetched, received, duplicates, unique,
     }
 
 
-def _search_resume(query, tab_type, detail, offset, search_id, passback):
-    return {
+def _search_resume(query, tab_type, detail, offset, search_id, passback,
+                   selected_items="", search_source_id="", clicked_content=""):
+    resume = {
         "query": query, "mode": "books", "tab_type": tab_type, "detail": detail,
         "offset": offset, "search_id": search_id, "passback": passback,
     }
+    if selected_items:
+        resume["selected_items"] = selected_items
+    if search_source_id:
+        resume["search_source_id"] = search_source_id
+    if clicked_content:
+        resume["clicked_content"] = clicked_content
+    return resume
 
 
 def _comments_resume(book_id, sort, count, cursor):
@@ -1031,7 +1042,8 @@ def _comments_resume(book_id, sort, count, cursor):
 
 
 def _continuous_search(client, query, tab_type, detail, pages, offset,
-                       search_id, passback):
+                       search_id, passback, selected_items="",
+                       search_source_id="", clicked_content=""):
     merged = []
     seen = set()
     seen_states = set()
@@ -1052,7 +1064,10 @@ def _continuous_search(client, query, tab_type, detail, pages, offset,
             stop_reason, partial = "upstream_error", True
             error = {"code": "budget_exhausted",
                      "message": _pagination_error_message("budget_exhausted")}
-            resume = _search_resume(query, tab_type, detail, *state)
+            resume = _search_resume(
+                query, tab_type, detail, *state,
+                selected_items=selected_items, search_source_id=search_source_id,
+                clicked_content=clicked_content)
             break
         state_key = (state[0], state[1], state[2])
         if state_key in seen_states:
@@ -1063,7 +1078,10 @@ def _continuous_search(client, query, tab_type, detail, pages, offset,
         try:
             result = client.search_books(
                 query, tab_type=tab_type, offset=state[0],
-                search_id=state[1], passback=state[2], strict_tab=True)
+                search_id=state[1], passback=state[2], strict_tab=True,
+                selected_items=selected_items or None,
+                search_source_id=search_source_id or None,
+                clicked_content=clicked_content or None)
         except Exception as exc:
             if first is None:
                 _raise_first_page_error(exc, "搜索")
@@ -1071,7 +1089,10 @@ def _continuous_search(client, query, tab_type, detail, pages, offset,
             stop_reason, partial = _pagination_error(exc), True
             error = {"code": stop_reason,
                      "message": _pagination_error_message(stop_reason, "搜索")}
-            resume = _search_resume(query, tab_type, detail, *state)
+            resume = _search_resume(
+                query, tab_type, detail, *state,
+                selected_items=selected_items, search_source_id=search_source_id,
+                clicked_content=clicked_content)
             break
         if first is None:
             first = result
@@ -1124,7 +1145,10 @@ def _continuous_search(client, query, tab_type, detail, pages, offset,
         state = next_state
     else:
         stop_reason, partial = "page_limit", False
-        resume = _search_resume(query, tab_type, detail, *state)
+        resume = _search_resume(
+            query, tab_type, detail, *state,
+            selected_items=selected_items, search_source_id=search_source_id,
+            clicked_content=clicked_content)
     summary = _page_summary(
         pages, fetched, received, duplicates, len(merged), stop_reason, partial,
         failed_page, error, resume, "app_search")
@@ -1138,6 +1162,9 @@ def _continuous_search(client, query, tab_type, detail, pages, offset,
         "passback": (last or {}).get("passback"),
         "tabs": (first or {}).get("tabs") or [],
         "actual_tab_type": (first or {}).get("actual_tab_type"),
+        "selected_items": selected_items,
+        "search_source_id": search_source_id,
+        "clicked_content": clicked_content,
         "page_summary": summary,
     }
     # Only the shaped rows above are eligible for export snapshots.
@@ -1256,12 +1283,16 @@ def _continuous_comments(client, book_id, sort, count, pages, cursor,
 
 def tool_search(args):
     _check_args(args, ("query", "mode", "tab_type", "offset", "search_id",
-                       "passback", "detail", "pages", "prepare_export"))
+                       "passback", "detail", "pages", "prepare_export",
+                       "selected_items", "search_source_id", "clicked_content"))
     query = _arg_required_text(args, "query")
     mode = _arg_choice(args, "mode", ("books", "suggest"), default="books")
     detail = _arg_choice(args, "detail", ("brief", "full"), default="brief")
     pages = _arg_strict_int(args, "pages", default=1, minimum=1, maximum=10)
     prepare_export = _arg_strict_bool(args, "prepare_export", False)
+    selected_items = _arg_text(args, "selected_items", default="", allow_empty=True)
+    search_source_id = _arg_text(args, "search_source_id", default="", allow_empty=True)
+    clicked_content = _arg_text(args, "clicked_content", default="", allow_empty=True)
     client = get_client()
     if mode == "suggest":
         if pages != 1:
@@ -1274,8 +1305,15 @@ def tool_search(args):
         return {
             "source": "app_search_suggest", "query": query,
             "suggestions": result.get("suggestions") or [],
+            "category_suggestions": result.get("category_suggestions") or [],
             "count": len(result.get("suggestions") or []),
+            "hint": (
+                "分类联想（tag 含 分类）先取 category_suggestions[].search_source_id，"
+                "再以 mode=books、query=分类名、search_source_id=该值、clicked_content=auto 查询标签书单。"
+            ),
         }
+    if selected_items and mode != "books":
+        raise ToolInputError("selected_items 仅用于 mode=books")
     tab_type = _parse_search_tab(args)
     offset = _arg_int(args, "offset", default=0, minimum=0)
     search_id = _arg_opaque_text(args, "search_id", default=None)
@@ -1285,13 +1323,18 @@ def tool_search(args):
     continuous = pages > 1 or prepare_export
     if continuous:
         out, rows = _continuous_search(
-            client, query, tab_type, detail, pages, offset, search_id, passback)
+            client, query, tab_type, detail, pages, offset, search_id, passback,
+            selected_items=selected_items, search_source_id=search_source_id,
+            clicked_content=clicked_content)
         if prepare_export:
             _maybe_export(out, rows, "app_search", out["page_summary"]["partial"])
         return out
     result = client.search_books(
         query, tab_type=tab_type, offset=offset,
         search_id=search_id, passback=passback,
+        selected_items=selected_items or None,
+        search_source_id=search_source_id or None,
+        clicked_content=clicked_content or None,
     )
     books = result.get("books") or []
     return {
@@ -1302,8 +1345,261 @@ def tool_search(args):
         "next_offset": result.get("next_offset"),
         "search_id": result.get("search_id") or "",
         "passback": result.get("passback"),
+        "selected_items": result.get("selected_items") or "",
+        "search_source_id": result.get("search_source_id") or "",
+        "clicked_content": result.get("clicked_content") or "",
+        "selector_rows": result.get("selector_rows") or [],
         "tabs": result.get("tabs") or [],
+        "selectors": result.get("selectors"),
     }
+
+
+def tool_complete_rank(args):
+    _check_args(args, (
+        "mode", "rank", "section", "offset", "limit", "pages", "sub_cell",
+        "session_id", "detail", "prepare_export",
+    ))
+    mode = _arg_choice(args, "mode", ("catalog", "rank"), default="rank")
+    detail = _arg_choice(args, "detail", ("brief", "full"), default="brief")
+    prepare_export = _arg_strict_bool(args, "prepare_export", False)
+    client = get_client()
+    if mode == "catalog":
+        if prepare_export:
+            raise ToolInputError("complete_rank(mode=catalog) 不支持 prepare_export")
+        rows = client.app_complete_rank_catalog()
+        groups = []
+        for section, spec in F.COMPLETE_RANK_SECTIONS.items():
+            groups.append({
+                "section": section, "label": spec["label"],
+                "genre_tab": spec["genre_tab"],
+                "count": sum(1 for r in rows if r["section"] == section),
+            })
+        return {
+            "source": "app_complete_rank_catalog",
+            "count": len(rows),
+            "sections": groups,
+            "ranks": rows,
+            "note": (
+                "完整榜单是 App 7.4.9.32 新 cell（7098235271900037133）的 App 对齐层；"
+                "旧 65 榜用 app_rank（扩展研究层）。作者榜/书荒榜分别返回 authors/topics，"
+                "不是 books；作者作品用 author_works，书荒话题详情/帖子用 book_topics。"
+            ),
+        }
+    rank = _arg_required_text(args, "rank")
+    section = _arg_text(args, "section", default=None)
+    if section not in (None, "novel", "pub"):
+        raise ToolInputError("section 只能是 novel 或 pub")
+    offset = _arg_int(args, "offset", default=0, minimum=0)
+    limit = _arg_int(args, "limit", default=30, minimum=1, maximum=100)
+    pages = _arg_strict_int(args, "pages", default=1, minimum=1, maximum=10)
+    sub_cell = _arg_text(args, "sub_cell", default=None)
+    session_id = _arg_opaque_text(args, "session_id", default=None)
+    try:
+        spec = client.resolve_complete_rank(rank, section=section)
+    except F.FanqieError as exc:
+        raise ToolInputError(str(exc)) from None
+    if prepare_export and spec["kind"] != "books":
+        raise ToolInputError(
+            "prepare_export 仅支持书籍榜；作者榜/书荒榜请分别用 author_works/book_topics")
+    if pages == 1:
+        try:
+            result = client.app_complete_rank_books(
+                spec["key"], offset=offset, limit=limit, sub_cell=sub_cell,
+                session_id=session_id,
+                client_req_type=(1 if offset == 0 else 2))
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+    else:
+        try:
+            result = client.app_complete_rank_pages(
+                spec["key"], pages=pages, offset=offset, limit=limit,
+                sub_cell=sub_cell, session_id=session_id)
+        except F.PartialPageError as exc:
+            result = exc.result
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+    kind = result.get("kind") or spec["kind"]
+    books = result.get("books") or []
+    authors = result.get("authors") or []
+    topics = result.get("topics") or []
+    out = {
+        "source": "app_complete_rank",
+        "kind": kind,
+        "rank": result.get("rank") or {"key": spec["key"], "label": spec["label"]},
+        "books": _shape_books(books, detail),
+        "authors": authors,
+        "topics": topics,
+        "count": len(books) + len(authors) + len(topics),
+        "counts": {"books": len(books), "authors": len(authors), "topics": len(topics)},
+        "pagination": _pagination(result),
+        "selectors": result.get("selectors") or [],
+        "left_tabs": result.get("left_tabs") or [],
+        "sub_cells": result.get("sub_cells") or [],
+        "sub_cell": result.get("sub_cell"),
+        "note": result.get("warning"),
+    }
+    if pages > 1 or prepare_export:
+        summary = result.get("page_summary")
+        if summary is None:
+            has_more = bool(result.get("has_more"))
+            next_offset = result.get("next_offset")
+            resume = None
+            if has_more and next_offset is not None:
+                resume = {
+                    "mode": "rank", "rank": spec["key"], "offset": next_offset,
+                    "limit": limit, "session_id": result.get("session_id"),
+                    "sub_cell": sub_cell,
+                }
+            if not has_more:
+                stop = "exhausted"
+            elif not (books or authors or topics):
+                stop, resume = "empty_page", None
+            elif resume is None:
+                stop = "missing_state"
+            else:
+                stop = "page_limit"
+            summary = _page_summary(
+                1, 1, len(books) + len(authors) + len(topics), 0,
+                len(books) + len(authors) + len(topics), stop,
+                has_more and resume is None, resume=resume,
+                source="app_complete_rank")
+        else:
+            summary = dict(summary)
+            summary.setdefault("source", "app_complete_rank")
+            summary.setdefault("observed_at", _observed_at())
+        resume = _list_resume(summary.get("resume"))
+        if resume is not None:
+            if detail != "brief":
+                resume["detail"] = detail
+        summary["resume"] = resume
+        out["page_summary"] = summary
+        if prepare_export:
+            _maybe_export(out, _returned_books(out), "complete_rank",
+                          summary.get("partial", False))
+    return out
+
+
+def tool_author_works(args):
+    _check_args(args, ("author_id", "offset", "limit", "detail", "prepare_export"))
+    author_id = _arg_scalar_text(args, "author_id", default=None)
+    if author_id is None:
+        raise ToolInputError("缺少必填参数：author_id")
+    if not re.fullmatch(r"2_\d{6,25}|\d{6,25}", author_id):
+        raise ToolInputError("author_id 应为数字 AuthorId 或 2_<AuthorId>")
+    offset = _arg_int(args, "offset", default=0, minimum=0)
+    limit = _arg_int(args, "limit", default=10, minimum=1, maximum=50)
+    detail = _arg_choice(args, "detail", ("brief", "full"), default="brief")
+    prepare_export = _arg_strict_bool(args, "prepare_export", False)
+    client = get_client()
+    try:
+        result = client.author_works(author_id, offset=offset, count=limit)
+    except F.FanqieError as exc:
+        raise ToolInputError(str(exc)) from None
+    books = result.get("books") or []
+    out = {
+        "source": "app_author_works",
+        "author": result.get("author") or {},
+        "books": _shape_books(books, detail),
+        "count": len(books),
+        "total": result.get("total"),
+        "has_more": bool(result.get("has_more")),
+        "next_offset": result.get("next_offset"),
+        "pagination": _pagination(result),
+        "note": result.get("warning"),
+    }
+    if prepare_export:
+        has_more = bool(result.get("has_more"))
+        resume = None
+        if has_more and result.get("next_offset") is not None:
+            resume = {
+                "author_id": (result.get("author") or {}).get("author_id") or author_id,
+                "offset": result.get("next_offset"), "limit": limit,
+            }
+        summary = _page_summary(
+            1, 1, len(books), 0, len(books),
+            "page_limit" if has_more and resume else ("exhausted" if not has_more else "missing_state"),
+            has_more and resume is None, resume=resume, source="app_author_works")
+        resume = _list_resume(summary.get("resume"))
+        if resume is not None and detail != "brief":
+            resume["detail"] = detail
+        summary["resume"] = resume
+        out["page_summary"] = summary
+        _maybe_export(out, _returned_books(out), "author_works", summary.get("partial", False))
+    return out
+
+
+def tool_book_topics(args):
+    _check_args(args, ("action", "topic_id", "offset", "count", "sort",
+                       "session_id", "detail"))
+    action = _arg_choice(args, "action", ("rank", "detail", "posts"), default="rank")
+    detail = _arg_choice(args, "detail", ("brief", "full"), default="brief")
+    client = get_client()
+    if action == "rank":
+        result = client.book_topics_rank()
+        topics = result.get("topics") or []
+        return {
+            "source": "app_book_topics_rank",
+            "topics": topics,
+            "count": len(topics),
+            "has_more": bool(result.get("has_more")),
+            "next_offset": result.get("next_offset"),
+            "rank": result.get("rank"),
+            "note": result.get("warning"),
+        }
+    topic_id = _arg_scalar_text(args, "topic_id", default=None)
+    if topic_id is None:
+        raise ToolInputError("缺少必填参数：topic_id")
+    if not topic_id.isdigit():
+        raise ToolInputError("topic_id 必须是数字")
+    if action == "detail":
+        try:
+            result = client.book_topic_detail(topic_id)
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+        hot_books = result.get("hot_books") or []
+        return {
+            "source": "app_book_topic",
+            "topic": result.get("topic") or {},
+            "hot_books": _shape_books(hot_books, detail),
+            "hot_book_count": len(hot_books),
+            "show_rank_book": bool(result.get("show_rank_book")),
+            "note": result.get("warning"),
+        }
+    offset = _arg_int(args, "offset", default=0, minimum=0)
+    count = _arg_int(args, "count", default=10, minimum=1, maximum=50)
+    sort = _arg_choice(args, "sort", ("smart_hot", "latest"), default="smart_hot")
+    session_id = _arg_opaque_text(args, "session_id", default=None)
+    try:
+        result = client.book_topic_posts(
+            topic_id, offset=offset, count=count, sort=sort, session_id=session_id)
+    except F.FanqieError as exc:
+        raise ToolInputError(str(exc)) from None
+    posts = result.get("posts") or []
+    out = {
+        "source": "app_book_topic_posts",
+        "topic_id": topic_id,
+        "posts": posts,
+        "count": len(posts),
+        "comment_count": result.get("comment_count"),
+        "pagination": _pagination(result),
+        "sort": result.get("sort"),
+        "offset": result.get("offset"),
+    }
+    has_more = bool(result.get("has_more"))
+    resume = None
+    if has_more and result.get("next_offset") is not None:
+        resume = {
+            "action": "posts", "topic_id": topic_id,
+            "offset": result.get("next_offset"), "count": count, "sort": sort,
+            "session_id": result.get("session_id"),
+        }
+    summary = _page_summary(
+        1, 1, len(posts), 0, len(posts),
+        "page_limit" if has_more and resume else ("exhausted" if not has_more else "missing_state"),
+        has_more and resume is None, resume=resume, source="app_book_topic_posts")
+    out["page_summary"] = summary
+    out["resume"] = _list_resume(summary.get("resume"))
+    return out
 
 
 def tool_book_detail(args):
@@ -1784,7 +2080,10 @@ TOOLS = [
             "returns 10 keyword suggestions and is single-page only: pages must be omitted or 1 "
             "(pages>1 and prepare_export=true are rejected before any upstream call). When "
             "prepare_export=true or pages>1, a mismatched actual tab is rejected as "
-            "identity_mismatch; ordinary single-page search may fall back to the first tab."
+            "identity_mismatch; ordinary single-page search may fall back to the first tab. "
+            "selected_items adds selector filters (rows from selector_rows; comma-separated IDs); "
+            "category boards are not a separate rank route: get category_suggestions[].search_source_id "
+            "from mode=suggest, then call mode=books with search_source_id+clicked_content=auto."
         ),
         "inputSchema": {
             "type": "object",
@@ -1795,6 +2094,9 @@ TOOLS = [
                 "offset": {"type": "integer", "minimum": 0, "default": 0},
                 "search_id": SCALAR | {"description": "From previous search result; required for real pagination"},
                 "passback": SCALAR | {"description": "From previous search result; required for real pagination"},
+                "selected_items": SCALAR | {"description": "Comma-separated selector_item_id values from selector_rows (e.g. creation_status_loading,word_num_gte100,sort_score); mode=books only; keep on pagination"},
+                "search_source_id": SCALAR | {"description": "Category suggestion search_source_id from mode=suggest category_suggestions; App category boards use this instead of a separate rank route"},
+                "clicked_content": SCALAR | {"description": "With search_source_id, pass auto to mimic tapping the category suggestion; default auto when search_source_id is set"},
                 "detail": DETAIL_PROP,
                 "pages": {
                     "type": "integer", "minimum": 1, "maximum": 10, "default": 1,
@@ -2004,6 +2306,82 @@ TOOLS = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "complete_rank",
+        "description": (
+            "App 7.4.9.32 完整榜单（App 对齐层，新 cell 7098235271900037133）：小说 11 项 + 出版 7 项。"
+            "mode=catalog lists all 18 keys (complete_recommend/complete_completed/complete_new/complete_friends/"
+            "complete_chasing/complete_darkhorse/complete_peak/complete_topic/complete_gift/complete_reading/"
+            "complete_author + complete_pub_hot/complete_pub_hotsearch/complete_pub_film/complete_pub_classic/"
+            "complete_pub_knowledge/complete_pub_master/complete_pub_rising). "
+            "mode=rank fetches a page; authors/topics ranks return authors/topics (not books). "
+            "Old 65 ranks stay in app_rank as the extension/research layer; do not mix them. "
+            "巅峰榜 is nested (月榜/男生榜/女生榜; sub_cell selects) and 书荒榜 is 14 topics. "
+            "Use pages>1 or offset+session_id for book ranks; keep limit=30 for lossless paging; "
+            "author/topic ranks return the full 50/14 and ignore limit truncation."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {"type": "string", "enum": ["catalog", "rank"], "default": "rank"},
+                "rank": {"type": "string", "description": "complete_* key or unique label; required for mode=rank"},
+                "section": {"type": "string", "enum": ["novel", "pub"], "description": "Optional disambiguation for labels"},
+                "offset": {"type": "integer", "minimum": 0, "default": 0},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 30,
+                          "description": "Book ranks: keep 30 for lossless pagination. Author/topic ranks always return the full 50/14."},
+                "pages": {"type": "integer", "minimum": 1, "maximum": 10, "default": 1},
+                "sub_cell": {"type": "string", "description": "巅峰榜 sub-cell: 月榜 (default), 男生榜, 女生榜"},
+                "session_id": SCALAR,
+                "detail": DETAIL_PROP,
+                "prepare_export": PREPARE_EXPORT_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "author_works",
+        "description": (
+            "Fetch all works of an author via /reading/user/author_book/get/v:version/. "
+            "author_id accepts the numeric AuthorId from complete_rank author cards (or 2_<AuthorId>); "
+            "the server requires user_id=2_<AuthorId> (raw numeric returns total=0). "
+            "offset/limit paginate; total and has_more are returned. Read-only, anonymous."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "author_id": SCALAR | {"description": "Numeric AuthorId from complete_rank authors, or 2_<AuthorId>"},
+                "offset": {"type": "integer", "minimum": 0, "default": 0},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10},
+                "detail": DETAIL_PROP,
+                "prepare_export": PREPARE_EXPORT_PROP,
+            },
+            "required": ["author_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "book_topics",
+        "description": (
+            "书荒广场 topics (anonymous): action=rank returns the 14-topic 书荒榜 (no paging); "
+            "action=detail returns topic title/content/counts + 10 hottest books (hot_books); "
+            "action=posts returns topic posts with comment_count, has_more, next_offset and session_id; "
+            "pass previous next_offset+session_id for the next page. This is not the forum/square "
+            "circle list; full 书荒广场 mixed feed is not implemented yet. User profile data is not exposed."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["rank", "detail", "posts"], "default": "rank"},
+                "topic_id": SCALAR | {"description": "Required for action=detail|posts; numeric topic ID"},
+                "offset": {"type": "integer", "minimum": 0, "default": 0},
+                "count": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10},
+                "sort": {"type": "string", "enum": ["smart_hot", "latest"], "default": "smart_hot"},
+                "session_id": SCALAR,
+                "detail": DETAIL_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
 ]
 
 TOOL_HANDLERS = {
@@ -2022,6 +2400,9 @@ TOOL_HANDLERS = {
     "download_book": tool_download_book,
     "export_books": tool_export_books,
     "download_job": tool_download_job,
+    "complete_rank": tool_complete_rank,
+    "author_works": tool_author_works,
+    "book_topics": tool_book_topics,
 }
 
 

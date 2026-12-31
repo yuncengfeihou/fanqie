@@ -253,6 +253,58 @@ APP_GIFT_RANKS = [
     {"key": "gift_female_book", "group": "gift", "label": "女频礼物·书籍", "rank_type": 10},
 ]
 
+# --- App 7.4.9.32「完整榜单」App 对齐层（与上方旧 65 榜是不同 cell/参数） ----------
+# 2026-12-31 匿名抓包 + 直连复测：/reading/bookapi/bookmall/cell/change/v1/
+# 新 cell=7098235271900037133、web_page_key=common-rank-list-v1。
+# 旧 APP_RANKS/APP_GIFT_RANKS 保留为“扩展/历史研究榜”，不得与新层混用。
+COMPLETE_RANK_CELL_ID = "7098235271900037133"
+COMPLETE_RANK_WEB_PAGE_KEY = "common-rank-list-v1"
+COMPLETE_RANK_TOP_TABS = [
+    {"key": "novel", "label": "小说", "genre_tab": 2},
+    {"key": "pub", "label": "出版", "genre_tab": 3},
+    {"key": "short_play", "label": "短剧", "genre_tab": 4},
+    {"key": "comic_play", "label": "漫剧", "genre_tab": 5},
+    {"key": "audio", "label": "听书", "genre_tab": 6},
+    {"key": "short_story", "label": "短篇", "genre_tab": 7},
+]
+# 只接入小说与出版；短剧/漫剧/听书/短篇/漫画不进入小说主产品。
+COMPLETE_RANK_SECTIONS = {
+    "novel": {
+        "label": "小说", "genre_tab": 2, "cell_gender": 2,
+        "list_gender": 1, "gender_list_type": 1, "rank_sub_info_id": 2,
+        "algos": [101, 100, 108, 207, 109, 102, 200, 208, 188, 111, 205],
+        "names": ["推荐榜", "完本榜", "新书榜", "书友榜", "追更榜", "黑马榜", "巅峰榜", "书荒榜", "礼物榜", "阅读榜", "作者榜"],
+    },
+    "pub": {
+        "label": "出版", "genre_tab": 3, "cell_gender": 2,
+        "list_gender": 1, "gender_list_type": 1, "rank_sub_info_id": 2,
+        "algos": [210, 214, 211, 196, 212, 213, 197],
+        "names": ["热门榜", "热搜榜", "影视原著榜", "典藏榜", "知识榜", "名家榜", "飙升榜"],
+    },
+}
+COMPLETE_RANKS = [
+    {"key": "complete_recommend", "section": "novel", "label": "推荐榜", "algo": 101, "kind": "books"},
+    {"key": "complete_completed", "section": "novel", "label": "完本榜", "algo": 100, "kind": "books"},
+    {"key": "complete_new", "section": "novel", "label": "新书榜", "algo": 108, "kind": "books"},
+    {"key": "complete_friends", "section": "novel", "label": "书友榜", "algo": 207, "kind": "books"},
+    {"key": "complete_chasing", "section": "novel", "label": "追更榜", "algo": 109, "kind": "books"},
+    {"key": "complete_darkhorse", "section": "novel", "label": "黑马榜", "algo": 102, "kind": "books"},
+    {"key": "complete_peak", "section": "novel", "label": "巅峰榜", "algo": 200, "kind": "books", "nested": True},
+    {"key": "complete_topic", "section": "novel", "label": "书荒榜", "algo": 208, "kind": "topics"},
+    {"key": "complete_gift", "section": "novel", "label": "礼物榜", "algo": 188, "kind": "books"},
+    {"key": "complete_reading", "section": "novel", "label": "阅读榜", "algo": 111, "kind": "books"},
+    {"key": "complete_author", "section": "novel", "label": "作者榜", "algo": 205, "kind": "authors"},
+    {"key": "complete_pub_hot", "section": "pub", "label": "热门榜", "algo": 210, "kind": "books"},
+    {"key": "complete_pub_hotsearch", "section": "pub", "label": "热搜榜", "algo": 214, "kind": "books"},
+    {"key": "complete_pub_film", "section": "pub", "label": "影视原著榜", "algo": 211, "kind": "books"},
+    {"key": "complete_pub_classic", "section": "pub", "label": "典藏榜", "algo": 196, "kind": "books"},
+    {"key": "complete_pub_knowledge", "section": "pub", "label": "知识榜", "algo": 212, "kind": "books"},
+    {"key": "complete_pub_master", "section": "pub", "label": "名家榜", "algo": 213, "kind": "books"},
+    {"key": "complete_pub_rising", "section": "pub", "label": "飙升榜", "algo": 197, "kind": "books"},
+]
+COMPLETE_RANK_KEYS = {row["key"] for row in COMPLETE_RANKS}
+COMPLETE_PEAK_SUB_CELLS = ["月榜", "男生榜", "女生榜"]
+
 APP_TAB_TYPES = {
     "推荐": 2, "2": 2,
     "小说": 25, "25": 25,
@@ -641,6 +693,43 @@ def normalize_comment(item):
     }
 
 
+def normalize_topic_post(item):
+    """书荒话题帖子（novel_comment/topic 的 comment[]）归一化；字段扁平，口径与书评不同。"""
+    if not isinstance(item, dict):
+        return None
+    comment_id = str(first_value(item, "comment_id", "commentId") or "")
+    if not comment_id:
+        return None
+    user_info = item.get("user_info") if isinstance(item.get("user_info"), dict) else {}
+    created_ts = parse_timestamp(item.get("create_timestamp", item.get("createTimestamp")))
+    text = item.get("text")
+    if text is None:
+        text = ""
+    elif not isinstance(text, str):
+        text = str(text)
+    related = []
+    for raw in item.get("book_info_list") or []:
+        book = normalize_book(raw)
+        if book:
+            related.append(book)
+    return {
+        "comment_id": comment_id,
+        "topic_id": str(first_value(item, "group_id") or ""),
+        "text": text,
+        "user_id": str(first_value(user_info, "user_id") or ""),
+        "user_name": str(first_value(user_info, "user_name") or ""),
+        "user_avatar": str(first_value(user_info, "user_avatar") or ""),
+        "created_at": format_timestamp(created_ts),
+        "created_ts": created_ts,
+        "digg_count": to_int(item.get("digg_count")),
+        "reply_count": to_int(item.get("reply_count")),
+        "forwarded_count": to_int(item.get("forwarded_count")),
+        "show_pv": to_int(item.get("show_pv")),
+        "read_book_count_tip": str(item.get("read_book_count_tip") or ""),
+        "related_books": related[:2],
+    }
+
+
 def safe_filename(name, max_len=80):
     text = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", str(name)).strip().rstrip(". ")
     if not text:
@@ -866,6 +955,364 @@ class FanqieClient:
                 "榜单名称「%s」对应多个榜单（%s），请直接使用 key 或加 --group male|female|pub。" % (
                     query, ", ".join(s["key"] for s in matches)))
         raise FanqieError("未知榜单：%s（先用 ranks 查看可用 key）" % query)
+
+    # ---- App 7.4.9.32 完整榜单（App 对齐层，新 cell） ----------------------
+    @staticmethod
+    def app_complete_rank_catalog():
+        return [
+            {
+                "key": row["key"], "group": "complete_" + row["section"],
+                "section": row["section"],
+                "section_label": COMPLETE_RANK_SECTIONS[row["section"]]["label"],
+                "label": row["label"], "algo_type": row["algo"],
+                "kind": row["kind"],
+                "genre_tab": COMPLETE_RANK_SECTIONS[row["section"]]["genre_tab"],
+                "nested": bool(row.get("nested")),
+            }
+            for row in COMPLETE_RANKS
+        ]
+
+    @staticmethod
+    def resolve_complete_rank(query, section=None):
+        text = str(query).strip()
+        if section and section not in COMPLETE_RANK_SECTIONS:
+            raise FanqieError("完整榜单分组只能是 novel 或 pub")
+        key = text.lower()
+        for spec in COMPLETE_RANKS:
+            if spec["key"].lower() == key:
+                return spec
+        aliases = {"书荒": "书荒榜", "作者": "作者榜", "巅峰": "巅峰榜", "礼物": "礼物榜"}
+        text = aliases.get(text, text)
+        matches = [s for s in COMPLETE_RANKS if s["label"] == text]
+        if section:
+            matches = [s for s in matches if s["section"] == section]
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            raise FanqieError(
+                "完整榜单名称「%s」对应多个榜单（%s），请直接使用 key 或加 section=novel|pub。" % (
+                    query, ", ".join(s["key"] for s in matches)))
+        raise FanqieError(
+            "未知完整榜单：%s（完整榜单请使用 complete_* key；旧 65 榜请继续用 app_rank）" % query)
+
+    def app_complete_rank_books(self, rank, offset=0, limit=30, sub_cell=None,
+                                session_id=None, client_req_type=None):
+        """App 7.4.9.32「完整榜单」单页（新 cell=7098235271900037133）。
+
+        书籍榜读 `cell_view.cell_data[].book_data`；作者榜读 `book_data[].original_author_infos`；
+        书荒榜读 `cell_data[].topic_data[].topic_desc`；巅峰榜为嵌套子榜。
+        """
+        spec = self.resolve_complete_rank(rank)
+        offset = int(offset)
+        limit = int(limit)
+        if offset < 0:
+            raise FanqieError("offset 必须 >= 0")
+        if limit < 1:
+            raise FanqieError("limit 必须 >= 1")
+        section = COMPLETE_RANK_SECTIONS[spec["section"]]
+        params = {
+            "cell_gender": section["cell_gender"],
+            "main_algo_type": ",".join(str(x) for x in section["algos"]),
+            "genre_tab": section["genre_tab"],
+            "gender_list_type": section["gender_list_type"],
+            "change_type": 1,
+            "rank_list_sub_tab_type_list": "1,2",
+            "algo_type": spec["algo"],
+            "web_page_version_code": 1,
+            "tab_type": 2,
+            "list_gender": section["list_gender"],
+            "limit": limit,
+            "genre_tab_name_list": "小说,出版,短剧,漫剧,听书,短篇",
+            "support_gender_list": "true",
+            "cell_id": COMPLETE_RANK_CELL_ID,
+            "rank_sub_info_type": 0,
+            "book_type": 0,
+            "genre_tab_list": "2,3,4,5,6,7",
+            "rank_sub_info_id": section["rank_sub_info_id"],
+            "offset": offset,
+            "web_page_key": COMPLETE_RANK_WEB_PAGE_KEY,
+            "main_algo_name": ",".join(section["names"]),
+            "list_type": "daily",
+            "rank_list_style_type": 1,
+            "client_req_type": 1 if offset == 0 else 2,
+            "need_personal_recommend": 1,
+        }
+        if session_id:
+            params["session_id"] = str(session_id)
+        if client_req_type is not None:
+            params["client_req_type"] = int(client_req_type)
+        payload = self._app_get("/reading/bookapi/bookmall/cell/change/v1/", params)
+        data = payload.get("data") or {}
+        cell = data.get("cell_view") or {}
+        cell_name = str(cell.get("cell_name") or "")
+        operation = str(cell.get("cell_operation_type_text") or "")
+        if cell_name != "排行榜" or (operation and "完整榜单" not in operation):
+            raise IdentityMismatchError(
+                "完整榜单身份校验失败：期望 cell_name=排行榜/完整榜单，实际「%s / %s」" % (
+                    cell_name, operation))
+        raw_cells = cell.get("cell_data") or []
+        selector = cell.get("cell_selector") or {}
+        top_tabs = []
+        for item in ((selector.get("outer_row") or {}).get("items") or []):
+            top_tabs.append({
+                "name": item.get("show_name"),
+                "genre_tab": item.get("selector_item_id"),
+                "selected": bool(item.get("is_selected")),
+            })
+        left_tabs = [
+            {"name": name, "algo_type": algo, "key": None,
+             "selected": algo == spec["algo"], "kind": "books"}
+            for algo, name in zip(section["algos"], section["names"])
+        ]
+        # 给左栏配 stable key（作者/书荒/巅峰等）。
+        by_algo = {row["algo"]: row for row in COMPLETE_RANKS if row["section"] == spec["section"]}
+        for tab in left_tabs:
+            row = by_algo.get(tab["algo_type"])
+            if row:
+                tab["key"] = row["key"]
+                tab["kind"] = row["kind"]
+        sub_cells = []
+        chosen_sub = None
+        kind = spec["kind"]
+        books, authors, topics = [], [], []
+
+        def flatten_books(cells):
+            out = []
+            for item in cells or []:
+                for raw in item.get("book_data") or []:
+                    book = normalize_book(raw)
+                    if book:
+                        out.append(book)
+            return out
+
+        if kind == "books":
+            cells = raw_cells
+            if spec.get("nested"):
+                for sub in raw_cells or []:
+                    sub_cells.append({
+                        "name": str(sub.get("cell_name") or ""),
+                        "count": len(flatten_books(sub.get("cell_data") or [])),
+                        "selected": False,
+                    })
+                chosen_sub = str(sub_cell or "月榜")
+                matches = [s for s in raw_cells or [] if str(s.get("cell_name") or "") == chosen_sub]
+                if not matches:
+                    names = "、".join(str(s.get("cell_name") or "") for s in raw_cells or [])
+                    raise FanqieError("巅峰榜子榜「%s」不存在（可用：%s）" % (chosen_sub, names or "无"))
+                for item in sub_cells:
+                    item["selected"] = item["name"] == chosen_sub
+                cells = matches[0].get("cell_data") or []
+            raw_books = flatten_books(cells)
+            for i, book in enumerate(raw_books):
+                book["rank"] = offset + i + 1
+                books.append(book)
+        elif kind == "authors":
+            seen = set()
+            for item in raw_cells or []:
+                for raw in item.get("book_data") or []:
+                    for info in raw.get("original_author_infos") or []:
+                        aid = str(info.get("AuthorIdStr") or info.get("AuthorId") or "")
+                        name = str(info.get("AuthorName") or "")
+                        if not aid or not name or aid in seen:
+                            continue
+                        seen.add(aid)
+                        authors.append({
+                            "rank": offset + len(authors) + 1,
+                            "author_id": aid,
+                            "author_name": name,
+                            "representative_book": str(raw.get("book_name") or ""),
+                            "tags": list(raw.get("recommend_tags") or []),
+                            "avatar_url": str(raw.get("avatar_url") or ""),
+                            "raised_rank": to_int(raw.get("rank_list_raised_rank")),
+                            "author_key": "2_" + aid,
+                        })
+        elif kind == "topics":
+            seen = set()
+            for item in raw_cells or []:
+                for topic in item.get("topic_data") or []:
+                    desc = topic.get("topic_desc") or {}
+                    tid = str(desc.get("topic_id") or topic.get("recommend_group_id") or "")
+                    title = str(desc.get("topic_title") or topic.get("title") or "")
+                    if not tid or not title or tid in seen:
+                        continue
+                    seen.add(tid)
+                    topics.append({
+                        "rank": offset + len(topics) + 1,
+                        "topic_id": tid,
+                        "title": title,
+                        "comment_count": to_int(desc.get("comment_count")),
+                        "with_book_count": to_int(desc.get("with_book_count")),
+                        "visit_count": to_int(desc.get("visit_count")),
+                        "topic_type": desc.get("topic_type"),
+                        "topic_type_str": str(desc.get("topic_type_str") or ""),
+                    })
+
+        # limit 只裁剪书籍榜展示；next_offset 仍按服务端页大小推进（与旧榜一致）。
+        # 作者榜/书荒榜服务端一次返回全部（50/14）且 has_more=false，不能用默认 limit=30
+        # 截断后伪装成“只有 30 位作者”，否则剩余内容无法通过翻页取得。
+        if kind == "books" and limit and len(books) > limit:
+            books = books[:limit]
+
+        warning = (
+            "这是 App 7.4.9.32「完整榜单」新 cell（7098235271900037133）的数据；"
+            "旧 65 榜使用另一套 cell/算法，保留为扩展研究榜。"
+        )
+        if spec.get("nested"):
+            warning += " 巅峰榜为嵌套子榜（月榜/男生榜/女生榜），默认取月榜；本轮男生/女生子榜为空，待补参数。"
+        if kind == "authors":
+            warning += " 作者榜返回 50 位作者，不是书籍列表；作者作品用 author_works（user_id=2_<AuthorId>）。"
+        if kind == "topics":
+            warning += " 书荒榜返回 14 个话题，不是书籍列表；话题详情/帖子用 book_topics。"
+        if limit < 30 and data.get("next_offset") is not None:
+            warning += " 本页 limit 小于服务端页大小时只裁剪展示，next_offset 仍按服务端页推进；无损翻页请保持 limit=30。"
+        return {
+            "source": "app_complete_rank",
+            "kind": kind,
+            "rank": {
+                "key": spec["key"], "label": spec["label"],
+                "section": spec["section"], "section_label": section["label"],
+                "algo_type": spec["algo"], "genre_tab": section["genre_tab"],
+                "kind": kind, "nested": bool(spec.get("nested")),
+                "cell_id": COMPLETE_RANK_CELL_ID,
+                "cell_name": cell_name,
+                "operation": operation,
+            },
+            "query": params,
+            "selectors": top_tabs,
+            "left_tabs": left_tabs,
+            "sub_cells": sub_cells,
+            "sub_cell": chosen_sub,
+            "books": books,
+            "authors": authors,
+            "topics": topics,
+            "has_more": bool(data.get("has_more")),
+            "next_offset": data.get("next_offset"),
+            "session_id": data.get("session_id"),
+            "offset": offset,
+            "limit": limit,
+            "client_req_type": params["client_req_type"],
+            "cell_alias": str(cell.get("cell_alias") or ""),
+            "warning": warning,
+        }
+
+    def app_complete_rank_pages(self, rank, pages=1, offset=0, limit=30,
+                                sub_cell=None, session_id=None, delay=0.0):
+        """完整榜单连续翻页；保留首屏样式，按书/作者/话题 id 去重。"""
+        spec = self.resolve_complete_rank(rank)
+        requested = pages
+        pages = 100 if not pages else int(pages)
+        received = 0
+        fetched = 0
+        seen = set()
+        merged = []
+        result = None
+        last = None
+        stop_reason = "page_limit"
+        partial = False
+        failed_page = None
+        error = None
+        resume = None
+        current_offset = int(offset)
+        current_session = session_id
+        seen_states = set()
+        id_field = {"books": "book_id", "authors": "author_id", "topics": "topic_id"}[spec["kind"]]
+        list_field = {"books": "books", "authors": "authors", "topics": "topics"}[spec["kind"]]
+
+        def finish():
+            nonlocal result
+            if result is None:
+                return None
+            result["books"] = merged if spec["kind"] == "books" else []
+            result["authors"] = merged if spec["kind"] == "authors" else []
+            result["topics"] = merged if spec["kind"] == "topics" else []
+            result["pages_fetched"] = fetched
+            result["has_more"] = bool((last or {}).get("has_more")) and stop_reason in (
+                "page_limit", "timeout", "upstream_error")
+            result["next_offset"] = (last or {}).get("next_offset")
+            result["session_id"] = current_session
+            result["page_summary"] = {
+                "pages_requested": requested,
+                "pages_fetched": fetched,
+                "received": received,
+                "duplicates": max(0, received - len(merged)),
+                "unique": len(merged),
+                "stop_reason": stop_reason,
+                "partial": partial,
+                "failed_page": failed_page,
+                "error": error,
+                "resume": resume,
+                "source": "app_complete_rank",
+                "kind": spec["kind"],
+            }
+            return result
+
+        for index in range(pages):
+            state_key = (current_offset, current_session)
+            if state_key in seen_states:
+                stop_reason, partial, resume = "stalled", True, None
+                break
+            seen_states.add(state_key)
+            page_no = fetched + 1
+            try:
+                current = self.app_complete_rank_books(
+                    spec["key"], offset=current_offset, limit=limit,
+                    sub_cell=sub_cell, session_id=current_session,
+                    client_req_type=(1 if current_offset == 0 else 2))
+            except Exception as exc:
+                if result is None:
+                    raise
+                failed_page = page_no
+                stop_reason = "timeout" if isinstance(exc, (TimeoutError, socket.timeout)) else "upstream_error"
+                partial = True
+                error = {"code": stop_reason, "message": "后续完整榜单分页失败"}
+                resume = {"rank": spec["key"], "offset": current_offset, "limit": limit,
+                          "session_id": current_session, "sub_cell": sub_cell}
+                raise PartialPageError(finish(), failed_page, exc) from None
+            last = current
+            if result is None:
+                result = current
+            if current_session is None:
+                current_session = current.get("session_id")
+            fetched += 1
+            page_items = current.get(list_field) or []
+            received += len(page_items)
+            new_count = 0
+            for item in page_items:
+                iid = str(item.get(id_field) or "")
+                if iid and iid not in seen:
+                    seen.add(iid)
+                    merged.append(item)
+                    new_count += 1
+            next_offset = current.get("next_offset")
+            resume = None
+            if not current.get("has_more"):
+                stop_reason, partial, resume = "exhausted", False, None
+                break
+            if not page_items:
+                stop_reason, partial, resume = "empty_page", True, None
+                break
+            if next_offset is None:
+                stop_reason, partial, resume = "missing_state", True, None
+                break
+            try:
+                advanced = int(next_offset) > current_offset
+            except (TypeError, ValueError):
+                advanced = False
+            if not advanced:
+                stop_reason, partial, resume = "stalled", True, None
+                break
+            if new_count == 0:
+                stop_reason, partial, resume = "no_new_items", True, None
+                break
+            resume = {"rank": spec["key"], "offset": next_offset, "limit": limit,
+                      "session_id": current_session, "sub_cell": sub_cell}
+            current_offset = int(next_offset)
+        else:
+            stop_reason, partial = "page_limit", False
+        finished = finish()
+        if finished is not None:
+            finished["source"] = "app_complete_rank"
+        return finished
 
     def app_rank_books(self, rank, group=None, offset=0, limit=30, page_index=0,
                        session_id=None, client_req_type=None, category_id=None):
@@ -1794,32 +2241,47 @@ class FanqieClient:
         for item in rich:
             if not isinstance(item, dict):
                 continue
+            tags = item.get("tag")
+            if not isinstance(tags, list):
+                tags = [tags] if tags else []
             suggestions.append({
                 "name": first_value(item, "name", "display_word"),
                 "keyword": first_value(item, "keyword", "query"),
                 "word_type": item.get("word_type"),
                 "word_type_str": first_value(item, "word_type_str"),
+                "tag": [str(x) for x in tags],
+                "search_source_id": str(item.get("search_source_id") or ""),
+                "clicked_content": str(item.get("clicked_content") or ""),
                 "pic_url": item.get("pic_url") or "",
                 "extra_info": item.get("extra_info") or "",
             })
         if not suggestions:
             for word in data.get("query_result") or []:
                 suggestions.append({"name": str(word), "keyword": str(word)})
+        category_suggestions = [
+            item for item in suggestions
+            if "分类" in item.get("tag", []) or item.get("word_type_str") == "short_play_category"
+        ]
         return {
             "source": "app_search_suggest",
             "query": query,
             "suggestions": suggestions,
+            "category_suggestions": category_suggestions,
             "query_result": data.get("query_result") or [],
             "query_result_v2": rich,
         }
 
     def search_books(self, query, tab_type=3, offset=0, search_source=None,
-                     search_id=None, passback=None, strict_tab=False):
+                     search_id=None, passback=None, strict_tab=False,
+                     selected_items=None, search_source_id=None,
+                     clicked_content=None, tab_name=None, tag_name=None):
         """App 搜索（/reading/bookapi/search/tab/v/）。
 
         tab_type=3 为「书籍」；接口一次约 10 本，offset 为记录偏移。
         翻页时必须带上第一页响应 `search_tabs[].search_id` 与 `passback`，
         否则服务端会忽略 offset 并重复返回第一页。
+        selected_items 为逗号分隔的 selector_item_id（更新状态/字数/排序等）；
+        分类联想书单用 search_source_id + clicked_content=auto，无独立“分类榜”路由。
         """
         query = str(query).strip()
         if not query:
@@ -1829,6 +2291,23 @@ class FanqieClient:
         params = {"query": query, "offset": int(offset), "tab_type": int(tab_type)}
         if search_source is not None:
             params["search_source"] = str(search_source)
+        if search_source_id is not None:
+            params["search_source_id"] = str(search_source_id)
+        if selected_items is not None:
+            if isinstance(selected_items, (list, tuple)):
+                selected = ",".join(str(x).strip() for x in selected_items if str(x).strip())
+            else:
+                selected = str(selected_items).strip()
+            if selected:
+                params["selected_items"] = selected
+        if clicked_content is not None:
+            params["clicked_content"] = str(clicked_content)
+        elif search_source_id:
+            params["clicked_content"] = "auto"
+        if tab_name is not None:
+            params["tab_name"] = str(tab_name)
+        if tag_name is not None:
+            params["tag_name"] = str(tag_name)
         if search_id is not None:
             params["search_id"] = str(search_id)
         if passback is not None:
@@ -1881,6 +2360,24 @@ class FanqieClient:
                 "next_offset": tab.get("next_offset"),
                 "search_id": tab.get("search_id"),
             })
+        selector = ((all_tabs[0] or {}).get("selector") if all_tabs else None)
+        selector_rows = []
+        for row in (selector or {}).get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            selector_rows.append({
+                "row_name": row.get("row_name") or row.get("name") or "",
+                "type": row.get("type"),
+                "selection_type": row.get("selection_type"),
+                "items": [
+                    {
+                        "name": it.get("show_name") or it.get("name") or "",
+                        "selector_item_id": str(it.get("selector_item_id") or ""),
+                        "selected": bool(it.get("is_selected")),
+                    }
+                    for it in (row.get("items") or []) if isinstance(it, dict)
+                ],
+            })
         out = {
             "source": "app_search",
             "query": query,
@@ -1891,12 +2388,223 @@ class FanqieClient:
             "books": books,
             "has_more": bool((selected or {}).get("has_more")),
             "next_offset": (selected or {}).get("next_offset"),
-            "selectors": ((all_tabs[0] or {}).get("selector") if all_tabs else None),
+            "selected_items": params.get("selected_items") or "",
+            "search_source_id": params.get("search_source_id") or "",
+            "clicked_content": params.get("clicked_content") or "",
+            "selector_rows": selector_rows,
+            "selectors": selector,
             "tabs": tabs_summary,
         }
         if strict_tab:
             out["actual_tab_type"] = selected.get("tab_type") if isinstance(selected, dict) else None
         return out
+
+    # ---- App 对齐扩展：分类联想书单 / 作者作品 / 书荒话题 -----------------
+    def category_board(self, query, offset=0, search_source_id=None,
+                       selected_items=None, clicked_content="auto", tab_type=3):
+        """搜索分类联想 → 标签书单（App 的“分类榜”）。
+
+        没有独立名次榜路由：先由搜索联想找到带「分类」tag 的项，再用其
+        `search_source_id` 调 search/tab；返回的仍是算法排序的搜索书单。
+        """
+        query = str(query).strip()
+        if not query:
+            raise FanqieError("分类名不能为空")
+        category = None
+        if not search_source_id:
+            suggest = self.search_suggest(query)
+            candidates = suggest.get("category_suggestions") or []
+            if not candidates:
+                raise FanqieError("搜索联想未找到「%s」的分类入口（可先调用 search_suggest 查看）" % query)
+            category = next((x for x in candidates if str(x.get("name") or "") == query), candidates[0])
+            search_source_id = str(category.get("search_source_id") or "")
+            if not search_source_id:
+                raise FanqieError("分类联想项缺少 search_source_id")
+            name = str(category.get("name") or query)
+        else:
+            name = query
+        result = self.search_books(
+            name, tab_type=tab_type, offset=offset,
+            search_source_id=search_source_id, selected_items=selected_items,
+            clicked_content=clicked_content)
+        result["source"] = "app_category_board"
+        result["category"] = {
+            "name": name,
+            "search_source_id": str(search_source_id),
+            "clicked_content": str(clicked_content or ""),
+            "word_type": (category or {}).get("word_type"),
+            "word_type_str": (category or {}).get("word_type_str"),
+            "tag": (category or {}).get("tag") or [],
+        }
+        result["note"] = (
+            "分类榜 = 搜索联想分类项 → search/tab + search_source_id；无独立名次榜路由。"
+            "同一搜索链路，结果随 search_source_id 变化，不保证存在固定名次。"
+        )
+        return result
+
+    def author_works(self, author_id, offset=0, count=10):
+        """作者全部作品（/reading/user/author_book/get/v:version/）。
+
+        App 请求的 user_id 是 `2_<AuthorId>`（作者榜 original_author_infos.AuthorId）；
+        直接传裸数字会得到 total=0，uid/author_id 会 PARAM_INVALID。
+        """
+        raw = str(author_id).strip()
+        if raw.startswith("2_"):
+            key = raw
+            aid = raw[2:]
+        elif raw.isdigit():
+            aid = raw
+            key = "2_" + raw
+        else:
+            raise FanqieError("author_id 应为数字 AuthorId 或 2_<AuthorId>")
+        offset = int(offset)
+        count = int(count)
+        if offset < 0:
+            raise FanqieError("offset 必须 >= 0")
+        if count < 1:
+            raise FanqieError("count 必须 >= 1")
+        payload = self._app_get(
+            "/reading/user/author_book/get/v:version/",
+            {"user_id": key, "offset": offset, "count": count})
+        data = payload.get("data") or {}
+        books = []
+        seen = set()
+        for item in data.get("data") or []:
+            book = normalize_book(item)
+            if not book or book.get("book_id") in seen:
+                continue
+            seen.add(book.get("book_id"))
+            books.append(book)
+        total = to_int(data.get("total"))
+        has_more = bool(data.get("has_more"))
+        return {
+            "source": "app_author_works",
+            "author": {"author_id": aid, "user_id": key},
+            "books": books,
+            "count": len(books),
+            "total": total,
+            "has_more": has_more,
+            "offset": offset,
+            "requested_count": count,
+            "next_offset": (offset + len(books)) if has_more else None,
+            "warning": (
+                "作者作品接口的 user_id 必须是 2_<AuthorId>；作者榜返回的 AuthorId 可直接传入，"
+                "本方法会自动补 2_ 前缀。"
+            ),
+        }
+
+    def book_topics_rank(self):
+        """书荒榜：14 个话题（无分页；不是书籍列表）。"""
+        result = self.app_complete_rank_books("complete_topic")
+        return {
+            "source": "app_book_topics_rank",
+            "topics": result.get("topics") or [],
+            "count": len(result.get("topics") or []),
+            "has_more": bool(result.get("has_more")),
+            "next_offset": result.get("next_offset"),
+            "rank": result.get("rank"),
+            "warning": result.get("warning"),
+        }
+
+    def book_topic_detail(self, topic_id):
+        """书荒话题详情 + 书友热读榜（10 本）；不含用户资料与帖子正文。"""
+        topic_id = str(topic_id).strip()
+        if not topic_id.isdigit():
+            raise FanqieError("topic_id 必须是数字")
+        payload = self._app_get(
+            "/reading/ugc/topic/content/v:version/",
+            {
+                "topic_id": topic_id, "book_id": "11111", "booklist_sesssion_id": "",
+                "hot_book_ids": "", "source_type": 20, "forum_id": "",
+                "check_red_packet": "false", "no_need_rank_book": "true", "os": "android",
+            })
+        data = payload.get("data") or {}
+        rank_payload = self._app_get(
+            "/reading/ugc/rank_book/get/v:version/",
+            {"scene": 1, "group_id": topic_id, "os": "android"})
+        rank_data = rank_payload.get("data") or {}
+        hot_books = []
+        seen = set()
+        for item in rank_data.get("book_rank_list") or []:
+            book = normalize_book(item)
+            if not book or book.get("book_id") in seen:
+                continue
+            seen.add(book.get("book_id"))
+            book["rank"] = len(hot_books) + 1
+            hot_books.append(book)
+        created_ts = parse_timestamp(data.get("create_time"))
+        tags = []
+        for tag in data.get("highlight_tags") or []:
+            if isinstance(tag, dict) and tag.get("tag_name"):
+                tags.append({"tag_id": str(tag.get("tag_id") or ""), "tag_name": str(tag.get("tag_name") or "")})
+        return {
+            "source": "app_book_topic",
+            "topic": {
+                "topic_id": str(data.get("topic_id") or topic_id),
+                "title": str(data.get("title") or ""),
+                "content": str(data.get("pure_content") or ""),
+                "comment_count": to_int(data.get("comment_count")),
+                "forwarded_count": to_int(data.get("forwarded_count")),
+                "created_at": format_timestamp(created_ts),
+                "created_ts": created_ts,
+                "highlight_tags": tags,
+                "cover": str(data.get("topic_cover") or ""),
+                "topic_type": data.get("topic_type"),
+                "status": data.get("status"),
+            },
+            "hot_books": hot_books,
+            "hot_book_count": len(hot_books),
+            "show_rank_book": bool(rank_data.get("show_rank_book")),
+            "warning": (
+                "话题详情本身不含帖子；帖子请用 book_topic_posts。"
+                "话题评论数（topic/content.comment_count）与帖子列表 comment_cnt 口径不同。"
+            ),
+        }
+
+    def book_topic_posts(self, topic_id, offset=0, count=10, sort="smart_hot",
+                         session_id=None, tag_id=1):
+        """书荒话题帖子（/reading/ugc/novel_comment/topic/v:version/），游标分页。"""
+        topic_id = str(topic_id).strip()
+        if not topic_id.isdigit():
+            raise FanqieError("topic_id 必须是数字")
+        offset = int(offset)
+        count = int(count)
+        if offset < 0:
+            raise FanqieError("offset 必须 >= 0")
+        if not (1 <= count <= 50):
+            raise FanqieError("count 必须在 1..50")
+        sort = str(sort or "smart_hot")
+        if sort not in ("smart_hot", "latest"):
+            raise FanqieError("sort 只支持 smart_hot 或 latest")
+        params = {
+            "topic_id": topic_id, "book_id": "11111", "offset": offset, "count": count,
+            "has_book": "false", "sort": sort, "service_id": 6,
+            "session_id": str(session_id or ""), "hot_comment_id": "",
+            "source_type": 20, "tag_id": int(tag_id), "os": "android",
+        }
+        payload = self._app_get("/reading/ugc/novel_comment/topic/v:version/", params)
+        data = payload.get("data") or {}
+        posts = []
+        seen = set()
+        for item in data.get("comment") or []:
+            post = normalize_topic_post(item)
+            if not post or post.get("comment_id") in seen:
+                continue
+            seen.add(post.get("comment_id"))
+            posts.append(post)
+        return {
+            "source": "app_book_topic_posts",
+            "topic_id": topic_id,
+            "posts": posts,
+            "count": len(posts),
+            "comment_count": to_int(data.get("comment_cnt")),
+            "has_more": bool(data.get("has_more")),
+            "next_offset": data.get("next_offset"),
+            "session_id": str(data.get("session_id") or session_id or ""),
+            "offset": offset,
+            "sort": sort,
+            "tag_id": int(tag_id),
+        }
 
     # ---- 下载 ---------------------------------------------------------
     def download_book(self, book_id, output_dir, start=None, end=None,

@@ -1,7 +1,8 @@
-# 番茄小说 MCP（fanqie-api 0.5.2 / 交付包 1.2.2）
+# 番茄小说 MCP（fanqie-api 0.6.0 / 交付包 1.3.0）
 
-本地标准输入输出（stdio）MCP 连接，入口为项目中的 `fanqie_mcp.py`，不占用 HTTP 端口。0.5.2（R02 修复）在原有 12 个工具基础上新增 `export_books`、`download_job` 与 `batch_book_detail`（P1/P2 共 15 个），旧工具参数与返回字段保持兼容；修复 `book_comments` 游标循环边界（循环优先于分页上限，`stalled/partial/resume=null` 且不额外请求确认页）、六个列表来源快照只取实际返回的已裁剪字段（brief 不补回 `word_count/read_count`）、`search(mode="suggest")` 省略/显式 `pages=1` 等价且拒绝多页/导出；并同步同类审计修复：`web_rank` 接受显式 `rank_version=""`、单页导出 `resume` 与 `page_summary.resume` 一致且缺下一状态判 `missing_state`、`app_category_books` 的 `resume` 携带完整过滤参数、`app_rank_pages` 循环/空页/缺状态/无新增/尾页不留无效 `resume`、导出在途被淘汰的快照拒绝写入、任务记录读写遇到 Windows 共享冲突时有限重试且不误报取消/不永久毒化存储；含独立验收 R1/R2 与第二至四轮 A12/A16 返工：离线重试失败保留上次成功 TXT 关联、TXT 同目录临时文件原子提交、仅错误/异常/历史诊断字段处理本地路径（新异常按类型/错误码转译，历史诊断无法可靠判断边界时整条安全降级，业务字段保持原文）、公开结果剥离私有 `_path`、目录提示按实际配置并区分逻辑 `storage_id`。统一的本地目录解析（`FANQIE_BOOKSHELF_DIR`、`FANQIE_DOWNLOAD_DIR`、`FANQIE_EXPORT_DIR`、`FANQIE_JOB_DIR`，显式参数优先）说明见项目 README 与 MCP 文档。
+本地标准输入输出（stdio）MCP 连接，入口为项目中的 `fanqie_mcp.py`，不占用 HTTP 端口。0.6.0 新增 `complete_rank`、`author_works`、`book_topics`（共 18 个工具），并把 App 7.4.9.32 完整榜单、搜索筛选/分类书单、作者作品、书荒话题接入产品；旧 65 榜/15 工具契约保留兼容。0.5.2（R02 修复）在原有 12 个工具基础上新增 `export_books`、`download_job` 与 `batch_book_detail`（P1/P2 共 15 个），旧工具参数与返回字段保持兼容；修复 `book_comments` 游标循环边界（循环优先于分页上限，`stalled/partial/resume=null` 且不额外请求确认页）、六个列表来源快照只取实际返回的已裁剪字段（brief 不补回 `word_count/read_count`）、`search(mode="suggest")` 省略/显式 `pages=1` 等价且拒绝多页/导出；并同步同类审计修复：`web_rank` 接受显式 `rank_version=""`、单页导出 `resume` 与 `page_summary.resume` 一致且缺下一状态判 `missing_state`、`app_category_books` 的 `resume` 携带完整过滤参数、`app_rank_pages` 循环/空页/缺状态/无新增/尾页不留无效 `resume`、导出在途被淘汰的快照拒绝写入、任务记录读写遇到 Windows 共享冲突时有限重试且不误报取消/不永久毒化存储；含独立验收 R1/R2 与第二至四轮 A12/A16 返工：离线重试失败保留上次成功 TXT 关联、TXT 同目录临时文件原子提交、仅错误/异常/历史诊断字段处理本地路径（新异常按类型/错误码转译，历史诊断无法可靠判断边界时整条安全降级，业务字段保持原文）、公开结果剥离私有 `_path`、目录提示按实际配置并区分逻辑 `storage_id`。统一的本地目录解析（`FANQIE_BOOKSHELF_DIR`、`FANQIE_DOWNLOAD_DIR`、`FANQIE_EXPORT_DIR`、`FANQIE_JOB_DIR`，显式参数优先）说明见项目 README 与 MCP 文档。
 
+- **1.3.0**　App 7.4.9.32「完整榜单」对齐层：`complete_rank`（小说 11 + 出版 7，新 cell `7098235271900037133`；作者榜返回 `authors`、书荒榜返回 `topics`；巅峰榜支持 `sub_cell=月榜|男生榜|女生榜`）；旧 65 榜仍在 `app_rank`，两层不混。`search` 增加 `selected_items`（逗号分隔 selector ID）与分类书单 `search_source_id`+`clicked_content=auto`。`author_works` 使用 `author_id=AuthorId 或 2_AuthorId`。`book_topics` 提供书荒榜 14 话题、话题详情 + 10 本热读榜、帖子分页。Web/CLI 同步接入；非小说媒体不进入主产品。
 - **1.2.2**　礼物榜按 `page_index` 翻页。单页正常取到书目且还有后页时，`prepare_export=true` 返回可直接导出的快照，`page_summary.resume` 指向下一页。普通榜仍按 `offset` 翻页。可选参数缺失时省略该键，续查时不要传入 `null`。
 
 在 DSH 中查看位置：**插件 → 连接器 → 自定义 MCP 服务器**，应有一行 `fanqie`（由 `@deepseek-ai/dsh-mcp-manager/server` 行 `mcp-server-fanqie` 提供，命令为 `python`，使用相对 `cwd`）。MCP 工具不会出现在“技能”目录中。
@@ -27,6 +28,9 @@
 | `download_book` | 通过已验证的官方匿名阅读链保存整本/部分 TXT 到 `output_dir`/`FANQIE_DOWNLOAD_DIR`/`downloads/`（默认 `overwrite=false`） |
 | `export_books` | 将 `export_snapshot.snapshot_id` 导出为 JSON/CSV；参数仅 `snapshot_id/format/filename/overwrite/allow_partial`，不联网、不补详情、不去重 |
 | `download_job` | 后台单书 TXT 任务：`action=submit/get/list/cancel`，持久化状态、单工作线程、同书同参数去重、重启遗留任务不自动续跑 |
+| `complete_rank` | **0.6.0 新增**：App 7.4.9.32 完整榜单新 cell；`mode=catalog` 列出 18 个 key；`mode=rank` 取书籍/作者/话题；旧 65 榜请继续用 `app_rank` |
+| `author_works` | **0.6.0 新增**：作者全部作品；`author_id` 接受数字 AuthorId 或 `2_<AuthorId>`；`offset/limit` 分页 |
+| `book_topics` | **0.6.0 新增**：书荒 `action=rank`（14 话题）/ `detail`（话题 + 10 本热读榜）/ `posts`（帖子分页，游标 `next_offset+session_id`）；不含用户资料 |
 
 ## P1/P2 限制与字段
 
@@ -34,7 +38,7 @@
 - 快照只在当前 stdio 实例内有效：每份最多 1000 行、紧凑 UTF-8 JSON 最多 4 MiB，最多 8 份、10 分钟过期。正常空结果可导出；部分结果默认拒绝，须显式 `allow_partial=true`；超限不截断、不写文件。
 - P2 白名单：默认组 `book_id,title,author,category,status,score,score_count,comment_count`；规模组 `word_count,word_count_text,read_count,read_count_text,read_count_all,all_bookshelf_count,chapter_count`；时间组 `created_at,updated_at,updated_at_source,last_chapter_update_at,first_online_at,finished_at`。
 - 默认目录分别为服务入口旁 `bookshelf/`、`downloads/`、`exports/`、`jobs/`；相对环境值按 MCP 进程 cwd 解析。`export_books` 无目录参数，`download_job.output_dir` 只决定 TXT 输出，不改变任务状态目录。
-- 验证状态：正式包直连 stdio 已验证 0.5.1、15 工具与 `catalog`；1.2.0 曾因隔离环境未登录导致真实第三方 Codex CLI 自然语言场景受阻（历史）。1.2.1 的 Codex 五场景、DSH 新会话/连接器、安装副本实况及任何受阻项以项目 [1.2.1 返工报告](../../../docs/AGENT_P1_P2_REWORK_1.2.1.md) §8 为准；P0 历史记录已由 FQ-AGENT-002 取代。
+- 验证状态：1.3.0 为开发候选（18 工具；候选记录见 `docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md`），正式签收前仍需独立复验。正式包直连 stdio 已验证 0.5.1、15 工具与 `catalog`；1.2.0 曾因隔离环境未登录导致真实第三方 Codex CLI 自然语言场景受阻（历史）。1.2.1 的 Codex 五场景、DSH 新会话/连接器、安装副本实况及任何受阻项以项目 [1.2.1 返工报告](../../../docs/AGENT_P1_P2_REWORK_1.2.1.md) §8 为准；P0 历史记录已由 FQ-AGENT-002 取代。
 
 > 数据口径：`score_count` 是点评人数（如“192万人点评”），`comment_count/total` 是书评条数（未去重用户数），二者不可混用；`latest` 的统计为 `null` 不是 0。书评数据动态变化，报告时注明查询时间与书号。
 

@@ -1,8 +1,8 @@
 {
   "manifest_version": 1,
   "artifact_type": "agent-standard",
-  "release_version": "1.2.2",
-  "release_date": "2026-12-25",
+  "release_version": "1.3.0",
+  "release_date": "2026-12-31",
   "files": [
     {
       "path": ".mcp.json",
@@ -46,13 +46,13 @@
     },
     {
       "path": "mcp/fanqie_api.py",
-      "bytes": 87803,
-      "sha256": "9ef08dd6496ecc45ca18dde0c2cfd1b794a1f1fae1703e36943e6bca4fd855db"
+      "bytes": 122232,
+      "sha256": "15abb7a79167abbf6dd0a60ed37d38a76b729a06c8894bb6ba8255646ea391cb"
     },
     {
       "path": "mcp/fanqie_mcp.py",
-      "bytes": 102953,
-      "sha256": "f327ff924257d8da34c8b09f751182c51dbb80cb06c0057b1ccb8f40f75a391b"
+      "bytes": 122910,
+      "sha256": "d9741501138574ea04a36d85a41a85a0fe309b2592cbcceae77324fdd3324750"
     },
     {
       "path": "mcp/fanqie_paths.py",
@@ -71,11 +71,11 @@
     },
     {
       "path": "skills/fanqie-novel/SKILL.md",
-      "bytes": 16669,
-      "sha256": "37efb1fbafce9e98ad58baf8110c7b57d3a8ddedc45bb842ae19164ab368db0a"
+      "bytes": 19203,
+      "sha256": "a71b4600b47503eb12da11be3ffeed42eff3339ea8345e21e2bee1cafd674d5a"
     }
   ],
-  "mcp_version": "0.5.2",
+  "mcp_version": "0.6.0",
   "root": "fanqie-agent",
   "file_count": 14
 }
