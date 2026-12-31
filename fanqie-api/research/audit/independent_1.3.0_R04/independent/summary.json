@@ -1,0 +1,238 @@
+{
+  "reviewer": "独立第三方复核",
+  "time": "2026-12-31T20:40:00+08:00",
+  "git_head": "40d026a682fe09c78150f5003a06714dafa77576",
+  "git_status_at_start": "clean",
+  "git_status_after_evidence": [
+    "?? fanqie-api/research/audit/independent_1.3.0_R04/independent/"
+  ],
+  "dist_sha256": {
+    "fanqie-agent.manifest.json": "f2a3091628fd5d3976a4c0a2c4af976743a41accdb3717286b7fd0913584f418",
+    "fanqie-agent.zip": "a2b11385da3ae7ffa91d86aa99b11b9ac37d641a79be020a8342a5cf3b3a0239",
+    "fanqie-cli-skill.manifest.json": "26069baeb6674062ff0ef24f519a65752e31b871b23603fd4687334f6c6e988f",
+    "fanqie-cli-skill.zip": "54d4635d9aeb8882c3685e6e039c3e2cd0754b1d08cc2ee50187c8665339af12",
+    "SHA256SUMS.txt": "416981bd887ce6802c5dc63cbe7e82fc11616a13db5e94a52b3c89907158645c"
+  },
+  "candidate_match": true,
+  "rebuild": {
+    "command": "python -B -X utf8 tools/build_agent_packages.py",
+    "exit": 0,
+    "five_files_byte_equal": true,
+    "note": "isolated copy excluded .cache/downloads/dist/__pycache__"
+  },
+  "project_check_quick": {
+    "exit": 0,
+    "lines": [
+      "OK 1.3.0 / MCP 0.6.0 | 5 artifacts match R04 candidate | read-only --check",
+      "OK ZIP gift_export 5",
+      "OK ZIP resume_optional 6",
+      "OK isolated source RankExportRegressionTests"
+    ]
+  },
+  "suites": {
+    "test_agent_delivery": {
+      "exit": 0,
+      "ran": 23,
+      "failed": 0,
+      "seconds": 51.06
+    },
+    "test_agent_p1": {
+      "exit": 0,
+      "ran": 77,
+      "failed": 0,
+      "seconds": 1.34
+    },
+    "test_agent_p2": {
+      "exit": 0,
+      "ran": 31,
+      "failed": 0,
+      "seconds": 0.48
+    },
+    "test_agent_exports_unit": {
+      "exit": 0,
+      "ran": 20,
+      "failed": 0,
+      "seconds": 0.85
+    },
+    "test_download_jobs_unit": {
+      "exit": 0,
+      "ran": 30,
+      "failed": 0,
+      "seconds": 4.73
+    },
+    "test_detail_projection_unit": {
+      "exit": 0,
+      "ran": 35,
+      "failed": 0,
+      "seconds": 0.33
+    },
+    "test_offline": {
+      "exit": 0,
+      "ran": 14,
+      "failed": 0,
+      "seconds": 0.63
+    },
+    "test_mcp": {
+      "exit": 0,
+      "ran": 6,
+      "failed": 0,
+      "seconds": 6.68
+    },
+    "test_antigravity_plugin": {
+      "exit": 0,
+      "ran": 4,
+      "failed": 0,
+      "seconds": 1.86
+    },
+    "test_complete_rank": {
+      "exit": 0,
+      "ran": 11,
+      "failed": 0,
+      "seconds": 0.22
+    },
+    "web_smoke": {
+      "exit": 0,
+      "pass_lines": 62,
+      "failed": 0,
+      "seconds": 23.1
+    },
+    "live_smoke": {
+      "exit": 0,
+      "pass_lines": 29,
+      "failed": 0,
+      "seconds": 17.72
+    },
+    "live_complete_rank": {
+      "first_run": {
+        "exit": 1,
+        "passed": 18,
+        "total": 19,
+        "failure": "书荒榜 14 话题 count=18"
+      },
+      "reruns": [
+        {
+          "exit": 0,
+          "passed": 19,
+          "total": 19
+        },
+        {
+          "exit": 0,
+          "passed": 19,
+          "total": 19
+        },
+        {
+          "exit": 0,
+          "passed": 19,
+          "total": 19
+        }
+      ]
+    }
+  },
+  "live_mcp": {
+    "init_version": "0.6.0",
+    "tools": 18,
+    "fail_lines": 0,
+    "note": "see live_mcp.txt",
+    "topic_counts_observed": [
+      14,
+      15,
+      18
+    ]
+  },
+  "layer_isolation": {
+    "old_ranks": 65,
+    "old_groups": 10,
+    "new_ranks": 18,
+    "new_sections": {
+      "novel": 11,
+      "pub": 7
+    },
+    "key_overlap": [],
+    "note": "see layer_isolation.json"
+  },
+  "pub_pagination": {
+    "all_pub_ranks": "upstream has_more=false, next_offset=0; offset=30 returns same page (overlap=30)",
+    "note": "single-page upstream behavior, not product defect"
+  },
+  "emulator": {
+    "device": "MuMu 12 127.0.0.1:7555",
+    "package": "com.dragon.read 7.4.9.32 (74932)",
+    "observed": "6 media tabs; 11 novel ranks; peak month/male/female all populated and distinct; topic rank 14 items",
+    "restored": "app stopped; proxy :0; IME Sogou; no adb reverse; launcher focused"
+  },
+  "host": {
+    "installed_skill_matches_source": true,
+    "dsh_bundle_matches_source": true,
+    "web_health": 200,
+    "web_meta": 200,
+    "browser_console_errors": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "type": "third-party dynamic data + stale hardcoded text/test",
+      "detail": "书荒榜话题数实测 14/15/18 波动；产品返回上游全部话题，但 guide/CLI warning 硬编码 14，live_complete_rank 断言 14，导致 1 次 18/19。",
+      "recommendation": "改为动态计数/>=14 并容忍 15/18，同步文档与测试。",
+      "blocking": false
+    },
+    {
+      "id": "O1",
+      "severity": "info",
+      "type": "upstream behavior",
+      "detail": "出版榜 7 项均为单页：has_more=false、next_offset=0，offset=30 返回同一页；因此“出版分页 overlap=0”不适用。产品如实返回 has_more=false。",
+      "blocking": false
+    }
+  ],
+  "conclusion": "建议签收（附 1 项低风险、非阻断的文档/测试动态计数修正建议）",
+  "zip_members": {
+    "fanqie-agent.zip": [
+      "fanqie-agent/.mcp.json",
+      "fanqie-agent/README.md",
+      "fanqie-agent/THIRD_PARTY_NOTICES.md",
+      "fanqie-agent/licenses/GPL-3.0.txt",
+      "fanqie-agent/manifest.json",
+      "fanqie-agent/mcp/agent_exports.py",
+      "fanqie-agent/mcp/bookshelf_store.py",
+      "fanqie-agent/mcp/detail_projection.py",
+      "fanqie-agent/mcp/download_jobs.py",
+      "fanqie-agent/mcp/fanqie_api.py",
+      "fanqie-agent/mcp/fanqie_mcp.py",
+      "fanqie-agent/mcp/fanqie_paths.py",
+      "fanqie-agent/mcp/official_api.py",
+      "fanqie-agent/mcp/pua_tables.json",
+      "fanqie-agent/skills/fanqie-novel/SKILL.md"
+    ],
+    "fanqie-cli-skill.zip": [
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "fanqie-novel-api/SKILL.md",
+      "fanqie-novel-api/THIRD_PARTY_NOTICES.md",
+      "fanqie-novel-api/scripts/bookshelf_store.py",
+      "fanqie-novel-api/scripts/fanqie.py",
+      "fanqie-novel-api/scripts/fanqie_api.py",
+      "fanqie-novel-api/scripts/fanqie_cli.py",
+      "fanqie-novel-api/scripts/fanqie_paths.py",
+      "fanqie-novel-api/scripts/official_api.py",
+      "fanqie-novel-api/scripts/pua_tables.json",
+      "licenses/GPL-3.0.txt",
+      "manifest.json"
+    ]
+  },
+  "manifest_versions": {
+    "fanqie-agent.manifest.json": {
+      "artifact_type": "agent-standard",
+      "release_version": "1.3.0",
+      "mcp_version": "0.6.0",
+      "file_count": 14,
+      "root": "fanqie-agent"
+    },
+    "fanqie-cli-skill.manifest.json": {
+      "artifact_type": "agent-compat-cli",
+      "release_version": "1.3.0",
+      "mcp_version": null,
+      "file_count": 12,
+      "root": "."
+    }
+  }
+}

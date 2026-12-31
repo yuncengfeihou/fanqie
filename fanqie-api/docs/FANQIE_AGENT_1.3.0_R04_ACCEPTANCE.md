@@ -1,6 +1,6 @@
 # FQ-AGENT-002 · 1.3.0 / MCP 0.6.0 · R04 复验记录
 
-**维护方复验（待独立签收）。** 2026-12-31 上海时间。候选五件与候选记录：[R04 候选记录](FANQIE_AGENT_1.3.0_R04_CANDIDATE.md)、`research/audit/independent_1.3.0_R04/candidate.json`。正式签收基线仍为 1.0.4；本记录不代替独立第三方签收。
+**维护方复验；2026-12-31 独立第三方复核结论：建议签收。** 上海时间。候选五件与候选记录：[R04 候选记录](FANQIE_AGENT_1.3.0_R04_CANDIDATE.md)、`research/audit/independent_1.3.0_R04/candidate.json`；独立报告：[R04 独立验收报告](FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md)（复核时 HEAD `40d026a`，五件哈希不变）。正式签收基线已更新为 1.3.0 / MCP 0.6.0；本记录与独立报告分开保留。
 
 证据根：`research/audit/independent_1.3.0_R04/`。下表证据路径相对本文件。
 
@@ -36,7 +36,7 @@
 | D10 | 1.3.0 | 用户 2026-12-30 两张截图对照 | 图1 是旧版「番茄推荐榜」（旧主分类 + 混合旧榜），不是新版完整榜单 11 项；图2 是 `女强` 搜索分类联想 + 筛选 + 标签书单，不是独立名次接口 | 通过 | ../research/audit/independent_1.3.0_R04/screenshots_20261230.md | — |
 | D11 | 1.3.0 | 当前 App 书荒广场入口 | 7.4.9.32 无入口；社区搜索结果中用户也在问“没了/找不到”；原生无 `forum/get_mixed`，旧 H5 裸匿名 101003；产品以书荒榜+话题+热读+帖子覆盖，不冒充广场混合流 | 通过 | ../research/audit/independent_1.3.0_R04/emulator_20261231.md | — |
 | D12 | 1.3.0 | 隔离构建、候选五件、指南同步、离线检查 | 双构建一致；`project_check --quick` 五件与 R04 候选一致、ZIP 回归通过；个人安装指南与源码逐字节一致 | 通过 | ../research/audit/independent_1.3.0_R04/candidate.json、../research/audit/independent_1.3.0_R04/suite_results.json | — |
-| D13 | 1.3.0 | 独立第三方签收 | 维护方已齐备候选、测试与证据；独立方尚未复核 | 未执行 | — | 独立第三方按合同复核后签收 |
+| D13 | 1.3.0 | 独立第三方签收 | 2026-12-31 独立第三方复核：A1–A5、B 13 套、C1–C8、D 必测均通过，结论**建议签收**；附 F1/O1 非阻断项 | 通过 | FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md、../research/audit/independent_1.3.0_R04/independent/summary.json | — |
 <!-- /results -->
 
 ## 套件明细
@@ -68,7 +68,9 @@
 
 ## 未决与边界
 
-- **独立签收未做**：本报告是维护方复验，不是第三方签收；旧正式基线仍为 1.0.4。第三方复核提示词见 [R04 第三方复核提示词](FANQIE_AGENT_1.3.0_R04_REVIEW_PROMPT.md)，由独立方另写 `FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md`。
+- **独立签收已完成**：2026-12-31 独立第三方复核结论为“建议签收”，报告见 [R04 独立验收报告](FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md)，证据在 `research/audit/independent_1.3.0_R04/independent/`；旧正式基线 1.0.4 保留为历史。
+- **F1（低风险、非阻断）**：书荒话题数上游实测 14/15/18 波动，产品如实返回全部，但 `fanqie_api.py` 提示、CLI、Skill 指南与 `live_complete_rank.py` 断言硬编码 14，实网套件偶发 18/19；建议下一候选改为动态计数或 `>=14`，改后需重建并复核。
+- **O1（上游行为）**：出版 7 项上游均为单页（`has_more=false`、`next_offset=0`），产品如实返回，不伪造第二页；若未来要求“出版分页”，需先取得上游分页证据。
 - **网络前提**：2026-12-31 17:47、20:04 关闭 Clash 后交付套件均 23/23；18:37 曾再次检测到 Clash fake-IP 与 `log.snssdk.com` TLS EOF。若代理被重新开启，重跑交付套件会卡在匿名注册；请保持关闭或放行该端点。
 - **书荒广场旧混合流**：当前 7.4.9.32 已无入口；如需按旧版截图补齐，需旧版 APK 或真实页面会话抓包。
 - **14+ 榜**：已由原截图确认是旧版「番茄推荐榜」，不是新版完整榜单缺失；不再需要等待版本。

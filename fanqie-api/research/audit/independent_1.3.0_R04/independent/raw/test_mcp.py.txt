@@ -1,0 +1,12 @@
+test_initialize_list_and_catalog (__main__.McpTests.test_initialize_list_and_catalog) ... ok
+test_invalid_requests_keep_server_alive (__main__.McpTests.test_invalid_requests_keep_server_alive) ... ok
+test_live_app_rank_and_search (__main__.McpTests.test_live_app_rank_and_search) ... ok
+test_live_book_comments_and_detail (__main__.McpTests.test_live_book_comments_and_detail) ... ok
+test_local_bookshelf_tool_with_isolated_store (__main__.McpTests.test_local_bookshelf_tool_with_isolated_store) ... ok
+test_modern_probe_falls_back (__main__.McpTests.test_modern_probe_falls_back) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.456s
+
+OK
+

@@ -1,0 +1,130 @@
+test_empty_page_is_partial_and_has_no_resume (__main__.CommentsPaginationContractTests.test_empty_page_is_partial_and_has_no_resume) ... ok
+test_first_comment_identity_mismatch_is_tool_error (__main__.CommentsPaginationContractTests.test_first_comment_identity_mismatch_is_tool_error) ... ok
+test_include_raw_multi_page_rejected_and_single_page_raw_preserved (__main__.CommentsPaginationContractTests.test_include_raw_multi_page_rejected_and_single_page_raw_preserved) ... ok
+test_later_comment_failures_keep_prior_page_and_failed_cursor (__main__.CommentsPaginationContractTests.test_later_comment_failures_keep_prior_page_and_failed_cursor) ... ok
+test_later_comment_response_identity_mismatch_keeps_prior_page (__main__.CommentsPaginationContractTests.test_later_comment_response_identity_mismatch_keeps_prior_page) ... ok
+test_latest_two_pages_keep_null_stats_and_dedupe_ids (__main__.CommentsPaginationContractTests.test_latest_two_pages_keep_null_stats_and_dedupe_ids) ... ok
+test_missing_cursor_is_partial_and_has_no_resume (__main__.CommentsPaginationContractTests.test_missing_cursor_is_partial_and_has_no_resume) ... ok
+test_no_new_items_is_partial_and_has_no_resume (__main__.CommentsPaginationContractTests.test_no_new_items_is_partial_and_has_no_resume) ... ok
+test_opaque_cursor_is_forwarded_without_numeric_conversion (__main__.CommentsPaginationContractTests.test_opaque_cursor_is_forwarded_without_numeric_conversion) ... ok
+test_opaque_cursor_is_forwarded_without_trimming (__main__.CommentsPaginationContractTests.test_opaque_cursor_is_forwarded_without_trimming) ... ok
+test_page_summary_counts_source_and_timezone_are_explicit (__main__.CommentsPaginationContractTests.test_page_summary_counts_source_and_timezone_are_explicit) ... ok
+test_real_client_preserves_opaque_cursor_in_request_body (__main__.CommentsPaginationContractTests.test_real_client_preserves_opaque_cursor_in_request_body) ... ok
+test_smart_stats_use_first_successful_page_snapshot (__main__.CommentsPaginationContractTests.test_smart_stats_use_first_successful_page_snapshot) ... ok
+test_stalled_cursor_and_cycle_are_partial_without_resume (__main__.CommentsPaginationContractTests.test_stalled_cursor_and_cycle_are_partial_without_resume) ... ok
+test_ten_page_limit_fetches_exactly_ten_pages_with_resume (__main__.CommentsPaginationContractTests.test_ten_page_limit_fetches_exactly_ten_pages_with_resume) ... ok
+test_total_deadline_stops_before_unaffordable_next_page (__main__.CommentsPaginationContractTests.test_total_deadline_stops_before_unaffordable_next_page) ... ok
+test_action_specific_validation_happens_before_manager (__main__.DownloadJobMcpContractTests.test_action_specific_validation_happens_before_manager) ... ok
+test_all_five_foreground_calls_stay_responsive_while_worker_blocked (__main__.DownloadJobMcpContractTests.test_all_five_foreground_calls_stay_responsive_while_worker_blocked) ... ok
+test_directory_busy_rejects_submit_but_queries_and_catalog_remain_usable (__main__.DownloadJobMcpContractTests.test_directory_busy_rejects_submit_but_queries_and_catalog_remain_usable) ... ok
+test_get_list_cancel_and_unknown_ids_follow_mcp_contract (__main__.DownloadJobMcpContractTests.test_get_list_cancel_and_unknown_ids_follow_mcp_contract) ... ok
+test_invalid_job_arguments_do_not_initialize_manager (__main__.DownloadJobMcpContractTests.test_invalid_job_arguments_do_not_initialize_manager) ... ok
+test_job_manager_errors_are_sanitized_tool_errors_and_catalog_recovers (__main__.DownloadJobMcpContractTests.test_job_manager_errors_are_sanitized_tool_errors_and_catalog_recovers) ... ok
+test_real_manager_submit_dedupe_conflict_and_running_state_through_mcp (__main__.DownloadJobMcpContractTests.test_real_manager_submit_dedupe_conflict_and_running_state_through_mcp) ... ok
+test_restart_marks_leftover_interrupted_and_preserves_terminal_history (__main__.DownloadJobMcpContractTests.test_restart_marks_leftover_interrupted_and_preserves_terminal_history) ... ok
+test_submit_returns_immediately_with_defaults_and_public_shape (__main__.DownloadJobMcpContractTests.test_submit_returns_immediately_with_defaults_and_public_shape) ... ok
+test_app_rank_pages_success_summary_and_resume_are_preserved (__main__.ExportMcpContractTests.test_app_rank_pages_success_summary_and_resume_are_preserved) ... ok
+test_app_rank_pages_summary_and_partial_failure_are_preserved (__main__.ExportMcpContractTests.test_app_rank_pages_summary_and_partial_failure_are_preserved) ... ok
+test_default_export_never_overwrites_existing_target (__main__.ExportMcpContractTests.test_default_export_never_overwrites_existing_target) ... ok
+test_expired_and_unknown_snapshots_never_write_or_requery (__main__.ExportMcpContractTests.test_expired_and_unknown_snapshots_never_write_or_requery) ... ok
+test_export_books_rejects_dangerous_filenames_without_writes (__main__.ExportMcpContractTests.test_export_books_rejects_dangerous_filenames_without_writes) ... ok
+test_export_books_validates_arguments_before_store_and_recovers (__main__.ExportMcpContractTests.test_export_books_validates_arguments_before_store_and_recovers) ... ok
+test_other_recommend_modes_reject_prepare_export_before_request (__main__.ExportMcpContractTests.test_other_recommend_modes_reject_prepare_export_before_request) ... ok
+test_partial_search_snapshot_requires_allow_and_reports_failed_page (__main__.ExportMcpContractTests.test_partial_search_snapshot_requires_allow_and_reports_failed_page) ... ok
+test_prepare_export_supported_sources_return_snapshot_without_disk (__main__.ExportMcpContractTests.test_prepare_export_supported_sources_return_snapshot_without_disk) ... ok
+test_same_snapshot_exports_json_and_csv_without_requery (__main__.ExportMcpContractTests.test_same_snapshot_exports_json_and_csv_without_requery) ... ok
+test_snapshot_row_limit_failure_keeps_full_query_result (__main__.ExportMcpContractTests.test_snapshot_row_limit_failure_keeps_full_query_result) ... ok
+test_gift_empty_page_with_more_is_not_a_successful_sample (__main__.RankExportRegressionTests.test_gift_empty_page_with_more_is_not_a_successful_sample) ... ok
+test_gift_rank_default_exports_and_resume (__main__.RankExportRegressionTests.test_gift_rank_default_exports_and_resume) ... ok
+test_optional_fields_replay_without_nulls (__main__.RankExportRegressionTests.test_optional_fields_replay_without_nulls) ... ok
+test_comments_multi_node_cursor_cycle_is_stalled_at_limit_and_early (__main__.Rework121RegressionTests.test_comments_multi_node_cursor_cycle_is_stalled_at_limit_and_early)
+Three-node cycle c0->c1->c2->c0: no fourth request at pages=3 or 4. ... ok
+test_comments_nonzero_initial_cursor_cycle_is_stalled (__main__.Rework121RegressionTests.test_comments_nonzero_initial_cursor_cycle_is_stalled)
+A cycle back to a non-zero initial cursor is detected at the limit. ... ok
+test_comments_normal_page_limit_and_exhausted_tail_are_unchanged (__main__.Rework121RegressionTests.test_comments_normal_page_limit_and_exhausted_tail_are_unchanged)
+Normal page_limit keeps a safe resume; a false has_more is exhausted. ... ok
+test_comments_self_loop_is_stalled_at_page_limit (__main__.Rework121RegressionTests.test_comments_self_loop_is_stalled_at_page_limit)
+next_cursor == current cursor at the page limit stays ``stalled``. ... ok
+test_comments_three_page_budget_detects_two_node_cycle_early (__main__.Rework121RegressionTests.test_comments_three_page_budget_detects_two_node_cycle_early)
+The same two responses with pages=3 must stop after two requests. ... ok
+test_comments_two_page_budget_cycle_is_stalled_at_limit (__main__.Rework121RegressionTests.test_comments_two_page_budget_cycle_is_stalled_at_limit)
+0 -> A -> 0 with pages=2: both pages kept, stalled, no resume. ... ok
+test_search_cycle_and_stall_are_not_masked_by_page_limit (__main__.Rework121RegressionTests.test_search_cycle_and_stall_are_not_masked_by_page_limit)
+Two-page budget returning to offset 0 must be stalled, not page_limit. ... ok
+test_search_normal_page_limit_and_exhausted_tail_are_unchanged (__main__.Rework121RegressionTests.test_search_normal_page_limit_and_exhausted_tail_are_unchanged) ... ok
+test_six_sources_three_detail_modes_two_formats_match_returned_rows (__main__.Rework121RegressionTests.test_six_sources_three_detail_modes_two_formats_match_returned_rows)
+[MATRIX-1.2.1] source=app_rank detail=omitted format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_rank detail=omitted format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_rank detail=brief format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_rank detail=brief format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_rank detail=full format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_rank detail=full format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_rank detail=omitted format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_rank detail=omitted format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_rank detail=brief format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_rank detail=brief format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_rank detail=full format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_rank detail=full format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_category_books detail=omitted format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_category_books detail=omitted format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_category_books detail=brief format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_category_books detail=brief format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_category_books detail=full format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=app_category_books detail=full format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_category_books detail=omitted format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_category_books detail=omitted format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_category_books detail=brief format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_category_books detail=brief format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_category_books detail=full format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=web_category_books detail=full format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=recommend detail=omitted format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=recommend detail=omitted format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=recommend detail=brief format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=recommend detail=brief format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=recommend detail=full format=json rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=recommend detail=full format=csv rows=3 ids=0001234567890123456,100002,0001234567890123456 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=search detail=omitted format=json rows=2 ids=0001234567890123456,100002 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=search detail=omitted format=csv rows=2 ids=0001234567890123456,100002 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=search detail=brief format=json rows=2 ids=0001234567890123456,100002 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=search detail=brief format=csv rows=2 ids=0001234567890123456,100002 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=search detail=full format=json rows=2 ids=0001234567890123456,100002 zeros=0 missing=null roundtrip=ok
+[MATRIX-1.2.1] source=search detail=full format=csv rows=2 ids=0001234567890123456,100002 zeros=0 missing=null roundtrip=ok
+36 real file round-trips: 6 sources x (omitted/brief/full) x (JSON/CSV). ... ok
+test_suggest_invalid_pages_and_export_controls_are_rejected_without_upstream (__main__.Rework121RegressionTests.test_suggest_invalid_pages_and_export_controls_are_rejected_without_upstream)
+pages 2..10, 0, 11, bool, float, null, string and export true/null ... ok
+test_invalid_pages_are_rejected_before_upstream_and_server_recovers (__main__.SchemaAndLegacyContractTests.test_invalid_pages_are_rejected_before_upstream_and_server_recovers) ... ok
+test_legacy_comments_default_pages_one_and_raw_keep_exact_result (__main__.SchemaAndLegacyContractTests.test_legacy_comments_default_pages_one_and_raw_keep_exact_result) ... ok
+test_legacy_other_single_page_queries_do_not_gain_export_keys (__main__.SchemaAndLegacyContractTests.test_legacy_other_single_page_queries_do_not_gain_export_keys) ... ok
+test_legacy_search_default_and_pages_one_keep_exact_keys_and_call_shape (__main__.SchemaAndLegacyContractTests.test_legacy_search_default_and_pages_one_keep_exact_keys_and_call_shape) ... ok
+test_legacy_suggest_default_keeps_exact_keys (__main__.SchemaAndLegacyContractTests.test_legacy_suggest_default_keeps_exact_keys) ... ok
+test_nonzero_search_offset_requires_complete_resume_tuple_before_request (__main__.SchemaAndLegacyContractTests.test_nonzero_search_offset_requires_complete_resume_tuple_before_request) ... ok
+test_suggest_and_book_comments_reject_unsupported_export_controls (__main__.SchemaAndLegacyContractTests.test_suggest_and_book_comments_reject_unsupported_export_controls)
+Unsupported controls must be rejected before any upstream call. ... ok
+test_suggest_omitted_and_explicit_pages_one_are_equivalent (__main__.SchemaAndLegacyContractTests.test_suggest_omitted_and_explicit_pages_one_are_equivalent)
+Explicit ``pages=1`` is the same single-page contract as omission. ... ok
+test_tool_specs_expose_exact_final_set_and_new_schemas (__main__.SchemaAndLegacyContractTests.test_tool_specs_expose_exact_final_set_and_new_schemas) ... ok
+test_empty_page_is_partial_and_has_no_resume (__main__.SearchPaginationContractTests.test_empty_page_is_partial_and_has_no_resume) ... ok
+test_exhausted_merges_dedupes_and_never_requests_extra_page (__main__.SearchPaginationContractTests.test_exhausted_merges_dedupes_and_never_requests_extra_page) ... ok
+test_first_search_failure_is_tool_error (__main__.SearchPaginationContractTests.test_first_search_failure_is_tool_error) ... ok
+test_later_failures_keep_successful_pages_and_failed_request_resume (__main__.SearchPaginationContractTests.test_later_failures_keep_successful_pages_and_failed_request_resume) ... ok
+test_later_wrong_tab_preserves_prior_page_and_failed_request_state (__main__.SearchPaginationContractTests.test_later_wrong_tab_preserves_prior_page_and_failed_request_state) ... ok
+test_missing_or_wrong_target_tab_is_first_page_tool_error (__main__.SearchPaginationContractTests.test_missing_or_wrong_target_tab_is_first_page_tool_error) ... ok
+test_missing_search_state_is_partial_and_has_no_resume (__main__.SearchPaginationContractTests.test_missing_search_state_is_partial_and_has_no_resume) ... ok
+test_no_new_items_is_partial_and_has_no_resume (__main__.SearchPaginationContractTests.test_no_new_items_is_partial_and_has_no_resume) ... ok
+test_nonzero_offset_starts_at_supplied_resume_state (__main__.SearchPaginationContractTests.test_nonzero_offset_starts_at_supplied_resume_state) ... ok
+test_opaque_search_tokens_are_forwarded_without_trimming (__main__.SearchPaginationContractTests.test_opaque_search_tokens_are_forwarded_without_trimming) ... ok
+test_resume_continues_from_failed_page_without_replaying_first (__main__.SearchPaginationContractTests.test_resume_continues_from_failed_page_without_replaying_first) ... ok
+test_stalled_offset_and_state_cycle_are_partial_without_resume (__main__.SearchPaginationContractTests.test_stalled_offset_and_state_cycle_are_partial_without_resume) ... ok
+test_target_tab_hit_dedupes_and_forwards_changing_tokens (__main__.SearchPaginationContractTests.test_target_tab_hit_dedupes_and_forwards_changing_tokens) ... ok
+test_ten_page_limit_fetches_exactly_ten_pages_with_resume (__main__.SearchPaginationContractTests.test_ten_page_limit_fetches_exactly_ten_pages_with_resume) ... ok
+test_total_deadline_stops_before_unaffordable_next_page (__main__.SearchPaginationContractTests.test_total_deadline_stops_before_unaffordable_next_page) ... ok
+test_app_category_resume_preserves_filters_and_tail_is_null (__main__.SimilarIssues121RegressionTests.test_app_category_resume_preserves_filters_and_tail_is_null) ... ok
+test_real_app_rank_pages_stop_priority_and_resume (__main__.SimilarIssues121RegressionTests.test_real_app_rank_pages_stop_priority_and_resume) ... ok
+test_recommend_tail_and_missing_offset_have_no_resume (__main__.SimilarIssues121RegressionTests.test_recommend_tail_and_missing_offset_have_no_resume) ... ok
+test_web_rank_empty_rank_version_and_single_page_resume (__main__.SimilarIssues121RegressionTests.test_web_rank_empty_rank_version_and_single_page_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 77 tests in 0.951s
+
+OK
+

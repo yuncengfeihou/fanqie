@@ -1,0 +1,32 @@
+EXTRACTED <TEMP>\fanqie-r04-review\中文 路径 标准包\fanqie-agent
+FILES 19
+INIT {"name": "fanqie-api", "version": "0.6.0"}
+[PASS] tools/list 18 tools ['catalog', 'app_rank', 'web_rank', 'categories', 'app_category_books', 'web_category_books', 'recommend', 'search', 'book_detail', 'batch_book_detail', 'book_comments', 'export_books', 'local_bookshelf', 'download_book', 'download_job', 'complete_rank', 'author_works', 'book_topics']
+[PASS] catalog version 0.6.0 {'name': 'fanqie-api', 'version': '0.6.0', 'transport': 'stdio'}
+[PASS] catalog app_ranks 65 / groups 10 {'app_ranks': 65, 'groups': 10, 'app_new_tabs': 11, 'search_tabs': 10}
+[PASS] catalog hints 15 15
+[PASS] complete_rank catalog 18 keys keys=['complete_recommend', 'complete_completed', 'complete_new', 'complete_friends', 'complete_chasing', 'complete_darkhorse', 'complete_peak', 'complete_topic', 'complete_gift', 'complete_reading', 'complete_author', 'complete_pub_hot', 'complete_pub_hotsearch', 'complete_pub_film', 'complete_pub_classic', 'complete_pub_knowledge', 'complete_pub_master', 'complete_pub_rising']
+[PASS] complete rank sections 11/7 [('complete_recommend', 'novel'), ('complete_completed', 'novel'), ('complete_new', 'novel'), ('complete_friends', 'novel'), ('complete_chasing', 'novel'), ('complete_darkhorse', 'novel'), ('complete_peak', 'novel'), ('complete_topic', 'novel'), ('complete_gift', 'novel'), ('complete_reading', 'novel'), ('complete_author', 'novel'), ('complete_pub_hot', 'pub'), ('complete_pub_hotsearch', 'pub'), ('complete_pub_film', 'pub'), ('complete_pub_classic', 'pub'), ('complete_pub_knowledge', 'pub'), ('complete_pub_master', 'pub'), ('complete_pub_rising', 'pub')]
+[PASS] complete_recommend page1 30 books n=30 pagination={'has_more': True, 'next_offset': 30, 'session_id': '<redacted>', 'offset': 0, 'limit': 30}
+[PASS] complete_recommend page2 no overlap p1=30 p2=20 overlap=0
+[PASS] complete_pub_hot single page (upstream has_more=false) p1=30 pagination={'has_more': False, 'next_offset': 0, 'session_id': '<redacted>', 'offset': 0, 'limit': 30}
+[PASS] peak sub_cells 3 [{'name': '月榜', 'count': 30, 'selected': True}, {'name': '男生榜', 'count': None, 'selected': False}, {'name': '女生榜', 'count': None, 'selected': False}]
+[PASS] peak month 30 books 30
+[PASS] peak unselected sub count null [('月榜', 30), ('男生榜', None), ('女生榜', None)]
+[PASS] peak male/female have books male=30 female=29
+[PASS] peak 3 lists distinct month=30 male=30 female=29
+[PASS] peak male offset=30 single page (same list, has_more false) pagination={'has_more': False, 'next_offset': 0, 'session_id': '<redacted>', 'offset': 30, 'limit': 30} n=30
+[PASS] author rank 50 authors 50
+[PASS] author_works accepts numeric AuthorId total=3 user_id=2_6981651790227838222
+[PASS] author_works accepts 2_ prefix total=3 user_id=2_6981651790227838222
+[PASS] author_works user_id 2_<AuthorId> 2_6981651790227838222
+[PASS] book_topics rank topics present count=15
+[PASS] book_topics detail hot_books 10 10
+[PASS] book_topics posts page1 posts=10 count=1069 pagination={'has_more': True, 'next_offset': 10, 'session_id': '<redacted>', 'offset': 0}
+[PASS] book_topics posts page2 no overlap p1=10 p2=10 overlap=0
+[PASS] search selected_items applied count=10 rows=10 keys=['books', 'clicked_content', 'count', 'has_more', 'next_offset', 'passback', 'query', 'search_id', 'search_source_id', 'selected_items', 'selector_rows', 'selectors', 'source', 'tab_title', 'tab_type', 'tabs']
+[PASS] suggest category_suggestions search_source_id cats=1 keys=['category_suggestions', 'count', 'hint', 'query', 'source', 'suggestions']
+[PASS] category board via search_source_id returns books books=10 source_id=sug#<redacted>
+[PASS] search pagination token page2 no overlap p1=10 p2=9 overlap=0
+[PASS] old app_rank app_recommend still works source=app_rank n=5
+STDERR_LEN 0

@@ -1,0 +1,38 @@
+test_all_failed_is_error_but_keeps_parseable_batch_json_and_no_snapshot (__main__.BatchProjectionTests.test_all_failed_is_error_but_keeps_parseable_batch_json_and_no_snapshot) ... ok
+test_book_id_count_boundaries (__main__.BatchProjectionTests.test_book_id_count_boundaries) ... ok
+test_budget_exhaustion_marks_every_unstarted_item (__main__.BatchProjectionTests.test_budget_exhaustion_marks_every_unstarted_item) ... ok
+test_default_false_drops_stats_and_explicit_true_only_uses_selected_stats (__main__.BatchProjectionTests.test_default_false_drops_stats_and_explicit_true_only_uses_selected_stats) ... ok
+test_invalid_fields_and_option_conflicts_have_zero_upstream_calls (__main__.BatchProjectionTests.test_invalid_fields_and_option_conflicts_have_zero_upstream_calls) ... ok
+test_invalid_ids_report_index_and_have_zero_upstream_calls (__main__.BatchProjectionTests.test_invalid_ids_report_index_and_have_zero_upstream_calls) ... ok
+test_mcp_batch_budget_exhaustion_starts_no_details_and_keeps_json (__main__.BatchProjectionTests.test_mcp_batch_budget_exhaustion_starts_no_details_and_keeps_json) ... ok
+test_partial_statistics_do_not_make_the_tool_call_an_error (__main__.BatchProjectionTests.test_partial_statistics_do_not_make_the_tool_call_an_error) ... ok
+test_spec_duplicate_sample_counts_indices_and_statuses (__main__.BatchProjectionTests.test_spec_duplicate_sample_counts_indices_and_statuses) ... ok
+test_wrong_book_and_timeout_remain_item_failures (__main__.BatchProjectionTests.test_wrong_book_and_timeout_remain_item_failures) ... ok
+test_section_5_3_fixed_fixture_counts_bytes_and_common_values (__main__.CostContractTests.test_section_5_3_fixed_fixture_counts_bytes_and_common_values) ... ok
+test_batch_snapshot_uses_batch_observed_at (__main__.ExportSnapshotTests.test_batch_snapshot_uses_batch_observed_at) ... ok
+test_partial_snapshot_requires_allow_and_reports_item_counts (__main__.ExportSnapshotTests.test_partial_snapshot_requires_allow_and_reports_item_counts) ... ok
+test_projection_snapshot_export_does_not_restore_unselected_fields (__main__.ExportSnapshotTests.test_projection_snapshot_export_does_not_restore_unselected_fields) ... ok
+test_new_query_parameter_null_is_rejected_before_upstream (__main__.NewParameterNullTests.test_new_query_parameter_null_is_rejected_before_upstream) ... ok
+test_new_task_and_export_null_controls_have_no_side_effects (__main__.NewParameterNullTests.test_new_task_and_export_null_controls_have_no_side_effects) ... ok
+test_real_client_summary_timeout_keeps_single_detail (__main__.RealClientSummaryTests.test_real_client_summary_timeout_keeps_single_detail) ... ok
+test_real_client_wrong_book_summary_is_partial_in_batch (__main__.RealClientSummaryTests.test_real_client_wrong_book_summary_is_partial_in_batch) ... ok
+test_real_client_wrong_book_summary_keeps_single_detail (__main__.RealClientSummaryTests.test_real_client_wrong_book_summary_keeps_single_detail) ... ok
+test_legacy_book_detail_without_fields_keeps_existing_behavior (__main__.SchemaAndLegacyTests.test_legacy_book_detail_without_fields_keeps_existing_behavior) ... ok
+test_tool_specs_expose_exact_p2_set_and_strict_schemas (__main__.SchemaAndLegacyTests.test_tool_specs_expose_exact_p2_set_and_strict_schemas) ... ok
+test_fields_reject_other_detail_options_before_upstream (__main__.SingleProjectionTests.test_fields_reject_other_detail_options_before_upstream) ... ok
+test_invalid_fields_and_stat_conflicts_have_zero_upstream_calls (__main__.SingleProjectionTests.test_invalid_fields_and_stat_conflicts_have_zero_upstream_calls) ... ok
+test_missing_ordinary_fields_are_null_and_zero_is_preserved (__main__.SingleProjectionTests.test_missing_ordinary_fields_are_null_and_zero_is_preserved) ... ok
+test_null_statistics_without_error_are_partial (__main__.SingleProjectionTests.test_null_statistics_without_error_are_partial) ... ok
+test_only_score_with_explicit_true_does_not_request_summary (__main__.SingleProjectionTests.test_only_score_with_explicit_true_does_not_request_summary) ... ok
+test_only_statistics_request_summary_and_preserve_zero (__main__.SingleProjectionTests.test_only_statistics_request_summary_and_preserve_zero) ... ok
+test_projection_matches_legacy_common_values_and_skips_summary (__main__.SingleProjectionTests.test_projection_matches_legacy_common_values_and_skips_summary) ... ok
+test_projection_preserves_explicit_book_id_position (__main__.SingleProjectionTests.test_projection_preserves_explicit_book_id_position) ... ok
+test_statistics_failure_returns_warnings_and_keeps_detail (__main__.SingleProjectionTests.test_statistics_failure_returns_warnings_and_keeps_detail) ... ok
+test_wrong_book_and_timeout_are_tool_errors (__main__.SingleProjectionTests.test_wrong_book_and_timeout_are_tool_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.087s
+
+OK
+[COST] {"common_fields_equal": true, "compact_batch": {"errors": 0, "logical_detail": 10, "logical_summary": 0, "mcp_calls": 1, "retries": 0, "transport_attempts": 10, "utf8_bytes": 2148}, "default_batch": {"errors": 0, "logical_detail": 10, "logical_summary": 10, "mcp_calls": 1, "retries": 0, "transport_attempts": 20, "utf8_bytes": 3548}, "individual": {"errors": 0, "logical_detail": 12, "logical_summary": 12, "mcp_calls": 12, "retries": 0, "transport_attempts": 24, "utf8_bytes": 4452}}
+

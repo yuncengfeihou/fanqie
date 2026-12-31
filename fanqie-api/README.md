@@ -8,7 +8,7 @@
 
 本目录把逆向得到的榜单、分类、推荐、**匿名书评/点评统计**、创建/更新时间接口和已验证的正文下载链接成了纯 Python（仅标准库）命令行工具、本地 Web 界面、MCP 与 Skill。**2026-12-24 已对 7.4.9.32 新 APK 与匿名接口逐项联网实测。**
 
-**维护入口**　当前开发候选 1.3.0 / MCP 0.6.0，18 个工具（未独立签收；上一候选 1.2.2 / 0.5.2 保留）。[交接状态](../FANQIE_ACCEPTANCE_HANDOFF.md) · [R04 候选](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) · [开发索引](docs/README.md) · [现行 SPEC](docs/SPEC.md) · [新版 APK 适配](docs/MAINTENANCE.md) · [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)
+**维护入口**　当前签收基线 1.3.0 / MCP 0.6.0，18 个工具（R04 已独立签收；上一候选 1.2.2 / 0.5.2 保留）。[交接状态](../FANQIE_ACCEPTANCE_HANDOFF.md) · [R04 独立验收](docs/FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md) · [R04 候选](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) · [开发索引](docs/README.md) · [现行 SPEC](docs/SPEC.md) · [新版 APK 适配](docs/MAINTENANCE.md) · [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)
 
 - 用户使用见 [API 说明](API_REFERENCE.md) 和 [MCP 与 Skill](MCP_AND_SKILL.md)。普通榜按偏移续页，礼物榜按页号续页。正常单页快照可直接导出，异常部分结果另需授权。
 - 开发自检在本目录运行 `python -B -X utf8 tools/project_check.py --quick`。该命令不重建发布包、不请求真实上游、不启用共享服务。
@@ -49,7 +49,7 @@
 
 本项目已同时打包成两种 agent 用法，详见 [MCP_AND_SKILL.md](MCP_AND_SKILL.md)：
 
-- **MCP（stdio）**：`fanqie_mcp.py` 只用标准库，不占端口；**v0.6.0** 在 1.2.2 的 15 个工具基础上新增 `complete_rank`、`author_works`、`book_topics`，共 18 个；旧工具参数/返回字段与旧 65 榜保持兼容；1.3.0 是开发候选，详见 [R04 候选记录](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) 与 [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)。源配置包在 `dsh-bundle/fanqie-mcp/`，已装入当前 desktop profile（`serverName=fanqie`，工具名 `mcp__fanqie__*`；连接器若被关闭，在 插件→连接器→自定义 MCP 服务器 打开 `fanqie` 开关即可）。新会话先调 `mcp__fanqie__catalog` 看 65 个榜单 key、书评与本地书架提示。其他 MCP 客户端可直接用项目根的 `.mcp.json`（相对命令/参数 `python -X utf8 fanqie_mcp.py`，需要在项目根目录启动）。
+- **MCP（stdio）**：`fanqie_mcp.py` 只用标准库，不占端口；**v0.6.0** 在 1.2.2 的 15 个工具基础上新增 `complete_rank`、`author_works`、`book_topics`，共 18 个；旧工具参数/返回字段与旧 65 榜保持兼容；1.3.0 已独立签收，详见 [R04 独立验收报告](docs/FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md)、[R04 候选记录](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) 与 [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)。源配置包在 `dsh-bundle/fanqie-mcp/`，已装入当前 desktop profile（`serverName=fanqie`，工具名 `mcp__fanqie__*`；连接器若被关闭，在 插件→连接器→自定义 MCP 服务器 打开 `fanqie` 开关即可）。新会话先调 `mcp__fanqie__catalog` 看 65 个榜单 key、书评与本地书架提示。其他 MCP 客户端可直接用项目根的 `.mcp.json`（相对命令/参数 `python -X utf8 fanqie_mcp.py`，需要在项目根目录启动）。
 - **P1 扩展**：`search`/`book_comments` 支持 `pages=1..10` 连续分页与 `resume` 续查；多页结果保留顶层 `books`/`comments`，停止原因在 `page_summary.stop_reason`。`prepare_export=true` 支持 `app_rank`、`web_rank`、`app_category_books`、`web_category_books`、`search(mode="books")`、`recommend(source="book")` 与 `batch_book_detail`，不支持 `book_comments`。`export_books(snapshot_id, format, filename, overwrite=false, allow_partial=false)` 把已授权查询快照导出 JSON/CSV；快照限 **1000 行 / 4 MiB / 8 份 / 10 分钟**，正常空结果可导出，部分结果须显式允许。`download_job` 提供非阻塞后台单书下载与持久化任务状态。
 - **P2 扩展**：`book_detail(fields=...)` 按白名单投影；`batch_book_detail` 接受 1–20 个字符串书号，去重并保留原输入索引，按需请求书评统计，返回逐项状态与批量计数。详见 [P1/P2 交付报告](docs/AGENT_P1_P2_DELIVERY_REPORT.md)（1.2.0 历史）与 [1.2.1 返工报告](docs/AGENT_P1_P2_REWORK_1.2.1.md)。
 - **标准 Skill（Agent 标准版，唯一安装）**：`skills/fanqie-novel/SKILL.md` 是**纯 MCP 指南**（目录中只有这一个文件，无 scripts/CLI/代码）。已连接 fanqie MCP 时按它操作；未连接时它只提示配置 `.mcp.json`，不运行任何 CLI/网页抓取。打包时复制 `skills/fanqie-novel/` 到宿主 Skill 根即可；当前 DSH 宿主状态见交付报告。

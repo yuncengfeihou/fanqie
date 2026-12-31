@@ -1,0 +1,17 @@
+test_author_works_requires_2_prefix (__main__.AuthorAndTopicTests.test_author_works_requires_2_prefix) ... ok
+test_topic_posts_shape_and_params (__main__.AuthorAndTopicTests.test_topic_posts_shape_and_params) ... ok
+test_catalog_shape (__main__.CompleteRankCatalogTests.test_catalog_shape) ... ok
+test_resolution (__main__.CompleteRankCatalogTests.test_resolution) ... ok
+test_author_rank_not_books (__main__.CompleteRankParsingTests.test_author_rank_not_books) ... ok
+test_flat_books_and_selectors (__main__.CompleteRankParsingTests.test_flat_books_and_selectors) ... ok
+test_identity_mismatch (__main__.CompleteRankParsingTests.test_identity_mismatch) ... ok
+test_nested_peak_default_month_and_subcell (__main__.CompleteRankParsingTests.test_nested_peak_default_month_and_subcell) ... ok
+test_topic_rank_not_books (__main__.CompleteRankParsingTests.test_topic_rank_not_books) ... ok
+test_category_board_uses_suggestion_source_id (__main__.SearchContractTests.test_category_board_uses_suggestion_source_id) ... ok
+test_selected_items_and_selector_rows (__main__.SearchContractTests.test_selected_items_and_selector_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.005s
+
+OK
+

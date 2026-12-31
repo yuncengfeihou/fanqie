@@ -9,7 +9,7 @@
 | 宿主仅支持运行脚本，或明确使用 CLI | [兼容包 fanqie-cli-skill.zip](fanqie-api/dist/fanqie-cli-skill.zip) · [命令参考](fanqie-api/README.md) |
 | 交给开发 Agent 适配新版本或修复缺陷 | [维护入口](AGENTS.md) · [现行 SPEC](fanqie-api/docs/SPEC.md) · [升级指南](fanqie-api/docs/MAINTENANCE.md) |
 
-当前候选为 **1.2.2 / MCP 0.5.2**，适配番茄小说 7.4.9.32。R03 仍有 R04 真实宿主验证待完成。签收状态以[当前交接](FANQIE_ACCEPTANCE_HANDOFF.md)为准。
+当前签收基线为 **1.3.0 / MCP 0.6.0**，适配番茄小说 7.4.9.32；1.3.0（R04）已由独立第三方复核建议签收。签收状态与已知边界以[当前交接](FANQIE_ACCEPTANCE_HANDOFF.md)为准。
 
 ## 本地使用
 
@@ -58,7 +58,7 @@ python -B -X utf8 fanqie-api/fanqie_cli.py ranks
 
 > 只调用 fanqie 的 catalog，告诉我服务版本、App 榜单分组数和榜单总数。如果没有连接，请停止并说明缺少什么。
 
-当前候选应返回 **0.5.2、10 组、65 个榜单**。在宿主工具列表或 MCP 的 `tools/list` 中应看到 15 个工具。再用一次只读查询验证联网能力。
+当前基线应返回 **0.6.0、10 组、65 个榜单**；在宿主工具列表或 MCP 的 `tools/list` 中应看到 18 个工具（另有 1.3.0 的完整榜单等能力）。再用一次只读查询验证联网能力。
 
 > 用 fanqie 的 app_rank 查男频推荐榜，rank 为 app_recommend，取第一页，只展示前 5 本的书名和作者。不要下载、导出或写入书架。
 

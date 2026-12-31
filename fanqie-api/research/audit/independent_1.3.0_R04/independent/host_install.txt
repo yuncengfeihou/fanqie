@@ -1,0 +1,46 @@
+# 安装、宿主与边界（独立复核，2026-12-31）
+
+## 标准包（MCP stdio）
+
+- 将 `dist/fanqie-agent.zip` 解压到含中文与空格的临时路径（`%TEMP%\fanqie-r04-review\中文 路径 标准包\fanqie-agent`），清空 `FANQIE_*` 与 `PYTHONPATH`，从该目录启动 `python -B -X utf8 mcp/fanqie_mcp.py`。
+- `initialize` 返回 `fanqie-api 0.6.0`；`tools/list` 返回 18 个工具；逐项实网调用结果见 `live_mcp.txt`（complete_rank、author_works、book_topics、search 新参数、旧 app_rank、目录/分页/子榜等）。
+- 解压目录 19 个条目；`skills/fanqie-novel/` 只有 `SKILL.md`，无 CLI/脚本（ZIP 成员清单见报告 A02 行）。
+
+## 兼容包（CLI）
+
+- 将 `dist/fanqie-cli-skill.zip` 解压到另一个含中文与空格的临时路径（`%TEMP%\fanqie-r04-review\中文 路径 兼容包`），在无关 cwd、清空 `FANQIE_*`/`PYTHONPATH` 下运行：
+  - `fanqie.py --help`：退出 0；
+  - `fanqie.py ranks`：退出 0，列出 18 个 `complete_*` key；
+  - `fanqie.py rank --source complete --rank complete_recommend --limit 3 --format json --out <临时>/rank.json`：退出 0；
+  - `fanqie.py rank --source complete --rank complete_pub_hot --limit 3 --format csv --out <临时>/rank.csv`：退出 0；
+  - `fanqie.py search 女强 --selected-items creation_status_end,word_num_gte100 --limit 3`：退出 0（返回 3 本、has_more=True、next_offset=10）；
+  - `fanqie.py topics rank`：退出 0（当时返回 18 个话题；CLI 文案仍写“14 个话题”，见报告发现 F1）。
+- 输出只落在 `%TEMP%` 隔离目录；未写用户真实书架/下载/导出目录。
+
+## Web 临时回环与浏览器 smoke
+
+- 从第二个全新隔离副本启动 `web_server.py --host 127.0.0.1 --port 8791 --downloads <临时> --bookshelf <临时>`（未占用 8765/8766）。
+- `GET /api/health` → 200，`ok=true`，`service=fanqie-web`；`GET /api/meta` → 200，含 `complete_ranks`、`complete_rank_sections`、`complete_peak_sub_cells` 等。
+- 内置浏览器打开 `http://127.0.0.1:8791/`：
+  - 首页标题「完整榜单 · 番茄书库」；导航含完整榜单/作者作品/书荒/搜索/我的书架/Web 榜单/分类书库/App 新分类/推荐流/下载任务；
+  - 完整榜单区域显示“小说 11 项 / 出版 7 项”，并写明“短剧/漫剧/听书/短篇不进入小说主产品”；
+  - 点击「巅峰榜」后显示 `月榜 / 男生榜 / 女生榜` 子榜；月榜 30 本、未选子榜显示“—”（count=null），点男生榜后显示 30 本；
+  - 切到「书荒」显示 14 个话题，并明确“书荒广场完整混合流尚未接入”；点开话题显示正文、10 本热读榜；
+  - 浏览器控制台无日志/无未捕获异常。
+- 结束后已停止该临时 Web 服务。
+
+## 宿主与安装一致性
+
+- 当前安装的 DSH Skill `~/.dsh/skills/fanqie-novel/SKILL.md` 与 `skills/fanqie-novel/SKILL.md` 的 SHA-256 相同（`7505728693d0d62124dadccc78ef414f7c8e41e6c4087c36f26049ff3e41fd04`）。
+- 活动 profile `desktop` 的 `package.json` 将 `@local/fanqie-mcp` 链接到 `D:/开发目录/番茄小说/fanqie-api/dsh-bundle/fanqie-mcp`；`cordis.patch.yml` 以 `fanqie_mcp.py`、cwd=`node_modules/@local/fanqie-mcp` 启动 `mcp-server-fanqie`。
+- 该 `dsh-bundle/fanqie-mcp/fanqie_mcp.py` 与源 `fanqie_mcp.py` 的 SHA-256 相同；`SERVER_VERSION=0.6.0`、`TOOLS` 18 个。
+- `tools/project_check.py --quick` 在隔离副本返回 0，未报告已安装指南与源码不一致。
+
+## 错误脱敏抽查
+
+用标准包 MCP 工具处理函数（隔离 `FANQIE_*` 目录）做 4 个非法输入：
+- `book_detail(book_id="not-a-book")` → `isError=true`，提示“参数错误：book_id 必须是至少 6 位的数字书号”；
+- `local_bookshelf(action="get", book_id="../../etc/passwd")` → `isError=true`，同样只报参数错误；
+- `complete_rank(mode="rank", rank="no_such_rank")` → `isError=true`，提示未知完整榜单；
+- `search(query="女强", pages=99)` → `isError=true`，提示 pages 必须 <= 10。
+- 4 个响应文本中均未出现 `C:\`、`/Users/`、`/home/`、`AppData`、`%TEMP%` 等私有路径标记；也未回显传入的 `../../etc/passwd`。
