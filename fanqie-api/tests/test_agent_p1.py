@@ -56,6 +56,12 @@ FINISHED_AT = "2026-12-25T12:00:02+08:00"
 SEARCH_LEGACY_KEYS = {
     "source", "query", "tab_type", "tab_title", "books", "count",
     "has_more", "next_offset", "search_id", "passback", "tabs",
+    # 1.3.0 search filters / category-board fields (always present, empty/None when unused)
+    "selected_items", "search_source_id", "clicked_content",
+    "selector_rows", "selectors",
+}
+SEARCH_CALL_OPTIONAL = {
+    "selected_items": None, "search_source_id": None, "clicked_content": None,
 }
 PAGE_SUMMARY_KEYS = {
     "pages_requested", "pages_fetched", "received", "duplicates", "unique",
@@ -560,12 +566,13 @@ class SchemaAndLegacyContractTests(McpContractBase):
         response = M._handle_request({"method": "tools/list", "params": {}})
         tools = response["tools"]
         names = [tool["name"] for tool in tools]
-        self.assertEqual(len(names), 15)
+        self.assertEqual(len(names), 18)
         self.assertEqual(set(names), {
             "catalog", "app_rank", "web_rank", "categories",
             "app_category_books", "web_category_books", "recommend",
             "search", "book_detail", "batch_book_detail", "book_comments",
             "local_bookshelf", "download_book", "export_books", "download_job",
+            "complete_rank", "author_works", "book_topics",
         })
         self.assertEqual(names[:10], [
             "catalog", "app_rank", "web_rank", "categories",
@@ -645,6 +652,7 @@ class SchemaAndLegacyContractTests(McpContractBase):
                 self.assertEqual(self.client.search_calls[-1], {
                     "query": "合成搜索", "tab_type": 3, "offset": 0,
                     "search_id": None, "passback": None,
+                    **SEARCH_CALL_OPTIONAL,
                 })
 
     def test_legacy_suggest_default_keeps_exact_keys(self):
@@ -656,7 +664,10 @@ class SchemaAndLegacyContractTests(McpContractBase):
             "query": "合成搜索", "mode": "suggest",
         })
         self.assertFalse(result.get("isError"), text)
-        self.assertEqual(set(payload), {"source", "query", "suggestions", "count"})
+        self.assertEqual(set(payload), {
+            "source", "query", "suggestions", "category_suggestions",
+            "count", "hint",
+        })
         self.assertEqual(payload["count"], 1)
         self.assertEqual(self.client.suggest_calls, [{"query": "合成搜索"}])
 
@@ -762,8 +773,10 @@ class SchemaAndLegacyContractTests(McpContractBase):
                 self.assertEqual(self.client.total_calls() - before, 1)
                 self.assertEqual(self.client.suggest_calls,
                                  [{"query": "合成搜索"}])
-                self.assertEqual(set(payload),
-                                 {"source", "query", "suggestions", "count"})
+                self.assertEqual(set(payload), {
+                    "source", "query", "suggestions",
+                    "category_suggestions", "count", "hint",
+                })
                 self.assertIsInstance(payload["source"], str)
                 self.assertIsInstance(payload["query"], str)
                 self.assertIsInstance(payload["suggestions"], list)
@@ -839,9 +852,11 @@ class SearchPaginationContractTests(McpContractBase):
         self.assertIs(payload["has_more"], True)
         self.assertEqual(self.client.search_calls, [
             {"query": "合成搜索", "tab_type": 3, "offset": 0,
-             "search_id": None, "passback": None, "strict_tab": True},
+             "search_id": None, "passback": None, "strict_tab": True,
+             **SEARCH_CALL_OPTIONAL},
             {"query": "合成搜索", "tab_type": 3, "offset": 30,
-             "search_id": "sid-1", "passback": "passback-1", "strict_tab": True},
+             "search_id": "sid-1", "passback": "passback-1", "strict_tab": True,
+             **SEARCH_CALL_OPTIONAL},
         ])
         summary = payload["page_summary"]
         self.assert_page_summary(
@@ -908,7 +923,7 @@ class SearchPaginationContractTests(McpContractBase):
         self.assertEqual(self.client.search_calls, [{
             "query": "合成搜索", "tab_type": 3, "offset": 30,
             "search_id": "sid-in", "passback": "passback-in",
-            "strict_tab": True,
+            "strict_tab": True, **SEARCH_CALL_OPTIONAL,
         }])
         self.assertEqual(payload["page_summary"]["stop_reason"], "exhausted")
         self.assertIsNone(payload["page_summary"]["resume"])
@@ -1190,7 +1205,7 @@ class SearchPaginationContractTests(McpContractBase):
         self.assertEqual(self.client.search_calls[-1], {
             "query": "合成搜索", "tab_type": 3, "offset": 30,
             "search_id": "sid-1", "passback": "passback-1",
-            "strict_tab": True,
+            "strict_tab": True, **SEARCH_CALL_OPTIONAL,
         })
         self.assertEqual([item["book_id"] for item in resumed["books"]],
                          [BOOK_B, BOOK_C])

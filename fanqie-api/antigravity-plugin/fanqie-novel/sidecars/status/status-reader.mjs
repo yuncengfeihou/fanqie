@@ -33,6 +33,9 @@ export const TOOLS = [
   { name: 'download_book', label: '下载 TXT' },
   { name: 'export_books', label: '导出快照' },
   { name: 'download_job', label: '后台下载任务' },
+  { name: 'complete_rank', label: '完整榜单' },
+  { name: 'author_works', label: '作者作品' },
+  { name: 'book_topics', label: '书荒话题' },
 ];
 
 function readJsonSafe(path) {

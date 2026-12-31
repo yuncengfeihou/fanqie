@@ -1,0 +1,123 @@
+{
+  "note": "2026-12-31 18:37 run: Clash transparent proxy was active again (log.snssdk.com resolved to 198.18.2.28 and TLS failed), so test_agent_delivery 6 online tests were blocked; the 17:47 run with proxy off passed 23/23 (agent_delivery.txt). Other 12 suites passed at 18:37. Smoke counts measured separately with proxy on (business domains normal).",
+  "runs": [
+    {
+      "when": "2026-12-31T17:47+08:00",
+      "condition": "Clash off; real DNS; registration OK",
+      "test_agent_delivery": {
+        "exit": 0,
+        "passed": 23,
+        "evidence": "agent_delivery.txt"
+      }
+    },
+    {
+      "when": "2026-12-31T18:37+08:00",
+      "condition": "Clash on again (fake-IP); registration endpoint blocked",
+      "suites": [
+        {
+          "suite": "test_agent_delivery",
+          "exit": 1,
+          "ran": 23,
+          "seconds": 326.46,
+          "tail": "Ran 23 tests in 326.114s | FAILED (failures=6)"
+        },
+        {
+          "suite": "test_agent_p1",
+          "exit": 0,
+          "ran": 77,
+          "seconds": 1.37,
+          "tail": "Ran 77 tests in 0.886s | OK"
+        },
+        {
+          "suite": "test_agent_p2",
+          "exit": 0,
+          "ran": 31,
+          "seconds": 0.64,
+          "tail": "Ran 31 tests in 0.104s | OK"
+        },
+        {
+          "suite": "test_agent_exports_unit",
+          "exit": 0,
+          "ran": 20,
+          "seconds": 0.88,
+          "tail": "Ran 20 tests in 0.454s | OK"
+        },
+        {
+          "suite": "test_download_jobs_unit",
+          "exit": 0,
+          "ran": 30,
+          "seconds": 5.19,
+          "tail": "Ran 30 tests in 4.766s | OK"
+        },
+        {
+          "suite": "test_detail_projection_unit",
+          "exit": 0,
+          "ran": 35,
+          "seconds": 0.49,
+          "tail": "Ran 35 tests in 0.009s | OK"
+        },
+        {
+          "suite": "test_offline",
+          "exit": 0,
+          "ran": 14,
+          "seconds": 0.92,
+          "tail": "Ran 14 tests in 0.376s | OK"
+        },
+        {
+          "suite": "test_mcp",
+          "exit": 0,
+          "ran": 6,
+          "seconds": 8.45,
+          "tail": "Ran 6 tests in 8.140s | OK"
+        },
+        {
+          "suite": "test_antigravity_plugin",
+          "exit": 0,
+          "ran": 4,
+          "seconds": 2.29,
+          "tail": "Ran 4 tests in 1.957s | OK"
+        },
+        {
+          "suite": "test_complete_rank",
+          "exit": 0,
+          "ran": 11,
+          "seconds": 0.3,
+          "tail": "Ran 11 tests in 0.005s | OK"
+        },
+        {
+          "suite": "web_smoke",
+          "exit": 0,
+          "ran": null,
+          "seconds": 25.63,
+          "tail": "[PASS] 附件响应头 | ALL WEB SMOKE TESTS PASSED"
+        },
+        {
+          "suite": "live_smoke",
+          "exit": 0,
+          "ran": null,
+          "seconds": 19.09,
+          "tail": "[PASS] 按书推荐 n=2 has_more=True | ALL LIVE SMOKE TESTS PASSED"
+        },
+        {
+          "suite": "live_complete_rank",
+          "exit": 0,
+          "ran": null,
+          "seconds": 12.15,
+          "tail": "[PASS] 旧 app_peak 仍走旧 cell source=app_rank books=5 | 19/19 passed at 2026-12-31 18:37:39"
+        }
+      ],
+      "smoke_counts": {
+        "web_smoke": {
+          "exit": 0,
+          "pass_lines": 62,
+          "tail": "ALL WEB SMOKE TESTS PASSED"
+        },
+        "live_smoke": {
+          "exit": 0,
+          "pass_lines": 29,
+          "tail": "ALL LIVE SMOKE TESTS PASSED"
+        }
+      }
+    }
+  ]
+}

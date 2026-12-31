@@ -24,6 +24,7 @@ EXPECTED_TOOLS = [
     "app_category_books", "web_category_books", "recommend",
     "search", "book_detail", "batch_book_detail", "book_comments",
     "export_books", "local_bookshelf", "download_book", "download_job",
+    "complete_rank", "author_works", "book_topics",
 ]
 
 
@@ -322,8 +323,8 @@ class AntigravityPluginTests(unittest.TestCase):
                 self.assertTrue(status_data["ok"])
                 self.assertEqual(status_data["plugin"]["pluginVersion"], read_release_version())
                 self.assertEqual(status_data["plugin"]["mcpVersion"], read_mcp_version())
-                self.assertEqual(status_data["plugin"]["toolCount"], 15)
-                self.assertEqual(len(status_data["plugin"]["tools"]), 15)
+                self.assertEqual(status_data["plugin"]["toolCount"], 18)
+                self.assertEqual(len(status_data["plugin"]["tools"]), 18)
                 self.assertTrue(status_data["mcp"]["configured"])
                 self.assertEqual(Path(status_data["paths"]["bookshelf"]["path"]).resolve(),
                                  (plugin_data / "bookshelf").resolve())
