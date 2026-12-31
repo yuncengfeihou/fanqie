@@ -25,8 +25,10 @@
 - `python -B -X utf8 tests/live_complete_rank.py`：**19/19 通过**（匿名实网、只读；旧 65 仍在、完整榜 18、推荐两页 overlap=0、巅峰月/男生/女生三子榜 30/30/29 且互不相同、作者作品 `2_`、书荒 14 话题/详情/帖子、搜索筛选/分类书单、旧 `app_peak` 未混层）。输出保存为 `research/audit/independent_1.3.0_R04/live_complete_rank.txt`。
 - **MuMu 12 实机复核**（7.4.9.32）：完整榜单实机为顶部 6 分类 + 小说 11 项；巅峰榜 `月榜/男生榜/女生榜/往期` 三子榜都有书；抓包确认男生榜 `specific_sub_tab_type=5`、女生榜 `=4`、`client_req_type=4`，服务端一次只填被选子榜。记录见 `research/audit/independent_1.3.0_R04/emulator_20261231.md`（原始抓包仅在本机 `.cache`，未入库）。
 - `python -B -X utf8 tests/web_smoke.py`：ALL WEB SMOKE TESTS PASSED（含旧能力回归）。
-- `python -B -X utf8 tests/test_agent_delivery.py`：非联网契约项 A01/A02/A05/A06/A11/A12/A14/A16/R1/R2 通过；A03/A04/A07–A10 在联网段均卡在匿名设备注册。A03/A04 在注册前的 18 工具/新工具名/旧 65 不变/工具契约检查已通过。**不计为通过，也不把网络错误归给新代码。**
-- 失败原因已定位为当前链路上的注册端点：本机 Clash 透明代理（fake-IP `198.18.0.0/15`）下 `log.snssdk.com:443` 握手 `UNEXPECTED_EOF_WHILE_READING`，`curl` 同样失败；用公共 DoH 取真实 IP 直连或走本地代理也失败，而 `api5-normal-sinfonlinea.fqnovel.com`、`fanqienovel.com` 正常。使用已有匿名设备缓存的 `test_mcp.py`、`web_smoke.py`、`live_complete_rank.py` 均正常；不是代码回归，也不是整个网络不可用。待该端点可达后复跑 A03/A04/A07–A10。
+- `python -B -X utf8 tests/test_agent_delivery.py`：**23/23 通过**（2026-12-31 17:47 关闭 Clash 透明代理后复跑：`log.snssdk.com` 解析到真实公网 IP、TLS 正常、匿名设备注册成功）。输出保存为 `research/audit/independent_1.3.0_R04/agent_delivery.txt`。
+- 为 1.3.0/当前上游动态行为同步了两处测试断言，均未放宽产品接口：
+  - A04 目录 `hints` 由 0.2.0 基线 11 条变为 15 条：在旧 0–4 后新增 complete_rank / 搜索筛选 / author+topics 三条，旧的 app_new、字段投影、batch、书评、下载、书架、动态说明全部保留；测试逐条核对新增与旧顺序。
+  - A07 在首次 `app_recommend` 前加一次预热调用：全新匿名设备的首请求会初始化动态推荐，紧接着 `offset=30` 可能重放冷启动列表；预热后两页 30+30、交集 0。这是上游动态流行为，未改旧 65 榜接口；`app_rank` 的 `pages>1` 仍自动去重。
 - 已同步个人安装指南 `~/.dsh/skills/fanqie-novel/SKILL.md`（旧 1.2.1 备份为同目录 `SKILL.md.bak-1.2.1`）；`project_check.py` 不再报安装指南警告。
 - Web 临时回环端口人工/浏览器走查：完整榜单（推荐/出版/巅峰子榜/作者/书荒）、作者作品、书荒话题详情与帖子、搜索联想→分类书单→`selected_items` 筛选均可用；旧 65 层可切换。
 - 说明：以上是开发自测，不等于独立验收。正式签收前仍需按 [SPEC](SPEC.md) 做发布物/宿主/回滚矩阵复验。

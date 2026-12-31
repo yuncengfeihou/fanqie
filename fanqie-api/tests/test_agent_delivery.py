@@ -700,15 +700,24 @@ class AgentDeliveryTests(unittest.TestCase):
                 old_catalog["batch_book_detail_defaults"] = source_catalog["batch_book_detail_defaults"]
                 old_hints = old_catalog["hints"]
                 new_hints = source_catalog["hints"]
-                self.assertEqual(len(new_hints), len(old_hints) + 1)
-                self.assertEqual(new_hints[:6], old_hints[:6])
-                self.assertTrue(new_hints[6].startswith(old_hints[6]))
-                self.assertIn("指定 fields", new_hints[6])
-                self.assertIn("batch_book_detail", new_hints[7])
-                self.assertEqual(new_hints[8:10], old_hints[7:9])
-                self.assertTrue(new_hints[10].startswith("local_bookshelf"))
-                self.assertIn("last_success", new_hints[10])
-                self.assertEqual(new_hints[11], old_hints[10])
+                # 1.3.0 inserts three hints after old[4] (complete_rank / search filters /
+                # author+topics); the 1.2.0 field-projection+batch hints and every old hint
+                # remain, in order. 0.2.0 baseline 11 -> current 15.
+                self.assertEqual(len(new_hints), len(old_hints) + 4)
+                self.assertEqual(new_hints[:5], old_hints[:5])
+                self.assertIn("complete_rank", new_hints[5])
+                self.assertIn("selected_items", new_hints[6])
+                self.assertIn("author_works", new_hints[7])
+                self.assertIn("book_topics", new_hints[7])
+                self.assertEqual(new_hints[8], old_hints[5])
+                self.assertTrue(new_hints[9].startswith(old_hints[6]))
+                self.assertIn("指定 fields", new_hints[9])
+                self.assertIn("batch_book_detail", new_hints[10])
+                self.assertEqual(new_hints[11], old_hints[7])
+                self.assertEqual(new_hints[12], old_hints[8])
+                self.assertTrue(new_hints[13].startswith("local_bookshelf"))
+                self.assertIn("last_success", new_hints[13])
+                self.assertEqual(new_hints[14], old_hints[10])
                 old_catalog["hints"] = new_hints
                 self.assertEqual(source_catalog, old_catalog,
                                  "0.2.0 基线 catalog 除版本与已记录 P0/P1/P2 扩展外发生变化")
@@ -791,6 +800,12 @@ class AgentDeliveryTests(unittest.TestCase):
                 self.assertEqual(len(ranks), 65)
                 self.assertEqual(len({r["key"] for r in ranks}), 65)
                 self.assertEqual(cat["counts"]["groups"], 10)
+                # Fresh anonymous device: the first app_recommend request initializes the
+                # dynamic feed; an offset=30 request issued immediately after that first
+                # response can replay part of the cold-start list. Warm once (as the App's
+                # initial page load does) before measuring the next_offset+session_id contract.
+                proc.tool("app_rank", {"rank": "app_recommend", "limit": 30,
+                                       "pages": 1, "offset": 0, "detail": "brief"})
                 first = proc.tool("app_rank", {"rank": "app_recommend", "limit": 30,
                                                "pages": 1, "offset": 0, "detail": "brief"})
                 self.assertEqual(first["source"], "app_rank")
