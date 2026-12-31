@@ -1,0 +1,19 @@
+[PASS] 旧 65 榜仍在 count=65
+[PASS] 完整榜单 18 项 novel=11 pub=7
+[PASS] 推荐榜首屏 30 本 next_offset=30
+[PASS] 推荐榜第二页无重复 p1=30 p2=20 overlap=0
+[PASS] 完整榜单翻页位置前进 30 -> 50
+[PASS] 巅峰榜嵌套子榜 子榜=['月榜', '男生榜', '女生榜'] 月榜=30
+[PASS] 巅峰男生/女生仍为空（已记录，不假装） [('月榜', 30), ('男生榜', 0), ('女生榜', 0)]
+[PASS] 作者榜 50 位
+[PASS] 作者作品可查 三九音域 total=3
+[PASS] 作者作品 user_id 带 2_ 前缀 2_6981651790227838222
+[PASS] 书荒榜 14 话题 count=14
+[PASS] 话题详情 + 10 本热读榜 hot=10
+[PASS] 话题帖子可读 posts=10 count=1481
+[PASS] 搜索 selected_items 生效 count=None rows=3
+[PASS] 搜索联想带分类 search_source_id cats=1
+[PASS] 分类标签书单可出书 books=10 source_id=sug#17986989026C3AFC1F#0
+[PASS] 旧 app_peak 仍走旧 cell source=app_rank books=5
+
+17/17 passed at 2026-12-31 14:35:04
