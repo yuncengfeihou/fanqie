@@ -36,6 +36,8 @@ export const TOOLS = [
   { name: 'complete_rank', label: '完整榜单' },
   { name: 'author_works', label: '作者作品' },
   { name: 'book_topics', label: '书荒话题' },
+  { name: 'community_square', label: '广场四 tab' },
+  { name: 'book_circle', label: '书圈' },
 ];
 
 function readJsonSafe(path) {

@@ -2,13 +2,13 @@
 
 首次使用可先看[工作区快速入门与第三方 Agent 接入](../README.md)。下文命令以产品目录 `fanqie-api/` 为起点，另有说明时以所在章节为准。
 
-本轮深度逆向目标 APK（原位保留）：`novelapp_43536163a_v1327_74932_74932_8f2b_1797335994.apk`（SHA-256 `9d201cb3315a529069b9b04572567bc9467b3789b7587c1c4458e6b6e6db57a5`，154,062,607 字节）。
+本轮深度逆向目标 APK（原位保留）：`fanqie_ver_7.5.1.32.apk`（SHA-256 `716e932226fe2c8c70464a9b78512f42fe850013e3ee202f015e5a1d8687794e`）。
 
-已从 `AndroidManifest.xml` 确认：包名 **`com.dragon.read`**，`versionName=7.4.9.32`，`versionCode=74932`（历史版本 7.4.7.32/74732 的榜单/分类/搜索/推荐/下载证据仍保留；本轮新增书评、点评人数、评论条数和作品时间字段，详见 [docs/APK_74932_REVERSE_AUDIT.md](docs/APK_74932_REVERSE_AUDIT.md)）。
+已从 `AndroidManifest.xml` 确认：包名 **`com.dragon.read`**，`versionName=7.5.1.32`，`versionCode=75132`。历史 7.4.9.32 / 7.4.7.32 的榜单/分类/搜索/推荐/下载证据仍保留；本轮新增 7.5.1.32 的榜单/分类/广场/书圈核对，详见 [7.5.1.32 逆向记录](research/audit/apk_75132_20270101/REPORT.md) 与 [docs/APK_74932_REVERSE_AUDIT.md](docs/APK_74932_REVERSE_AUDIT.md)。
 
-本目录把逆向得到的榜单、分类、推荐、**匿名书评/点评统计**、创建/更新时间接口和已验证的正文下载链接成了纯 Python（仅标准库）命令行工具、本地 Web 界面、MCP 与 Skill。**2026-12-24 已对 7.4.9.32 新 APK 与匿名接口逐项联网实测。**
+本目录把逆向得到的榜单、分类、推荐、**匿名书评/点评统计**、创建/更新时间接口和已验证的正文下载链接成了纯 Python（仅标准库）命令行工具、本地 Web 界面、MCP 与 Skill。**2027-01-01 已对 7.5.1.32 新 APK 的榜单/分类/广场/书圈做真机抓包与匿名接口核对。**
 
-**维护入口**　当前签收基线 1.3.0 / MCP 0.6.0，18 个工具（R04 已独立签收；上一候选 1.2.2 / 0.5.2 保留）。[交接状态](../FANQIE_ACCEPTANCE_HANDOFF.md) · [R04 独立验收](docs/FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md) · [R04 候选](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) · [开发索引](docs/README.md) · [现行 SPEC](docs/SPEC.md) · [新版 APK 适配](docs/MAINTENANCE.md) · [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)
+**维护入口**　当前签收基线 1.3.0 / MCP 0.6.0（R04 18 工具已独立签收）；本候选适配 7.5.1.32，MCP 增至 20 工具，待新一轮验收。**当前基线：小说 11 榜唯一权威、新分类页默认、广场四 tab 与书圈新增；旧 65/Web 榜保留为扩展研究层。** [交接状态](../FANQIE_ACCEPTANCE_HANDOFF.md) · [R04 独立验收](docs/FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md) · [R04 候选](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) · [开发索引](docs/README.md) · [现行 SPEC](docs/SPEC.md) · [新版 APK 适配](docs/MAINTENANCE.md) · [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)
 
 - 用户使用见 [API 说明](API_REFERENCE.md) 和 [MCP 与 Skill](MCP_AND_SKILL.md)。普通榜按偏移续页，礼物榜按页号续页。正常单页快照可直接导出，异常部分结果另需授权。
 - 开发自检在本目录运行 `python -B -X utf8 tools/project_check.py --quick`。该命令不重建发布包、不请求真实上游、不启用共享服务。
@@ -18,21 +18,23 @@
 
 | 能力 | 数据来源 | 入口 |
 |---|---|---|
-| App 完整榜单 | **App 7.4.9.32 对齐层（新 cell）**：小说 11 项 + 出版 7 项；支持巅峰嵌套子榜（月榜/男生榜/女生榜，均有书；单次只返回所选子榜）、作者榜（authors）与书荒榜（topics） | `rank --source complete ...`、MCP `complete_rank`、Web「完整榜单」 |
+| App 完整榜单 | **App 7.5.1.32 对齐层（新 cell）**：小说 11 项是**唯一权威小说榜**；出版 7 项仅兼容/扩展。支持巅峰嵌套子榜（月榜/男生榜/女生榜，均有书；单次只返回所选子榜）、作者榜（authors）与书荒榜（topics） | `rank --source complete ...`（默认）、MCP `complete_rank`、Web「完整榜单」 |
 | App 旧榜单（扩展/历史） | 男频 11、女频 11、出版物 9、礼物 4、听书 10、知识 9、经典 7、特色 1、分类子榜 3，共 **65** 项；支持主分类过滤与部分榜单翻页；与完整榜单是不同 cell，不混排 | `rank --source app ...`、MCP `app_rank`、Web「扩展研究榜」 |
 | Web 榜单 | 男/女频 × 阅读榜/新书榜 × 全部分类 | `rank --source web ...` |
-| 分类树 | Web 男频 155、女频 182 个分类/标签；App 7.1.5+ 新分类页 8 个 Tab、每 Tab 9 个筛选维度 | `categories ...` |
-| 分类书目 | App 旧版/7.1.5+ 新版分类落地页（分页、筛选），或 Web 书库 | `category-books ...` |
-| App 分类新版 | `category_new_page_715=1`，按分类/过滤 token（状态、字数、上架时间、口碑等）取书 | `categories --source app --app-mode new` |
+| 分类树 | Web 男频 155、女频 182 个分类/标签；**App 7.5.1.32 新分类页默认：6 个频道 Tab（男生/女生/听书/出版/短剧/漫画）、男生 4 个筛选维度（热门标签/主题/角色/情节）**；旧 8 Tab/9 维用 `legacy` | `categories ...` |
+| 分类书目 | App 7.5.1.32 新分类落地页（默认；分页、筛选），或旧版/Web 书库 | `category-books ...` |
+| App 分类新版 | `category_new_page_715=0`（7.5.1.32 当前页），按分类/过滤 token 取书；7.5.1.32 响应可能不下发 `category_type`，按原子 `category_id/genre_type/gender/selected_items` 调用 | `categories`（默认）、`category-books`（默认新页） |
 | 书籍详情 | `/reading/bookapi/detail/v1/`，匿名返回 217+ 个字段；归一化创建时间 `created_at`、最近更新 `updated_at`（`last_publish_time`→回退`last_chapter_update_time`）、末章更新、最早上线、完结时间、累计阅读/书架/听书等；`include_comments` 可附带点评人数与书评条数 | `info BOOK_ID [--no-comments]`、MCP `book_detail`、`/api/book` |
 | 书评 / 点评统计 | **新 APK 匿名可用**：`POST /novel/commentapi/comment/list/<book_id>/v1/`；`score_count` 点评人数（如 81,063 / “8.1万人点评”）、`comment_count` 书评条数（`total`，非去重人数）、具体书评（正文/评分/作者/时间/点赞/回复/阅读时长）；支持 `smart` 热评、`latest` 最新、游标翻页 | CLI `comments BOOK_ID`、MCP `book_comments`、`/api/book/comments`、Web 详情弹窗 |
 | 搜索 | App 搜索联想与书籍搜索（`tab_type=3`）；`selected_items` 过滤（状态/字数/排序）；分类联想 `search_source_id` 进入标签书单 | `search 关键词 [--suggest] [--selected-items ...]`、`category-board 女强`、MCP `search` |
 | 作者作品 | `author_book/get`，`user_id=2_<AuthorId>`；从作者榜点击或输入 AuthorId | `author AUTHOR_ID`、MCP `author_works`、Web「作者作品」 |
-| 书荒 | 书荒榜 14 话题；话题详情 + 10 本热读榜；帖子游标分页（`next_offset+session_id`）；完整广场混合流未接入 | `topics rank|detail|posts`、MCP `book_topics`、Web「书荒」 |
+| 书荒（旧） | 书荒榜 14 话题；话题详情 + 10 本热读榜；帖子游标分页（`next_offset+session_id`）；保留为历史/兼容入口 | `topics rank|detail|posts`、MCP `book_topics`、Web「书荒话题」 |
+| 广场（7.5.1.32） | 四 tab：综合/书荒/讨论/创作；`bookmall/tab?from=community_square`，tab_type 40–43；服务端编排帖子/话题/书单/模块 | `square`、MCP `community_square`、Web「广场」 |
+| 书圈（7.5.1.32） | 书圈广场（forum/square + square_cell）；单本书书圈（forum/desc、forum/detail）；帖子流 `bookmall/cell/change?from=forum_double_col`（推荐/创作/作者下场，综合/最热/最新映射 selected_items） | `forum ...`、MCP `book_circle`、Web「书圈」 |
 | 推荐流 | App 书城首页、底部 tab、新书首秀（plan/v1）、按书推荐（reader/recommend/book） | `recommend ...` |
 | 整本下载 | 匿名设备注册 + 目录 + registerkey + batch_full 解密 | `download ...`、`--download DIR` 或 Web 下载任务 |
 | 本地 Web 界面 | 榜单/分类/推荐浏览、扩展榜、分页加载、主分类过滤、**深色工作室主题（2026-12-24 重做）**、**本地书架**（加入/移出、元数据快照、后台离线保存整本 TXT、本地详情/更新快照/搜索）、**详情弹窗异步加载时间/点评人数/书评条数/书评列表与排序翻页**、后台下载队列 | `python web_server.py` |
-| MCP 服务 | **18 个 `mcp__fanqie__*` 工具**：榜单、分类、搜索、详情、书评、本地书架、推荐、TXT 下载，快照导出 `export_books`、后台任务 `download_job`、批量详情 `batch_book_detail`，以及 **1.3.0 新增** `complete_rank`、`author_works`、`book_topics`（stdio，仅标准库，v0.6.0）；相对路径、可移植 | `fanqie_mcp.py`、`.mcp.json`、`dsh-bundle/fanqie-mcp/` |
+| MCP 服务 | **20 个 `mcp__fanqie__*` 工具**：榜单、分类、搜索、详情、书评、本地书架、推荐、TXT 下载，快照导出 `export_books`、后台任务 `download_job`、批量详情 `batch_book_detail`，`complete_rank`、`author_works`、`book_topics`，以及本候选新增 `community_square`、`book_circle`（stdio，仅标准库，v0.6.0 候选）；相对路径、可移植 | `fanqie_mcp.py`、`.mcp.json`、`dsh-bundle/fanqie-mcp/` |
 | Agent 标准版 | `fanqie-agent.zip`：MCP 0.6.0 + 唯一纯指南 Skill `fanqie-novel`；无 CLI/Web/源码仓库；可解压到中文+空格路径独立运行 | `dist/fanqie-agent.zip`、`skills/fanqie-novel/` |
 | Agent 兼容版 | `fanqie-cli-skill.zip`：自包含 CLI Skill `fanqie-novel-api`（无 MCP、JSON/CSV、`--input-json`、书架/TXT）；仅在无 MCP 或用户明确选择 CLI 时用 | `dist/fanqie-cli-skill.zip`、`skills/fanqie-novel-api/` |
 | 发布构建 | 可复现 ZIP（固定时间戳/排序/权限）、内嵌+独立清单、SHA-256、只读 `--check`（白名单/内容/源一致性/禁止缓存） | `python -X utf8 tools/build_agent_packages.py [--check]` |
@@ -49,7 +51,7 @@
 
 本项目已同时打包成两种 agent 用法，详见 [MCP_AND_SKILL.md](MCP_AND_SKILL.md)：
 
-- **MCP（stdio）**：`fanqie_mcp.py` 只用标准库，不占端口；**v0.6.0** 在 1.2.2 的 15 个工具基础上新增 `complete_rank`、`author_works`、`book_topics`，共 18 个；旧工具参数/返回字段与旧 65 榜保持兼容；1.3.0 已独立签收，详见 [R04 独立验收报告](docs/FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md)、[R04 候选记录](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) 与 [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)。源配置包在 `dsh-bundle/fanqie-mcp/`，已装入当前 desktop profile（`serverName=fanqie`，工具名 `mcp__fanqie__*`；连接器若被关闭，在 插件→连接器→自定义 MCP 服务器 打开 `fanqie` 开关即可）。新会话先调 `mcp__fanqie__catalog` 看 65 个榜单 key、书评与本地书架提示。其他 MCP 客户端可直接用项目根的 `.mcp.json`（相对命令/参数 `python -X utf8 fanqie_mcp.py`，需要在项目根目录启动）。
+- **MCP（stdio）**：`fanqie_mcp.py` 只用标准库，不占端口；**v0.6.0 候选共 20 个工具**（1.3.0 签收时 18 个，本候选新增 `community_square`、`book_circle`）；旧工具参数/返回字段与旧 65 榜保持兼容；1.3.0 已独立签收，7.5.1.32 适配待新一轮验收，详见 [R04 独立验收报告](docs/FANQIE_AGENT_1.3.0_R04_INDEPENDENT_ACCEPTANCE.md)、[R04 候选记录](docs/FANQIE_AGENT_1.3.0_R04_CANDIDATE.md) 与 [上一版 R03](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md)。源配置包在 `dsh-bundle/fanqie-mcp/`，已装入当前 desktop profile（`serverName=fanqie`，工具名 `mcp__fanqie__*`；连接器若被关闭，在 插件→连接器→自定义 MCP 服务器 打开 `fanqie` 开关即可）。新会话先调 `mcp__fanqie__catalog` 看 7.5.1.32 小说 11 榜/旧 65 榜/广场/书圈 key、书评与本地书架提示。其他 MCP 客户端可直接用项目根的 `.mcp.json`（相对命令/参数 `python -X utf8 fanqie_mcp.py`，需要在项目根目录启动）。
 - **P1 扩展**：`search`/`book_comments` 支持 `pages=1..10` 连续分页与 `resume` 续查；多页结果保留顶层 `books`/`comments`，停止原因在 `page_summary.stop_reason`。`prepare_export=true` 支持 `app_rank`、`web_rank`、`app_category_books`、`web_category_books`、`search(mode="books")`、`recommend(source="book")` 与 `batch_book_detail`，不支持 `book_comments`。`export_books(snapshot_id, format, filename, overwrite=false, allow_partial=false)` 把已授权查询快照导出 JSON/CSV；快照限 **1000 行 / 4 MiB / 8 份 / 10 分钟**，正常空结果可导出，部分结果须显式允许。`download_job` 提供非阻塞后台单书下载与持久化任务状态。
 - **P2 扩展**：`book_detail(fields=...)` 按白名单投影；`batch_book_detail` 接受 1–20 个字符串书号，去重并保留原输入索引，按需请求书评统计，返回逐项状态与批量计数。详见 [P1/P2 交付报告](docs/AGENT_P1_P2_DELIVERY_REPORT.md)（1.2.0 历史）与 [1.2.1 返工报告](docs/AGENT_P1_P2_REWORK_1.2.1.md)。
 - **标准 Skill（Agent 标准版，唯一安装）**：`skills/fanqie-novel/SKILL.md` 是**纯 MCP 指南**（目录中只有这一个文件，无 scripts/CLI/代码）。已连接 fanqie MCP 时按它操作；未连接时它只提示配置 `.mcp.json`，不运行任何 CLI/网页抓取。打包时复制 `skills/fanqie-novel/` 到宿主 Skill 根即可；当前 DSH 宿主状态见交付报告。
@@ -88,11 +90,13 @@ python web_server.py --port 8766 --open
 
 界面是单页应用，不需要安装 Node 依赖，也不需要构建：
 
-- **App 榜单**：男频、女频、出版物、礼物、听书（男/女）、知识、经典、特色、分类子榜共 65 项，按 10 组展示；支持主分类下拉过滤，推荐榜/完本榜等可“加载更多（继续翻页）”；**App 榜续页需传上一页的 `pagination.next_offset` 与 `pagination.session_id`（或 MCP `pages` 自动接续，推荐/完本等才有多页）**，部分榜只有首屏；分类子榜默认按穿越(37) 过滤；卡片显示封面、评分、字数、在读。
+- **App 榜单**：默认「完整榜单」为 7.5.1.32 小说 11 榜（唯一权威小说榜）+ 出版 7 项扩展；「扩展研究榜」保留旧 65 项（男频/女频/出版物/礼物/听书/知识/经典/特色/分类子榜），按 10 组展示；支持主分类下拉过滤与翻页；**App 榜续页需传上一页的 `pagination.next_offset` 与 `pagination.session_id`（或 MCP `pages` 自动接续）**，部分榜只有首屏；分类子榜默认按穿越(37) 过滤；卡片显示封面、评分、字数、在读。
 - **搜索与书评的接续方式**：搜索续页必须携带上一页 `search_id` + `passback` + `offset` 三者（只传 offset 会回到第一页），MCP `search` 的 `pages` 可自动接续；书评热评/最新使用各自响应返回的 `next_cursor` 传回 `cursor`（MCP `book_comments` 的 `pages`），不能套用榜单或搜索的分页参数。搜索与书评均可从首屏/结果页打开书籍详情并下载。
 - **Web 榜单**：男频/女频、阅读榜/新书榜、主分类切换；支持“加载更多”翻页。
-- **分类书库**：左侧是完整分类树（主分类/主题/角色/情节，可搜索）；右侧用 App 分类落地页取书，支持排序、状态、字数筛选，也可切换成 Web 书库。
-- **App 新分类**：独立视图展示 App 7.1.5+ 的 8 个频道 Tab、每 Tab 9 个筛选维度与筛选原子，点选原子即可按新版落地页取书并加载更多。
+- **Web 分类（扩展）**：左侧是完整 Web 分类树（主分类/主题/角色/情节，可搜索）；右侧用 App 分类落地页取书，支持排序、状态、字数筛选，也可切换成 Web 书库。
+- **分类（7.5.1.32 新分类页，默认）**：展示 6 个频道 Tab（男生/女生/听书/出版/短剧/漫画）、男生 4 个维度（热门标签/主题/角色/情节）与筛选原子；点选原子即可按 7.5.1.32 新落地页取书并加载更多。旧 8 Tab/9 维可用 API `legacy=true` 取；只有男生/女生属于网络小说主范围。
+- **广场（7.5.1.32）**：综合/书荒/讨论/创作四 Tab；展示帖子、话题、书单与模块结构，保留原始请求参数。
+- **书圈（7.5.1.32）**：书圈广场（全部圈子/最近浏览/我订阅的）与单本书书圈；支持按书 ID 进入、加载圈子分页、查看书圈详情与帖子流（推荐/创作/作者下场；综合/最热/最新）。
 - **推荐流**：书城首页模块（排行榜/高分佳作/猜你喜欢）、底部 Tab、新书首秀与按书推荐（输入基准书号，支持加载更多）。
 - **下载任务**：点击任意书籍卡片弹出详情，弹窗异步加载作品时间、点评人数、书评条数和读者书评（支持智能热门/最新书评切换及加载更多），填写章节范围（留空即整本）后加入后台下载队列；页面显示进度、失败原因，完成后可点“保存 TXT”。
 
@@ -106,10 +110,13 @@ Web 服务内部接口（都是本机 JSON API）：
 
 ```
 GET  /api/meta                             榜单/tab/排序选项
-GET  /api/categories                       分类树；source=app&mode=new&tab=0 取新版 App 分类配置
-GET  /api/ranks/app                         App 榜单书目（rank/group/offset/limit/pageIndex/categoryId/sessionId/clientReqType）
+GET  /api/categories                       分类树；默认 source=app&mode=new（7.5.1.32 新分类页）；legacy=true 取旧 8 Tab/9 维；source=web 取 Web 树
+GET  /api/square                           7.5.1.32 广场四 tab（tab=40/41/42/43 或 综合/书荒/讨论/创作）
+GET  /api/forum                            7.5.1.32 书圈：action=square/square_cell/desc/detail/feed
+GET  /api/ranks/app                        旧 65 扩展研究榜（rank/group/offset/limit/pageIndex/categoryId/sessionId/clientReqType）
+GET  /api/ranks/complete                   7.5.1.32 完整榜单（小说 11 + 出版 7）
 GET  /api/ranks/web                         Web 榜单书目
-GET  /api/category/books                    分类落地页/Web 书库书目；categoryNewPage=1 等参数走 App 7.1.5+ 新版
+GET  /api/category/books                    分类落地页/Web 书库书目；categoryNewPage=1 走 7.5.1.32 新分类落地页
 GET  /api/book?book_id=...                  App 书籍完整详情（含 created_at/updated_at 等时间字段）
 GET  /api/book?bookId=...&includeComments=1 详情并附带点评人数/书评条数（多一次匿名书评请求）
 GET  /api/book/comments?bookId=...&sort=smart&count=10&cursor=0  书评列表、点评人数、书评条数、翻页游标（sort=latest 不返回统计）

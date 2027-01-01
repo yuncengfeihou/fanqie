@@ -26,10 +26,10 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 import official_api as OA
 from fanqie_paths import public_diagnostic_text
 
-# 目标 APK：com.dragon.read 7.4.9.32 (74932)。注意官方阅读链路的请求参数
+# 目标 APK：com.dragon.read 7.5.1.32 (75132)。官方阅读链路的请求参数
 # （official_api.py 的 74332）仍沿用已验证可用的历史签名材料，二者用途不同。
-APP_TARGET_VERSION_NAME = "7.4.9.32"
-APP_TARGET_VERSION_CODE = 74932
+APP_TARGET_VERSION_NAME = "7.5.1.32"
+APP_TARGET_VERSION_CODE = 75132
 CST = timezone(timedelta(hours=8))
 
 # 2026-12-24 新 APK 实测匿名可用的书评接口常量（UgcCommentSourceEnum /
@@ -304,6 +304,52 @@ COMPLETE_RANKS = [
 ]
 COMPLETE_RANK_KEYS = {row["key"] for row in COMPLETE_RANKS}
 COMPLETE_PEAK_SUB_CELLS = ["月榜", "男生榜", "女生榜"]
+
+# 7.5.1.32 广场（社区广场）四 tab，来自真机 bookmall/tab?from=community_square。
+COMMUNITY_SQUARE_TABS = [
+    {"tab_type": 40, "title": "综合", "bookstore_id": "7654541261755383870"},
+    {"tab_type": 41, "title": "书荒", "bookstore_id": "7654550672733388862"},
+    {"tab_type": 42, "title": "讨论", "bookstore_id": "7655600127691735102"},
+    {"tab_type": 43, "title": "创作", "bookstore_id": "7655600263234863166"},
+]
+COMMUNITY_SQUARE_TAB_MAP = {
+    str(row["tab_type"]): row["tab_type"] for row in COMMUNITY_SQUARE_TABS
+}
+COMMUNITY_SQUARE_TAB_MAP.update({row["title"]: row["tab_type"] for row in COMMUNITY_SQUARE_TABS})
+
+# 7.5.1.32 单本书书圈帖子流：bookmall/cell/change?from=forum_double_col。
+BOOK_CIRCLE_FEED_CELL = "7011478717935386631"
+# 7.5.1.32 书圈广场 tab（forum/square）。
+BOOK_CIRCLE_SQUARE_TABS = [
+    {"tab_type": 1, "name": "全部圈子"},
+    {"tab_type": 3, "name": "最近浏览"},
+    {"tab_type": 2, "name": "我订阅的"},
+]
+BOOK_CIRCLE_SQUARE_TAB_MAP = {
+    str(row["tab_type"]): row["tab_type"] for row in BOOK_CIRCLE_SQUARE_TABS
+}
+BOOK_CIRCLE_SQUARE_TAB_MAP.update(
+    {row["name"]: row["tab_type"] for row in BOOK_CIRCLE_SQUARE_TABS})
+BOOK_CIRCLE_TABS = {
+    "recommend": {"label": "推荐", "tab_type": 54},
+    "creation": {"label": "创作", "tab_type": 50},
+    "author": {"label": "作者下场", "tab_type": 51},
+}
+BOOK_CIRCLE_TAB_MAP = {
+    "recommend": "recommend", "推荐": "recommend",
+    "creation": "creation", "创作": "creation",
+    "author": "author", "作者下场": "author",
+}
+BOOK_CIRCLE_SORTS = {
+    "common": {"label": "综合", "selected_items": "recommend_common"},
+    "hot": {"label": "最热", "selected_items": "recommend_hot"},
+    "new": {"label": "最新", "selected_items": "recommend_create_time"},
+}
+BOOK_CIRCLE_SORT_MAP = {
+    "common": "common", "综合": "common",
+    "hot": "hot", "最热": "hot",
+    "new": "new", "最新": "new",
+}
 
 APP_TAB_TYPES = {
     "推荐": 2, "2": 2,
@@ -757,6 +803,268 @@ def _collect_raw_books(node, acc):
             _collect_raw_books(value, acc)
 
 
+def _content_materials(content):
+    """Return (texts, images, book_card_ids) from a UGC content JSON string/dict."""
+    if isinstance(content, dict):
+        obj = content
+    elif isinstance(content, str) and content.strip():
+        try:
+            obj = json.loads(content)
+        except Exception:
+            return [], [], []
+    else:
+        return [], [], []
+    if not isinstance(obj, dict):
+        return [], [], []
+    texts, images, book_ids = [], [], []
+    for material in obj.get("materials") or []:
+        if not isinstance(material, dict):
+            continue
+        kind = str(material.get("type") or "")
+        data = material.get("data") or {}
+        if not isinstance(data, dict):
+            continue
+        if kind == "img":
+            url = data.get("web_url") or data.get("expand_web_url") or data.get("url")
+            if url:
+                images.append(normalize_cover(url))
+        elif kind == "book_card_id":
+            bid = data.get("book_card_id")
+            if bid:
+                book_ids.append(str(bid))
+        else:
+            text = data.get("text") or data.get("content")
+            if text:
+                texts.append(str(text))
+    return texts, [u for u in images if u][:9], book_ids
+
+
+def _normalize_ugc_author(user_info):
+    if not isinstance(user_info, dict):
+        return None
+    name = first_value(user_info, "user_name", "name", "nickname")
+    avatar = normalize_cover(first_value(user_info, "user_avatar", "avatar", "avatar_url"))
+    if not name and not avatar:
+        return None
+    return {
+        "name": str(name or ""),
+        "avatar": avatar,
+        "is_author": bool(user_info.get("is_author")),
+    }
+
+
+def normalize_ugc_group(group):
+    if not isinstance(group, dict):
+        return None
+    books = []
+    for raw in group.get("book_list") or []:
+        try:
+            book = normalize_book(raw)
+        except Exception:
+            book = None
+        if book:
+            books.append(book)
+    books = dedupe_books(books)
+    title = str(first_value(group, "title", "name") or "")
+    if not title and not books:
+        return None
+    return {
+        "booklist_id": str(first_value(group, "booklist_id", "id", "group_id") or ""),
+        "title": title,
+        "desc": str(first_value(group, "desc", "description") or ""),
+        "booklist_type": group.get("booklist_type"),
+        "schema": str(group.get("schema") or ""),
+        "icon": normalize_cover(first_value(group, "icon_url", "cover", "icon")),
+        "books": books,
+        "recommend_reasons": group.get("recommend_reasons") or [],
+    }
+
+
+def normalize_ugc_post(item, groups=None):
+    if not isinstance(item, dict):
+        return None
+    post_id = str(first_value(item, "post_id", "postId", "id") or "")
+    if not post_id:
+        return None
+    texts, images, book_ids = _content_materials(item.get("content"))
+    text = str(first_value(item, "pure_content", "text", "content_text") or "")
+    if not text:
+        text = "\n".join(texts)
+    title = str(item.get("title") or "")
+    related_books = []
+    cards = item.get("book_card")
+    if isinstance(cards, dict):
+        cards = [cards]
+    for raw in cards or []:
+        try:
+            book = normalize_book(raw)
+        except Exception:
+            book = None
+        if book:
+            related_books.append(book)
+    if not related_books and book_ids:
+        related_books = [{"book_id": bid} for bid in book_ids[:3]]
+    related_books = dedupe_books(related_books)[:3]
+    group_items = []
+    for raw in groups if groups is not None else (item.get("book_group_list") or []):
+        group = normalize_ugc_group(raw)
+        if group:
+            group_items.append(group)
+    created_ts = parse_timestamp(first_value(item, "create_time", "created_at", "createTime"))
+    return {
+        "post_id": post_id,
+        "title": title,
+        "text": text,
+        "author": _normalize_ugc_author(item.get("user_info")),
+        "digg_count": to_int(first_value(item, "digg_cnt", "digg_count", "like_count")),
+        "reply_count": to_int(first_value(item, "reply_cnt", "reply_count", "comment_count")),
+        "favorite_count": to_int(first_value(item, "favorite_cnt", "favorite_count")),
+        "share_count": to_int(first_value(item, "share_cnt", "share_count")),
+        "show_pv": to_int(first_value(item, "show_pv", "view_count")),
+        "has_digg": bool(item.get("has_digg")),
+        "created_ts": created_ts,
+        "created_at": format_timestamp(created_ts) if created_ts is not None else "",
+        "book_id": str(first_value(item, "book_id", "bookId") or ""),
+        "relative_id": str(first_value(item, "relative_id", "relativeId") or ""),
+        "relative_type": item.get("relative_type"),
+        "post_type": item.get("post_type"),
+        "content_type": first_value(item, "ContentType", "content_type") or None,
+        "tags": item.get("tags") or [],
+        "cover": normalize_cover(item.get("cover_url") or item.get("cover")),
+        "images": images,
+        "related_books": related_books,
+        "book_groups": group_items,
+        "schema": str(item.get("schema") or ""),
+    }
+
+
+def normalize_ugc_topic(item):
+    if not isinstance(item, dict):
+        return None
+    topic = item.get("topic_data") if isinstance(item.get("topic_data"), dict) else item
+    desc = item.get("topic_desc") if isinstance(item.get("topic_desc"), dict) else {}
+    topic_id = str(first_value(topic, "topic_id", "topicId") or first_value(desc, "topic_id") or first_value(item, "topic_id") or "")
+    title = str(first_value(item, "title") or first_value(desc, "topic_title") or first_value(topic, "title") or "")
+    if not topic_id and not title:
+        return None
+    texts, images, _ = _content_materials(desc.get("topic_content"))
+    text = str(first_value(desc, "topic_content_text", "desc", "description") or "")
+    if not text:
+        text = "\n".join(texts)
+    return {
+        "topic_id": topic_id,
+        "title": title,
+        "text": text,
+        "url": str(first_value(desc, "topic_schema", "schema") or first_value(item, "url") or ""),
+        "picture": normalize_cover(first_value(item, "picture") or first_value(desc, "topic_cover") or (images[0] if images else "")),
+        "comment_count": to_int(first_value(desc, "comment_count", "commentCount")),
+        "visit_count": to_int(first_value(desc, "visit_count", "visitCount")),
+        "with_book_count": to_int(first_value(desc, "with_book_count", "book_count")),
+        "status": desc.get("status", item.get("status")),
+    }
+
+
+def _extract_ugc_content(cells):
+    """Collect normalized posts/topics/book groups from nested bookmall cells."""
+    posts, topics, groups, modules = [], [], [], []
+    seen_posts, seen_topics, seen_groups = set(), set(), set()
+
+    def add_post(post):
+        if post and post["post_id"] not in seen_posts:
+            seen_posts.add(post["post_id"])
+            posts.append(post)
+
+    def add_topic(topic):
+        if topic and (topic["topic_id"] or topic["title"]) not in seen_topics:
+            seen_topics.add(topic["topic_id"] or topic["title"])
+            topics.append(topic)
+
+    def add_group(group):
+        if group:
+            key = group["booklist_id"] or group["title"] or id(group)
+            if key not in seen_groups:
+                seen_groups.add(key)
+                groups.append(group)
+
+    def walk(nodes):
+        for cell in nodes or []:
+            if not isinstance(cell, dict):
+                continue
+            name = cell.get("cell_name")
+            if isinstance(name, dict):
+                name = name.get("name") or ""
+            children = cell.get("cell_data")
+            leaf_groups = [normalize_ugc_group(g) for g in (cell.get("book_group_list") or [])]
+            leaf_groups = [g for g in leaf_groups if g]
+            for group in leaf_groups:
+                add_group(group)
+            for raw in cell.get("post_data") or []:
+                add_post(normalize_ugc_post(raw, leaf_groups))
+            for raw in cell.get("topic_data") or []:
+                add_topic(normalize_ugc_topic(raw))
+            if children:
+                modules.append({
+                    "cell_name": str(name or ""),
+                    "cell_id": cell.get("cell_id"),
+                    "show_type": cell.get("show_type"),
+                    "cell_url": cell.get("cell_url"),
+                    "cell_type": cell.get("cell_type"),
+                    "children": len(children),
+                    "post_count": len(cell.get("post_data") or []),
+                    "topic_count": len(cell.get("topic_data") or []),
+                    "book_group_count": len(leaf_groups),
+                })
+                walk(children)
+            elif cell.get("post_data") or cell.get("topic_data") or leaf_groups:
+                modules.append({
+                    "cell_name": str(name or ""),
+                    "cell_id": cell.get("cell_id"),
+                    "show_type": cell.get("show_type"),
+                    "cell_url": cell.get("cell_url"),
+                    "cell_type": cell.get("cell_type"),
+                    "children": 0,
+                    "post_count": len(cell.get("post_data") or []),
+                    "topic_count": len(cell.get("topic_data") or []),
+                    "book_group_count": len(leaf_groups),
+                })
+
+    walk(cells)
+    return {"posts": posts, "topics": topics, "book_groups": groups, "modules": modules}
+
+
+def normalize_forum(forum):
+    if not isinstance(forum, dict) or not forum:
+        return None
+    enter = forum.get("enter_msg")
+    enter_msg = None
+    if isinstance(enter, dict):
+        enter_msg = {
+            "enter_msg": enter.get("enter_msg") or "",
+            "reserve_msg": enter.get("reserve_msg") or "",
+            "show_red_spot": bool(enter.get("show_red_spot")),
+            "items": enter.get("enter_msg_items") or [],
+        }
+    topic = normalize_ugc_topic(forum.get("topic")) if isinstance(forum.get("topic"), dict) else None
+    return {
+        "forum_id": str(first_value(forum, "forum_id", "forumId") or ""),
+        "title": str(first_value(forum, "title", "name") or ""),
+        "cover": normalize_cover(first_value(forum, "cover", "cover_url")),
+        "join_count": to_int(first_value(forum, "join_count", "joinCount")),
+        "post_count": to_int(first_value(forum, "post_count", "postCount")),
+        "topic_count": to_int(first_value(forum, "topic_count", "topicCount")),
+        "relative_id": str(first_value(forum, "relative_id", "relativeId") or ""),
+        "relative_type": forum.get("relative_type"),
+        "schema": str(forum.get("schema") or ""),
+        "deleted": bool(forum.get("deleted")),
+        "not_allowed_add_book": bool(forum.get("not_allowed_add_book")),
+        "total_count": to_int(forum.get("total_count")),
+        "last2_update_count": to_int(forum.get("last2_update_count")),
+        "user_relation_type": forum.get("user_relation_type"),
+        "enter_msg": enter_msg,
+        "topic": topic,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 客户端
 # ---------------------------------------------------------------------------
@@ -968,6 +1276,8 @@ class FanqieClient:
                 "kind": row["kind"],
                 "genre_tab": COMPLETE_RANK_SECTIONS[row["section"]]["genre_tab"],
                 "nested": bool(row.get("nested")),
+                "baseline": row["section"] == "novel",
+                "scope": "network_novel" if row["section"] == "novel" else "extension",
             }
             for row in COMPLETE_RANKS
         ]
@@ -1742,19 +2052,26 @@ class FanqieClient:
             "categories": cards,
         }
 
-    def app_category_front_new(self, tab=None, need_hot=False):
-        """App 7.1.5+ 新版分类页（category_new_page_715=1）。
+    def app_category_front_new(self, tab=None, need_hot=False, legacy=False):
+        """App 7.5.1.32 新版分类页。
 
-        返回 tab 列表（男生/女生/经典/知识/有声/短剧/漫剧/漫画等）以及当前 tab
-        的筛选维度（热门/主题/情节/角色/口碑/口味/状态/篇幅/时间）与筛选原子。
-        每个原子含新的数字 category_id 或 selected_items 过滤 token，以及解析后的
-        请求参数；可直接传给 category_books(..., category_new_page=True, ...)。
+        真机请求（7.5.1.32）为 category_new_page_715=0、new_category_tab=-1，
+        并带 category_tab_v2=0 / last_choose_tab_v2=0 / source='' /
+        distinct_style=1；返回 6 个频道 tab（男生/女生/听书/出版/短剧/漫画）
+        和 4 个维度（热门标签/主题/角色/情节）。
+
+        legacy=True 时发送 category_new_page_715=1，取旧的 7.1.5+ 配置
+        （8 个默认 tab、9 个维度），仅用于历史/研究对照。
         """
-        params = {"category_new_page_715": 1}
-        if tab is not None:
-            params["new_category_tab"] = int(tab)
-        if need_hot:
-            params["need_hot"] = 1
+        params = {
+            "need_hot": 1 if need_hot else 0,
+            "category_tab_v2": 0,
+            "last_choose_tab_v2": 0,
+            "source": "",
+            "distinct_style": 1,
+            "new_category_tab": int(tab) if tab is not None else -1,
+            "category_new_page_715": 1 if legacy else 0,
+        }
         payload = self._app_get("/reading/bookapi/new_category/front/v/", params)
         data = payload.get("data") or {}
         config = data.get("category_tab_config") or {}
@@ -1815,6 +2132,8 @@ class FanqieClient:
         return {
             "source": "app_category_front_715",
             "query": params,
+            "legacy": bool(legacy),
+            "config": "7.1.5_legacy" if legacy else "7.5.1.32",
             "selected_tab": {
                 "category_tab": selected_cat_tab,
                 "tab_name": str(tab_data.get("tab_name") or ""),
@@ -2615,6 +2934,324 @@ class FanqieClient:
             "offset": offset,
             "sort": sort,
             "tag_id": int(tag_id),
+        }
+
+    # ---- 广场（社区广场）与书圈 ----------------------------------------
+    def community_square(self, tab=None, offset=0, limit=20):
+        """7.5.1.32 广场四 tab（bookmall/tab?from=community_square）。"""
+        params = {"from": "community_square"}
+        if tab is not None:
+            key = str(tab)
+            if key not in COMMUNITY_SQUARE_TAB_MAP:
+                raise FanqieError("广场 tab 只支持 综合(40)、书荒(41)、讨论(42)、创作(43)")
+            params["tab_type"] = COMMUNITY_SQUARE_TAB_MAP[key]
+        offset = int(offset)
+        limit = int(limit)
+        if offset < 0:
+            raise FanqieError("offset 必须 >= 0")
+        if not (1 <= limit <= 100):
+            raise FanqieError("limit 必须在 1..100")
+        if offset:
+            params["offset"] = offset
+        if limit != 20:
+            params["limit"] = limit
+        payload = self._app_get("/reading/bookapi/bookmall/tab/v:version/", params)
+        data = payload.get("data") or {}
+        tabs = []
+        for item in data.get("tab_item") or []:
+            tabs.append({
+                "tab_type": item.get("tab_type"),
+                "title": item.get("title"),
+                "client_tab_type": item.get("client_tab_type"),
+                "bookstore_id": item.get("bookstore_id"),
+                "client_template": item.get("client_template"),
+            })
+        selected = None
+        for item in data.get("tab_item") or []:
+            if item.get("cell_data"):
+                selected = item
+                break
+        selected = selected or (data.get("tab_item") or [{}])[0]
+        extracted = _extract_ugc_content(selected.get("cell_data") or [])
+        return {
+            "source": "app_community_square",
+            "tab_type": selected.get("tab_type"),
+            "tab_title": selected.get("title"),
+            "bookstore_id": selected.get("bookstore_id"),
+            "tabs": tabs,
+            "posts": extracted["posts"],
+            "topics": extracted["topics"],
+            "book_groups": extracted["book_groups"],
+            "modules": extracted["modules"],
+            "count": len(extracted["posts"]),
+            "has_more": bool(selected.get("has_more")),
+            "next_offset": selected.get("next_offset"),
+            "session_id": str(selected.get("session_id") or ""),
+            "offset": offset,
+            "limit": limit,
+            "query": params,
+        }
+
+    def book_circle_desc(self, book_id):
+        """单本书的书圈入口（forum/desc）。"""
+        book_id = str(book_id).strip()
+        if not book_id.isdigit():
+            raise FanqieError("book_id 必须是数字")
+        params = {
+            "relative_id": book_id, "relative_type": 1, "source_type": 1,
+            "count": 0, "query_gender": 0, "last_enter_time": 0,
+        }
+        payload = self._app_get("/reading/ugc/forum/desc/v:version/", params)
+        data = payload.get("data") or {}
+        forum = normalize_forum(data.get("forum") or {})
+        topic = normalize_ugc_topic(data.get("topic")) if isinstance(data.get("topic"), dict) else None
+        posts = []
+        seen = set()
+        for item in data.get("post_data") or []:
+            post = normalize_ugc_post(item)
+            if post and post["post_id"] not in seen:
+                seen.add(post["post_id"])
+                posts.append(post)
+        return {
+            "source": "app_forum_desc",
+            "book_id": book_id,
+            "has_forum": bool(forum),
+            "forum": forum,
+            "topic": topic,
+            "posts": posts,
+            "enter_msg": data.get("enter_msg"),
+            "scroll_bar": data.get("scroll_bar"),
+            "basic_style": data.get("basic_style"),
+        }
+
+    def book_circle_detail(self, forum_id):
+        """书圈详情（forum/detail）。"""
+        forum_id = str(forum_id).strip()
+        if not forum_id.isdigit():
+            raise FanqieError("forum_id 必须是数字")
+        params = {
+            "forum_id": forum_id, "source_type": 1,
+            "query_gender": 0, "last_enter_time": 0,
+        }
+        payload = self._app_get("/reading/ugc/forum/detail/v:version/", params)
+        data = payload.get("data") or {}
+        forum = normalize_forum(data.get("forum") or {})
+        try:
+            book = normalize_book(data.get("book_info")) if isinstance(data.get("book_info"), dict) else None
+        except Exception:
+            book = None
+        author = data.get("author") if isinstance(data.get("author"), dict) else None
+        author_out = None
+        if author:
+            author_out = {
+                "author_id": str(first_value(author, "author_id", "id") or ""),
+                "name": str(first_value(author, "author_name", "name") or ""),
+                "avatar": normalize_cover(first_value(author, "avatar_url", "avatar", "author_avatar")),
+            }
+        other_forums = []
+        for item in data.get("other_forum") or []:
+            if isinstance(item, dict) and isinstance(item.get("forum"), dict):
+                other_forums.append(normalize_forum(item["forum"]))
+            elif isinstance(item, dict):
+                other_forums.append(normalize_forum(item))
+        return {
+            "source": "app_forum_detail",
+            "forum_id": forum_id,
+            "has_forum": bool(forum),
+            "forum": forum,
+            "book": book,
+            "author": author_out,
+            "other_forums": [f for f in other_forums if f],
+            "has_wiki": bool(data.get("has_wiki")),
+            "is_book_completed": data.get("is_book_completed"),
+            "fan_ranklist_schema": data.get("fan_ranklist_schema"),
+        }
+
+    def book_circle_feed(self, book_id=None, forum_id=None, tab="recommend",
+                         sort="common", offset=0, limit=10):
+        """单本书书圈帖子流（bookmall/cell/change?from=forum_double_col）。
+
+        7.5.1.32 真机确认：不再走 forum/get_mixed；tab_type 54/50/51，
+        推荐下的 综合/最热/最新 用 selected_items 的 recommend_common /
+        recommend_hot / recommend_create_time 区分，没有单独的 sort 字段。
+        """
+        book_id = str(book_id).strip() if book_id not in (None, "") else None
+        forum_id = str(forum_id).strip() if forum_id not in (None, "") else None
+        if not book_id and not forum_id:
+            raise FanqieError("book_circle_feed 需要 book_id 或 forum_id")
+        if book_id is not None and not book_id.isdigit():
+            raise FanqieError("book_id 必须是数字")
+        if forum_id is not None and not forum_id.isdigit():
+            raise FanqieError("forum_id 必须是数字")
+        tab_key = str(tab or "recommend")
+        if tab_key not in BOOK_CIRCLE_TAB_MAP:
+            raise FanqieError("书圈 tab 只支持 推荐(recommend)、创作(creation)、作者下场(author)")
+        tab_key = BOOK_CIRCLE_TAB_MAP[tab_key]
+        sort_key = str(sort or "common")
+        if sort_key not in BOOK_CIRCLE_SORT_MAP:
+            raise FanqieError("推荐排序只支持 综合(common)、最热(hot)、最新(new)")
+        sort_key = BOOK_CIRCLE_SORT_MAP[sort_key]
+        offset = int(offset)
+        limit = int(limit)
+        if offset < 0:
+            raise FanqieError("offset 必须 >= 0")
+        if not (1 <= limit <= 50):
+            raise FanqieError("limit 必须在 1..50")
+
+        if book_id and not forum_id:
+            desc = self.book_circle_desc(book_id)
+            forum = desc.get("forum") or {}
+            forum_id = str(forum.get("forum_id") or "")
+            if not forum_id:
+                return {
+                    "source": "app_book_circle_feed", "book_id": book_id,
+                    "forum_id": "", "has_forum": False, "posts": [],
+                    "topics": [], "book_groups": [], "modules": [],
+                    "count": 0, "has_more": False, "next_offset": None,
+                    "session_id": "", "tab": tab_key, "sort": sort_key,
+                    "offset": offset, "limit": limit,
+                }
+        elif forum_id and not book_id:
+            detail = self.book_circle_detail(forum_id)
+            forum = detail.get("forum") or {}
+            book_id = str(forum.get("relative_id") or (detail.get("book") or {}).get("book_id") or "")
+            if not book_id:
+                raise FanqieError("无法从 forum_id 解析 related_book_id，请同时传 book_id")
+
+        spec = BOOK_CIRCLE_TABS[tab_key]
+        params = {
+            "cell_id": BOOK_CIRCLE_FEED_CELL,
+            "from": "forum_double_col",
+            "algo_type": 710,
+            "tab_type": spec["tab_type"],
+            "source_tab_type": 0,
+            "forum_id": forum_id,
+            "related_book_id": book_id,
+            "offset": offset,
+            "limit": limit,
+            "change_type": 1,
+            "client_template": 12,
+            "client_req_type": 1 if offset == 0 else 2,
+            "forum_payload_version": 1,
+            "forum_switch_closed": 0,
+            "cell_sub_id": 0,
+            "web_page_version_code": 0,
+            "page": 0,
+            "genre": 0,
+            "genre_type": 0,
+            "book_comment_id": 0,
+        }
+        if tab_key == "recommend":
+            params["selected_items"] = BOOK_CIRCLE_SORTS[sort_key]["selected_items"]
+        payload = self._app_get("/reading/bookapi/bookmall/cell/change/v:version/", params)
+        data = payload.get("data") or {}
+        cell_view = data.get("cell_view") or {}
+        extracted = _extract_ugc_content(cell_view.get("cell_data") or [])
+        return {
+            "source": "app_book_circle_feed",
+            "book_id": book_id,
+            "forum_id": forum_id,
+            "has_forum": True,
+            "cell_name": cell_view.get("cell_name"),
+            "cell_id": cell_view.get("cell_id"),
+            "tab": tab_key,
+            "sort": sort_key if tab_key == "recommend" else None,
+            "selected_items": params.get("selected_items"),
+            "posts": extracted["posts"],
+            "topics": extracted["topics"],
+            "book_groups": extracted["book_groups"],
+            "modules": extracted["modules"],
+            "count": len(extracted["posts"]),
+            "has_more": bool(data.get("has_more")),
+            "next_offset": data.get("next_offset"),
+            "session_id": str(data.get("session_id") or ""),
+            "offset": offset,
+            "limit": limit,
+            "query": params,
+        }
+
+    def book_circle_square(self, tab_type=1):
+        """书圈广场（forum/square）。tab_type: 1 全部圈子 / 3 最近浏览 / 2 我订阅。"""
+        payload = self._app_get("/reading/ugc/forum/square/v:version/", {})
+        data = payload.get("data") or {}
+        tabs = data.get("tab_info") or []
+        cells = []
+        raw_cells = data.get("cell_data") or {}
+        if isinstance(raw_cells, dict):
+            items = raw_cells.items()
+        else:
+            items = []
+        for key, cell_items in items:
+            categories = []
+            for item in cell_items or []:
+                if not isinstance(item, dict):
+                    continue
+                name = item.get("cell_name") or {}
+                if isinstance(name, dict):
+                    cell_id = name.get("cell_id")
+                    cell_name = name.get("name") or ""
+                else:
+                    cell_id = None
+                    cell_name = str(name or "")
+                forums = []
+                for entry in item.get("data") or []:
+                    if isinstance(entry, dict) and isinstance(entry.get("forum"), dict):
+                        forum = normalize_forum(entry["forum"])
+                        if forum:
+                            forum["data_type"] = entry.get("data_type")
+                            forums.append(forum)
+                categories.append({
+                    "cell_id": cell_id,
+                    "name": cell_name,
+                    "has_more": bool(item.get("has_more")),
+                    "forums": forums,
+                })
+            cells.append({"tab_type": str(key), "categories": categories})
+        return {
+            "source": "app_forum_square",
+            "tab_type": int(tab_type) if str(tab_type).isdigit() else 1,
+            "tabs": tabs,
+            "cells": cells,
+        }
+
+    def book_circle_square_cell(self, tab_type, cell_id, cell_name, offset=0, limit=20):
+        """书圈广场单个圈子分页（forum/square_cell）。"""
+        tab_type = int(tab_type)
+        cell_id = int(cell_id)
+        offset = int(offset)
+        limit = int(limit)
+        if offset < 0:
+            raise FanqieError("offset 必须 >= 0")
+        if not (1 <= limit <= 50):
+            raise FanqieError("limit 必须在 1..50")
+        body = {
+            "tab_type": tab_type,
+            "cell_name": {"name": str(cell_name or ""), "cell_id": cell_id},
+            "offset": offset,
+            "limit": limit,
+        }
+        payload = self._app_post_json("/reading/ugc/forum/square_cell/v:version/", body)
+        data = payload.get("data") or {}
+        cell = data.get("cell_data") or {}
+        forums = []
+        for entry in (cell.get("data") if isinstance(cell, dict) else []) or []:
+            if isinstance(entry, dict) and isinstance(entry.get("forum"), dict):
+                forum = normalize_forum(entry["forum"])
+                if forum:
+                    forum["data_type"] = entry.get("data_type")
+                    forums.append(forum)
+        return {
+            "source": "app_forum_square_cell",
+            "tab_type": tab_type,
+            "cell_id": cell_id,
+            "cell_name": cell_name,
+            "forums": forums,
+            "count": len(forums),
+            "has_more": bool(data.get("has_more")),
+            "next_offset": data.get("offset"),
+            "session_id": str(data.get("session_id") or ""),
+            "offset": offset,
+            "limit": limit,
         }
 
     # ---- 下载 ---------------------------------------------------------

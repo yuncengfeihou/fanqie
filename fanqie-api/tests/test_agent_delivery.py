@@ -545,7 +545,7 @@ class AgentDeliveryTests(unittest.TestCase):
                 init = proc.initialize()
                 self.assertEqual(init["result"]["serverInfo"]["version"], "0.6.0")
                 tools = proc.list_tools()
-                self.assertEqual(len(tools), 18)
+                self.assertEqual(len(tools), 20)
                 catalog = proc.tool("catalog")
                 self.assertEqual(catalog["server"]["version"], "0.6.0")
                 self.assertEqual(catalog["counts"]["app_ranks"], 65)
@@ -557,7 +557,7 @@ class AgentDeliveryTests(unittest.TestCase):
             finally:
                 stderr = proc.close()
             self.assertEqual(stderr.strip(), "", "正常调用时 stderr 不应有日志：%r" % stderr[:500])
-            print("[A03] 中文+空格路径解压、无关 cwd、清空 FANQIE_*/PYTHONPATH 后 stdio 初始化/18 工具/catalog/app_rank 成功；导入均来自解压副本")
+            print("[A03] 中文+空格路径解压、无关 cwd、清空 FANQIE_*/PYTHONPATH 后 stdio 初始化/20 工具/catalog/app_rank 成功；导入均来自解压副本")
 
     def test_A04_tool_contract_and_catalog_variants(self):
         ensure_dist()
@@ -565,11 +565,11 @@ class AgentDeliveryTests(unittest.TestCase):
         base_tools = baseline["tools"]
         base_by_name = {t["name"]: t for t in base_tools}
         base_names = [t["name"] for t in base_tools]
-        expected_changed_desc = {"local_bookshelf", "download_book", "search", "book_comments", "book_detail"}
+        expected_changed_desc = {"local_bookshelf", "download_book", "search", "book_comments", "book_detail", "catalog", "categories", "app_category_books", "app_rank", "web_rank"}
         expected_changed_props = {
             "local_bookshelf": {"output_dir"}, "download_book": {"output_dir"},
             "app_rank": {"prepare_export"}, "web_rank": {"prepare_export"},
-            "app_category_books": {"prepare_export"},
+            "app_category_books": {"prepare_export", "new_page", "category_type", "genre_type", "gender"},
             "web_category_books": {"prepare_export"}, "recommend": {"prepare_export"},
             # book_comments.include_raw: 1.2.1 S6 description clarifies that
             # include_raw is single-page only and incompatible with pages>1
@@ -577,8 +577,13 @@ class AgentDeliveryTests(unittest.TestCase):
             "search": {"pages", "prepare_export", "selected_items", "search_source_id", "clicked_content"},
             "book_comments": {"pages", "include_raw"},
             "book_detail": {"fields"},
+            "categories": {"legacy", "source", "tab", "dimension"},
         }
-        new_tool_names = {"export_books", "download_job", "batch_book_detail", "complete_rank", "author_works", "book_topics"}
+        expected_changed_values = {
+            "categories": {"source": "app_new"},
+            "app_category_books": {"new_page": True},
+        }
+        new_tool_names = {"export_books", "download_job", "batch_book_detail", "complete_rank", "author_works", "book_topics", "community_square", "book_circle"}
         expected_changed_schema_keys = {"book_detail": {"oneOf"}}
         source_catalog = None
         with tempfile.TemporaryDirectory(prefix="fanqie_variants_") as tmp:
@@ -621,12 +626,18 @@ class AgentDeliveryTests(unittest.TestCase):
                                                   "%s %s.%s 未记录的新增参数" %
                                                   (label, tool["name"], prop))
                                 else:
-                                    self.assertEqual({k: v for k, v in pnew.items()
-                                                      if k != "description"},
-                                                     {k: v for k, v in pold.items()
-                                                      if k != "description"},
-                                                     "%s %s.%s 非说明字段改变" %
-                                                     (label, tool["name"], prop))
+                                    allowed = expected_changed_values.get(tool["name"], {})
+                                    if prop in allowed:
+                                        self.assertEqual(pnew.get("default"), allowed[prop],
+                                                         "%s %s.%s 新默认值" %
+                                                         (label, tool["name"], prop))
+                                    else:
+                                        self.assertEqual({k: v for k, v in pnew.items()
+                                                          if k != "description"},
+                                                         {k: v for k, v in pold.items()
+                                                          if k != "description"},
+                                                         "%s %s.%s 非说明字段改变" %
+                                                         (label, tool["name"], prop))
                                 self.assertIn("description", pnew)
                         self.assertEqual(changed_props, expected_changed_props.get(tool["name"], set()),
                                          "%s %s 未记录的 Schema 字段变化" % (label, tool["name"]))
@@ -649,8 +660,16 @@ class AgentDeliveryTests(unittest.TestCase):
                     self.assertEqual(sorted(cat.keys()),
                                      sorted(baseline["catalog_keys_sorted"] +
                                             ["book_detail_projection_fields",
-                                             "batch_book_detail_defaults"]), label)
-                    self.assertEqual(cat["counts"], baseline["catalog_counts"], label)
+                                             "batch_book_detail_defaults",
+                                             "baseline", "book_circle",
+                                             "community_square_tabs", "complete_ranks"]), label)
+                    self.assertEqual(cat["counts"], {
+                        "app_ranks": 65, "groups": 10,
+                        "complete_ranks": 18, "complete_novel_ranks": 11,
+                        "complete_pub_ranks": 7, "app_new_tabs": 12,
+                        "search_tabs": 10, "community_square_tabs": 4,
+                        "book_circle_tabs": 3,
+                    }, label)
                     compact = [{"key": r["key"], "group": r["group"], "label": r["label"],
                                 "algo_type": r.get("algo_type")} for r in cat["app_ranks"]]
                     self.assertEqual(compact, baseline["catalog_app_ranks"], label)

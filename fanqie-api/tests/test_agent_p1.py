@@ -566,13 +566,14 @@ class SchemaAndLegacyContractTests(McpContractBase):
         response = M._handle_request({"method": "tools/list", "params": {}})
         tools = response["tools"]
         names = [tool["name"] for tool in tools]
-        self.assertEqual(len(names), 18)
+        self.assertEqual(len(names), 20)
         self.assertEqual(set(names), {
             "catalog", "app_rank", "web_rank", "categories",
             "app_category_books", "web_category_books", "recommend",
             "search", "book_detail", "batch_book_detail", "book_comments",
             "local_bookshelf", "download_book", "export_books", "download_job",
             "complete_rank", "author_works", "book_topics",
+            "community_square", "book_circle",
         })
         self.assertEqual(names[:10], [
             "catalog", "app_rank", "web_rank", "categories",

@@ -75,17 +75,17 @@ python -X utf8 fanqie_mcp.py
 - `mcp_config.json` 只声明 `fanqie` 一个 stdio 服务：`command: python`，`args: ["-B","-X","utf8","${PLUGIN_ROOT}/fanqie_mcp.py"]`；运行数据目录通过 `${PLUGIN_DATA}` 注入到 `FANQIE_BOOKSHELF_DIR`、`FANQIE_DOWNLOAD_DIR`、`FANQIE_EXPORT_DIR`、`FANQIE_JOB_DIR` 与 `FANQIE_DEVICE_CACHE`，不写入插件目录。
 - 侧边栏面板位于 `sidecars/status/`（`sidecar.json` + `main.mjs` + 原生 JS/CSS）：只读显示 MCP/插件状态、本地书架、后台下载任务、下载 TXT、数据目录与本地 Web 状态；快捷入口把指令发送到当前/新对话，由 Agent 调用 MCP 工具，不直接修改数据。
 - 更新：在 `fanqie-api/` 根运行 `python -B -X utf8 tools/build_agent_packages.py --sync-bundles` 同步生成副本（不改 `dist/`），再复制 `antigravity-plugin/fanqie-novel/` 到 `~/.gemini/config/plugins/fanqie-novel/`；`--check` 会校验插件副本与权威源一致。
-- 同一宿主只启用 `skills/fanqie-novel/SKILL.md` 这份标准 Skill，不要同时安装兼容版 `fanqie-novel-api`。新会话或重载后在 Antigravity 的 **Additional Options (...) > MCP Servers** 确认 `fanqie` 已连接并列出 15 个工具。
+- 同一宿主只启用 `skills/fanqie-novel/SKILL.md` 这份标准 Skill，不要同时安装兼容版 `fanqie-novel-api`。新会话或重载后在 Antigravity 的 **Additional Options (...) > MCP Servers** 确认 `fanqie` 已连接并列出 20 个工具。
 
-### MCP 工具表（P1/P2 共 15 个，2026-12-25）
+### MCP 工具表（当前候选 20 个，2027-01-01；1.3.0 签收时 18 个）
 
 | 工具（DSH 前缀 `mcp__fanqie__`） | 参数要点 | 返回/用途 |
 |---|---|---|
-| `catalog` | 无 | 65 个 App 榜单 key、10 组、Tab/来源映射与所有翻页提示。**建议首先调用** |
+| `catalog` | 无 | 7.5.1.32 小说 11 榜（`complete_*`）、旧 65 榜、广场/书圈 tab、Tab/来源映射与翻页提示。**建议首先调用** |
 | `app_rank` | `rank`、可选 `group/offset/limit/pages(1–10)/page_index/category_id/session_id/detail/include_categories/prepare_export` | App 榜单（含分类子榜、听书/知识/经典/特色/礼物）；`pages>1` 自动连续翻页并去重；`detail=brief` 默认只回核心字段，`full` 保留全部归一化字段；`prepare_export=true` 生成快照 |
 | `web_rank` | `category`（数字或中文名）、`gender`、`rank_type(reading/new)`、`offset/limit/rank_version/detail/prepare_export` | Web 阅读榜/新书榜 + 总数；支持单页快照 |
-| `categories` | `source(web/app_legacy/app_new)`、`gender/label`、`tab/dimension/include_atoms/include_urls/need_hot/include_descriptions` | Web 分类树；App 旧 194 卡；App 7.1.5+ 新分类页。新分类页先返回 9 维摘要，传 `dimension`（或 `include_atoms=true`）才回原子，控制返回体积 |
-| `app_category_books` | `category`（数字 ID；旧模式可中文名）、`gender`、`new_page`、`category_type`、`selected_items`、`selected_item_from_front_page`、`front_source`、`genre_type`、`offset/limit/sort/status/word_number/sub_category/algo_type/session_id/detail/prepare_export` | App 分类落地页，旧/Web ID 或 715 新分类页；新分类页请从 `categories(app_new)` 原子复制参数；支持单页快照 |
+| `categories` | `source(web/app_legacy/app_new)`、`gender/label`、`tab/dimension/include_atoms/include_urls/need_hot/include_descriptions`、`legacy` | 默认 `source=app_new`（7.5.1.32 新分类页，6 tab/4 维）；`legacy=true` 取旧 8 tab/9 维；Web 分类树与旧 194 卡保留。新分类页先返回维度摘要，传 `dimension`（或 `include_atoms=true`）才回原子，控制返回体积 |
+| `app_category_books` | `category`（数字 ID；旧模式可中文名）、`gender`、`new_page`（默认 true）、`category_type`（7.5.1.32 可省略）、`selected_items`、`selected_item_from_front_page`、`front_source`、`genre_type`、`offset/limit/sort/status/word_number/sub_category/algo_type/session_id/detail/prepare_export` | App 分类落地页，默认 7.5.1.32 新分类页；旧/Web ID 用 `new_page=false`；新分类页请从 `categories(app_new)` 原子复制参数；支持单页快照 |
 | `web_category_books` | `category`、`gender`、`page_index/limit`、`sort`、`creation_status/word_count/book_type/detail/prepare_export` | Web 书库分页/筛选；支持单页快照 |
 | `recommend` | `source(home/tab/plan/book)`；`tab` 用 `tab_type`，`book` 用 `book_id/offset/limit/session_id/detail/prepare_export` | 首页模块、底部 Tab、新书首秀、按书推荐；**仅 `source="book"` 支持 `prepare_export`**，按书推荐可用返回的 `next_offset` 继续 |
 | `search` | `query`、`mode(books/suggest)`、`tab_type`、`offset`、`search_id`、`passback`、`detail`、`pages(1..10)`、`prepare_export` | 搜索联想或书籍；`pages=1` 且未准备快照时保持旧结构，多页或准备快照时返回顶层 `books`、`count`、身份/续页字段与 `page_summary`；停止原因在 `page_summary.stop_reason`，续查原样带 `resume` 中的 offset/search_id/passback。`mode="suggest"` 仅单页：省略 `pages` 或显式 `pages=1` 等价（显式 `prepare_export=false` 也可），`pages=2..10`、`0/11`、布尔/小数/null 与 `prepare_export=true` 拒绝且零上游请求 |
@@ -96,10 +96,15 @@ python -X utf8 fanqie_mcp.py
 | `download_book` | `book_id`、`output_dir`、`start_chapter/end_chapter`、`indent/overwrite`、`preview_chars` | 下载整本或章节范围 TXT，返回 `path/bytes/chapters/chars/missing` 等；默认 `overwrite=false`；可选返回开头预览。本地写入工具 |
 | `export_books` | `snapshot_id`、`format(json/csv)`、`filename`、`overwrite=false`、`allow_partial=false` | 将查询返回的 `export_snapshot.snapshot_id` 导出为 JSON 或 CSV；不联网、不重新查书。快照限 **1000 行 / 4 MiB / 8 份 / 10 分钟**，正常空结果可导出；默认不覆盖，部分结果须显式 `allow_partial=true` |
 | `download_job` | `action(submit/get/list/cancel)`、`book_id`、`job_id`、`start_chapter/end_chapter`、`indent`、`output_dir`、`overwrite`、`limit` | 后台单书 TXT 任务；提交非阻塞，状态/进度/结果/错误为稳定字段，取消幂等，重启遗留任务不自动续跑；状态目录用 `FANQIE_JOB_DIR`，TXT 目录仍用 `output_dir`/`FANQIE_DOWNLOAD_DIR` |
+| `complete_rank` | `mode(catalog/rank)`、`rank`、`section`、`offset/limit/pages/sub_cell/session_id/detail/prepare_export` | 7.5.1.32 完整榜单：小说 11（唯一权威）+ 出版 7；作者榜返回 `authors`、书荒榜返回 `topics`；巅峰子榜用 `sub_cell` |
+| `author_works` | `author_id`、`offset/limit` | 作者作品；`author_id` 可传作者榜的 AuthorId 或 `2_<AuthorId>` |
+| `book_topics` | `action(rank/detail/posts)`、`topic_id`、`offset/limit/count/sort/session_id` | 旧书荒榜/话题/帖子（历史/兼容入口）；新广场用 `community_square` |
+| `community_square` | `tab(综合/书荒/讨论/创作 或 40–43)`、`offset/limit` | 7.5.1.32 广场四 tab；返回 posts/topics/book_groups/modules/tabs；续页用返回的 next_offset/resume |
+| `book_circle` | `action(square/square_cell/desc/detail/feed)`、`tab`、`tab_type`、`sort`、`book_id`、`forum_id`、`cell_id`、`cell_name`、`offset/limit` | 7.5.1.32 书圈：广场、圈子分页、单本书 desc/detail、帖子流（推荐/创作/作者下场；综合/最热/最新） |
 
 设计约束：
 
-- **工具描述短，参数 schema 完整**；`catalog` 负责发现 65 个 key，避免 65 个工具或把榜单清单堆进每个描述。
+- **工具描述短，参数 schema 完整**；`catalog` 负责发现 7.5.1.32 小说 11 榜、旧 65 榜与广场/书圈 key，避免 65 个工具或把榜单清单堆进每个描述。
 - **输出有界**：列表默认 `detail=brief`（只保留 book_id/书名/作者/分类/状态/评分/字数/在读/名次）；`full` 才返回全部归一化字段；`categories(app_new)` 默认只给维度摘要；`book_detail` 默认不含 `raw`。长列表仍建议用 `limit` 或 `pages` 控制。
 - **状态型翻页显式返回，三类来源不可混用**：App 榜单/推荐按返回的 `pagination.next_offset` + `pagination.session_id` 续页（MCP `pages` 可自动接续；推荐、完本等已支持多页，部分榜只有首屏或后页重复）；搜索必须整体传回 `search_id` + `passback` + `offset=next_offset`（MCP `search` 同理，只给 offset 会重复首页；CLI `--pages` / MCP `pages` 可自动接续）；书评 `smart/latest` 用 `next_cursor` 传给 `cursor`/MCP `cursor`，不能套用前两者。不要假装无状态分页，也不要以一页样本声称完整列表。
 - **错误分层**：参数错误通过工具结果 `isError=true` 返回中文原因；协议层未知方法按 JSON-RPC 返回错误；服务本身不会因一轮坏参数退出。
@@ -193,7 +198,7 @@ python -X utf8 $wrap download 7297316760233970688 --out downloads --start 1 --en
 - `rank --pages N` 支持 App 可翻页榜；`--category-id` 仅部分榜生效；分类子榜默认 `37`。
 - `search` 真实翻页必须带 `--search-id`、`--passback`、`--offset`，或直接 `--pages N`；只传 offset 会重复第一页。
 - App 榜单无损翻页保持 `--limit 30`（MCP 的 `limit=30`）；更小的 `limit` 只会截断服务端已按 30 本切好的当页，`next_offset` 仍按 30 前进，未显示的书不会在下一页补齐。
-- 新分类页必须把 `categories --app-mode new` 返回的数字 ID、`--category-type`、`--selected-items`、`--selected-item-from-front-page` 搭配使用。
+- 新分类页必须把 `categories` 返回的数字 ID、`selected_items`、`selected_item_from_front_page` 搭配使用；7.5.1.32 响应可能不下发 `category_type`，此时省略，不要硬套旧 7.1.5+ 的男生=7/女生=8；旧 8 tab/9 维用 `legacy=true` 查看。
 - CLI 输出可 `--format json --out X.json`，再用 `download --input-json X.json --out DIR --limit N` 批量下载；抓取时可加 `--download DIR --max-download N`。
 - 已有 `tomato-novel-download` 技能仍可专门用于下载；**兼容版**技能与它可并存，但兼容版与标准 Skill `fanqie-novel` 不应同时启用。
 - **共享目录/下载优先级（兼容版）**：`--shelf-dir` > `FANQIE_BOOKSHELF_DIR` > cwd `bookshelf/`；`download --out`/`--download` > `FANQIE_DOWNLOAD_DIR` > cwd `downloads/`。相对环境值按进程 cwd；未设置不自动共享；已有同名 TXT 不加 `--overwrite` 不写并保留原文件。

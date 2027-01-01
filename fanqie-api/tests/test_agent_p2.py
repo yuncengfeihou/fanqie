@@ -245,9 +245,10 @@ class SchemaAndLegacyTests(P2ContractBase):
         response = M._handle_request({"method": "tools/list", "params": {}})
         tools = response["tools"]
         names = [tool["name"] for tool in tools]
-        self.assertEqual(len(names), 18)
+        self.assertEqual(len(names), 20)
         self.assertEqual(set(names), ORIGINAL_TOOLS | {
             "batch_book_detail", "complete_rank", "author_works", "book_topics",
+            "community_square", "book_circle",
         })
         self.assertEqual(names[:9], [
             "catalog", "app_rank", "web_rank", "categories",

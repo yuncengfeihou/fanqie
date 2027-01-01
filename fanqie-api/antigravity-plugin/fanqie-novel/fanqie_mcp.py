@@ -388,7 +388,7 @@ def _pagination(result):
 # 工具实现
 # ---------------------------------------------------------------------------
 APP_NEW_TABS = {
-    "女生": 0, "男生": 1, "出版": 2, "有声": 3, "视频": 4, "漫画": 5,
+    "女生": 0, "男生": 1, "出版": 2, "有声": 3, "听书": 3, "视频": 4, "漫画": 5,
     "短剧": 6, "全部": 8, "经典": 9, "知识": 10, "漫剧": 11,
 }
 SEARCH_TABS = {
@@ -411,6 +411,17 @@ def tool_catalog(args):
     counts = Counter(row.get("group") for row in ranks)
     groups = [{"group": g, "label": label, "count": counts.get(g, 0)}
               for g, label in _display_groups() if counts.get(g, 0)]
+    complete_ranks = F.FanqieClient.app_complete_rank_catalog()
+    complete_compact = []
+    for row in complete_ranks:
+        complete_compact.append({
+            "key": row.get("key"), "group": row.get("group"),
+            "section": row.get("section"), "section_label": row.get("section_label"),
+            "label": row.get("label"), "algo_type": row.get("algo_type"),
+            "kind": row.get("kind"), "nested": bool(row.get("nested")),
+            "baseline": bool(row.get("baseline")),
+            "scope": row.get("scope"),
+        })
     compact_ranks = []
     for row in ranks:
         item = {
@@ -424,10 +435,42 @@ def tool_catalog(args):
         "server": {"name": SERVER_NAME, "version": SERVER_VERSION, "transport": "stdio"},
         "counts": {
             "app_ranks": len(ranks), "groups": len(groups),
+            "complete_ranks": len(complete_ranks),
+            "complete_novel_ranks": sum(1 for row in complete_ranks if row.get("baseline")),
+            "complete_pub_ranks": sum(1 for row in complete_ranks if not row.get("baseline")),
             "app_new_tabs": len(APP_NEW_TABS), "search_tabs": len(SEARCH_TABS),
+            "community_square_tabs": len(F.COMMUNITY_SQUARE_TABS),
+            "book_circle_tabs": len(F.BOOK_CIRCLE_TABS),
+        },
+        "baseline": {
+            "novel_rank": "complete_rank（7.5.1.32 小说 11 项；唯一权威小说榜）",
+            "legacy_app_rank": "app_rank（旧 65 榜；扩展研究层，不作默认竞争榜）",
+            "legacy_web_rank": "web_rank（Web 阅读/新书榜；扩展研究层，不作默认竞争榜）",
+            "new_category": "categories(source=app_new)（7.5.1.32 新分类页）",
+            "community_square": "community_square（广场四 tab：综合/书荒/讨论/创作）",
+            "book_circle": "book_circle（单本书书圈 + 书圈广场）",
         },
         "app_rank_groups": groups,
         "app_ranks": compact_ranks,
+        "complete_ranks": complete_compact,
+        "community_square_tabs": F.COMMUNITY_SQUARE_TABS,
+        "book_circle": {
+            "feed_cell_id": F.BOOK_CIRCLE_FEED_CELL,
+            "feed_route": "/reading/bookapi/bookmall/cell/change/v:version/?from=forum_double_col",
+            "tabs": [
+                {"tab": key, "label": spec["label"], "tab_type": spec["tab_type"]}
+                for key, spec in F.BOOK_CIRCLE_TABS.items()
+            ],
+            "sorts": [
+                {"sort": key, "label": spec["label"], "selected_items": spec["selected_items"]}
+                for key, spec in F.BOOK_CIRCLE_SORTS.items()
+            ],
+            "square_tabs": [
+                {"tab_type": 1, "name": "全部圈子"},
+                {"tab_type": 3, "name": "最近浏览"},
+                {"tab_type": 2, "name": "我订阅的"},
+            ],
+        },
         "recommend_sources": [
             {"source": "home", "description": "App 书城首页模块（排行榜/高分佳作/猜你喜欢）"},
             {"source": "tab", "description": "底部 Tab 推荐流，可选 tab_type"},
@@ -437,7 +480,7 @@ def tool_catalog(args):
         "recommend_tab_types": sorted({str(v) for v in F.APP_TAB_TYPES.values()}, key=int),
         "web_rank_types": ["reading", "new"],
         "web_genders": ["male", "female"],
-        "app_category_sources": ["app_legacy", "app_new"],
+        "app_category_sources": ["app_new", "app_legacy", "web"],
         "app_new_tabs": APP_NEW_TABS,
         "search_tabs": SEARCH_TABS,
         "book_comment_sorts": [
@@ -452,15 +495,17 @@ def tool_catalog(args):
         "book_detail_projection_fields": sorted(DP.ALLOWED_FIELDS),
         "batch_book_detail_defaults": list(DP.DEFAULT_BATCH_FIELDS),
         "hints": [
-            "App 榜单 rank 传 key（推荐 app_recommend、完本 app_completed、经典·名著 classic_classics、分类·新书 category_new_108 ...）。",
+            "App 榜单 rank 传 key（推荐 app_recommend、完本 app_completed、经典·名著 classic_classics、分类·新书 category_new_108 ...）。旧 65 榜是扩展研究层，不作默认小说榜。",
             "分类子榜 108/116/135 默认 category_id=37（穿越）；显式传 category_id=0 可能为空。",
             "App 榜单翻页：pages=1 返回 next_offset/session_id；下一次传 offset=next_offset 和 session_id；或增大 pages。无损翻页请保持 limit=30；limit 更小只会截断服务端按 30 本切好的当页，next_offset 仍按 30 前进。",
-            "Web 榜单/书库需先选主分类；可用 categories(source=web) 查 ID/名称。",
+            "Web 榜单/书库需先选主分类；可用 categories(source=web) 查 ID/名称；Web 榜单仅作扩展研究层。",
             "搜索翻页必须带上一页返回的 search_id 与 passback；只传 offset 会重复第一页。",
-            "App 7.4.9.32 完整榜单用 complete_rank（新 cell 7098235271900037133；小说 11 + 出版 7）；旧 65 榜继续用 app_rank 作为扩展研究层。complete_rank(mode='catalog') 列出 18 个 key，complete_rank(mode='rank', rank='complete_author') 返回 authors，rank='complete_topic' 返回 topics；巅峰榜用 sub_cell=月榜/男生榜/女生榜。",
+            "App 7.5.1.32 当前小说榜基线用 complete_rank：cell 7098235271900037133；小说 11 项（推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者）是唯一权威小说榜；出版 7 项仅保留为兼容/扩展，不属于网络小说基线。旧 65 榜继续用 app_rank 作为扩展研究层；Web 榜单继续用 web_rank 作为扩展研究层。complete_rank(mode='catalog') 列出全部 key 并标 baseline/scope；rank='complete_author' 返回 authors，rank='complete_topic' 返回 topics；巅峰榜用 sub_cell=月榜/男生榜/女生榜。",
             "搜索筛选传 selected_items（逗号分隔 selector_item_id，来自 search 的 selector_rows）；分类榜=先 search(mode='suggest') 取 category_suggestions[].search_source_id，再 search(mode='books', query=分类名, search_source_id=..., clicked_content='auto')。",
-            "作者作品用 author_works(author_id=AuthorId 或 2_AuthorId)；书荒榜/话题/帖子用 book_topics(action=rank|detail|posts)。书荒榜是 14 个话题，不是书籍榜。",
-            "新分类页：categories(source=app_new, tab=女生) 给维度摘要；指定 dimension 获取原子；把原子的 category_id/category_type/selected_items/selected_item_from_front_page 传给 app_category_books(new_page=true, ...)。",
+            "作者作品用 author_works(author_id=AuthorId 或 2_AuthorId)；旧书荒榜/话题/帖子用 book_topics(action=rank|detail|posts)。书荒榜是 14 个话题，不是书籍榜。",
+            "新分类页：categories(source=app_new) 默认新分类页；7.5.1.32 当前 6 个频道 tab（男生/女生/听书/出版/短剧/漫画），男生 4 个维度（热门/主题/角色/情节）；指定 dimension 获取原子；把原子的 category_id/category_type/selected_items/selected_item_from_front_page 传给 app_category_books(new_page=true, ...)。旧模式用 new_page=false。",
+            "广场四 tab 用 community_square(tab=综合|书荒|讨论|创作)：bookmall/tab?from=community_square，tab_type 40-43；不是书圈 forum/square。",
+            "书圈用 book_circle(action=square|square_cell|desc|detail|feed)：书圈广场 forum/square；单本书 book_id 经 forum/desc 找 forum_id；帖子流 7.5.1.32 走 bookmall/cell/change?from=forum_double_col，tab=推荐/创作/作者下场（tab_type 54/50/51），推荐下 sort=综合/最热/最新 对应 selected_items=recommend_common/hot/create_time；不是 forum/get_mixed。",
             "书籍详情 include_raw=true 才会返回 218 个字段原文；默认还会附带点评人数/书评条数（include_comments=false 可关闭）。指定 fields 时仅允许 book_id/fields/include_comments，按字段推导是否请求书评统计。",
             "batch_book_detail 接受 1--20 个字符串书号，按首次出现顺序去重并记录 input_indices；fields 省略使用默认组，显式 include_comments=false 从默认组移除统计。全批失败仍返回可解析批量 JSON。",
             "书评：book_comments 默认 sort=smart 返回统计；续页把上一页 next_cursor 传回 cursor。sort=latest 不返回统计。comment_count 是书评条数（接口 total），score_count 是点评人数（extra.score_cnt），两者不是同一指标。",
@@ -646,9 +691,9 @@ def _compact_atom(atom, include_urls):
 def tool_categories(args):
     _check_args(args, (
         "source", "gender", "label", "tab", "dimension", "include_atoms",
-        "include_urls", "need_hot", "include_descriptions",
+        "include_urls", "need_hot", "include_descriptions", "legacy",
     ))
-    source = _arg_choice(args, "source", ("web", "app_legacy", "app_new"), default="web")
+    source = _arg_choice(args, "source", ("web", "app_legacy", "app_new"), default="app_new")
     include_descriptions = _arg_bool(args, "include_descriptions", False)
     client = get_client()
     if source == "web":
@@ -700,11 +745,14 @@ def tool_categories(args):
     include_atoms = _arg_bool(args, "include_atoms", False)
     include_urls = _arg_bool(args, "include_urls", False)
     need_hot = _arg_bool(args, "need_hot", False)
-    result = client.app_category_front_new(tab=tab_id, need_hot=need_hot)
+    legacy = _arg_bool(args, "legacy", False)
+    result = client.app_category_front_new(tab=tab_id, need_hot=need_hot, legacy=legacy)
     dims = result.get("dimensions") or []
     names = [str(d.get("name") or "") for d in dims]
     out = {
         "source": "app_category_front_715",
+        "config": result.get("config"),
+        "legacy": bool(result.get("legacy")),
         "selected_tab": result.get("selected_tab"),
         "tabs": result.get("tabs") or [],
         "tab_type_list": result.get("tab_type_list") or [],
@@ -715,6 +763,8 @@ def tool_categories(args):
     }
     if dimension:
         picked = [d for d in dims if str(d.get("name")) == dimension]
+        if not picked and dimension == "热门":
+            picked = [d for d in dims if str(d.get("name")) == "热门标签"]
         if not picked:
             raise ToolInputError("未知筛选维度：%s；当前 Tab 可用：%s" % (
                 dimension, "、".join(names)))
@@ -749,7 +799,7 @@ def tool_app_category_books(args):
     category_raw = _arg_scalar_text(args, "category", default=None)
     if category_raw is None:
         raise ToolInputError("缺少必填参数：category（数字分类 ID）")
-    new_page = _arg_bool(args, "new_page", False)
+    new_page = _arg_bool(args, "new_page", True)
     gender = _arg_text(args, "gender", allowed=("male", "female", "neutral"))
     if gender is None:
         gender = "neutral" if new_page else "male"
@@ -1373,6 +1423,8 @@ def tool_complete_rank(args):
                 "section": section, "label": spec["label"],
                 "genre_tab": spec["genre_tab"],
                 "count": sum(1 for r in rows if r["section"] == section),
+                "baseline": section == "novel",
+                "scope": "network_novel" if section == "novel" else "extension",
             })
         return {
             "source": "app_complete_rank_catalog",
@@ -1380,9 +1432,13 @@ def tool_complete_rank(args):
             "sections": groups,
             "ranks": rows,
             "note": (
-                "完整榜单是 App 7.4.9.32 新 cell（7098235271900037133）的 App 对齐层；"
-                "旧 65 榜用 app_rank（扩展研究层）。作者榜/书荒榜分别返回 authors/topics，"
-                "不是 books；作者作品用 author_works，书荒话题详情/帖子用 book_topics。"
+                "7.5.1.32 当前小说榜基线是 cell 7098235271900037133 的小说 11 项"
+                "（推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者）；"
+                "出版 7 项保留为兼容/扩展，不属于网络小说基线。"
+                "旧 65 榜用 app_rank（扩展研究层），Web 榜用 web_rank（Web 扩展层）；"
+                "不要把这些层混在一起作默认竞争榜。作者榜/书荒榜分别返回 authors/topics，"
+                "不是 books；作者作品用 author_works，旧书荒话题详情/帖子用 book_topics；"
+                "广场四 tab 用 community_square，书圈用 book_circle。"
             ),
         }
     rank = _arg_required_text(args, "rank")
@@ -1599,6 +1655,208 @@ def tool_book_topics(args):
         has_more and resume is None, resume=resume, source="app_book_topic_posts")
     out["page_summary"] = summary
     out["resume"] = _list_resume(summary.get("resume"))
+    return out
+
+
+def _forum_square_tab(value):
+    if value is None:
+        return None
+    text = str(value).strip()
+    mapping = {"1": 1, "全部圈子": 1, "3": 3, "最近浏览": 3, "2": 2, "我订阅的": 2}
+    if text not in mapping:
+        raise ToolInputError("tab 只支持 1/全部圈子、3/最近浏览、2/我订阅的")
+    return mapping[text]
+
+
+def tool_community_square(args):
+    _check_args(args, ("tab", "offset", "limit"))
+    tab = _arg_scalar_text(args, "tab", default=None)
+    tab_type = None
+    if tab is not None:
+        if tab not in F.COMMUNITY_SQUARE_TAB_MAP:
+            raise ToolInputError("tab 只支持 综合(40)、书荒(41)、讨论(42)、创作(43) 或对应数字")
+        tab_type = F.COMMUNITY_SQUARE_TAB_MAP[tab]
+    offset = _arg_int(args, "offset", default=0, minimum=0)
+    limit = _arg_int(args, "limit", default=20, minimum=1, maximum=100)
+    client = get_client()
+    try:
+        result = client.community_square(tab=tab_type, offset=offset, limit=limit)
+    except F.FanqieError as exc:
+        raise ToolInputError(str(exc)) from None
+    return {
+        "source": result.get("source"),
+        "tab_type": result.get("tab_type"),
+        "tab_title": result.get("tab_title"),
+        "bookstore_id": result.get("bookstore_id"),
+        "tabs": result.get("tabs") or [],
+        "posts": result.get("posts") or [],
+        "topics": result.get("topics") or [],
+        "book_groups": result.get("book_groups") or [],
+        "modules": result.get("modules") or [],
+        "counts": {
+            "posts": len(result.get("posts") or []),
+            "topics": len(result.get("topics") or []),
+            "book_groups": len(result.get("book_groups") or []),
+        },
+        "pagination": _pagination(result),
+        "query": result.get("query"),
+        "note": (
+            "7.5.1.32 广场四 tab（bookmall/tab?from=community_square）；"
+            "不是书圈 forum/square。广场 tab 是服务端编排页，has_more/next_offset 原样返回。"
+        ),
+    }
+
+
+def tool_book_circle(args):
+    _check_args(args, (
+        "action", "book_id", "forum_id", "tab", "sort", "tab_type",
+        "cell_id", "cell_name", "offset", "limit",
+    ))
+    action = _arg_choice(
+        args, "action", ("square", "square_cell", "desc", "detail", "feed"),
+        default="square")
+    client = get_client()
+    offset = _arg_int(args, "offset", default=0, minimum=0)
+    limit = _arg_int(args, "limit", default=10, minimum=1, maximum=50)
+    if action == "square":
+        tab = _arg_scalar_text(args, "tab", default=None)
+        tab_type = _forum_square_tab(tab)
+        try:
+            result = client.book_circle_square(tab_type=tab_type or 1)
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+        cells = result.get("cells") or []
+        if tab_type is not None:
+            cells = [c for c in cells if str(c.get("tab_type")) == str(tab_type)]
+        return {
+            "source": result.get("source"),
+            "tab_type": tab_type or 1,
+            "tabs": result.get("tabs") or [],
+            "cells": cells,
+            "note": (
+                "书圈广场（forum/square）：全部圈子/最近浏览/我订阅；"
+                "单个圈子分页用 action=square_cell + tab_type + cell_id + cell_name。"
+                "最近浏览/我订阅在匿名状态下可能为空，不绕过登录。"
+            ),
+        }
+    if action == "square_cell":
+        tab_type = _arg_int(args, "tab_type", default=None, minimum=1)
+        if tab_type is None:
+            tab_type = _forum_square_tab(_arg_scalar_text(args, "tab", default=None))
+        if tab_type is None:
+            raise ToolInputError("square_cell 需要 tab_type（或 tab）")
+        cell_id = _arg_int(args, "cell_id", default=None, minimum=0)
+        cell_name = _arg_scalar_text(args, "cell_name", default=None)
+        if cell_id is None or cell_name is None:
+            raise ToolInputError("square_cell 需要 cell_id 和 cell_name")
+        try:
+            result = client.book_circle_square_cell(
+                tab_type, cell_id, cell_name, offset=offset, limit=limit)
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+        out = {
+            "source": result.get("source"),
+            "tab_type": result.get("tab_type"),
+            "cell_id": result.get("cell_id"),
+            "cell_name": result.get("cell_name"),
+            "forums": result.get("forums") or [],
+            "count": result.get("count"),
+            "pagination": _pagination(result),
+        }
+        resume = None
+        if result.get("has_more") and result.get("next_offset") is not None:
+            resume = {
+                "action": "square_cell", "tab_type": tab_type,
+                "cell_id": cell_id, "cell_name": cell_name,
+                "offset": result.get("next_offset"), "limit": limit,
+            }
+        out["resume"] = resume
+        return out
+    book_id = _arg_scalar_text(args, "book_id", default=None)
+    forum_id = _arg_scalar_text(args, "forum_id", default=None)
+    if action == "desc":
+        if not book_id:
+            raise ToolInputError("desc 需要 book_id")
+        try:
+            result = client.book_circle_desc(book_id)
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+        return {
+            "source": result.get("source"),
+            "book_id": result.get("book_id"),
+            "has_forum": bool(result.get("has_forum")),
+            "forum": result.get("forum"),
+            "topic": result.get("topic"),
+            "posts": result.get("posts") or [],
+            "enter_msg": result.get("enter_msg"),
+            "scroll_bar": result.get("scroll_bar"),
+            "basic_style": result.get("basic_style"),
+        }
+    if action == "detail":
+        if not forum_id:
+            raise ToolInputError("detail 需要 forum_id")
+        try:
+            result = client.book_circle_detail(forum_id)
+        except F.FanqieError as exc:
+            raise ToolInputError(str(exc)) from None
+        return {
+            "source": result.get("source"),
+            "forum_id": result.get("forum_id"),
+            "has_forum": bool(result.get("has_forum")),
+            "forum": result.get("forum"),
+            "book": result.get("book"),
+            "author": result.get("author"),
+            "other_forums": result.get("other_forums") or [],
+            "has_wiki": bool(result.get("has_wiki")),
+            "is_book_completed": result.get("is_book_completed"),
+        }
+    if not book_id and not forum_id:
+        raise ToolInputError("feed 需要 book_id 或 forum_id")
+    tab = _arg_scalar_text(args, "tab", default="recommend")
+    if tab not in F.BOOK_CIRCLE_TAB_MAP:
+        raise ToolInputError("tab 只支持 recommend/creation/author 或 推荐/创作/作者下场")
+    tab = F.BOOK_CIRCLE_TAB_MAP[tab]
+    sort = _arg_scalar_text(args, "sort", default="common")
+    if sort not in F.BOOK_CIRCLE_SORT_MAP:
+        raise ToolInputError("sort 只支持 common/hot/new 或 综合/最热/最新")
+    sort = F.BOOK_CIRCLE_SORT_MAP[sort]
+    try:
+        result = client.book_circle_feed(
+            book_id=book_id, forum_id=forum_id, tab=tab, sort=sort,
+            offset=offset, limit=limit)
+    except F.FanqieError as exc:
+        raise ToolInputError(str(exc)) from None
+    out = {
+        "source": result.get("source"),
+        "book_id": result.get("book_id"),
+        "forum_id": result.get("forum_id"),
+        "has_forum": bool(result.get("has_forum")),
+        "cell_name": result.get("cell_name"),
+        "cell_id": result.get("cell_id"),
+        "tab": result.get("tab"),
+        "sort": result.get("sort"),
+        "selected_items": result.get("selected_items"),
+        "posts": result.get("posts") or [],
+        "topics": result.get("topics") or [],
+        "book_groups": result.get("book_groups") or [],
+        "modules": result.get("modules") or [],
+        "count": result.get("count"),
+        "pagination": _pagination(result),
+        "query": result.get("query"),
+        "note": (
+            "7.5.1.32 书圈帖子流实际走 bookmall/cell/change?from=forum_double_col，"
+            "不是 forum/get_mixed；tab_type 54/50/51，推荐下 综合/最热/最新 用 "
+            "selected_items=recommend_common/hot/create_time 区分。"
+        ),
+    }
+    resume = None
+    if result.get("has_more") and result.get("next_offset") is not None:
+        resume = {
+            "action": "feed", "book_id": result.get("book_id"),
+            "forum_id": result.get("forum_id"), "tab": tab, "sort": sort,
+            "offset": result.get("next_offset"), "limit": limit,
+        }
+    out["resume"] = resume
     return out
 
 
@@ -1906,22 +2164,24 @@ TOOLS = [
     {
         "name": "catalog",
         "description": (
-            "Discover this server: all 65 App ranking keys/groups (including extended and "
-            "category sub-ranks), valid tab maps, sources and pagination hints. Call this first "
-            "when you need a rank key."
+            "Discover this server: the current 7.5.1.32 novel baseline (complete_rank novel 11), "
+            "the legacy 65 App ranking keys/groups, Web rank types, category maps, community_square "
+            "tabs and book_circle feed parameters, plus pagination hints. Call this first when you "
+            "need a rank key or want to confirm which layer is authoritative."
         ),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
         "name": "app_rank",
         "description": (
-            "Fetch books from an App ranking (65 entries). `rank` takes a key from catalog "
-            "(e.g. app_recommend, app_completed, classic_classics, category_new_108). "
-            "Use pages>1 or offset+session_id from the previous result to paginate; for "
-            "lossless pagination keep limit=30 (the server page size) because a smaller "
-            "limit only truncates a page while next_offset still advances by the server "
-            "page. category_id filters main categories where supported; default depends "
-            "on rank (0 normally, 37 for category sub-ranks). Gift/other groups work by key."
+            "Legacy App 65-ranking layer (extension/research; not the current novel baseline). "
+            "For the 7.5.1.32 authoritative novel ranking use complete_rank instead. "
+            "`rank` takes a key from catalog (e.g. app_recommend, app_completed, classic_classics, "
+            "category_new_108). Use pages>1 or offset+session_id from the previous result to paginate; "
+            "for lossless pagination keep limit=30 (the server page size) because a smaller limit "
+            "only truncates a page while next_offset still advances by the server page. "
+            "category_id filters main categories where supported; default depends on rank "
+            "(0 normally, 37 for category sub-ranks). Gift/other groups work by key."
         ),
         "inputSchema": {
             "type": "object",
@@ -1947,8 +2207,10 @@ TOOLS = [
     {
         "name": "web_rank",
         "description": (
+            "Legacy Web ranking layer (extension/research; not the default novel ranking). "
             "Fetch a Web ranking: gender male/female, rank_type reading or new, within one main "
-            "category (numeric category_id or Chinese name). Returns total and next_offset."
+            "category (numeric category_id or Chinese name). Returns total and next_offset. "
+            "Use categories(source=web) for Web category IDs."
         ),
         "inputSchema": {
             "type": "object",
@@ -1969,23 +2231,30 @@ TOOLS = [
     {
         "name": "categories",
         "description": (
-            "List categories. source=web: full Web tree by gender (male 155 / female 182; "
-            "filter with label='主分类' etc). source=app_legacy: 194 legacy App category cards. "
-            "source=app_new: App 7.1.5+ page config (8 default tabs, 9 dimensions each); "
-            "specify tab (name or ID) and dimension to get atoms, or include_atoms=true for all."
+            "List categories. source=app_new is the default (7.5.1.32 new category page): "
+            "6 current channel tabs (男生/女生/听书/出版/短剧/漫画); 男生 has 4 dimensions "
+            "(热门/主题/角色/情节). The request matches the captured 7.5.1.32 app request "
+            "(category_new_page_715=0, new_category_tab=-1, category_tab_v2=0, "
+            "last_choose_tab_v2=0, distinct_style=1). Set legacy=true for the older 7.1.5+ "
+            "8-tab/9-dimension config (category_new_page_715=1). Specify tab (name or ID) "
+            "and dimension to get atoms, or include_atoms=true for all. "
+            "source=web is the legacy full Web tree (male 155 / female 182; filter with "
+            "label='主分类' etc). source=app_legacy is the 194 legacy App category cards."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "source": {"type": "string", "enum": ["web", "app_legacy", "app_new"], "default": "web"},
+                "source": {"type": "string", "enum": ["web", "app_legacy", "app_new"], "default": "app_new",
+                           "description": "app_new = 7.5.1.32 新分类页（默认，6 tab/4 维）；web / app_legacy = 扩展/历史层"},
                 "gender": {"type": "string", "enum": ["male", "female"], "default": "male", "description": "source=web only"},
                 "label": {"type": "string", "description": "source=web: filter by tag label, e.g. 主分类"},
-                "tab": SCALAR | {"description": "app_new: 0女生 1男生 2出版 3有声 4视频 5漫画 6短剧 8全部 9经典 10知识 11漫剧"},
-                "dimension": {"type": "string", "description": "app_new: e.g. 热门/主题/情节/角色/口碑/口味/状态/篇幅/时间; app_legacy filters by dim too"},
+                "tab": SCALAR | {"description": "app_new: 7.5.1.32 current 0女生 1男生 2出版 3听书/有声 5漫画 6短剧; legacy 4视频 8全部 9经典 10知识 11漫剧"},
+                "dimension": {"type": "string", "description": "app_new 7.5.1.32: 热门(热门标签)/主题/角色/情节; legacy may include 口碑/口味/状态/篇幅/时间; app_legacy filters by dim too"},
                 "include_atoms": {"type": "boolean", "default": False},
                 "include_urls": {"type": "boolean", "default": False},
                 "need_hot": {"type": "boolean", "default": False},
                 "include_descriptions": {"type": "boolean", "default": False},
+                "legacy": {"type": "boolean", "default": False, "description": "app_new: request the older 7.1.5+ 8-tab/9-dim config; default false = 7.5.1.32 6-tab/4-dim"},
             },
             "additionalProperties": False,
         },
@@ -1993,22 +2262,24 @@ TOOLS = [
     {
         "name": "app_category_books",
         "description": (
-            "Fetch books from App category landing pages. Legacy mode takes old App IDs or Web "
-            "category IDs/names. New 7.1.5+ mode requires new_page=true plus a numeric category "
-            "from categories(source=app_new), with category_type and selected_items from the atom. "
+            "Fetch books from App category landing pages. New 7.5.1.32 category page mode is the "
+            "default: pass a numeric category from categories(source=app_new), plus genre_type / "
+            "gender and selected_items from the atom. category_type is optional: 7.5.1.32 "
+            "responses may omit new_category_type (older 7.1.5+ atoms included it). Legacy mode "
+            "(old App IDs or Web category IDs/names) is still available with new_page=false. "
             "Supports offset/limit pagination; pass session_id if returned."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "category": SCALAR | {"description": "Numeric category ID; Chinese name allowed only for legacy mode with male/female"},
-                "gender": {"type": "string", "enum": ["male", "female", "neutral"], "description": "Default neutral for new_page, otherwise male"},
-                "new_page": {"type": "boolean", "default": False},
-                "category_type": {"type": "integer", "minimum": 0, "description": "new_page: new_category_type of the tab (7男生,8女生,2经典,3知识,4有声,5短剧,6漫画,9漫剧)"},
+                "gender": {"type": "string", "enum": ["male", "female", "neutral"], "description": "Default neutral for new_page (now default), otherwise male"},
+                "new_page": {"type": "boolean", "default": True, "description": "Default true: 7.5.1.32 new category page; false: legacy App/Web category mode"},
+                "category_type": {"type": "integer", "minimum": 0, "description": "new_page: optional; 7.5.1.32 may omit new_category_type. Old mapping: 7男生,8女生,2经典,3知识,4有声,5短剧,6漫画,9漫剧"},
                 "selected_items": SCALAR | {"description": "new_page: atom selected_items or filter token(s); defaults to category ID"},
                 "selected_item_from_front_page": SCALAR,
                 "front_source": {"type": "string", "default": "front_category"},
-                "genre_type": {"type": "integer", "minimum": 0, "maximum": 1000, "default": 0},
+                "genre_type": {"type": "integer", "minimum": 0, "maximum": 1000, "default": 0, "description": "0=小说；1=听书；160=出版；取自 categories 原子的 genre_type"},
                 "offset": {"type": "integer", "minimum": 0, "default": 0},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20},
                 "sort": SCALAR | {"description": "App sort: default/0, hot/24, new/76, score/12 (Chinese names accepted)"},
@@ -2309,13 +2580,13 @@ TOOLS = [
     {
         "name": "complete_rank",
         "description": (
-            "App 7.4.9.32 完整榜单（App 对齐层，新 cell 7098235271900037133）：小说 11 项 + 出版 7 项。"
-            "mode=catalog lists all 18 keys (complete_recommend/complete_completed/complete_new/complete_friends/"
-            "complete_chasing/complete_darkhorse/complete_peak/complete_topic/complete_gift/complete_reading/"
-            "complete_author + complete_pub_hot/complete_pub_hotsearch/complete_pub_film/complete_pub_classic/"
-            "complete_pub_knowledge/complete_pub_master/complete_pub_rising). "
-            "mode=rank fetches a page; authors/topics ranks return authors/topics (not books). "
-            "Old 65 ranks stay in app_rank as the extension/research layer; do not mix them. "
+            "7.5.1.32 authoritative novel ranking (cell 7098235271900037133): 小说 11 项 "
+            "(推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者). The 7 出版 entries "
+            "remain available as extension/compatibility, not as part of the network-novel baseline. "
+            "mode=catalog lists all 18 keys with baseline/scope; mode=rank fetches a page. "
+            "authors/topics ranks return authors/topics (not books). "
+            "Old 65 ranks stay in app_rank as the extension/research layer; Web ranks stay in "
+            "web_rank as the Web legacy layer; do not mix them with this baseline. "
             "巅峰榜 is nested (月榜/男生榜/女生榜; sub_cell selects) and 书荒榜 is 14 topics. "
             "Use pages>1 or offset+session_id for book ranks; keep limit=30 for lossless paging; "
             "author/topic ranks return the full 50/14 and ignore limit truncation."
@@ -2362,11 +2633,12 @@ TOOLS = [
     {
         "name": "book_topics",
         "description": (
-            "书荒广场 topics (anonymous): action=rank returns the 14-topic 书荒榜 (no paging); "
+            "旧书荒榜/话题模块 (anonymous): action=rank returns the 14-topic 书荒榜 (no paging); "
             "action=detail returns topic title/content/counts + 10 hottest books (hot_books); "
             "action=posts returns topic posts with comment_count, has_more, next_offset and session_id; "
-            "pass previous next_offset+session_id for the next page. This is not the forum/square "
-            "circle list; full 书荒广场 mixed feed is not implemented yet. User profile data is not exposed."
+            "pass previous next_offset+session_id for the next page. This is the legacy 书荒 topic "
+            "module; the 7.5.1.32 four-tab 广场 is community_square, and 书圈 is book_circle. "
+            "User profile data is not exposed."
         ),
         "inputSchema": {
             "type": "object",
@@ -2378,6 +2650,57 @@ TOOLS = [
                 "sort": {"type": "string", "enum": ["smart_hot", "latest"], "default": "smart_hot"},
                 "session_id": SCALAR,
                 "detail": DETAIL_PROP,
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "community_square",
+        "description": (
+            "7.5.1.32 广场（社区广场）四 tab：综合/书荒/讨论/创作 "
+            "(bookmall/tab?from=community_square，tab_type 40-43)。"
+            "Returns normalized posts/topics/book_groups/modules. "
+            "This is NOT the book-circle forum/square circle list; use book_circle for that. "
+            "The square tabs are server-curated pages; has_more/next_offset are passed through. "
+            "Only public anonymous UGC is returned; user profile details are not exposed."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tab": SCALAR | {"description": "综合(40)/书荒(41)/讨论(42)/创作(43) or numeric; default 综合"},
+                "offset": {"type": "integer", "minimum": 0, "default": 0},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "book_circle",
+        "description": (
+            "7.5.1.32 书圈。action=square: 书圈广场 (forum/square; 全部圈子/最近浏览/我订阅); "
+            "action=square_cell: 一个圈子的分页 (tab_type+cell_id+cell_name); "
+            "action=desc: 按 book_id 找书圈 (forum/desc); "
+            "action=detail: 按 forum_id 取书圈详情; "
+            "action=feed: 单本书书圈帖子流 (bookmall/cell/change?from=forum_double_col). "
+            "IMPORTANT: 7.5.1.32 书圈帖子流不是 forum/get_mixed；"
+            "tab=推荐/创作/作者下场 (tab_type 54/50/51)；"
+            "推荐下 sort=综合/最热/最新 对应 selected_items=recommend_common/hot/create_time，"
+            "请求没有单独的 sort 字段。User profile data is not exposed."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["square", "square_cell", "desc", "detail", "feed"], "default": "square"},
+                "book_id": SCALAR | {"description": "desc/feed: book ID"},
+                "forum_id": SCALAR | {"description": "detail/feed: forum ID"},
+                "tab": SCALAR | {"description": "square: 1/全部圈子, 3/最近浏览, 2/我订阅的; feed: recommend/creation/author or 推荐/创作/作者下场"},
+                "sort": SCALAR | {"description": "feed 推荐下: common/hot/new or 综合/最热/最新"},
+                "tab_type": {"type": "integer", "minimum": 1, "description": "square_cell: 1/3/2"},
+                "cell_id": {"type": "integer", "minimum": 0, "description": "square_cell: cell_id from action=square"},
+                "cell_name": {"type": "string", "description": "square_cell: cell name from action=square"},
+                "offset": {"type": "integer", "minimum": 0, "default": 0},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10,
+                          "description": "feed default 10; square_cell can pass 20"},
             },
             "additionalProperties": False,
         },
@@ -2403,6 +2726,8 @@ TOOL_HANDLERS = {
     "complete_rank": tool_complete_rank,
     "author_works": tool_author_works,
     "book_topics": tool_book_topics,
+    "community_square": tool_community_square,
+    "book_circle": tool_book_circle,
 }
 
 

@@ -16,8 +16,8 @@
     },
     {
       "path": "fanqie-novel-api/SKILL.md",
-      "bytes": 24187,
-      "sha256": "0a9701548aa879a306515b5a0229606edfeac75cb3d1c8aef66e8e0badc80154"
+      "bytes": 26439,
+      "sha256": "ee3080a5039585de6c2478b58bced82a2a4b5d087b31aa8419434b10117562fb"
     },
     {
       "path": "fanqie-novel-api/THIRD_PARTY_NOTICES.md",
@@ -36,13 +36,13 @@
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_api.py",
-      "bytes": 123162,
-      "sha256": "6706a1f0005cff5faf193222b86bab291ebfd2b8b4439e1838649757ba583a13"
+      "bytes": 150666,
+      "sha256": "783be0df011e95941cecd4c53c476a6156deaddbcc743065ba3c0556657eb73a"
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_cli.py",
-      "bytes": 74883,
-      "sha256": "8a9504ebdc955ebf7ddc613ec0cb37f8295314fb886ee5f82903d149068fa4a1"
+      "bytes": 86459,
+      "sha256": "4fb2a79e361d05ce310c90dd4d7cea152fc77e731145a6fdcc5606b9d99b7b5f"
     },
     {
       "path": "fanqie-novel-api/scripts/fanqie_paths.py",

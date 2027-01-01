@@ -1,5 +1,13 @@
 # 番茄小说 App / Web 接口逆向记录
 
+**2027-01-01 7.5.1.32 增补（当前基线）**：目标 `fanqie_ver_7.5.1.32.apk`（`com.dragon.read`，`versionName=7.5.1.32`，`versionCode=75132`，SHA-256 `716e932226fe2c8c70464a9b78512f42fe850013e3ee202f015e5a1d8687794e`）。本轮只做只读逆向/抓包/匿名核对，新增记录在 [research/audit/apk_75132_20270101/REPORT.md](research/audit/apk_75132_20270101/REPORT.md)。要点：
+
+- **小说 11 榜为唯一权威小说榜**：仍走 `bookmall/cell/change/v1/`、cell `7098235271900037133`；小说 11 项为推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者。旧 65 榜与 Web 榜保留为扩展/历史层。
+- **新分类页默认**：`GET /reading/bookapi/new_category/front/v/`，7.5.1.32 真机请求参数为 `category_new_page_715=0`、`new_category_tab=-1`、`category_tab_v2=0`、`last_choose_tab_v2=0`、`source=''`、`distinct_style=1`；返回 6 个频道 tab（男生/女生/听书/出版/短剧/漫画）和男生 4 个维度（热门标签/主题/角色/情节）。旧 7.1.5+ 8 tab/9 维需显式 `category_new_page_715=1`。7.5.1.32 的 `tab_list` 可能不下发 `new_category_type`，原子调用落地页时可省略 `category_type`，使用 `category_id`/`genre_type`/`gender`/`selected_items`。
+- **广场四 tab**：`GET /reading/bookapi/bookmall/tab/...`（`from=community_square`，`tab_type` 40–43，标题综合/书荒/讨论/创作），返回帖子/话题/书单/模块；不是书圈 `forum/square`。
+- **书圈**：`forum/desc`、`forum/detail`、`forum/square`、`forum/square_cell`；单本书帖子流实际走 `GET /reading/bookapi/bookmall/cell/change/v:version/`（`from=forum_double_col`，cell `7011478717935386631`，`tab_type` 推荐=54/创作=50/作者下场=51；推荐下 综合/最热/最新 用 `selected_items=recommend_common/recommend_hot/recommend_create_time`，请求没有独立 `sort` 字段）。
+- **Web/MCP/CLI**：新增 `community_square`、`book_circle` MCP 工具与 `/api/square`、`/api/forum` Web API；`categories` 默认 7.5.1.32 新分类页；旧入口与参数保留。下方 7.4.9.32 及更早的逆向章节为历史证据，7.5.1.32 增补优先。
+
 **2026-12-24 深度逆向目标 APK**：`novelapp_43536163a_v1327_74932_74932_8f2b_1797335994.apk`（SHA-256 `9d201cb3315a529069b9b04572567bc9467b3789b7587c1c4458e6b6e6db57a5`）
 
 - 包名：`com.dragon.read`
@@ -9,7 +17,7 @@
 - 本轮实测日期：2026-12-23/24（历史 7.4.7.3x 证据保留在下文各节）
 - 分析方式：APK 静态字符串/DEX 模型定位 + 对真实网关联网核对；没有修改 APK。
 - 新增能力：匿名书评/点评人数/书评条数、作品创建/最近更新/末章更新/完结时间；详见 [docs/APK_74932_REVERSE_AUDIT.md](docs/APK_74932_REVERSE_AUDIT.md)。
-- Agent 接入：纯标准库 MCP stdio 服务 `fanqie_mcp.py`（**当前 1.2.2 / MCP 0.5.2，共 15 个工具**：在原 12 工具上新增 `export_books`、`download_job`、`batch_book_detail`，并扩展连续分页、快照与字段投影；R02 修复礼物榜单页导出及可选续页参数）与 Agent 交付包：标准版 `fanqie-agent.zip` 只带 MCP + 纯指南 Skill `fanqie-novel`；兼容版 `fanqie-cli-skill.zip` 带自包含 CLI Skill `fanqie-novel-api`（仅无 MCP/明确 CLI 时用）。安装、工具表与验证见 [MCP_AND_SKILL.md](MCP_AND_SKILL.md)、[P1/P2 规格](docs/FANQIE_AGENT_P1_P2_SPEC.md)、[1.2.2 验收记录](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md) 与 [P1/P2 交付报告](docs/AGENT_P1_P2_DELIVERY_REPORT.md)（1.2.0 历史）；[P0 交付报告](docs/AGENT_DELIVERY_REPORT.md) 为历史记录，已由 FQ-AGENT-002 取代。
+- Agent 接入：纯标准库 MCP stdio 服务 `fanqie_mcp.py`（**当前候选 1.3.0 / MCP 0.6.0，共 20 个工具**；1.3.0 签收时 18 个，7.5.1.32 候选新增 `community_square`、`book_circle`）与 Agent 交付包：标准版 `fanqie-agent.zip` 只带 MCP + 纯指南 Skill `fanqie-novel`；兼容版 `fanqie-cli-skill.zip` 带自包含 CLI Skill `fanqie-novel-api`（仅无 MCP/明确 CLI 时用）。安装、工具表与验证见 [MCP_AND_SKILL.md](MCP_AND_SKILL.md)、[P1/P2 规格](docs/FANQIE_AGENT_P1_P2_SPEC.md)、[1.2.2 验收记录](docs/FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.2_R03.md) 与 [P1/P2 交付报告](docs/AGENT_P1_P2_DELIVERY_REPORT.md)（1.2.0 历史）；[P0 交付报告](docs/AGENT_DELIVERY_REPORT.md) 为历史记录，已由 FQ-AGENT-002 取代。
 - **2026-12-24 续作增补**：阅读/书城 API 主机切到新 APK 使用的 `api5-normal-sinfonlinea.fqnovel.com`（下载链 `official_api.HOST` 保持 `sinfonlinec`）；`web_server.Discovery` 新增短 TTL 缓存与 `refresh=1` 绕过；Web 重做为深色工作室 UI 并新增本地书架 API/CLI/MCP。详见 [docs/SHELF_AND_PERFORMANCE_AUDIT.md](docs/SHELF_AND_PERFORMANCE_AUDIT.md)。
 - **2026-12-24 第二轮性能/闪烁修复**：新增 `GET /api/book/overview`（详情 + 首屏书评 + 本地书架状态，服务端并行）；`Discovery.cached` 增加同 key 并发的 single-flight；静态资源 ETag/304/gzip + 版本化 `immutable`，JSON 响应 gzip；Web 弹窗一次挂载、只增量更新变化区域（修复打开作品时 `modal-in` 动画重播造成的闪烁）。详见 [docs/SHELF_AND_PERFORMANCE_AUDIT.md](docs/SHELF_AND_PERFORMANCE_AUDIT.md) 第 7 节。
 

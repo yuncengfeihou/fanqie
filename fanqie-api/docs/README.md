@@ -10,7 +10,7 @@
 | 检查旧合同 | [P0 原规格](FANQIE_AGENT_DELIVERY_SPEC.md) · [P1/P2 原规格](FANQIE_AGENT_P1_P2_SPEC.md) |
 | 复现历史问题 | [R01](FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.0_R01.md) · [R02](FANQIE_AGENT_P1_P2_ACCEPTANCE_1.2.1_R02.md) · [R02 返工单](FANQIE_AGENT_P1_P2_REWORK_REQUEST_1.2.1_R02.md) |
 | 查历史实施证据 | [P0 实施](AGENT_DELIVERY_REPORT.md) · [1.2.0 实施](AGENT_P1_P2_DELIVERY_REPORT.md) · [1.2.1 返工](AGENT_P1_P2_REWORK_1.2.1.md) |
-| 查来源和性能 | [审计总览](../AUDIT_REPORT.md) · [74932](APK_74932_REVERSE_AUDIT.md) · [书架与性能](SHELF_AND_PERFORMANCE_AUDIT.md) |
+| 查来源和性能 | [审计总览](../AUDIT_REPORT.md) · [7.5.1.32](../research/audit/apk_75132_20270101/REPORT.md) · [74932](APK_74932_REVERSE_AUDIT.md) · [书架与性能](SHELF_AND_PERFORMANCE_AUDIT.md) |
 | 在另一个项目复用 | [通用工作流](../../engineering/apk-to-product/SKILL.md) · [示例](../../engineering/apk-to-product/references/acceptance-examples.md) |
 
 ## 目录与保留规则

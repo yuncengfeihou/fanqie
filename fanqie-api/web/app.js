@@ -41,6 +41,27 @@
     special: { title: '特色榜', desc: '抖音榜等其它已验证的 cell 榜单' },
     category: { title: '分类子榜', desc: '新书(108)/完本(116)/推荐(135)：需配合主分类，默认取穿越(37)' },
   };
+  const SQUARE_TABS = [
+    { tab_type: 40, title: '综合' },
+    { tab_type: 41, title: '书荒' },
+    { tab_type: 42, title: '讨论' },
+    { tab_type: 43, title: '创作' },
+  ];
+  const FORUM_SQUARE_TABS = [
+    { tab_type: 1, name: '全部圈子' },
+    { tab_type: 3, name: '最近浏览' },
+    { tab_type: 2, name: '我订阅的' },
+  ];
+  const FORUM_FEED_TABS = [
+    { tab: 'recommend', label: '推荐', tab_type: 54 },
+    { tab: 'creation', label: '创作', tab_type: 50 },
+    { tab: 'author', label: '作者下场', tab_type: 51 },
+  ];
+  const FORUM_FEED_SORTS = [
+    { sort: 'common', label: '综合', selected_items: 'recommend_common' },
+    { sort: 'hot', label: '最热', selected_items: 'recommend_hot' },
+    { sort: 'new', label: '最新', selected_items: 'recommend_create_time' },
+  ];
 
   const ICONS = {
     download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/>',
@@ -126,6 +147,22 @@
       action: 'rank', topicId: null, rank: null, detail: null, posts: null,
       postsLoading: false, loading: false, error: null, seq: 0,
     },
+    square: {
+      tabType: 40, tabTitle: '综合', tabs: [], result: null,
+      posts: [], topics: [], groups: [], modules: [],
+      loading: false, error: null, seq: 0, loaded: false,
+      hasMore: false, nextOffset: null,
+    },
+    forum: {
+      action: 'square', squareTab: 1, squareData: null, squareLoading: false,
+      squareError: null, squareSeq: 0, cell: null, cellForums: [],
+      cellLoading: false, cellError: null, cellSeq: 0,
+      bookId: '', forumId: '', desc: null, detail: null, descLoading: false,
+      descError: null, feedTab: 'recommend', feedSort: 'common',
+      feed: null, feedPosts: [], feedLoading: false, feedLoadingMore: false,
+      feedError: null, feedHasMore: false, feedNextOffset: null, seq: 0,
+      descSeq: 0,
+    },
     downloads: {
       jobs: [], signature: '', pollTimer: null,
     },
@@ -156,16 +193,18 @@
   const connectionStatus = document.getElementById('connection-status');
   const navConnectionStatus = document.getElementById('nav-connection-status');
   const navScrim = document.getElementById('nav-scrim');
-  const MORE_VIEWS = ['web-ranks', 'app-cats', 'author', 'search'];
+  const MORE_VIEWS = ['web-ranks', 'categories', 'author', 'search'];
   const VIEW_LINKS = [
-    { view: 'app-ranks', label: '完整榜单', hint: 'App 推荐、完本、追更、黑马等完整榜单' },
-    { view: 'categories', label: '分类书库', hint: '按男频 / 女频分类找书' },
-    { view: 'search', label: '搜索', hint: '搜索书名、作者与书评' },
+    { view: 'app-ranks', label: '完整榜单', hint: '7.5.1.32 小说 11 榜（权威基线）' },
+    { view: 'app-cats', label: '分类', hint: '7.5.1.32 新分类页（默认）' },
+    { view: 'square', label: '广场', hint: '综合 / 书荒 / 讨论 / 创作' },
+    { view: 'forum', label: '书圈', hint: '单本书书圈与书圈广场' },
     { view: 'recommend', label: '推荐流', hint: '首页、Tab、新书首秀与按书推荐' },
-    { view: 'web-ranks', label: 'Web 榜单', hint: 'Web 阅读榜与新书榜' },
-    { view: 'app-cats', label: 'App 新分类', hint: '新版 App 分类与筛选' },
+    { view: 'search', label: '搜索', hint: '搜索书名、作者与书评' },
     { view: 'author', label: '作者作品', hint: '按作者 ID 查看作品' },
-    { view: 'topics', label: '书荒', hint: '书荒话题与帖子' },
+    { view: 'topics', label: '书荒话题', hint: '旧书荒榜、话题与帖子' },
+    { view: 'web-ranks', label: 'Web 榜单', hint: 'Web 阅读榜与新书榜（扩展）' },
+    { view: 'categories', label: 'Web 分类', hint: 'Web 分类树（扩展）' },
     { view: 'bookshelf', label: '我的书架', hint: '本地快照与离线保存' },
     { view: 'downloads', label: '下载任务', hint: '离线 TXT 任务队列' },
   ];
@@ -1110,7 +1149,7 @@
   }
 
   function isProvenanceNotice(text) {
-    return /^这是 App 7\.4\.9\.32「完整榜单」新 cell/.test(String(text || '').trim());
+    return /^这是 App 7\.5\.1\.32「完整榜单」/.test(String(text || '').trim());
   }
 
   function completeRankNoteText() {
@@ -1126,7 +1165,7 @@
       const tag = item.kind === 'authors' ? '作者' : item.kind === 'topics' ? '话题' : (item.nested ? '多子榜' : `algo_type=${item.algo_type}`);
       return `${item.label}（${tag}）`;
     }).join('、');
-    return `App 7.4.9.32「完整榜单」App 对齐层：${sectionText}（新 cell 7098235271900037133）；作者榜/书荒榜按原类型展示作者与话题。旧 65 榜保留为“扩展研究榜”，两层互不混淆。男频 / 女频 / 出版 / 听书按小说口径，不拆分。当前频道「${currentSection ? currentSection.label : ''}」榜单：${params}。`;
+    return `App 7.5.1.32「完整榜单」App 对齐层：${sectionText}（cell 7098235271900037133）；当前网络小说基线是小说 11 项（唯一权威小说榜），出版 7 项仅保留为兼容/扩展；作者榜/书荒榜按原类型展示作者与话题。旧 65 榜保留为“扩展研究榜”，两层互不混淆。当前频道「${currentSection ? currentSection.label : ''}」榜单：${params}。`;
   }
 
   function completePickerHtml() {
@@ -1294,14 +1333,14 @@
       body = `${picker}<section class="result-section">${appResultHtml()}</section>`;
     }
     const completeLayer = state.app.source === 'complete';
-    const title = completeLayer ? '完整榜单' : '扩展研究榜';
+    const title = completeLayer ? '完整榜单（小说 11）' : '扩展研究榜';
     const extCount = (state.meta && state.meta.app_ranks && state.meta.app_ranks.length) || 65;
-    const subtitle = completeLayer ? 'App 榜单，按频道和榜单浏览。' : '旧版扩展榜单，可按分组筛选。';
+    const subtitle = completeLayer ? '7.5.1.32 小说 11 榜（唯一权威小说榜）；出版 7 项为扩展。' : '旧版扩展榜单，可按分组筛选。';
     const provenanceWarning = state.app.result && isProvenanceNotice(state.app.result.warning)
       ? state.app.result.warning : '';
     const note = completeLayer
       ? `${completeRankNoteText()}${provenanceWarning ? `\n${provenanceWarning}` : ''}`
-      : `旧 ${extCount} 榜（另一套 cell 与算法）作为扩展/对比研究层保留；默认回到 App 完整榜单。分类树在「App 新分类」，分类标签书单在「搜索」。不同榜单按男频 / 女频 / 出版物 / 听书 / 出版 / 漫画 / 专题 / 分类子榜分组，key 保持原样不改名。`;
+      : `旧 ${extCount} 榜（另一套 cell 与算法）作为扩展/对比研究层保留；默认回到 App 完整榜单（小说 11）。分类树在「分类」（7.5.1.32 新分类页），分类标签书单在「搜索」；广场四 tab 在「广场」，书圈在「书圈」。不同榜单按男频 / 女频 / 出版物 / 听书 / 出版 / 漫画 / 专题 / 分类子榜分组，key 保持原样不改名。`;
     return `${pageHead('', title, subtitle, '', note)}
       ${body}`;
   }
@@ -1860,7 +1899,7 @@
   }
 
   function renderCatsView() {
-    setPageTitle('分类书库');
+    setPageTitle('Web 分类');
     const cats = state.cats;
     const meta = metaData();
     const labelButtons = CAT_LABELS.map(label => {
@@ -1888,7 +1927,7 @@
         <div id="cat-list" class="category-list">${categoryListHtml()}</div>
       </section>
     </aside>`;
-    return `${pageHead('', '分类书库', '按男频 / 女频分类树找书。', '', '按男频 / 女频分类树找书，结果读取 App 分类落地页，也可切换为 Web 书库。')}
+    return `${pageHead('', 'Web 分类（扩展）', '按男频 / 女频分类树找书。', '', 'Web 分类树（扩展/兼容层）；7.5.1.32 当前 App 分类请用「分类」。结果读取 App 分类落地页，也可切换为 Web 书库。')}
       <div class="category-layout">
         ${sidebar}
         <div id="cat-result" class="category-result">${catResultHtml()}</div>
@@ -2044,7 +2083,7 @@
   }
 
   function renderAppCatView() {
-    setPageTitle('App 新分类');
+    setPageTitle('分类');
     const s = state.appcat;
     const tabMeta = s.selectedTab
       ? `当前频道：${s.selectedTab.tab_name || ''}${s.selectedTab.new_category_type != null ? ` · new_category_type ${s.selectedTab.new_category_type}` : ''}`
@@ -2052,8 +2091,8 @@
     const selectionMeta = s.selected
       ? `当前条件：${s.selected.name || '未命名分类'} · category_type ${s.selected.category_type ?? '—'} · selected_items ${s.selected.selected_items || s.selected.category_id || '—'}`
       : '';
-    const note = `男频/女频/出版/听书/漫画/短剧/漫剧/解说 8 个 Tab；每个 Tab 有 9 个筛选维度。对应 category_new_page_715=1，分类 ID 与旧版/Web ID 不同。${tabMeta ? `\n${tabMeta}` : ''}${selectionMeta ? `\n${selectionMeta}` : ''}`;
-    return `${pageHead('', 'App 7.1.5+ 新分类', 'App 新分类的 8 个频道与筛选维度。', `<button type="button" class="btn ghost" data-action="refresh-appcat">${icon('refresh')} 刷新分类树</button>`, note)}
+    const note = `7.5.1.32 当前新分类页：6 个频道 Tab（男生/女生/听书/出版/短剧/漫画），男生 4 个筛选维度（热门标签/主题/角色/情节）。对应 category_new_page_715=0，分类 ID 与旧版/Web ID 不同。${tabMeta ? `\n${tabMeta}` : ''}${selectionMeta ? `\n${selectionMeta}` : ''}`;
+    return `${pageHead('', '分类（7.5.1.32 新分类页）', '当前 App 新分类的频道与筛选维度。', `<button type="button" class="btn ghost" data-action="refresh-appcat">${icon('refresh')} 刷新分类树</button>`, note)}
       <div class="appcat-layout">
         <aside class="appcat-sidebar" id="appcat-scroll" aria-label="App 新分类筛选">
           <section>
@@ -2179,6 +2218,592 @@
       await loadAppCatTabs();
     } else if (state.appcat.selected && !state.appcat.result && !state.appcat.loadingBooks) {
       await loadAppCatBooks(true);
+    } else {
+      render();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 广场（7.5.1.32）与书圈
+  // -------------------------------------------------------------------------
+  function uniqueByKey(list, incoming, key) {
+    const out = (list || []).slice();
+    const seen = new Set(out.map(item => String(item && item[key] != null ? item[key] : '')));
+    (incoming || []).forEach(item => {
+      const value = item && item[key] != null ? String(item[key]) : '';
+      if (!seen.has(value)) {
+        seen.add(value);
+        out.push(item);
+      }
+    });
+    return out;
+  }
+
+  function ugcMetaHtml(post) {
+    const parts = [];
+    if (post.author && post.author.name) parts.push(esc(post.author.name));
+    if (post.created_at) parts.push(esc(post.created_at));
+    if (post.digg_count != null) parts.push(`赞 ${esc(post.digg_count)}`);
+    if (post.reply_count != null) parts.push(`评 ${esc(post.reply_count)}`);
+    if (post.favorite_count != null) parts.push(`藏 ${esc(post.favorite_count)}`);
+    if (post.share_count != null) parts.push(`转 ${esc(post.share_count)}`);
+    if (post.show_pv != null) parts.push(`阅 ${esc(post.show_pv)}`);
+    if (post.post_id != null) parts.push(`#${esc(post.post_id)}`);
+    return `<div class="ugc-meta">${parts.map(p => `<span>${p}</span>`).join('')}</div>`;
+  }
+
+  function ugcPostCard(post) {
+    const title = post.title ? `<h3 class="ugc-title">${esc(post.title)}</h3>` : '';
+    const text = post.text ? `<div class="ugc-text">${esc(post.text)}</div>` : '';
+    const images = (post.images || []).filter(Boolean);
+    const imageHtml = images.length
+      ? `<div class="ugc-images">${images.map(url => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(url)}" alt="" loading="lazy"></a>`).join('')}</div>`
+      : '';
+    const books = (post.related_books || []).filter(book => book && (book.book_id || book.title));
+    const bookHtml = books.length
+      ? `<div class="ugc-books">${books.map(book => `<button type="button" class="ugc-book-chip" data-action="open-book" data-book-id="${esc(book.book_id || '')}">${esc(book.title || (book.book_id ? `书籍 ${book.book_id}` : '未命名书籍'))}</button>`).join('')}</div>`
+      : '';
+    const groups = (post.book_groups || []).filter(Boolean);
+    const groupHtml = groups.length
+      ? `<div class="ugc-group-chips">${groups.map(group => `<span>${esc(group.title || group.booklist_id || '书单')}</span>`).join('')}</div>`
+      : '';
+    const cover = post.cover && !images.length
+      ? `<div class="ugc-cover"><img src="${esc(post.cover)}" alt="" loading="lazy"></div>`
+      : '';
+    return `<article class="ugc-card">
+      ${title}${cover}${text}${imageHtml}${bookHtml}${groupHtml}
+      ${ugcMetaHtml(post)}
+    </article>`;
+  }
+
+  function ugcTopicCard(topic) {
+    const picture = topic.picture ? `<img class="ugc-topic-cover" src="${esc(topic.picture)}" alt="" loading="lazy">` : '';
+    const meta = [];
+    if (topic.comment_count != null) meta.push(`评论 ${topic.comment_count}`);
+    if (topic.visit_count != null) meta.push(`浏览 ${topic.visit_count}`);
+    if (topic.with_book_count != null) meta.push(`书籍 ${topic.with_book_count}`);
+    if (topic.topic_id) meta.push(`#${topic.topic_id}`);
+    return `<article class="ugc-topic-card">
+      ${picture}
+      <div class="ugc-topic-body">
+        <h3>${esc(topic.title || topic.topic_id || '话题')}</h3>
+        ${topic.text ? `<p>${esc(topic.text)}</p>` : ''}
+        <div class="ugc-meta">${meta.map(item => `<span>${esc(item)}</span>`).join('')}</div>
+        ${topic.url ? `<details class="ugc-schema"><summary>话题链接</summary><code>${esc(topic.url)}</code></details>` : ''}
+      </div>
+    </article>`;
+  }
+
+  function ugcGroupCard(group) {
+    const books = group.books || [];
+    return `<article class="ugc-group-card">
+      <div class="ugc-group-head">
+        <h3>${esc(group.title || '书单')}</h3>
+        <span class="ugc-group-meta">${esc(group.booklist_id || '')}${group.booklist_type != null ? ` · 类型 ${esc(group.booklist_type)}` : ''}</span>
+      </div>
+      ${group.desc ? `<p class="ugc-group-desc">${esc(group.desc)}</p>` : ''}
+      ${books.length ? bookGrid(books) : '<p class="muted">这个书单没有可展示的书籍。</p>'}
+      ${group.schema ? `<details class="ugc-schema"><summary>书单链接</summary><code>${esc(group.schema)}</code></details>` : ''}
+    </article>`;
+  }
+
+  function ugcModulesHtml(modules) {
+    if (!modules || !modules.length) return '';
+    const rows = modules.map(item => `<div class="ugc-module-row">
+      <strong>${esc(item.cell_name || '未命名模块')}</strong>
+      <span>cell_id ${esc(item.cell_id != null ? item.cell_id : '—')}</span>
+      <span>children ${esc(item.children != null ? item.children : 0)}</span>
+      <span>posts ${esc(item.post_count || 0)}</span>
+      <span>topics ${esc(item.topic_count || 0)}</span>
+      <span>groups ${esc(item.book_group_count || 0)}</span>
+      ${item.show_type != null ? `<span>show_type ${esc(item.show_type)}</span>` : ''}
+      ${item.cell_type != null ? `<span>cell_type ${esc(item.cell_type)}</span>` : ''}
+    </div>`).join('');
+    return `<details class="ugc-modules"><summary>模块结构（${modules.length}）</summary><div class="ugc-module-list">${rows}</div></details>`;
+  }
+
+  function requestParamsHtml(params) {
+    if (!params) return '';
+    return `<details class="request-params"><summary>请求参数</summary><pre>${esc(JSON.stringify(params, null, 2))}</pre></details>`;
+  }
+
+  function squareTabsHtml(s) {
+    const tabs = s.tabs && s.tabs.length ? s.tabs : SQUARE_TABS;
+    return tabs.map(tab => {
+      const active = String(tab.tab_type) === String(s.tabType);
+      return `<button type="button" class="ugc-tab${active ? ' active' : ''}" data-action="set-square-tab" data-tab="${esc(tab.tab_type)}">${esc(tab.title || tab.tab_type)}</button>`;
+    }).join('');
+  }
+
+  function renderSquareView() {
+    setPageTitle('广场');
+    const s = state.square;
+    const note = '7.5.1.32 广场四 tab（综合/书荒/讨论/创作）；取数 bookmall/tab?from=community_square，tab_type 40-43。广场是服务端编排页，不是书圈 forum/square。';
+    const head = pageHead('', '广场（7.5.1.32）', '社区广场四 tab：综合 / 书荒 / 讨论 / 创作。',
+      `<button type="button" class="btn ghost" data-action="refresh-square">${icon('refresh')} 刷新广场</button>`, note);
+    let body = '';
+    if (s.loading && !s.result) {
+      body = '<div class="loading-row">正在加载广场…</div>';
+    } else if (s.error && !s.result) {
+      body = errorNotice(s.error, 'retry-square');
+    } else {
+      const parts = [];
+      if (s.topics.length) {
+        parts.push(`<section class="ugc-section"><h2>话题 <span class="count">${s.topics.length}</span></h2><div class="ugc-topic-grid">${s.topics.map(ugcTopicCard).join('')}</div></section>`);
+      }
+      if (s.posts.length) {
+        parts.push(`<section class="ugc-section"><h2>帖子 <span class="count">${s.posts.length}</span></h2><div class="ugc-grid">${s.posts.map(ugcPostCard).join('')}</div></section>`);
+      }
+      if (s.groups.length) {
+        parts.push(`<section class="ugc-section"><h2>书单 <span class="count">${s.groups.length}</span></h2>${s.groups.map(ugcGroupCard).join('')}</section>`);
+      }
+      parts.push(ugcModulesHtml(s.modules));
+      parts.push(requestParamsHtml(s.result && s.result.query));
+      if (!s.posts.length && !s.topics.length && !s.groups.length && !s.loading) {
+        parts.push(emptyState('这个 tab 暂无内容', '广场内容由服务端编排下发；可切换其它 tab 或稍后刷新。'));
+      }
+      if (s.error && s.result) parts.push(errorNotice(s.error, 'retry-square'));
+      if (s.hasMore && s.nextOffset != null) {
+        parts.push(`<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-square-more" ${s.loading ? 'disabled' : ''}>${s.loading ? '加载中…' : '加载更多'}</button></div>`);
+      }
+      body = parts.join('');
+    }
+    return `${head}<div class="ugc-tabs">${squareTabsHtml(s)}</div>${body}`;
+  }
+
+  async function loadSquare(tabType, append) {
+    const s = state.square;
+    const seq = ++s.seq;
+    if (!append) {
+      if (tabType != null) s.tabType = Number(tabType);
+      s.loading = true;
+      s.error = null;
+      s.result = null;
+      s.posts = [];
+      s.topics = [];
+      s.groups = [];
+      s.modules = [];
+      s.hasMore = false;
+      s.nextOffset = null;
+      s.loaded = false;
+    } else {
+      s.loading = true;
+      s.error = null;
+    }
+    render();
+    try {
+      const data = await apiGet('/api/square', {
+        tab: s.tabType,
+        offset: append ? (s.nextOffset || 0) : 0,
+        limit: 20,
+      });
+      if (seq !== s.seq) return;
+      s.tabs = data.tabs || s.tabs;
+      s.tabTitle = data.tab_title || s.tabTitle;
+      if (append) {
+        s.posts = uniqueByKey(s.posts, data.posts || [], 'post_id');
+        s.topics = uniqueByKey(s.topics, data.topics || [], 'topic_id');
+        s.groups = uniqueByKey(s.groups, data.book_groups || [], 'booklist_id');
+        s.modules = s.modules.concat(data.modules || []);
+        s.result = { ...(s.result || {}), ...data, posts: s.posts, topics: s.topics, book_groups: s.groups, modules: s.modules };
+      } else {
+        s.posts = data.posts || [];
+        s.topics = data.topics || [];
+        s.groups = data.book_groups || [];
+        s.modules = data.modules || [];
+        s.result = data;
+      }
+      s.hasMore = !!data.has_more;
+      s.nextOffset = data.next_offset != null ? data.next_offset : null;
+      s.loading = false;
+      s.loaded = true;
+    } catch (err) {
+      if (seq !== s.seq) return;
+      s.loading = false;
+      s.error = err.message;
+    }
+    render();
+  }
+
+  async function activateSquareView() {
+    if (!state.square.loaded && !state.square.loading) {
+      await loadSquare(state.square.tabType || 40);
+    } else {
+      render();
+    }
+  }
+
+  function forumSquareTabsHtml(f) {
+    const tabs = f.squareData && f.squareData.tabs && f.squareData.tabs.length
+      ? f.squareData.tabs : FORUM_SQUARE_TABS;
+    return tabs.map(tab => {
+      const active = String(tab.tab_type) === String(f.squareTab);
+      return `<button type="button" class="ugc-tab${active ? ' active' : ''}" data-action="set-forum-square-tab" data-tab="${esc(tab.tab_type)}">${esc(tab.name || tab.title || tab.tab_type)}</button>`;
+    }).join('');
+  }
+
+  function forumCircleCard(forum) {
+    if (!forum) return '';
+    const id = forum.forum_id || '';
+    const bookId = forum.relative_id || '';
+    const title = forum.title || `书圈 ${id}`;
+    const cover = forum.cover ? `<img class="forum-circle-cover" src="${esc(forum.cover)}" alt="" loading="lazy">` : '';
+    const meta = [];
+    if (forum.join_count != null) meta.push(`加入 ${forum.join_count}`);
+    if (forum.post_count != null) meta.push(`帖子 ${forum.post_count}`);
+    if (forum.total_count != null) meta.push(`总计 ${forum.total_count}`);
+    if (forum.topic_count != null) meta.push(`话题 ${forum.topic_count}`);
+    return `<article class="forum-circle-card">
+      <button type="button" class="forum-circle-main" data-action="open-forum" data-forum-id="${esc(id)}" data-book-id="${esc(bookId)}">
+        ${cover}
+        <span class="forum-circle-info">
+          <strong>${esc(title)}</strong>
+          <small>${meta.map(item => esc(item)).join(' · ')}</small>
+          <small>forum_id ${esc(id)} · relative_id ${esc(bookId)}${forum.relative_type != null ? ` · type ${esc(forum.relative_type)}` : ''}</small>
+        </span>
+      </button>
+    </article>`;
+  }
+
+  function forumSquareBodyHtml(f) {
+    if (f.squareLoading && !f.squareData) return '<div class="loading-row">正在加载书圈广场…</div>';
+    if (f.squareError && !f.squareData) return errorNotice(f.squareError, 'retry-forum-square');
+    if (!f.squareData) return '';
+    const selected = String(f.squareTab);
+    const cells = (f.squareData.cells || []).filter(cell => String(cell.tab_type) === selected);
+    const parts = [];
+    if (!cells.length) {
+      parts.push(emptyState('这个书圈 tab 暂无数据', '匿名状态下「最近浏览」「我订阅的」可能为空；不会绕过登录。'));
+    }
+    cells.forEach(cell => {
+      const categories = cell.categories || [];
+      categories.forEach(category => {
+        const forums = category.forums || [];
+        const name = category.name || `圈子 ${category.cell_id}`;
+        const count = forums.length;
+        const head = `<div class="forum-category-head"><h3>${esc(name)}</h3><span class="ugc-group-meta">cell_id ${esc(category.cell_id != null ? category.cell_id : '—')} · ${count ? `${count} 个圈子` : '未加载'}</span></div>`;
+        let body = '';
+        if (forums.length) {
+          body = `<div class="forum-circle-grid">${forums.map(forumCircleCard).join('')}</div>`;
+          if (category.has_more && category.next_offset != null) {
+            body += `<div class="load-more-row"><button type="button" class="btn ghost" data-action="load-forum-cell-more" data-tab-type="${esc(cell.tab_type)}" data-cell-id="${esc(category.cell_id)}" data-cell-name="${esc(name)}" data-offset="${esc(category.next_offset)}" ${f.cellLoading ? 'disabled' : ''}>加载更多「${esc(name)}」</button></div>`;
+          }
+        } else if (category.has_more) {
+          body = `<div class="load-more-row"><button type="button" class="btn ghost" data-action="load-forum-cell" data-tab-type="${esc(cell.tab_type)}" data-cell-id="${esc(category.cell_id)}" data-cell-name="${esc(name)}" ${f.cellLoading ? 'disabled' : ''}>加载「${esc(name)}」圈子</button></div>`;
+        } else {
+          body = '<p class="muted">该圈子暂无匿名可见条目。</p>';
+        }
+        parts.push(`<section class="forum-category">${head}${body}</section>`);
+      });
+    });
+    if (f.squareError) parts.push(errorNotice(f.squareError, 'retry-forum-square'));
+    parts.push(`<details class="request-params"><summary>书圈广场接口</summary><pre>${esc(JSON.stringify({ source: f.squareData.source, tab_type: f.squareTab }, null, 2))}</pre></details>`);
+    return parts.join('');
+  }
+
+  function forumFeedTabsHtml(f) {
+    return FORUM_FEED_TABS.map(tab => {
+      const active = tab.tab === f.feedTab;
+      return `<button type="button" class="ugc-tab${active ? ' active' : ''}" data-action="set-forum-feed-tab" data-tab="${esc(tab.tab)}">${esc(tab.label)} <span class="ugc-tab-sub">tab_type ${esc(tab.tab_type)}</span></button>`;
+    }).join('');
+  }
+
+  function forumFeedSortHtml(f) {
+    if (f.feedTab !== 'recommend') {
+      return '<span class="muted">创作 / 作者下场不使用推荐排序；请求中没有独立 sort 字段。</span>';
+    }
+    return FORUM_FEED_SORTS.map(sort => {
+      const active = sort.sort === f.feedSort;
+      return `<button type="button" class="ugc-tab${active ? ' active' : ''}" data-action="set-forum-feed-sort" data-sort="${esc(sort.sort)}">${esc(sort.label)} <span class="ugc-tab-sub">${esc(sort.selected_items)}</span></button>`;
+    }).join('');
+  }
+
+  function forumFeedBodyHtml(f) {
+    if (f.feedLoading && !f.feed) return '<div class="loading-row">正在加载书圈帖子流…</div>';
+    if (f.feedError && !f.feed) return errorNotice(f.feedError, 'retry-forum-feed');
+    if (!f.feed) return '<p class="muted">选择书圈后加载帖子流。</p>';
+    const parts = [];
+    const meta = [];
+    if (f.feed.cell_name) meta.push(`cell ${f.feed.cell_name}`);
+    if (f.feed.tab) meta.push(`tab ${f.feed.tab}`);
+    if (f.feed.sort) meta.push(`sort ${f.feed.sort}`);
+    if (f.feed.selected_items) meta.push(`selected_items ${f.feed.selected_items}`);
+    parts.push(`<div class="forum-feed-meta">${meta.map(item => `<span>${esc(item)}</span>`).join('')}</div>`);
+    if (f.feedPosts.length) {
+      parts.push(`<div class="ugc-grid">${f.feedPosts.map(ugcPostCard).join('')}</div>`);
+    } else if (!f.feedLoading) {
+      parts.push(emptyState('这个书圈 tab 暂无帖子', '可切换 推荐 / 创作 / 作者下场，或稍后刷新。'));
+    }
+    if (f.feedError && f.feed) parts.push(errorNotice(f.feedError, 'retry-forum-feed'));
+    if (f.feedHasMore && f.feedNextOffset != null) {
+      parts.push(`<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-forum-feed-more" ${f.feedLoadingMore ? 'disabled' : ''}>${f.feedLoadingMore ? '加载中…' : '加载更多'}</button></div>`);
+    }
+    parts.push(requestParamsHtml(f.feed.query));
+    return parts.join('');
+  }
+
+  function forumBookBodyHtml(f) {
+    const parts = [];
+    parts.push(`<div class="forum-book-search">
+      <label for="forum-book-input">按书 ID 进入书圈</label>
+      <div class="forum-book-input-row">
+        <input id="forum-book-input" type="text" inputmode="numeric" value="${esc(f.bookId || '')}" placeholder="例如 7623686597409508376" autocomplete="off">
+        <button type="button" class="btn" data-action="forum-book-submit">进入书圈</button>
+      </div>
+    </div>`);
+    if (f.descLoading) {
+      parts.push('<div class="loading-row">正在定位书圈…</div>');
+      return parts.join('');
+    }
+    if (f.descError) {
+      parts.push(errorNotice(f.descError, 'retry-forum-book'));
+      return parts.join('');
+    }
+    const forum = (f.detail && f.detail.forum) || (f.desc && f.desc.forum) || null;
+    if (!forum) {
+      if (f.desc && !f.desc.has_forum) parts.push('<p class="muted">这本书暂无匿名可见书圈。</p>');
+      else if (f.desc) parts.push('<p class="muted">未找到书圈。</p>');
+      else parts.push('<p class="muted">输入书 ID，或从上方书圈广场点击一个圈子。</p>');
+      return parts.join('');
+    }
+    const cover = forum.cover ? `<img class="forum-header-cover" src="${esc(forum.cover)}" alt="" loading="lazy">` : '';
+    const meta = [];
+    if (forum.join_count != null) meta.push(`加入 ${forum.join_count}`);
+    if (forum.post_count != null) meta.push(`帖子 ${forum.post_count}`);
+    if (forum.total_count != null) meta.push(`总计 ${forum.total_count}`);
+    if (forum.topic_count != null) meta.push(`话题 ${forum.topic_count}`);
+    if (forum.relative_type != null) meta.push(`relative_type ${forum.relative_type}`);
+    parts.push(`<section class="forum-header">
+      ${cover}
+      <div class="forum-header-info">
+        <h3>${esc(forum.title || '书圈')}</h3>
+        <div class="forum-header-meta">${meta.map(item => `<span>${esc(item)}</span>`).join('')}</div>
+        <div class="forum-header-ids">forum_id ${esc(forum.forum_id || '')} · relative_id ${esc(forum.relative_id || '')}</div>
+        ${forum.schema ? `<details class="ugc-schema"><summary>书圈链接</summary><code>${esc(forum.schema)}</code></details>` : ''}
+      </div>
+    </section>`);
+    if (f.detail && f.detail.book) {
+      parts.push(`<div class="forum-book-card">${bookCard(f.detail.book)}</div>`);
+    }
+    if (f.detail && f.detail.author && f.detail.author.name) {
+      parts.push(`<p class="forum-author">作者：${esc(f.detail.author.name)}</p>`);
+    }
+    if (f.detail && f.detail.other_forums && f.detail.other_forums.length) {
+      parts.push(`<details class="forum-other"><summary>其它相关书圈（${f.detail.other_forums.length}）</summary><div class="forum-circle-grid">${f.detail.other_forums.map(forumCircleCard).join('')}</div></details>`);
+    }
+    parts.push(`<div class="forum-feed-head"><div class="ugc-tabs">${forumFeedTabsHtml(f)}</div><div class="ugc-tabs">${forumFeedSortHtml(f)}</div></div>`);
+    parts.push(forumFeedBodyHtml(f));
+    if (f.desc && f.desc.posts && f.desc.posts.length) {
+      parts.push(`<details class="forum-desc-posts"><summary>书圈入口返回的帖子（${f.desc.posts.length}）</summary><div class="ugc-grid">${f.desc.posts.map(ugcPostCard).join('')}</div></details>`);
+    }
+    return parts.join('');
+  }
+
+  function renderForumView() {
+    setPageTitle('书圈');
+    const f = state.forum;
+    const note = '7.5.1.32 书圈：书圈广场 forum/square；单本书 forum/desc；帖子流实际走 bookmall/cell/change?from=forum_double_col（tab_type 54/50/51；推荐下 综合/最热/最新 用 selected_items recommend_common/hot/create_time，不是独立 sort 字段）。';
+    const head = pageHead('', '书圈（7.5.1.32）', '书圈广场 + 单本书书圈。',
+      `<button type="button" class="btn ghost" data-action="refresh-forum">${icon('refresh')} 刷新书圈</button>`, note);
+    return `${head}
+      <section class="forum-section">
+        <h2>书圈广场</h2>
+        <div class="ugc-tabs">${forumSquareTabsHtml(f)}</div>
+        ${forumSquareBodyHtml(f)}
+      </section>
+      <section class="forum-section" id="forum-book-section">
+        <h2>单本书书圈</h2>
+        ${forumBookBodyHtml(f)}
+      </section>`;
+  }
+
+  async function loadForumSquare(tabType) {
+    const f = state.forum;
+    const seq = ++f.squareSeq;
+    f.squareTab = tabType != null ? Number(tabType) : (f.squareTab || 1);
+    f.squareLoading = true;
+    f.squareError = null;
+    render();
+    try {
+      const data = await apiGet('/api/forum', { action: 'square', tab: f.squareTab });
+      if (seq !== f.squareSeq) return;
+      f.squareData = data;
+      f.squareLoading = false;
+    } catch (err) {
+      if (seq !== f.squareSeq) return;
+      f.squareLoading = false;
+      f.squareError = err.message;
+    }
+    render();
+  }
+
+  async function loadForumCell(tabType, cellId, cellName, offset, append) {
+    const f = state.forum;
+    const seq = ++f.cellSeq;
+    f.cellLoading = true;
+    f.cellError = null;
+    render();
+    try {
+      const data = await apiGet('/api/forum', {
+        action: 'square_cell',
+        tab_type: tabType,
+        cell_id: cellId,
+        cell_name: cellName,
+        offset: offset || 0,
+        limit: 20,
+      });
+      if (seq !== f.cellSeq) return;
+      f.cell = data;
+      f.cellForums = append
+        ? uniqueByKey(f.cellForums, data.forums || [], 'forum_id')
+        : (data.forums || []);
+      if (f.squareData) {
+        const tabCell = (f.squareData.cells || []).find(cell => String(cell.tab_type) === String(tabType));
+        const category = tabCell && (tabCell.categories || []).find(item => String(item.cell_id) === String(cellId));
+        if (category) {
+          category.forums = append
+            ? uniqueByKey(category.forums || [], data.forums || [], 'forum_id')
+            : (data.forums || []);
+          category.has_more = !!data.has_more;
+          category.next_offset = data.next_offset != null ? data.next_offset : null;
+          category.loaded = true;
+        }
+      }
+      f.cellLoading = false;
+    } catch (err) {
+      if (seq !== f.cellSeq) return;
+      f.cellLoading = false;
+      f.cellError = err.message;
+    }
+    render();
+  }
+
+  async function loadForumDetailAndFeed() {
+    const f = state.forum;
+    const seq = ++f.descSeq;
+    f.descLoading = true;
+    f.descError = null;
+    f.detail = null;
+    f.desc = null;
+    render();
+    try {
+      const detail = await apiGet('/api/forum', { action: 'detail', forum_id: f.forumId });
+      if (seq !== f.descSeq) return;
+      f.detail = detail;
+      f.descLoading = false;
+      if (!f.bookId && detail.forum) f.bookId = detail.forum.relative_id || '';
+      await loadForumFeed(true);
+    } catch (err) {
+      if (seq !== f.descSeq) return;
+      f.descLoading = false;
+      f.descError = err.message;
+      render();
+    }
+  }
+
+  async function loadForumBook(bookId) {
+    const f = state.forum;
+    const seq = ++f.descSeq;
+    f.bookId = String(bookId || '').trim();
+    f.forumId = '';
+    f.desc = null;
+    f.detail = null;
+    f.feed = null;
+    f.feedPosts = [];
+    f.feedHasMore = false;
+    f.feedNextOffset = null;
+    f.feedError = null;
+    f.descLoading = true;
+    f.descError = null;
+    render();
+    try {
+      const desc = await apiGet('/api/forum', { action: 'desc', book_id: f.bookId });
+      if (seq !== f.descSeq) return;
+      f.desc = desc;
+      f.descLoading = false;
+      if (desc && desc.has_forum && desc.forum) {
+        f.forumId = desc.forum.forum_id || '';
+        await loadForumDetailAndFeed();
+      } else {
+        render();
+      }
+    } catch (err) {
+      if (seq !== f.descSeq) return;
+      f.descLoading = false;
+      f.descError = err.message;
+      render();
+    }
+  }
+
+  async function openForum(forumId, bookId) {
+    const f = state.forum;
+    f.forumId = String(forumId || '').trim();
+    f.bookId = String(bookId || '').trim();
+    f.desc = null;
+    f.detail = null;
+    f.feed = null;
+    f.feedPosts = [];
+    f.feedHasMore = false;
+    f.feedNextOffset = null;
+    f.feedError = null;
+    f.feedTab = 'recommend';
+    f.feedSort = 'common';
+    if (!f.forumId) return;
+    await loadForumDetailAndFeed();
+  }
+
+  async function loadForumFeed(reset) {
+    const f = state.forum;
+    if (!reset && (f.feedLoadingMore || !f.feedHasMore)) return;
+    const seq = ++f.seq;
+    if (reset) {
+      f.feedLoading = true;
+      f.feedLoadingMore = false;
+      f.feedError = null;
+      f.feed = null;
+      f.feedPosts = [];
+      f.feedHasMore = false;
+      f.feedNextOffset = null;
+    } else {
+      f.feedLoadingMore = true;
+      f.feedError = null;
+    }
+    render();
+    try {
+      const data = await apiGet('/api/forum', {
+        action: 'feed',
+        book_id: f.bookId || undefined,
+        forum_id: f.forumId || undefined,
+        tab: f.feedTab,
+        sort: f.feedSort,
+        offset: reset ? 0 : (f.feedNextOffset || 0),
+        limit: 10,
+      });
+      if (seq !== f.seq) return;
+      if (reset) {
+        f.feed = data;
+        f.feedPosts = data.posts || [];
+      } else {
+        f.feedPosts = uniqueByKey(f.feedPosts, data.posts || [], 'post_id');
+        f.feed = { ...(f.feed || {}), ...data, posts: f.feedPosts };
+      }
+      f.feedHasMore = !!data.has_more;
+      f.feedNextOffset = data.next_offset != null ? data.next_offset : null;
+      f.feedLoading = false;
+      f.feedLoadingMore = false;
+    } catch (err) {
+      if (seq !== f.seq) return;
+      f.feedLoading = false;
+      f.feedLoadingMore = false;
+      f.feedError = err.message;
+    }
+    render();
+  }
+
+  async function activateForumView() {
+    const f = state.forum;
+    if (!f.squareData && !f.squareLoading) {
+      await loadForumSquare(f.squareTab || 1);
     } else {
       render();
     }
@@ -2447,11 +3072,11 @@
   }
 
   function renderTopicsView() {
-    setPageTitle('书荒');
+    setPageTitle('书荒话题');
     const t = state.topics;
     const detail = t.detail;
-    if (t.loading && !detail && !t.rank) return `${pageHead('', '书荒', '书荒榜话题、书友热推榜与帖子。')}${skeletonGrid(8)}`;
-    if (t.error && !detail) return `${pageHead('', '书荒', '书荒榜话题、书友热推榜与帖子。')}${errorNotice(t.error, t.action === 'detail' ? 'retry-topic' : 'retry-topics')}`;
+    if (t.loading && !detail && !t.rank) return `${pageHead('', '书荒话题（旧）', '旧书荒榜话题、书友热推榜与帖子。')}${skeletonGrid(8)}`;
+    if (t.error && !detail) return `${pageHead('', '书荒话题（旧）', '旧书荒榜话题、书友热推榜与帖子。')}${errorNotice(t.error, t.action === 'detail' ? 'retry-topic' : 'retry-topics')}`;
     if (t.action === 'detail' && detail) {
       const topic = detail.topic || {};
       const hotBooks = detail.hot_books || [];
@@ -2459,7 +3084,7 @@
       const postMore = t.posts && t.posts.has_more && t.posts.next_offset != null
         ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-topic-posts-more" ${t.postsLoading ? 'disabled' : ''}>${t.postsLoading ? '加载中…' : '加载更多帖子'}</button></div>`
         : '';
-      return `${pageHead('', topic.title || '话题详情', '话题简介、书友热推榜与帖子。', `<button type="button" class="btn ghost" data-action="topics-back">${icon('arrowLeft')} 返回书荒榜</button>`, '书荒话题：简介、书友热推榜与帖子；帖子分页使用 next_offset + session_id。')}
+      return `${pageHead('', topic.title || '话题详情', '话题简介、书友热推榜与帖子。', `<button type="button" class="btn ghost" data-action="topics-back">${icon('arrowLeft')} 返回书荒话题</button>`, '旧书荒话题：简介、书友热推榜与帖子；帖子分页使用 next_offset + session_id。7.5.1.32 广场四 tab 请用「广场」。')}
         ${detail.warning ? infoNotice(detail.warning) : ''}
         <section class="panel topic-detail" title="话题 ${esc(topic.topic_id || '')}">
           <div class="section-heading"><div><h2>${esc(topic.title || '')}</h2></div><span class="section-count">讨论 ${esc(topic.comment_count == null ? '—' : topic.comment_count)}</span></div>
@@ -2477,7 +3102,7 @@
         </section>`;
     }
     const topics = (t.rank && t.rank.topics) || [];
-    return `${pageHead('', '书荒', '书荒榜话题、书友热推榜与帖子。', `<button type="button" class="btn ghost" data-action="refresh-topics">${icon('refresh')} 刷新书荒榜</button>`, `书荒榜 ${topics.length} 个话题；点话题查看简介、书友热推榜与帖子。书荒广场完整接口待后续补充。`)}
+    return `${pageHead('', '书荒话题（旧）', '旧书荒榜话题、书友热推榜与帖子。', `<button type="button" class="btn ghost" data-action="refresh-topics">${icon('refresh')} 刷新书荒榜</button>`, `书荒榜 ${topics.length} 个话题；点话题查看简介、书友热推榜与帖子。7.5.1.32 广场四 tab 请用「广场」；本页是旧书荒榜/话题模块。`)}
       ${infoNotice(`书荒榜是 ${topics.length} 个话题的名称榜，不是书籍榜；话题下提供 10 本热推书单。`)}
       ${topics.length ? topicGrid(topics) : emptyState('暂无书荒话题', '')}`;
   }
@@ -3802,6 +4427,12 @@
       case 'app-cats':
         contentEl.innerHTML = renderAppCatView();
         break;
+      case 'square':
+        contentEl.innerHTML = renderSquareView();
+        break;
+      case 'forum':
+        contentEl.innerHTML = renderForumView();
+        break;
       case 'recommend':
         contentEl.innerHTML = renderRecView();
         break;
@@ -3868,6 +4499,10 @@
       await activateCatsView();
     } else if (view === 'app-cats') {
       await activateAppCatView();
+    } else if (view === 'square') {
+      await activateSquareView();
+    } else if (view === 'forum') {
+      await activateForumView();
     } else if (view === 'recommend') {
       await activateRecView();
     } else if (view === 'author') {
@@ -3901,6 +4536,67 @@
       case 'open-command':
         event.preventDefault();
         openCommandPalette();
+        break;
+      case 'set-square-tab':
+        await loadSquare(Number(target.dataset.tab));
+        break;
+      case 'refresh-square':
+      case 'retry-square':
+        await loadSquare(state.square.tabType || 40);
+        break;
+      case 'load-square-more':
+        await loadSquare(state.square.tabType || 40, true);
+        break;
+      case 'set-forum-square-tab':
+        await loadForumSquare(Number(target.dataset.tab));
+        break;
+      case 'refresh-forum':
+        await loadForumSquare(state.forum.squareTab || 1);
+        if (state.forum.forumId) await loadForumDetailAndFeed();
+        else if (state.forum.bookId && state.forum.desc) await loadForumBook(state.forum.bookId);
+        break;
+      case 'retry-forum-square':
+        await loadForumSquare(state.forum.squareTab || 1);
+        break;
+      case 'load-forum-cell':
+        await loadForumCell(target.dataset.tabType, target.dataset.cellId, target.dataset.cellName, 0, false);
+        break;
+      case 'load-forum-cell-more':
+        await loadForumCell(target.dataset.tabType, target.dataset.cellId, target.dataset.cellName, Number(target.dataset.offset || 0), true);
+        break;
+      case 'open-forum': {
+        await openForum(target.dataset.forumId, target.dataset.bookId);
+        const section = document.getElementById('forum-book-section');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        break;
+      }
+      case 'forum-book-submit': {
+        const input = document.getElementById('forum-book-input');
+        const bookId = (input ? input.value : '').trim();
+        if (!/^\d{6,}$/.test(bookId)) {
+          toast('请输入至少 6 位数字书 ID', 'error');
+          break;
+        }
+        await loadForumBook(bookId);
+        break;
+      }
+      case 'retry-forum-book':
+        if (state.forum.bookId) await loadForumBook(state.forum.bookId);
+        break;
+      case 'set-forum-feed-tab':
+        state.forum.feedTab = target.dataset.tab || 'recommend';
+        state.forum.feedSort = 'common';
+        await loadForumFeed(true);
+        break;
+      case 'set-forum-feed-sort':
+        state.forum.feedSort = target.dataset.sort || 'common';
+        await loadForumFeed(true);
+        break;
+      case 'retry-forum-feed':
+        await loadForumFeed(true);
+        break;
+      case 'load-forum-feed-more':
+        await loadForumFeed(false);
         break;
       case 'open-book': {
         event.preventDefault();
@@ -4411,6 +5107,14 @@
 
     document.addEventListener('keydown', event => {
       if (event.key === 'Tab' || event.key === 'Escape') pendingSelectFocusId = '';
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target && event.target.id === 'forum-book-input') {
+        event.preventDefault();
+        const button = contentEl.querySelector('[data-action="forum-book-submit"]');
+        if (button) button.click();
+      }
     });
 
     window.addEventListener('resize', () => {

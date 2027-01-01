@@ -272,7 +272,7 @@ def download_ids(client, ids, args, limit=0, outdir=None):
 def cmd_ranks(client, args):
     lines = []
     if args.source in ("all", "complete"):
-        lines.append("App 7.4.9.32 完整榜单（--source complete --rank <key>；新 cell 7098235271900037133）")
+        lines.append("App 7.5.1.32 完整榜单（--source complete --rank <key>；新 cell 7098235271900037133）")
         lines.append("key\tsection\t榜单\tkind\t参数")
         for row in F.FanqieClient.app_complete_rank_catalog():
             lines.append("%s\t%s\t%s\t%s\talgo_type=%s" % (
@@ -386,6 +386,8 @@ def _render_rank_table(result):
 
 
 def cmd_rank(client, args):
+    if not args.rank:
+        args.rank = "complete_recommend" if args.source == "complete" else "app_recommend"
     if args.source == "complete":
         limit = args.limit if args.limit is not None else 30
         if args.offset < 0 or limit < 1:
@@ -520,7 +522,7 @@ def cmd_categories(client, args):
                         "未知 App 新分类 tab：%s（可用：数字，或 %s）" % (
                             text, "、".join(APP_NEW_TAB_IDS)))
             payload = client.app_category_front_new(
-                tab=tab_id, need_hot=bool(args.need_hot))
+                tab=tab_id, need_hot=bool(args.need_hot), legacy=bool(args.legacy))
             if args.dim:
                 wanted = str(args.dim).strip()
                 dims = [d for d in payload.get("dimensions") or []
@@ -558,10 +560,13 @@ def cmd_category_books(client, args):
     if args.source == "app":
         if args.gender not in ("male", "female", "neutral"):
             raise F.FanqieError("--gender 只能是 male、female 或 neutral")
-        if args.app_new_page:
+        if args.app_new_page and args.legacy_page:
+            raise F.FanqieError("--app-new-page 与 --legacy-page 不能同时使用")
+        use_new_page = not args.legacy_page
+        if use_new_page:
             if not args.category.isdigit():
                 raise F.FanqieError(
-                    "App 新分类页必须提供数字 category_id（先用 categories --source app --app-mode new 查看）。")
+                    "App 新分类页必须提供数字 category_id（先用 categories 查看 7.5.1.32 分类）。")
             resolved = {"category_id": int(args.category), "name": "", "source": "app_new"}
         else:
             resolved = _resolve_category_arg(client, args)
@@ -578,7 +583,7 @@ def cmd_category_books(client, args):
         if offset < 0 or limit < 1:
             raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
         new_kwargs = {}
-        if args.app_new_page:
+        if use_new_page:
             selected_items = args.selected_items or args.category
             selected_front = (args.selected_item_from_front_page
                               or selected_items)
@@ -1148,6 +1153,185 @@ def cmd_topics(client, args):
     return 0
 
 
+def _render_square(result):
+    lines = [
+        "来源：7.5.1.32 广场（bookmall/tab?from=community_square）",
+        "Tab：%s（tab_type=%s）；帖子 %d；话题 %d；书单 %d" % (
+            result.get("tab_title"), result.get("tab_type"),
+            len(result.get("posts") or []), len(result.get("topics") or []),
+            len(result.get("book_groups") or [])),
+        "",
+    ]
+    for post in result.get("posts") or []:
+        author = (post.get("author") or {}).get("name") or ""
+        lines.append("帖子：%s | %s | 赞=%s 评=%s | post_id=%s" % (
+            post.get("title") or "（无标题）", author,
+            post.get("digg_count"), post.get("reply_count"), post.get("post_id")))
+    for topic in result.get("topics") or []:
+        lines.append("话题：%s | 评论=%s 浏览=%s | topic_id=%s" % (
+            topic.get("title"), topic.get("comment_count"),
+            topic.get("visit_count"), topic.get("topic_id")))
+    for group in result.get("book_groups") or []:
+        lines.append("书单：%s | %d 本 | booklist_id=%s" % (
+            group.get("title"), len(group.get("books") or []),
+            group.get("booklist_id")))
+    if not (result.get("posts") or result.get("topics") or result.get("book_groups")):
+        lines.append("这个 tab 暂无内容。")
+    return lines
+
+
+def cmd_square(client, args):
+    tab_raw = str(args.tab).strip()
+    if tab_raw not in F.COMMUNITY_SQUARE_TAB_MAP:
+        raise F.FanqieError(
+            "--tab 只支持 综合/书荒/讨论/创作 或 40/41/42/43")
+    tab = F.COMMUNITY_SQUARE_TAB_MAP[tab_raw]
+    if args.offset < 0 or args.limit < 1:
+        raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
+    result = client.community_square(tab=tab, offset=args.offset, limit=args.limit)
+    emit(result, _render_square(result), args)
+    return 0
+
+
+def _render_forum(result):
+    source = result.get("source") or ""
+    lines = ["来源：7.5.1.32 书圈（%s）" % source, ""]
+    if source == "app_forum_square":
+        lines.append("书圈广场 tab_type=%s；tabs=%s" % (
+            result.get("tab_type"),
+            "、".join("%s(%s)" % (t.get("name"), t.get("tab_type"))
+                     for t in result.get("tabs") or [])))
+        for cell in result.get("cells") or []:
+            lines.append("分类 cell：%s（tab_type=%s，cell_id=%s）" % (
+                cell.get("cell_name") or cell.get("name")
+                or ("tab %s" % cell.get("tab_type") if cell.get("tab_type") is not None else "未命名"),
+                cell.get("tab_type"), cell.get("cell_id")))
+            for category in cell.get("categories") or []:
+                lines.append("  圈子：%s（cell_id=%s，has_more=%s，已有=%d）" % (
+                    category.get("name"), category.get("cell_id"),
+                    category.get("has_more"), len(category.get("forums") or [])))
+                for forum in category.get("forums") or []:
+                    lines.append("    %s | forum_id=%s | relative_id=%s | 加入=%s" % (
+                        forum.get("title"), forum.get("forum_id"),
+                        forum.get("relative_id"), forum.get("join_count")))
+        return lines
+    if source == "app_forum_square_cell":
+        lines.append("圈子：%s；cell_id=%s；tab_type=%s；本页 %d 个；has_more=%s；next_offset=%s" % (
+            result.get("cell_name"), result.get("cell_id"),
+            result.get("tab_type"), len(result.get("forums") or []),
+            result.get("has_more"), result.get("next_offset")))
+        for forum in result.get("forums") or []:
+            lines.append("  %s | forum_id=%s | relative_id=%s | 加入=%s" % (
+                forum.get("title"), forum.get("forum_id"),
+                forum.get("relative_id"), forum.get("join_count")))
+        return lines
+    if source in ("app_forum_desc", "app_forum_detail"):
+        forum = result.get("forum") or {}
+        lines.append("has_forum=%s；forum_id=%s；title=%s；relative_id=%s" % (
+            result.get("has_forum"), forum.get("forum_id"), forum.get("title"),
+            forum.get("relative_id")))
+        book = result.get("book")
+        if book:
+            lines.append("书籍：%s（book_id=%s，作者=%s）" % (
+                book.get("title"), book.get("book_id"), book.get("author")))
+        author = result.get("author")
+        if author and author.get("name"):
+            lines.append("作者：%s（user_id=%s）" % (
+                author.get("name"), author.get("user_id")))
+        extra = ""
+        if forum.get("total_count") is not None:
+            extra = "；total_count=%s" % forum.get("total_count")
+        lines.append("加入=%s；帖子=%s；话题=%s%s" % (
+            forum.get("join_count"), forum.get("post_count"),
+            forum.get("topic_count"), extra))
+        for other in result.get("other_forums") or []:
+            lines.append("相关书圈：%s | forum_id=%s | relative_id=%s" % (
+                other.get("title"), other.get("forum_id"), other.get("relative_id")))
+        return lines
+    if source in ("app_forum_feed", "app_book_circle_feed"):
+        lines.append("帖子流：tab=%s；sort=%s；selected_items=%s；cell=%s；本页 %d 条；has_more=%s；next_offset=%s" % (
+            result.get("tab"), result.get("sort"), result.get("selected_items"),
+            result.get("cell_name"), len(result.get("posts") or []),
+            result.get("has_more"), result.get("next_offset")))
+        for post in result.get("posts") or []:
+            author = (post.get("author") or {}).get("name") or ""
+            text = (post.get("text") or "").replace("\n", " ")[:80]
+            lines.append("  %s | %s | 赞=%s 评=%s | %s | post_id=%s" % (
+                post.get("title") or "（无标题）", author,
+                post.get("digg_count"), post.get("reply_count"), text,
+                post.get("post_id")))
+        return lines
+    return lines
+
+
+def cmd_forum(client, args):
+    if args.action == "square":
+        tab_type = args.tab_type
+        if tab_type is None and args.tab not in (None, ""):
+            tab_type = F.BOOK_CIRCLE_SQUARE_TAB_MAP.get(str(args.tab).strip())
+            if tab_type is None:
+                raise F.FanqieError(
+                    "forum square --tab 只支持 1/全部圈子、3/最近浏览、2/我订阅的")
+        if tab_type is None:
+            tab_type = 1
+        result = client.book_circle_square(tab_type=tab_type)
+        result = dict(result)
+        result["tab_type"] = tab_type
+        result["cells"] = [
+            cell for cell in result.get("cells") or []
+            if str(cell.get("tab_type")) == str(tab_type)
+        ]
+        emit(result, _render_forum(result), args)
+        return 0
+    if args.action == "square-cell":
+        tab_type = args.tab_type
+        if tab_type is None and args.tab not in (None, ""):
+            tab_type = F.BOOK_CIRCLE_SQUARE_TAB_MAP.get(str(args.tab).strip())
+        if tab_type is None:
+            raise F.FanqieError("forum square-cell 需要 --tab-type 或 --tab")
+        if args.cell_id is None or not args.cell_name:
+            raise F.FanqieError("forum square-cell 需要 --cell-id 和 --cell-name")
+        if args.offset < 0 or (args.limit is not None and args.limit < 1):
+            raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
+        result = client.book_circle_square_cell(
+            tab_type, args.cell_id, args.cell_name,
+            offset=args.offset, limit=args.limit or 20)
+        emit(result, _render_forum(result), args)
+        return 0
+    if args.action == "desc":
+        if not args.book_id:
+            raise F.FanqieError("forum desc 需要 --book-id")
+        result = client.book_circle_desc(args.book_id)
+        emit(result, _render_forum(result), args)
+        return 0
+    if args.action == "detail":
+        if not args.forum_id:
+            raise F.FanqieError("forum detail 需要 --forum-id")
+        result = client.book_circle_detail(args.forum_id)
+        emit(result, _render_forum(result), args)
+        return 0
+    if args.action == "feed":
+        if not args.book_id and not args.forum_id:
+            raise F.FanqieError("forum feed 需要 --book-id 或 --forum-id")
+        tab_raw = str(args.tab or "recommend").strip()
+        if tab_raw not in F.BOOK_CIRCLE_TAB_MAP:
+            raise F.FanqieError(
+                "forum feed --tab 只支持 recommend/creation/author 或 推荐/创作/作者下场")
+        sort_raw = str(args.sort or "common").strip()
+        if sort_raw not in F.BOOK_CIRCLE_SORT_MAP:
+            raise F.FanqieError("forum feed --sort 只支持 common/hot/new 或 综合/最热/最新")
+        if args.offset < 0 or (args.limit is not None and args.limit < 1):
+            raise F.FanqieError("--offset 必须 >= 0，--limit 必须 >= 1")
+        result = client.book_circle_feed(
+            book_id=args.book_id, forum_id=args.forum_id,
+            tab=F.BOOK_CIRCLE_TAB_MAP[tab_raw],
+            sort=F.BOOK_CIRCLE_SORT_MAP[sort_raw],
+            offset=args.offset, limit=args.limit or 10)
+        emit(result, _render_forum(result), args)
+        return 0
+    raise F.FanqieError("forum action 只支持 square、square-cell、desc、detail、feed")
+
+
 def cmd_category_board(client, args):
     if args.limit is not None and args.limit < 1:
         raise F.FanqieError("--limit 必须 >= 1")
@@ -1313,7 +1497,7 @@ def build_parser():
         ))
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("ranks", help="列出 App 完整榜单/旧 65 榜 key 和 Web 榜单用法")
+    p = sub.add_parser("ranks", help="列出 App 7.5.1.32 小说 11 榜/旧 65 榜 key 和 Web 榜单用法")
     add_common(p)
     p.add_argument("--source", choices=["complete", "app", "web", "all"], default="all")
     p.set_defaults(func=cmd_ranks)
@@ -1322,9 +1506,9 @@ def build_parser():
     add_common(p)
     add_output_options(p)
     add_download_options(p)
-    p.add_argument("--source", choices=["complete", "app", "web"], default="app",
-                   help="complete=App 7.4.9.32 完整榜单（新 cell）；app=旧 65 扩展研究榜；web=Web 分类榜")
-    p.add_argument("--rank", default="app_recommend", help="榜单 key 或榜单中文名；--source complete 用 complete_* key")
+    p.add_argument("--source", choices=["complete", "app", "web"], default="complete",
+                   help="complete=App 7.5.1.32 完整榜单（小说 11 项，默认）；app=旧 65 扩展研究榜；web=Web 分类榜")
+    p.add_argument("--rank", default=None, help="榜单 key 或榜单中文名；不传时 complete=complete_recommend，app=app_recommend")
     p.add_argument("--section", choices=["novel", "pub"], default=None,
                    help="--source complete：小说/出版分组（中文榜名歧义时使用）")
     p.add_argument("--sub-cell", default=None,
@@ -1349,19 +1533,21 @@ def build_parser():
     p.add_argument("--limit", type=int, default=None)
     p.set_defaults(func=cmd_rank)
 
-    p = sub.add_parser("categories", help="列出分类")
+    p = sub.add_parser("categories", help="列出分类（默认 7.5.1.32 新分类页）")
     add_common(p)
     add_output_options(p)
-    p.add_argument("--source", choices=["web", "app"], default="web")
+    p.add_argument("--source", choices=["web", "app"], default="app")
     p.add_argument("--gender", default="male", help="Web 分类频道：male/female")
     p.add_argument("--label", default="主分类", help="Web 分类标签：主分类/主题/角色/情节，all=全部")
     p.add_argument("--all", action="store_true", help="Web：显示全部标签（等同 --label all）")
     p.add_argument("--dim", help="App：按维度名称或 dim 数字过滤，如 主题/1048576")
-    p.add_argument("--app-mode", choices=["legacy", "new"], default="legacy",
-                   help="App 分类页版本：legacy=旧 194 卡；new=7.1.5+ 多 Tab 筛选配置")
+    p.add_argument("--app-mode", choices=["legacy", "new"], default="new",
+                   help="App 分类页：legacy=旧 194 卡；new=7.5.1.32 新分类页（6 tab/4 维，默认）")
     p.add_argument("--tab", default=None,
-                   help="App 新分类页 tab：数字或 男生/女生/经典/知识/有声/短剧/漫剧/漫画")
+                   help="App 新分类页 tab：数字或 男生/女生/听书/出版/短剧/漫画；--legacy 时兼容旧 8 tab")
     p.add_argument("--need-hot", action="store_true", help="App 新分类页同时请求热门分类")
+    p.add_argument("--legacy", action="store_true",
+                   help="App 新分类页：取旧 7.1.5+ 8 tab/9 维配置（category_new_page_715=1）")
     p.set_defaults(func=cmd_categories)
 
     p = sub.add_parser("category-books", aliases=["category"], help="按分类抓取书籍列表（App 分页落地页 / Web 书库）")
@@ -1390,9 +1576,11 @@ def build_parser():
     p.add_argument("--word-count", type=int, default=-1, help="Web：字数筛选，-1=不限")
     p.add_argument("--web-book-type", type=int, default=-1, help="Web：书籍类型，-1=不限")
     p.add_argument("--app-new-page", action="store_true",
-                   help="App：使用 category_new_page_715=1 新版分类落地页（需数字 category_id）")
+                   help="兼容旧参数；7.5.1.32 新分类页已默认启用（与 --legacy-page 互斥）")
+    p.add_argument("--legacy-page", action="store_true",
+                   help="App：改用旧分类落地页（非 7.5.1.32 新分类页）")
     p.add_argument("--category-type", type=int, default=None,
-                   help="App 新分类页：new_category_type（男生=7，女生=8 等，取自 categories --app-mode new）")
+                   help="App 新分类页：category_type（7.5.1.32 响应可能不返回；旧版男生=7/女生=8 等）")
     p.add_argument("--selected-items", default=None,
                    help="App 新分类页：selected_items（分类 ID 或过滤 token，可用逗号拼接）")
     p.add_argument("--selected-item-from-front-page", default=None,
@@ -1489,6 +1677,31 @@ def build_parser():
     p.add_argument("--sort", choices=["smart_hot", "latest"], default="smart_hot")
     p.add_argument("--session-id", default=None, help="posts 翻页会话游标")
     p.set_defaults(func=cmd_topics)
+
+    p = sub.add_parser("square", help="7.5.1.32 广场四 tab：综合/书荒/讨论/创作")
+    add_common(p)
+    add_output_options(p)
+    p.add_argument("--tab", default="综合", help="综合/书荒/讨论/创作 或 40/41/42/43")
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--limit", type=int, default=20, help="每页数量 1..100")
+    p.set_defaults(func=cmd_square)
+
+    p = sub.add_parser("forum", help="7.5.1.32 书圈：广场/圈子/单本书/帖子流")
+    add_common(p)
+    add_output_options(p)
+    p.add_argument("action", choices=["square", "square-cell", "desc", "detail", "feed"],
+                   nargs="?", default="square")
+    p.add_argument("--tab", default=None,
+                   help="square: 1/全部圈子、3/最近浏览、2/我订阅的；feed: recommend/creation/author 或 推荐/创作/作者下场")
+    p.add_argument("--tab-type", type=int, default=None, help="square/square-cell 的 tab_type")
+    p.add_argument("--sort", default="common", help="feed：common/hot/new 或 综合/最热/最新")
+    p.add_argument("--book-id", default=None, help="desc/feed 的书号")
+    p.add_argument("--forum-id", default=None, help="detail/feed 的书圈 ID")
+    p.add_argument("--cell-id", type=int, default=None, help="square-cell 的圈子分类 cell_id")
+    p.add_argument("--cell-name", default=None, help="square-cell 的圈子分类名称")
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--limit", type=int, default=None, help="square-cell/feed 每页数量")
+    p.set_defaults(func=cmd_forum)
 
     p = sub.add_parser("download", help="按书号/URL/导出 JSON 下载整本 TXT")
     add_common(p)

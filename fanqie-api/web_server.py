@@ -262,6 +262,32 @@ def build_meta():
             for key, spec in F.COMPLETE_RANK_SECTIONS.items()
         ],
         "complete_peak_sub_cells": list(F.COMPLETE_PEAK_SUB_CELLS),
+        "baseline": {
+            "novel_rank": "complete_rank（7.5.1.32 小说 11 项；唯一权威小说榜）",
+            "legacy_app_rank": "app_rank（旧 65 榜；扩展研究层）",
+            "legacy_web_rank": "web_rank（Web 阅读/新书榜；扩展研究层）",
+            "new_category": "7.5.1.32 新分类页（6 频道 tab；男生 4 维度）",
+            "community_square": "广场四 tab（综合/书荒/讨论/创作）",
+            "book_circle": "书圈（单本书书圈 + 书圈广场）",
+        },
+        "community_square_tabs": F.COMMUNITY_SQUARE_TABS,
+        "book_circle": {
+            "feed_cell_id": F.BOOK_CIRCLE_FEED_CELL,
+            "feed_route": "/reading/bookapi/bookmall/cell/change/v:version/?from=forum_double_col",
+            "tabs": [
+                {"tab": key, "label": spec["label"], "tab_type": spec["tab_type"]}
+                for key, spec in F.BOOK_CIRCLE_TABS.items()
+            ],
+            "sorts": [
+                {"sort": key, "label": spec["label"], "selected_items": spec["selected_items"]}
+                for key, spec in F.BOOK_CIRCLE_SORTS.items()
+            ],
+            "square_tabs": [
+                {"tab_type": 1, "name": "全部圈子"},
+                {"tab_type": 3, "name": "最近浏览"},
+                {"tab_type": 2, "name": "我订阅的"},
+            ],
+        },
         "tab_types": [{"label": label, "value": value} for label, value in TAB_TYPES],
         "app_sorts": [{"label": l, "value": v} for l, v in APP_SORT_OPTIONS],
         "app_statuses": [{"label": l, "value": v} for l, v in APP_STATUS_OPTIONS],
@@ -271,18 +297,20 @@ def build_meta():
 
 
 def api_categories(discovery, qs):
-    source = qparam(qs, "source", "web")
+    source = qparam(qs, "source", "app")
     refresh = qrefresh(qs)
     if source == "app":
         discovery.ensure_device()
-        mode = qparam(qs, "mode", "legacy")
+        mode = qparam(qs, "mode", "new")
         if mode == "new":
             tab_raw = qparam(qs, "tab", "")
             tab = int(tab_raw) if tab_raw not in (None, "") and str(tab_raw).isdigit() else None
             need_hot = qparam(qs, "needHot", "0") in ("1", "true", "yes")
+            legacy = qparam(qs, "legacy", "0") in ("1", "true", "yes")
             return discovery.cached(
-                ("app_cat_new", tab, need_hot), 300,
-                lambda: discovery.client.app_category_front_new(tab=tab, need_hot=need_hot),
+                ("app_cat_new", tab, need_hot, legacy), 300,
+                lambda: discovery.client.app_category_front_new(
+                    tab=tab, need_hot=need_hot, legacy=legacy),
                 refresh=refresh)
         payload = discovery.cached(
             ("app_cat_front",), 600,
@@ -354,7 +382,7 @@ def api_app_rank(discovery, qs):
 
 
 def api_complete_rank(discovery, qs):
-    """App 7.4.9.32 完整榜单（新 cell）；与 /api/ranks/app 的旧 65 榜分开。"""
+    """App 7.5.1.32 完整榜单（新 cell）；与 /api/ranks/app 的旧 65 榜分开。"""
     rank = qparam(qs, "rank", "complete_recommend") or "complete_recommend"
     section = qparam(qs, "section", "") or None
     try:
@@ -435,6 +463,109 @@ def api_topics(discovery, qs):
             topic_id, offset=offset, count=count, sort=sort,
             session_id=session_id),
         refresh=qrefresh(qs))
+
+
+def api_square(discovery, qs):
+    """7.5.1.32 广场四 tab（bookmall/tab?from=community_square）。"""
+    tab_raw = qparam(qs, "tab", "") or qparam(qs, "tab_type", "")
+    tab_type = None
+    if tab_raw not in (None, ""):
+        key = str(tab_raw)
+        if key not in F.COMMUNITY_SQUARE_TAB_MAP:
+            raise ApiError(400, "tab 只支持 综合(40)、书荒(41)、讨论(42)、创作(43)")
+        tab_type = F.COMMUNITY_SQUARE_TAB_MAP[key]
+    offset = qint(qs, "offset", 0, 0)
+    limit = qint(qs, "limit", 20, 1, 100)
+    discovery.ensure_device()
+    return discovery.cached(
+        ("app_community_square", tab_type, offset, limit), 60,
+        lambda: discovery.client.community_square(
+            tab=tab_type, offset=offset, limit=limit),
+        refresh=qrefresh(qs))
+
+
+def api_forum(discovery, qs):
+    """7.5.1.32 书圈：广场、圈子分页、单本书书圈与帖子流。"""
+    action = qparam(qs, "action", "square") or "square"
+    discovery.ensure_device()
+    if action == "square":
+        tab_raw = qparam(qs, "tab", "") or qparam(qs, "tab_type", "")
+        tab_type = None
+        if tab_raw not in (None, ""):
+            mapping = {"1": 1, "全部圈子": 1, "3": 3, "最近浏览": 3, "2": 2, "我订阅的": 2}
+            key = str(tab_raw)
+            if key not in mapping:
+                raise ApiError(400, "tab 只支持 1/全部圈子、3/最近浏览、2/我订阅的")
+            tab_type = mapping[key]
+        result = discovery.cached(
+            ("app_forum_square",), 120,
+            lambda: discovery.client.book_circle_square(tab_type=tab_type or 1),
+            refresh=qrefresh(qs))
+        if tab_type is not None:
+            result = dict(result)
+            result["cells"] = [
+                c for c in result.get("cells") or []
+                if str(c.get("tab_type")) == str(tab_type)
+            ]
+            result["tab_type"] = tab_type
+        return result
+    if action == "square_cell":
+        tab_type = qint(qs, "tab_type", None)
+        if tab_type is None:
+            tab_raw = qparam(qs, "tab", "")
+            mapping = {"1": 1, "全部圈子": 1, "3": 3, "最近浏览": 3, "2": 2, "我订阅的": 2}
+            if tab_raw not in mapping:
+                raise ApiError(400, "square_cell 需要 tab_type（或 tab）")
+            tab_type = mapping[tab_raw]
+        cell_id = qint(qs, "cell_id", None)
+        cell_name = qparam(qs, "cell_name", "")
+        if cell_id is None or not cell_name:
+            raise ApiError(400, "square_cell 需要 cell_id 和 cell_name")
+        offset = qint(qs, "offset", 0, 0)
+        limit = qint(qs, "limit", 20, 1, 50)
+        return discovery.cached(
+            ("app_forum_square_cell", tab_type, cell_id, cell_name, offset, limit), 60,
+            lambda: discovery.client.book_circle_square_cell(
+                tab_type, cell_id, cell_name, offset=offset, limit=limit),
+            refresh=qrefresh(qs))
+    if action == "desc":
+        book_id = qparam(qs, "book_id", "") or qparam(qs, "bookId", "")
+        if not book_id or not book_id.isdigit():
+            raise ApiError(400, "desc 需要数字 book_id")
+        return discovery.cached(
+            ("app_forum_desc", book_id), 120,
+            lambda: discovery.client.book_circle_desc(book_id),
+            refresh=qrefresh(qs))
+    if action == "detail":
+        forum_id = qparam(qs, "forum_id", "") or qparam(qs, "forumId", "")
+        if not forum_id or not forum_id.isdigit():
+            raise ApiError(400, "detail 需要数字 forum_id")
+        return discovery.cached(
+            ("app_forum_detail", forum_id), 120,
+            lambda: discovery.client.book_circle_detail(forum_id),
+            refresh=qrefresh(qs))
+    if action == "feed":
+        book_id = qparam(qs, "book_id", "") or qparam(qs, "bookId", "") or None
+        forum_id = qparam(qs, "forum_id", "") or qparam(qs, "forumId", "") or None
+        if not book_id and not forum_id:
+            raise ApiError(400, "feed 需要 book_id 或 forum_id")
+        tab_raw = qparam(qs, "tab", "recommend") or "recommend"
+        if tab_raw not in F.BOOK_CIRCLE_TAB_MAP:
+            raise ApiError(400, "tab 只支持 recommend/creation/author 或 推荐/创作/作者下场")
+        tab = F.BOOK_CIRCLE_TAB_MAP[tab_raw]
+        sort_raw = qparam(qs, "sort", "common") or "common"
+        if sort_raw not in F.BOOK_CIRCLE_SORT_MAP:
+            raise ApiError(400, "sort 只支持 common/hot/new 或 综合/最热/最新")
+        sort = F.BOOK_CIRCLE_SORT_MAP[sort_raw]
+        offset = qint(qs, "offset", 0, 0)
+        limit = qint(qs, "limit", 10, 1, 50)
+        return discovery.cached(
+            ("app_forum_feed", book_id, forum_id, tab, sort, offset, limit), 60,
+            lambda: discovery.client.book_circle_feed(
+                book_id=book_id, forum_id=forum_id, tab=tab, sort=sort,
+                offset=offset, limit=limit),
+            refresh=qrefresh(qs))
+    raise ApiError(400, "action 只能是 square、square_cell、desc、detail 或 feed")
 
 
 def api_category_board(discovery, qs):
@@ -1287,6 +1418,12 @@ def make_handler(discovery, manager, store, verbose=False):
                 return
             if path == "/api/topics":
                 self._send_json(200, api_topics(discovery, qs))
+                return
+            if path == "/api/square":
+                self._send_json(200, api_square(discovery, qs))
+                return
+            if path == "/api/forum":
+                self._send_json(200, api_forum(discovery, qs))
                 return
             if path == "/api/category-board":
                 self._send_json(200, api_category_board(discovery, qs))

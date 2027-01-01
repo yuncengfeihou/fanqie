@@ -93,12 +93,12 @@ def main():
     check("App tab 小说推荐", len(tab_books) > 0,
           "books=%d selected=%s" % (len(tab_books), tabs.get("requested_tab_type")))
 
-    # 6. App 7.1.5+ 新分类页与新版落地页
+    # 6. App 7.5.1.32 新分类页与新版落地页（6 tab / 4 维）
     front = client.app_category_front_new(tab=0)
     dims = front.get("dimensions") or []
     first_atom = (dims[0].get("atoms") or [{}])[0] if dims else {}
-    check("App 新分类页", front["selected_tab"].get("tab_name") == "女生" and
-          len(dims) == 9 and first_atom.get("category_id"),
+    check("App 7.5.1.32 新分类页", front["selected_tab"].get("tab_name") == "女生" and
+          len(dims) == 4 and first_atom.get("category_id"),
           "dims=%s atom=%s" % ([d.get("name") for d in dims], first_atom.get("name")))
     new_page = client.category_books(
         first_atom["category_id"], gender="neutral", limit=2,

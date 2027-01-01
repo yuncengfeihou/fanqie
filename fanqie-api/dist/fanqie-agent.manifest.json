@@ -46,13 +46,13 @@
     },
     {
       "path": "mcp/fanqie_api.py",
-      "bytes": 123162,
-      "sha256": "6706a1f0005cff5faf193222b86bab291ebfd2b8b4439e1838649757ba583a13"
+      "bytes": 150666,
+      "sha256": "783be0df011e95941cecd4c53c476a6156deaddbcc743065ba3c0556657eb73a"
     },
     {
       "path": "mcp/fanqie_mcp.py",
-      "bytes": 122910,
-      "sha256": "d9741501138574ea04a36d85a41a85a0fe309b2592cbcceae77324fdd3324750"
+      "bytes": 140844,
+      "sha256": "e032f3057427b1bea9ff826d3c610a282eebc23ff668c1cfe71fa62e8d6321f2"
     },
     {
       "path": "mcp/fanqie_paths.py",
@@ -71,8 +71,8 @@
     },
     {
       "path": "skills/fanqie-novel/SKILL.md",
-      "bytes": 19392,
-      "sha256": "7505728693d0d62124dadccc78ef414f7c8e41e6c4087c36f26049ff3e41fd04"
+      "bytes": 22095,
+      "sha256": "4128ed4844b6c5b8591facfc84790c995b711ae81b27fe4e042c6d6540dc33c8"
     }
   ],
   "mcp_version": "0.6.0",

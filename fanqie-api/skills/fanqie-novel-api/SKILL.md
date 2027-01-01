@@ -2,8 +2,8 @@
 name: fanqie-novel-api
 description: >-
   兼容版番茄小说匿名 CLI Skill，仅在**没有 fanqie MCP 服务或用户明确选择 CLI/批处理**时使用：
-  65 个 App 榜单、Web 榜单/书库、App 7.1.5+ 新分类页、搜索真实翻页、推荐、详情/时间/点评人数/书评、
-  本地书架与 TXT 下载（含 JSON/CSV 落盘与 --input-json 批量）。
+  7.5.1.32 小说 11 榜基线、旧 65 个 App 扩展榜、Web 榜单/书库、7.5.1.32 新分类页、广场四 tab、书圈、
+  搜索真实翻页、推荐、详情/时间/点评人数/书评、本地书架与 TXT 下载（含 JSON/CSV 落盘与 --input-json 批量）。
   Use ONLY when fanqie MCP tools are unavailable/unconnected OR the user explicitly asks for the CLI;
   if a fanqie MCP service is connected, do not use this skill. 番茄排行榜/搜索/详情/书评/书号导出/下载 TXT。
 whenToUse: >-
@@ -15,12 +15,13 @@ disable-model-invocation: false
 
 # 番茄小说数据与下载 CLI
 
-本技能封装一个已在 2026-12-24 对番茄小说新 APK 7.4.9.32 (74932) 深度逆向并联网实测的纯 Python 工具（继承 2026-12-16 的榜单/分类/搜索/推荐/下载能力）。**不需要账号、Cookie 或浏览器**；只访问匿名 App/Web 接口。
+本技能封装一个已在 2027-01-01 对番茄小说新 APK 7.5.1.32 (75132) 深度逆向并联网实测的纯 Python 工具（继承 2026-12-24 的 7.4.9.32 与 2026-12-16 的榜单/分类/搜索/推荐/下载能力）。**不需要账号、Cookie 或浏览器**；只访问匿名 App/Web 接口。当前基线：**小说 11 榜为唯一权威小说榜**，旧 65 榜与 Web 榜保留为扩展研究层；新分类页默认；广场四 tab 与书圈为新增模块。
 
 - 本 skill 自带完整运行代码：`scripts/fanqie.py`（入口）与同目录的 `fanqie_api.py`、`official_api.py`、`fanqie_cli.py`、`bookshelf_store.py`、`fanqie_paths.py`、`pua_tables.json`。**全部使用相对本 skill 根目录的路径**，整个 `fanqie-novel-api` 文件夹可以复制到其它 harness 的 skills 目录直接使用。
 - 下面的 `scripts/fanqie.py` 均相对于本 skill 根目录；若当前目录不同，请用 skill 根目录拼出相对路径或先进入该目录。需要改用外部源码开发时，可把环境变量 `FANQIE_API_HOME` 指向含 `fanqie_cli.py` 的目录（不设置则用随包副本）。
 - 接口细节参考（若与原项目一起分发）：`README.md`、`API_REFERENCE.md`、`AUDIT_REPORT.md`；Skill 自身的使用说明以本文件为准。
 - 下面命令都在 PowerShell 中可用；用 `python -X utf8 ...`，不要用 `python3`。
+- **版本 1.3.0（开发候选）**：适配 APK 7.5.1.32；新增广场四 tab、书圈 CLI；新分类页设为默认，保留 `--legacy` 旧 8 tab/9 维与 `--app-mode legacy` 旧 194 卡；`rank` 默认改用 `--source complete`（小说 11 榜），旧 65 榜用 `--source app`。
 - **版本 1.2.2**　兼容版 CLI 行为不变，礼物榜导出修复只涉及标准版 MCP。
 - **版本 1.2.1**：本轮修复 MCP 书评游标循环边界、快照/导出一致性与联想显式单页参数，并同步共享 `fanqie_api.app_rank_pages` 的停止/resume 一致性修复与导出快照淘汰保护；CLI 命令、参数与输出合同未变，兼容包随 1.2.1 重建并以本随包副本为准。
 
@@ -41,10 +42,14 @@ python -X utf8 scripts/fanqie.py ranks
 ## 1. 查目录与榜单
 
 ```powershell
-# 目录：65 个 App 榜单 key、分组、Web 用法、tab 类型
+# 目录：7.5.1.32 小说 11 榜（complete_*）、旧 65 个 App 扩展榜 key、分组、Web 用法、tab 类型
 python -X utf8 scripts/fanqie.py ranks
 
-# 男频榜
+# 7.5.1.32 小说 11 榜（默认 --source complete；不传 --rank 时取 complete_recommend）
+python -X utf8 scripts/fanqie.py rank --rank complete_completed --limit 30
+python -X utf8 scripts/fanqie.py rank --rank complete_reading --pages 2 --limit 30
+
+# 旧 65 榜（扩展研究层，显式 --source app）
 python -X utf8 scripts/fanqie.py rank --source app --rank app_recommend --limit 10
 
 # 有歧义时直接用精确 key；--group 也可用：male female pub gift audio_male audio_female knowledge classic special category
@@ -90,17 +95,19 @@ python -X utf8 scripts/fanqie.py rank --source web --gender male --type new --ca
 python -X utf8 scripts/fanqie.py categories --source web --gender female --label 主分类
 python -X utf8 scripts/fanqie.py categories --source web --gender male --all --format json --out web_cats.json
 
-# 旧 App 分类页（默认 194 张卡；--dim 按维度名/dim 过滤）
+# 旧 App 分类卡（194 张卡；--dim 按维度名/dim 过滤）
 python -X utf8 scripts/fanqie.py categories --source app --app-mode legacy
 ```
 
-**App 7.1.5+ 新分类页**（8 默认 Tab：男生/女生/经典/知识/有声/短剧/漫剧/漫画；每 Tab 9 个筛选维度：热门/主题/情节/角色/口碑/口味/状态/篇幅/时间）：
+**App 7.5.1.32 新分类页（默认）**（6 个频道 Tab：男生/女生/听书/出版/短剧/漫画；男生 4 个筛选维度：热门标签/主题/角色/情节）：
 
 ```powershell
-# 先看维度摘要
-python -X utf8 scripts/fanqie.py categories --source app --app-mode new --tab 女生
-# 取一个维度的分类/过滤原子（JSON 含 category_id、selected_items、category_type 等）
-python -X utf8 scripts/fanqie.py categories --source app --app-mode new --tab 女生 --dim 口碑 --format json --out new_female_kb.json
+# 默认即 7.5.1.32 新分类页（6 tab / 4 维）
+python -X utf8 scripts/fanqie.py categories --tab 女生
+# 取一个维度的分类/过滤原子（JSON 含 category_id、genre_type、gender、selected_items 等）
+python -X utf8 scripts/fanqie.py categories --tab 女生 --dim 热门标签 --format json --out new_female_hot.json
+# 旧 7.1.5+ 8 tab / 9 维配置（仅历史/对照）
+python -X utf8 scripts/fanqie.py categories --legacy --tab 女生 --dim 口碑 --format json --out old_female_kb.json
 ```
 
 **旧/Web ID 的 App 分类落地页**（`--category` 接受数字 ID 或 Web 分类中文名）：
@@ -112,22 +119,40 @@ python -X utf8 scripts/fanqie.py category-books --category 1140 --gender male --
 
 筛选映射：`--sort` 0/综合、24/热门、76/最新、12/评分；`--status` 2/全部、0/完结、1/连载、3/今日更新；`--word-number` 0/全部、1/100万字以下、2/100万–300万、3/300万以上。分页用 `--offset` 传上一页的 `next_offset`。
 
-**新分类页落地页**（`category_id` 必须是 `categories --app-mode new` 返回的新数字 ID，并带上原子的 `category_type`、`selected_items`、`selected_item_from_front_page`）：
+**7.5.1.32 新分类页落地页**（`category_id` 必须是 `categories` 返回的 7.5.1.32 新数字 ID；`category_type` 在 7.5.1.32 响应中可能不下发，可省略）：
 
 ```powershell
-python -X utf8 scripts/fanqie.py category-books --category 326956014 --app-new-page `
-  --category-type 8 --selected-items 326956014 --selected-item-from-front-page 326956014 `
-  --gender neutral --limit 20
+python -X utf8 scripts/fanqie.py category-books --category 7 `
+  --selected-items 7 --selected-item-from-front-page 7 `
+  --genre-type 0 --gender neutral --limit 5
 
 # 过滤 token：例如“完结”；把 selected_items 与 selected_item_from_front_page 一起设成 token 或按页面返回的组合
-python -X utf8 scripts/fanqie.py category-books --category 326956014 --app-new-page `
-  --category-type 8 --selected-items "326956014,creation_status_end" `
-  --selected-item-from-front-page "326956014,creation_status_end" --gender neutral --limit 20
+python -X utf8 scripts/fanqie.py category-books --category 7 `
+  --selected-items "7,creation_status_end" `
+  --selected-item-from-front-page "7,creation_status_end" --genre-type 0 --gender neutral --limit 5
 ```
 
-- App 的 `category_id` 有三套：旧 App 分类卡 ID、Web 分类树 ID、新分类页 ID；新分类页 ID 只能与 `--app-new-page`、正确 `--category-type` 搭配。
-- 新分类页默认 Tab 的 `new_category_type`：男生=7、女生=8、经典=2、知识=3、有声=4、短剧=5、漫画=6、漫剧=9（以你当次 `categories` 的 JSON 为准；隐藏 Tab 需自行确认）。
-- 新分类 `category_type` 常比原子深链里的参数更可靠；以工具返回的原子字段为准。
+- App 的 `category_id` 有三套：旧 App 分类卡 ID、Web 分类树 ID、新分类页 ID；新分类页 ID 只能与 7.5.1.32 新分类页搭配。`--legacy-page` 显式回到旧分类落地页。
+- 新分类页 7.5.1.32 的 `tab_list` 不返回 `new_category_type`，原子可能没有 `category_type`；用原子自带的 `category_id`、`genre_type`、`gender`、`selected_items` 即可，不要硬套旧 7.1.5+ 的男生=7/女生=8 映射。旧 `--legacy` 8 tab 配置的原子才会带 `new_category_type`。
+- 新分类 `category_id` 常比原子深链里的参数更可靠；以工具返回的原子字段为准。
+
+**广场与书圈（7.5.1.32）**：
+
+```powershell
+# 广场四 tab：综合/书荒/讨论/创作（tab_type 40-43）
+python -X utf8 scripts/fanqie.py square --tab 综合 --limit 20
+python -X utf8 scripts/fanqie.py square --tab 创作 --format json --out square_creation.json
+
+# 书圈广场、圈子分页、单本书书圈与帖子流
+python -X utf8 scripts/fanqie.py forum square --tab 全部圈子
+python -X utf8 scripts/fanqie.py forum square-cell --tab-type 1 --cell-id 2 --cell-name 动漫衍生
+python -X utf8 scripts/fanqie.py forum desc --book-id 7623686597409508376
+python -X utf8 scripts/fanqie.py forum detail --forum-id 7623738292332204825
+python -X utf8 scripts/fanqie.py forum feed --book-id 7623686597409508376 --tab recommend --sort hot
+```
+
+- 书圈帖子流实际走 `bookmall/cell/change?from=forum_double_col`（cell_id 7011478717935386631）；`tab` 推荐/创作/作者下场对应 tab_type 54/50/51；推荐下 `--sort` 综合/最热/最新映射 selected_items `recommend_common`/`recommend_hot`/`recommend_create_time`，不是独立 sort 字段。
+- 匿名状态下「最近浏览」「我订阅的」可能为空；不绕登录。UGC 只按任务最小引用，不批量传播。
 
 **Web 书库**：
 

@@ -12,7 +12,7 @@ disable-model-invocation: false
 
 # 番茄小说 MCP 使用指南
 
-> 适用：fanqie MCP **0.6.0** / 标准版交付包 **1.3.0**（开发候选；正式签收状态见交接单）。
+> 适用：fanqie MCP **0.6.0** / 标准版交付包 **1.3.0**（开发候选；正式签收状态见交接单）。本候选以 **7.5.1.32** 为当前基线。
 
 业务只通过**已连接的 fanqie MCP 服务**完成。本指南不附带脚本、命令行入口或备用数据抓取方式。
 
@@ -21,7 +21,7 @@ disable-model-invocation: false
 - 宿主可能把工具显示为 `mcp__fanqie__catalog`、带别名/前缀的名称，或裸名 `catalog`。按**服务归属 + 工具名**匹配 fanqie；不要仅因另一个服务也有 `search` 就调用它。
 - 找不到归属于 fanqie 的工具，或服务被停用/未连接：告诉用户需要连接并启用 **fanqie MCP stdio 服务**（按包内 README 的 `.mcp.json` 配置，入口为 `mcp/fanqie_mcp.py`），然后停止本次业务。不要改走 CLI、执行包内脚本、读取本地缓存/书架文件或抓取网页来冒充 MCP 结果。
 - 连接刚建立、服务版本变化、或某个目录 key 突然无效时，可调用 `catalog` 重新确认。**key 已知且无歧义时直接调用业务工具，不必每次先查目录**；同一连接内可复用目录结果。
-- 只调用 fanqie 自己的业务工具。0.6.0 共 18 个：`catalog`、`app_rank`、`web_rank`、`categories`、`app_category_books`、`web_category_books`、`recommend`、`search`、`book_detail`、`batch_book_detail`、`book_comments`、`local_bookshelf`、`download_book`、`export_books`、`download_job`，以及新增的 `complete_rank`、`author_works`、`book_topics`。
+- 只调用 fanqie 自己的业务工具。0.6.0 共 20 个：`catalog`、`app_rank`、`web_rank`、`categories`、`app_category_books`、`web_category_books`、`recommend`、`search`、`book_detail`、`batch_book_detail`、`book_comments`、`local_bookshelf`、`download_book`、`export_books`、`download_job`、`complete_rank`、`author_works`、`book_topics`、`community_square`、`book_circle`。
 
 ## 2. 榜单与目录
 
@@ -32,13 +32,21 @@ disable-model-invocation: false
 - `detail="brief"` 是默认精简结构；确实需要归一化全字段时才传 `detail="full"`，不要把原始字段默认全量输出。
 - `recommend` 的 `source` 取 `home`、`tab`、`plan`、`book`：`home` 是首页模块，`tab` 需要 `tab_type`，`plan` 是新书首秀，`book` 需要 `book_id` 并可用返回的 `next_offset` 续页。
 
-## 2.1 App 完整榜单 / 作者作品 / 书荒（0.6.0）
+## 2.1 App 7.5.1.32 小说 11 榜 / 作者作品 / 旧书荒（0.6.0 候选）
 
-- **两层不混**：`complete_rank` 是 App 7.4.9.32「完整榜单」新 cell（`7098235271900037133`）的对齐层；`app_rank` 仍是旧 65 榜（另一套 cell/算法，作为扩展/历史研究层）。不要用旧 key 冒充新完整榜，也不要把新榜的 `complete_*` key 传给 `app_rank`。`complete_rank(mode="catalog")` 列出 18 个 key：小说 11（推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者）+ 出版 7（热门/热搜/影视原著/典藏/知识/名家/飙升）。
+- **唯一小说榜基线**：`complete_rank` 是 App **7.5.1.32**「完整榜单」新 cell（`7098235271900037133`）的对齐层；**小说 11 项是当前唯一权威小说榜**。`app_rank` 仍是旧 65 榜（另一套 cell/算法，作为扩展/历史研究层），`web_rank` 是 Web 扩展层；不要用旧 key 冒充新完整榜，也不要把新榜的 `complete_*` key 传给 `app_rank`。`complete_rank(mode="catalog")` 列出 18 个 key：小说 11（推荐/完本/新书/书友/追更/黑马/巅峰/书荒/礼物/阅读/作者）+ 出版 7（热门/热搜/影视原著/典藏/知识/名家/飙升）；出版 7 项仅保留为兼容/扩展，不作为网络小说基线。
 - `complete_rank(mode="rank", rank=...)`：书籍榜 `books`；**作者榜返回 `authors`、书荒榜返回 `topics`，不是 `books`**。巅峰榜是嵌套子榜：默认 `月榜`，传 `sub_cell="男生榜"` 或 `"女生榜"` 可切换（三子榜均有书，约 30 本；单次响应只填充被选子榜，未选子榜的 `sub_cells[].count` 为 `null`，不要当成 0 本）。男生/女生子榜为单页，`has_more=false` 时不要继续 offset。书籍榜无损翻页保持 `limit=30`；作者榜 50 位/书荒榜 14 个话题一次返回，不受默认 limit 截断。`prepare_export` 只对书籍榜有效。
 - **作者作品**：`author_works(author_id=...)`；`author_id` 可用作者榜的 AuthorId 或 `2_<AuthorId>`，接口内部会补 `2_`；裸数字直接拼 `user_id` 会得到 total=0。`offset/limit` 翻页，报告 `total` 与 `has_more`。
-- **书荒**：`book_topics(action="rank")` 为 14 个话题（不是书籍名次榜）；`action="detail"` 取话题正文 + 10 本热读榜；`action="posts"` 取帖子，按 `next_offset + session_id` 续页，`comment_count` 与话题的 `comment_count` 口径不同，不可混用。完整书荒广场混合流尚未接入，不要把它说成已实现。用户资料/正文按需最小引用，不批量传播。
-- 非小说媒体（短剧/漫剧/听书/短篇/漫画）不进入小说主产品；完整榜单目录里的这些 Tab 不要当作小说榜调用。
+- **旧书荒**：`book_topics(action="rank")` 为 14 个话题（不是书籍名次榜）；`action="detail"` 取话题正文 + 10 本热读榜；`action="posts"` 取帖子，按 `next_offset + session_id` 续页，`comment_count` 与话题的 `comment_count` 口径不同，不可混用。7.5.1.32 的新「广场」四 tab 请用 `community_square`；旧 `book_topics` 保留为历史/兼容入口，不要把两者说成同一个接口。
+- 非小说媒体（短剧/漫剧/听书/短篇/漫画）不进入网络小说主产品；完整榜单目录里的这些 Tab 不要当作小说榜调用。7.5.1.32 新分类页会返回 6 个频道 tab（男生/女生/听书/出版/短剧/漫画），其中只有男生/女生是网络小说主范围；其余 tab 为结构保留/扩展，不要当作小说榜单。
+
+## 2.2 广场四 tab 与书圈（7.5.1.32）
+
+- **广场**：`community_square(tab="综合"|"书荒"|"讨论"|"创作", offset=0, limit=20)`；服务端走 `bookmall/tab?from=community_square`，`tab_type` 40–43。返回 `posts/topics/book_groups/modules/tabs`，其中话题、帖子、书单都是广场编排模块；用返回的 `has_more/next_offset`（或 `page_summary.resume`）续页，不要自行拼参数。广场不是书圈。
+- **书圈广场**：`book_circle(action="square", tab="全部圈子"|"最近浏览"|"我订阅的")`；`tab` 对应 `tab_type` 1/3/2。返回 `cells[].categories[]`；多数分类只给 `has_more=true`，用 `action="square_cell", tab_type=..., cell_id=..., cell_name=..., offset=..., limit=20` 加载圈子列表，续页用返回的 `next_offset`。
+- **单本书书圈**：`book_circle(action="desc", book_id=...)` 用书号找书圈；`action="detail", forum_id=...` 取书圈详情、关联书籍、作者与其它相关书圈；`action="feed"` 取帖子流，必须给 `book_id` 或 `forum_id`。
+- **帖子流**：`book_circle(action="feed", book_id=..., tab="recommend"|"creation"|"author", sort="common"|"hot"|"new", offset=0, limit=10)`。实际请求是 `bookmall/cell/change?from=forum_double_col`（`cell_id=7011478717935386631`）；`tab_type` 推荐=54、创作=50、作者下场=51；推荐下 综合/最热/最新 映射 `selected_items=recommend_common/recommend_hot/recommend_create_time`，**没有独立 sort 字段**。`has_more` 为 false 或 `next_offset` 缺失时停止。匿名状态下「最近浏览」「我订阅的」可能为空，这是不绕登录的正常结果。
+- 书圈与广场内容含 UGC；只按用户任务最小引用标题/短片段，不批量复述正文、图片或用户资料，遵守版权与隐私。
 
 ## 3. 搜索、分类与推荐
 
@@ -46,7 +54,7 @@ disable-model-invocation: false
 - **搜索筛选**：`search(mode="books", selected_items="id1,id2")`，ID 来自搜索响应 `selector_rows`（更新状态/字数篇幅/排序）；逗号分隔，翻页时保持同一组筛选；不要传 JSON 或分号格式。
 - **分类榜（分类标签书单）**：没有独立名次榜路由。先 `search(mode="suggest", query=...)`，从 `category_suggestions[]` 取 `search_source_id`；再 `search(mode="books", query=分类名, search_source_id=..., clicked_content="auto")`。结果是算法排序的标签书单，不保证固定名次；不要伪造 `search/rank_list`。
 - Web、旧 App、新 App 是三套分类 ID：调用前先确认来自哪个 `categories(source=...)` 结果，不能互相硬套。
-- 新 App 分类流程：`categories(source="app_new", tab=<Tab>, dimension=<维度>)` 取原子；把同一原子的 `category_id`、`category_type`、`selected_items`、`selected_item_from_front_page` 原样交给 `app_category_books(new_page=true, category=..., ...)`；需要续页时使用返回的 `next_offset`/`session_id`。先看维度摘要，只有需要原子时才请求该维度，避免返回体积膨胀。
+- 新 App 分类流程：`categories(source="app_new", tab=<Tab>, dimension=<维度>)` 取原子；默认是 **7.5.1.32 新分类页**（6 个频道 tab、4 个维度：热门标签/主题/角色/情节）。把同一原子的 `category_id`、`genre_type`、`gender`、`selected_items`、`selected_item_from_front_page` 交给 `app_category_books(new_page=true, category=..., ...)`；**7.5.1.32 响应可能不下发 `category_type`**，此时省略即可，不要自行猜值；旧 7.1.5+ 原子才带 `category_type`。需要旧 8 tab/9 维配置时显式 `categories(..., legacy=true)`。先看维度摘要，只有需要原子时才请求该维度，避免返回体积膨胀。
 
 ## 4. 详情、书评与指标口径
 
@@ -93,9 +101,9 @@ disable-model-invocation: false
 
 ### 示例 A：跨榜去重
 
-任务：“查女频完本榜和女频阅读榜各前两页，找出重复作品，保留两边的排名，告诉我实际查了多少本。”
+任务：“查 7.5.1.32 小说完本榜和阅读榜各前两页，找出重复作品，保留两边的排名，告诉我实际查了多少本。”
 
-1. 若 key 不确定先用 `catalog` 确认 `female_completed`、`female_reading`；确认后直接调 `app_rank`。
+1. 若 key 不确定先用 `catalog` 确认 `complete_completed`、`complete_reading`；确认后直接调 `complete_rank(mode="rank", rank=...)`。这两个是 7.5.1.32 小说统一榜，不再按男频/女频拆分；旧 65 榜的男/女频榜只作扩展研究。
 2. 每个榜按 `limit=30` 取第一页，再用返回的 `pagination.next_offset` + `pagination.session_id` 取第二页（或用 `pages=2`）；记录每页原始条数、按 `book_id` 去重后的累计条数、每本书在该榜的名次，以及是否还有下一页。
 3. 两个榜都取完后按 `book_id` 求交集，列出重复作品在两边的名次与各自实际取到的总数（含去重前后数量、查询时间/时区与两榜 key）。若第二页遇到重复/无下一页，报告真实覆盖与停止原因，不把“请求了两页”写成“拿到两页”。
 4. 结束条件：两榜各完成两页或各自到达终止状态。此任务全程只读，不写书架、不下载。

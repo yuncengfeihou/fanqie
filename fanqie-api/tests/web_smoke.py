@@ -149,7 +149,7 @@ def main():
                 meta_gz_headers = resp.headers
                 meta_gz = resp.read()
             check("JSON 响应 gzip", meta_gz_headers.get("Content-Encoding") == "gzip" and
-                  json.loads(gzip.decompress(meta_gz).decode("utf-8")).get("version") == "7.4.9.32 (74932)")
+                  json.loads(gzip.decompress(meta_gz).decode("utf-8")).get("version") == "7.5.1.32 (75132)")
 
             _, meta = get_json(base, "/api/meta")
             rank_groups = {item.get("group") for item in meta.get("app_ranks") or []}
@@ -158,7 +158,7 @@ def main():
                   {"male", "female", "pub", "gift", "audio_male", "audio_female",
                    "knowledge", "classic", "special", "category"} <= rank_groups)
             check("meta 目标 APK 版本与书评排序",
-                  meta.get("version") == "7.4.9.32 (74932)" and
+                  meta.get("version") == "7.5.1.32 (75132)" and
                   {x.get("value") for x in meta.get("comment_sorts") or []} == {"smart", "latest"})
 
             _, cats = get_json(base, "/api/categories", {
@@ -191,16 +191,15 @@ def main():
 
             _, app_new = get_json(base, "/api/categories", {
                 "source": "app", "mode": "new", "tab": 0})
-            check("App 新分类页", app_new.get("selected_tab", {}).get("tab_name") == "女生" and
-                  len(app_new.get("dimensions") or []) == 9)
+            check("App 7.5.1.32 新分类页", app_new.get("selected_tab", {}).get("tab_name") == "女生" and
+                  len(app_new.get("dimensions") or []) == 4)
             first_dim = (app_new.get("dimensions") or [{}])[0]
             first_atom = (first_dim.get("atoms") or [{}])[0] if first_dim else {}
             check("App 新分类原子", bool(first_atom.get("category_id")) and
-                  first_atom.get("category_type") is not None)
+                  bool(first_atom.get("selected_items")))
             _, cat_new = get_json(base, "/api/category/books", {
                 "source": "app", "category": str(first_atom.get("category_id")),
                 "gender": "neutral", "categoryNewPage": "1",
-                "categoryType": first_atom.get("category_type"),
                 "selectedItems": first_atom.get("selected_items"),
                 "selectedItemFromFrontPage": first_atom.get("selected_item_from_front_page"),
                 "frontSource": "front_category", "offset": 0, "limit": 2})
