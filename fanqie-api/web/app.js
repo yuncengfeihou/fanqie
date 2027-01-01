@@ -45,6 +45,8 @@
   const ICONS = {
     download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/>',
     refresh: '<path d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7"/>',
+    arrowLeft: '<path d="M19 12H5m0 0 6-6m-6 6 6 6"/>',
+    arrowDown: '<path d="M12 5v14m0 0 6-6m-6 6-6-6"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 19a2 2 0 0 1 2-2h14"/>',
@@ -75,6 +77,7 @@
       commentsLoaded: false,
       fromShelf: false,
       shelfEntry: null,
+      initialSection: '',
     };
   }
 
@@ -150,6 +153,9 @@
   const navMoreMenu = document.getElementById('nav-more-menu');
   const headerSearchForm = document.getElementById('header-search-form');
   const headerSearchInput = document.getElementById('header-search-input');
+  const connectionStatus = document.getElementById('connection-status');
+  const navConnectionStatus = document.getElementById('nav-connection-status');
+  const navScrim = document.getElementById('nav-scrim');
   const MORE_VIEWS = ['web-ranks', 'app-cats', 'author', 'search'];
   const VIEW_LINKS = [
     { view: 'app-ranks', label: '完整榜单', hint: 'App 推荐、完本、追更、黑马等完整榜单' },
@@ -168,6 +174,8 @@
   let commandActiveIndex = 0;
   let modalSeqCounter = 0;
   let modalReturnFocus = null;
+  let navReturnFocus = null;
+  let connectionState = '';
 
   // -------------------------------------------------------------------------
   // 小工具
@@ -224,6 +232,10 @@
     return '';
   }
 
+  function formatReadStat(book) {
+    return formatRead(book).replace(/(?:人在读|人读过)$/, '');
+  }
+
   function formatTime(ts) {
     if (!ts) return '—';
     try {
@@ -263,6 +275,7 @@
 
   let customSelectSeq = 0;
   let pendingSelectFocusId = '';
+  let pendingAppcatFocusKey = '';
 
   function closeCustomSelect(wrapper, focusTrigger = false) {
     if (!wrapper) return;
@@ -490,9 +503,12 @@
     return `<div class="book-grid skeleton-grid" aria-label="加载中">${Array.from({ length: count }).map(() => `
       <div class="skeleton-card">
         <div class="skeleton-cover"></div>
-        <div class="skeleton-line wide"></div>
-        <div class="skeleton-line"></div>
-        <div class="skeleton-line short"></div>
+        <div class="skeleton-lines">
+          <div class="skeleton-line wide"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line"></div>
+        </div>
       </div>`).join('')}</div>`;
   }
 
@@ -663,6 +679,31 @@
     return '仅元数据快照';
   }
 
+  function syncHeaderSearchPlaceholder() {
+    if (!headerSearchInput) return;
+    headerSearchInput.placeholder = window.innerWidth <= 400
+      ? '搜索'
+      : window.innerWidth <= 960
+        ? '搜索书名、作者'
+        : '搜索书名、作者或关键词';
+  }
+
+  function setConnectionState(ok) {
+    const next = ok ? 'online' : 'offline';
+    if (connectionState === next) return;
+    connectionState = next;
+    const statuses = [connectionStatus, navConnectionStatus].filter(Boolean);
+    if (!statuses.length) return;
+    statuses.forEach(status => {
+      status.classList.toggle('offline', !ok);
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = ok ? '本地服务已连接' : '本地服务未连接';
+      status.title = ok
+        ? `本地后端服务 ${location.host} 已连接`
+        : `无法连接本地后端服务 ${location.host}`;
+    });
+  }
+
   async function apiGet(path, params) {
     const url = new URL(path, window.location.origin);
     if (params) {
@@ -674,7 +715,9 @@
     let response;
     try {
       response = await fetch(url.toString(), { headers: { Accept: 'application/json' } });
+      setConnectionState(true);
     } catch (err) {
+      setConnectionState(false);
       throw new Error('本地服务连接失败：' + err.message);
     }
     let data = null;
@@ -706,7 +749,9 @@
           : { Accept: 'application/json' },
         body: body ? JSON.stringify(body || {}) : undefined,
       });
+      setConnectionState(true);
     } catch (err) {
+      setConnectionState(false);
       throw new Error('本地服务连接失败：' + err.message);
     }
     let data = null;
@@ -783,7 +828,14 @@
     const attrs = item.kind === 'search'
       ? `data-action="command-search" data-query="${esc(item.query)}"`
       : `data-action="command-view" data-command-view="${esc(item.view)}"`;
-    return `<button type="button" class="command-result${active ? ' active' : ''}" role="option" aria-selected="${active}" ${attrs}>${copy}${kind}</button>`;
+    return `<button type="button" id="command-result-${index}" class="command-result${active ? ' active' : ''}" role="option" aria-selected="${active}" ${attrs}>${copy}${kind}</button>`;
+  }
+
+  function syncCommandActiveDescendant() {
+    if (!commandInput) return;
+    const active = commandResults ? commandResults.querySelector('.command-result.active') : null;
+    if (active) commandInput.setAttribute('aria-activedescendant', active.id);
+    else commandInput.removeAttribute('aria-activedescendant');
   }
 
   function renderCommandResults(query) {
@@ -791,10 +843,12 @@
     const items = commandItems(query);
     if (!items.length) {
       commandResults.innerHTML = '<div class="command-empty">没有匹配的页面。</div>';
+      syncCommandActiveDescendant();
       return;
     }
     commandActiveIndex = Math.min(commandActiveIndex, items.length - 1);
     commandResults.innerHTML = items.map(commandResultHtml).join('');
+    syncCommandActiveDescendant();
   }
 
   function moveCommandActive(delta) {
@@ -807,6 +861,7 @@
       el.classList.toggle('active', active);
       el.setAttribute('aria-selected', String(active));
     });
+    syncCommandActiveDescendant();
     items[commandActiveIndex].scrollIntoView({ block: 'nearest' });
   }
 
@@ -830,6 +885,7 @@
     commandPalette.classList.add('open');
     commandPalette.setAttribute('aria-hidden', 'false');
     if (commandTrigger) commandTrigger.setAttribute('aria-expanded', 'true');
+    if (commandInput) commandInput.setAttribute('aria-expanded', 'true');
     document.body.classList.add('command-open');
     if (commandInput) commandInput.focus({ preventScroll: true });
     requestAnimationFrame(() => {
@@ -842,6 +898,10 @@
     commandPalette.classList.remove('open');
     commandPalette.setAttribute('aria-hidden', 'true');
     if (commandTrigger) commandTrigger.setAttribute('aria-expanded', 'false');
+    if (commandInput) {
+      commandInput.setAttribute('aria-expanded', 'false');
+      commandInput.removeAttribute('aria-activedescendant');
+    }
     document.body.classList.remove('command-open');
     if (restoreFocus && commandReturnFocus && document.contains(commandReturnFocus)) {
       commandReturnFocus.focus({ preventScroll: true });
@@ -903,22 +963,27 @@
     return palette[hash % palette.length];
   }
 
+  function firstChar(value, fallback = '书') {
+    return Array.from(String(value || '').trim())[0] || fallback;
+  }
+
   function coverPlaceholderHtml(book) {
-    const title = String(book.title || '书');
-    const author = String(book.author || '');
-    return `<span class="cover-ph"><span class="cover-title">${esc(title)}</span>${author ? `<span class="cover-author">${esc(author)}</span>` : ''}</span>`;
+    const title = String(book.title || '书').trim();
+    const initial = firstChar(title, '书');
+    return `<span class="cover-ph"><span class="cover-initial">${esc(initial)}</span></span>`;
   }
 
   function coverHtml(book, showRank = true) {
     const cover = safeCover(book.cover);
     const rankNum = Number(book.rank);
     const rankTier = rankNum >= 1 && rankNum <= 3 ? ` rank-${rankNum}` : '';
-    const rank = showRank && book.rank != null && book.rank !== ''
+    const hasRank = showRank && book.rank != null && book.rank !== '';
+    const rank = hasRank
       ? `<span class="rank-badge${rankTier}">#${esc(book.rank)}</span>` : '';
     const media = cover
       ? `<img class="cover-img" src="${esc(cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cover-title="${esc(book.title || '书')}" data-cover-author="${esc(book.author || '')}">`
       : coverPlaceholderHtml(book);
-    return `<div class="cover-wrap" style="--cover-hue:${coverHue(book.title)}">
+    return `<div class="cover-wrap${hasRank ? ' has-rank' : ''}" style="--cover-hue:${coverHue(book.title)}">
       ${media}
       ${rank}
     </div>`;
@@ -936,7 +1001,7 @@
     const desc = String(book.abstract || book.sub_abstract || '').replace(/\s+/g, ' ').trim();
     const saved = isOnShelf(id);
     const shelfTitle = saved ? '已在书架 · 点击移出' : '加入书架并保存本地快照';
-    return `<article class="book-card" data-book-id="${id}">
+    return `<article class="book-card has-actions" data-book-id="${id}">
       <button type="button" class="book-main" data-action="open-book" data-book-id="${id}" aria-label="查看《${title}》详情与下载">
         ${coverHtml(book)}
         <div class="book-body">
@@ -955,8 +1020,8 @@
         </div>
       </button>
       <div class="card-actions">
-        <button type="button" class="card-fav${saved ? ' active' : ''}" data-action="toggle-shelf" data-book-id="${id}" aria-pressed="${saved}" title="${shelfTitle}" aria-label="${shelfTitle}">${icon('bookmark')}<span>${saved ? '已在书架' : '加入书架'}</span></button>
-        <button type="button" class="card-dl" data-action="download-book" data-book-id="${id}" title="下载 TXT / 查看详情">${icon('download')}<span>下载</span></button>
+        <button type="button" class="card-fav${saved ? ' active' : ''}" data-action="toggle-shelf" data-book-id="${id}" aria-pressed="${saved}" title="${shelfTitle}" aria-label="${shelfTitle}">${icon('bookmark')}</button>
+        <button type="button" class="card-dl" data-action="download-book" data-book-id="${id}" title="下载" aria-label="下载">${icon('download')}</button>
       </div>
     </article>`;
   }
@@ -968,15 +1033,20 @@
     return `<div class="book-grid">${books.map(bookCard).join('')}</div>`;
   }
 
-  function pageHead(kicker, title, subtitle, actions = '') {
+  function pageHead(kicker, title, subtitle, actions = '', note = '') {
     const longTitle = String(title || '').length > 14;
+    const side = actions
+      ? `<div class="page-head-side">
+          <div class="head-actions">${actions}</div>
+        </div>`
+      : '';
     return `<header class="page-head">
       <div class="page-head-copy">
-        ${kicker ? `<span class="eyebrow">${esc(kicker)}</span>` : ''}
         <h1${longTitle ? ' class="long"' : ''}>${esc(title)}</h1>
         ${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
+        ${note ? `<details class="page-note"><summary>数据说明</summary><div class="page-note-body">${esc(note).replace(/\n/g, '<br>')}</div></details>` : ''}
       </div>
-      ${actions ? `<div class="head-actions">${actions}</div>` : ''}
+      ${side}
     </header>`;
   }
 
@@ -1011,13 +1081,12 @@
       const avatar = safeCover(a.avatar_url);
       const media = avatar
         ? `<img class="cover-img" src="${esc(avatar)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cover-title="${esc(rawName)}" data-cover-author="">`
-        : `<span class="cover-ph">${esc(rawName.trim().slice(0, 1) || '作')}</span>`;
-      return `<article class="book-card author-card">
+        : `<span class="cover-ph">${esc(firstChar(rawName, '作'))}</span>`;
+      return `<article class="book-card author-card" title="AuthorId ${esc(a.author_id || '')}">
         <button type="button" class="book-main" data-action="open-author" data-author-id="${esc(a.author_id || '')}" data-author-name="${name}" aria-label="查看作者 ${name} 的作品">
           <div class="cover-wrap">${media}${a.rank != null ? `<span class="rank-badge">#${esc(a.rank)}</span>` : ''}</div>
           <div class="book-body">
             <div class="book-title">${name}</div>
-            <div class="book-author">AuthorId ${esc(a.author_id || '')}</div>
             <div class="book-tags">${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
             <div class="book-meta">${a.representative_book ? `<span>代表作：${esc(a.representative_book)}</span>` : ''}</div>
           </div>
@@ -1028,41 +1097,66 @@
 
   function topicGrid(topics) {
     if (!topics || !topics.length) return '<div class="empty-inline">暂无可展示的话题</div>';
-    return `<div class="book-grid">${topics.map(t => `<article class="book-card topic-card">
+    return `<div class="book-grid">${topics.map(t => `<article class="book-card topic-card" title="话题 ${esc(t.topic_id || '')}">
       <button type="button" class="book-main" data-action="open-topic" data-topic-id="${esc(t.topic_id || '')}" aria-label="查看话题 ${esc(t.title || '')}">
-        <div class="cover-wrap"><span class="cover-ph">${esc(String(t.title || '话').trim().slice(0, 1))}</span>${t.rank != null ? `<span class="rank-badge">#${esc(t.rank)}</span>` : ''}</div>
+        <div class="cover-wrap"><span class="cover-ph">${esc(firstChar(t.title, '话'))}</span>${t.rank != null ? `<span class="rank-badge">#${esc(t.rank)}</span>` : ''}</div>
         <div class="book-body">
           <div class="book-title">${esc(t.title || '')}</div>
           <div class="book-tags"><span class="tag">评论 ${esc(t.comment_count == null ? '—' : t.comment_count)}</span><span class="tag">带书 ${esc(t.with_book_count == null ? '—' : t.with_book_count)}</span></div>
-          <div class="book-meta"><span>访问 ${esc(t.visit_count == null ? '—' : t.visit_count)}</span><span>topic ${esc(t.topic_id || '')}</span></div>
+          <div class="book-meta"><span>访问 ${esc(t.visit_count == null ? '—' : t.visit_count)}</span></div>
         </div>
       </button>
     </article>`).join('')}</div>`;
   }
 
-  function completePickerHtml() {
-    const sections = state.meta && state.meta.app_complete_sections ? state.meta.app_complete_sections : [];
-    const extCount = (state.meta && state.meta.app_ranks && state.meta.app_ranks.length) || 65;
+  function isProvenanceNotice(text) {
+    return /^这是 App 7\.4\.9\.32「完整榜单」新 cell/.test(String(text || '').trim());
+  }
+
+  function completeRankNoteText() {
+    const meta = state.meta || {};
+    const sections = meta.complete_rank_sections || meta.app_complete_sections || [];
     const section = state.app.section || 'novel';
     const currentSection = sections.find(item => item.section === section) || sections[0];
-    const tabs = currentSection ? currentSection.tabs || [] : [];
+    const tabs = (currentSection && currentSection.tabs && currentSection.tabs.length)
+      ? currentSection.tabs
+      : (meta.complete_ranks || []).filter(item => item.section === section);
+    const sectionText = sections.map(item => `${item.label} ${item.count} 项`).join('、');
+    const params = tabs.map(item => {
+      const tag = item.kind === 'authors' ? '作者' : item.kind === 'topics' ? '话题' : (item.nested ? '多子榜' : `algo_type=${item.algo_type}`);
+      return `${item.label}（${tag}）`;
+    }).join('、');
+    return `App 7.4.9.32「完整榜单」App 对齐层：${sectionText}（新 cell 7098235271900037133）；作者榜/书荒榜按原类型展示作者与话题。旧 65 榜保留为“扩展研究榜”，两层互不混淆。男频 / 女频 / 出版 / 听书按小说口径，不拆分。当前频道「${currentSection ? currentSection.label : ''}」榜单：${params}。`;
+  }
+
+  function completePickerHtml() {
+    const meta = state.meta || {};
+    const sections = meta.complete_rank_sections || meta.app_complete_sections || [];
+    const allComplete = meta.complete_ranks || [];
+    const extCount = (meta.app_ranks && meta.app_ranks.length) || 65;
+    const section = state.app.section || 'novel';
+    const currentSection = sections.find(item => item.section === section) || sections[0];
+    const tabs = (currentSection && currentSection.tabs && currentSection.tabs.length)
+      ? currentSection.tabs
+      : allComplete.filter(item => item.section === section);
     const activeRank = tabs.find(item => item.key === state.app.key) || tabs[0];
-    const subCells = activeRank && activeRank.sub_cells ? activeRank.sub_cells : [];
+    const subCells = activeRank && activeRank.nested
+      ? (activeRank.sub_cells || meta.complete_peak_sub_cells || [])
+      : [];
     const subRow = subCells.length
       ? `<div class="filter-row"><span class="filter-row-label">巅峰子榜</span><div class="filter-row-body"><div class="rank-chips">${subCells.map(name => `<button type="button" class="rank-chip${state.app.subCell === name ? ' active' : ''}" data-action="pick-peak-subcell" data-sub-cell="${esc(name)}"><span>${esc(name)}</span></button>`).join('')}</div></div></div>`
       : '';
-    return `<section class="panel rank-bar" aria-label="榜单筛选">
+    return `<section class="rank-bar" aria-label="榜单筛选">
       <div class="rank-layer-bar">
         <div class="rank-layer-switch" role="group" aria-label="榜单数据源切换">
-          <button type="button" class="btn btn-sm ${state.app.source === 'complete' ? 'primary' : 'ghost'}" data-action="switch-rank-layer" data-source="complete">App 完整榜单（小说 11 + 出版 7）</button>
-          <button type="button" class="btn btn-sm ${state.app.source === 'app' ? 'primary' : 'ghost'}" data-action="switch-rank-layer" data-source="app">扩展研究榜（旧 ${extCount} 榜）</button>
+          <button type="button" class="rank-layer-btn${state.app.source === 'complete' ? ' active' : ''}" data-action="switch-rank-layer" data-source="complete" title="App 完整榜单（小说 11 + 出版 7）">完整榜单</button>
+          <button type="button" class="rank-layer-btn${state.app.source === 'app' ? ' active' : ''}" data-action="switch-rank-layer" data-source="app" title="扩展研究榜（旧 ${extCount} 榜）">扩展研究榜</button>
         </div>
-        <span class="meta-mono">cell 7098235271900037133 · 男频 / 女频 / 出版 / 听书按小说口径，不拆分</span>
       </div>
       <div class="filter-row">
         <span class="filter-row-label">频道</span>
         <div class="filter-row-body">
-          <div class="rank-chips">${sections.map(item => `<button type="button" class="rank-chip${section === item.section ? ' active' : ''}" data-action="pick-complete-section" data-section="${esc(item.section)}" aria-pressed="${section === item.section}"><span>${esc(item.label)}</span><small>${esc(item.count)} 项</small></button>`).join('')}</div>
+          <div class="rank-chips">${sections.map(item => `<button type="button" class="rank-chip${section === item.section ? ' active' : ''}" data-action="pick-complete-section" data-section="${esc(item.section)}" aria-pressed="${section === item.section}" title="${esc(item.label)} · ${esc(item.count)} 项"><span>${esc(item.label)}</span></button>`).join('')}</div>
         </div>
       </div>
       <div class="filter-row">
@@ -1070,7 +1164,7 @@
         <div class="filter-row-body">
           <div class="rank-chips">${tabs.map(item => {
             const metaTag = item.kind === 'authors' ? '作者' : item.kind === 'topics' ? '话题' : (item.nested ? '多子榜' : `algo ${item.algo_type}`);
-            return `<button type="button" class="rank-chip${item.key === state.app.key ? ' active' : ''}" data-action="pick-app-rank" data-key="${esc(item.key)}"><span>${esc(item.label)}</span><small>${esc(metaTag)}</small></button>`;
+            return `<button type="button" class="rank-chip${item.key === state.app.key ? ' active' : ''}" data-action="pick-app-rank" data-key="${esc(item.key)}" aria-pressed="${item.key === state.app.key}" title="${esc(item.label)} · ${esc(metaTag)}"><span>${esc(item.label)}</span></button>`;
           }).join('')}</div>
         </div>
       </div>
@@ -1094,11 +1188,11 @@
       });
       if (!items.length) return '';
       return `<div class="rank-group">
-        <div class="rank-group-head"><strong>${esc(meta.title)}</strong><span>${esc(meta.desc)}</span></div>
+        <div class="rank-group-head" title="${esc(meta.desc)}"><strong>${esc(meta.title)}</strong></div>
         <div class="rank-chips">${items.map(item => {
           const active = item.key === state.app.key ? ' active' : '';
           const hint = group === 'gift' ? 'gift' : `algo ${item.algo_type}`;
-          return `<button type="button" class="rank-chip${active}" data-action="pick-app-rank" data-key="${esc(item.key)}"><span>${esc(item.label)}</span><small>${esc(hint)}</small></button>`;
+          return `<button type="button" class="rank-chip${active}" data-action="pick-app-rank" data-key="${esc(item.key)}" title="${esc(item.label)} · ${esc(hint)}"><span>${esc(item.label)}</span></button>`;
         }).join('')}</div>
       </div>`;
     }).filter(Boolean).join('');
@@ -1107,17 +1201,16 @@
 
   function rankPickerHtml() {
     const ranks = state.meta && state.meta.app_ranks ? state.meta.app_ranks : [];
-    return `<section class="panel rank-bar" aria-label="扩展研究榜筛选">
+    return `<section class="rank-bar" aria-label="扩展研究榜筛选">
       <div class="rank-layer-bar">
         <div class="rank-layer-switch" role="group" aria-label="榜单数据源切换">
-          <button type="button" class="btn btn-sm ghost" data-action="switch-rank-layer" data-source="complete">App 完整榜单（小说 11 + 出版 7）</button>
-          <button type="button" class="btn btn-sm primary" data-action="switch-rank-layer" data-source="app">扩展研究榜（旧 ${ranks.length} 榜）</button>
+          <button type="button" class="rank-layer-btn" data-action="switch-rank-layer" data-source="complete" title="App 完整榜单（小说 11 + 出版 7）">完整榜单</button>
+          <button type="button" class="rank-layer-btn active" data-action="switch-rank-layer" data-source="app" title="扩展研究榜（旧 ${ranks.length} 榜）">扩展研究榜</button>
         </div>
         <div class="rank-ext-search">
-          <input id="rank-ext-filter" type="search" value="${esc(state.app.extFilter || '')}" placeholder="筛选榜单名称 / key…" autocomplete="off" aria-label="筛选扩展榜单">
+          <input id="rank-ext-filter" type="search" value="${esc(state.app.extFilter || '')}" placeholder="筛选榜单" autocomplete="off" aria-label="筛选扩展榜单">
         </div>
       </div>
-      <p class="rank-details-hint">不同榜单按「男频 / 女频 / 出版物 / 听书 / 出版 / 漫画 / 专题 / 分类子榜」分组，key 保持原样不改名。</p>
       <div class="rank-ext-groups" id="rank-ext-groups">${extRankGroupsHtml(state.app.extFilter)}</div>
     </section>`;
   }
@@ -1149,16 +1242,14 @@
         : kind === 'topics' ? topicGrid(topics) : bookGrid(books);
       return `<div class="result-heading">
           <div>
-            <span class="eyebrow">App 完整榜单 · ${esc(rank.section_label || '')} · ${esc(kind === 'authors' ? '作者' : kind === 'topics' ? '话题' : '书籍')}</span>
             <h2>${esc(rank.label || '榜单')}</h2>
-            <p class="muted meta-mono">新 cell 7098235271900037133 · ${esc(rank.operation || '完整榜单')}${rank.nested ? ' · 嵌套子榜' : ''}</p>
           </div>
           <div class="result-tools">
             <div class="result-count"><strong>${total}</strong><span>${unit}</span></div>
             <button type="button" class="btn btn-sm ghost" data-action="refresh-app">${icon('refresh')} 刷新</button>
           </div>
         </div>
-        ${result.warning ? infoNotice(result.warning) : ''}
+      ${result.warning && !isProvenanceNotice(result.warning) ? infoNotice(result.warning) : ''}
         ${state.app.error ? errorNotice(state.app.error, 'load-app-more', '重试加载更多') : ''}
         ${subControl}
         ${body}
@@ -1180,9 +1271,8 @@
     const categoryNote = result.category ? ` · ${result.category.name}` : '';
     return `<div class="result-heading">
         <div>
-          <span class="eyebrow">当前榜单</span>
           <h2>${esc(rank.label || '榜单')}${esc(categoryNote)}</h2>
-          <p class="muted">${esc(rank.description || '')}</p>
+          ${rank.description ? `<p class="muted">${esc(rank.description)}</p>` : ''}
         </div>
         <div class="result-tools">${catSelect}<div class="result-count"><strong>${books.length}</strong><span>本</span></div><button type="button" class="btn btn-sm ghost" data-action="refresh-app">${icon('refresh')} 刷新</button></div>
       </div>
@@ -1205,10 +1295,14 @@
     }
     const completeLayer = state.app.source === 'complete';
     const title = completeLayer ? '完整榜单' : '扩展研究榜';
-    const subtitle = completeLayer
-      ? 'App 7.4.9.32「完整榜单」App 对齐层：小说 11 榜 + 出版 7 榜（新 cell 7098235271900037133）；作者榜/书荒榜按原类型展示作者与话题。旧 65 榜保留为“扩展研究榜”，两层互不混淆。'
-      : '旧 65 榜（另一套 cell 与算法）作为扩展/对比研究层保留；默认回到 App 完整榜单。分类树在「App 新分类」，分类标签书单在「搜索」。';
-    return `${pageHead('APP RANKING', title, subtitle, `<button type="button" class="btn ghost" data-action="refresh-app">${icon('refresh')} 刷新当前榜</button>`)}
+    const extCount = (state.meta && state.meta.app_ranks && state.meta.app_ranks.length) || 65;
+    const subtitle = completeLayer ? 'App 榜单，按频道和榜单浏览。' : '旧版扩展榜单，可按分组筛选。';
+    const provenanceWarning = state.app.result && isProvenanceNotice(state.app.result.warning)
+      ? state.app.result.warning : '';
+    const note = completeLayer
+      ? `${completeRankNoteText()}${provenanceWarning ? `\n${provenanceWarning}` : ''}`
+      : `旧 ${extCount} 榜（另一套 cell 与算法）作为扩展/对比研究层保留；默认回到 App 完整榜单。分类树在「App 新分类」，分类标签书单在「搜索」。不同榜单按男频 / 女频 / 出版物 / 听书 / 出版 / 漫画 / 专题 / 分类子榜分组，key 保持原样不改名。`;
+    return `${pageHead('', title, subtitle, '', note)}
       ${body}`;
   }
 
@@ -1488,7 +1582,7 @@
     const categoryOptions = web.categories.length
       ? web.categories.map(item => {
           const sel = String(item.category_id) === String(web.category) ? ' selected' : '';
-          return `<option value="${esc(item.category_id)}"${sel}>${esc(item.name)}（${esc(item.category_id)}）</option>`;
+          return `<option value="${esc(item.category_id)}"${sel}>${esc(item.name)}</option>`;
         }).join('')
       : '<option value="">加载中…</option>';
     const controls = `<section class="panel filter-panel">
@@ -1546,7 +1640,9 @@
       resultHtml += `<div class="panel">${emptyState('还没有分类数据', '请先检查网络后刷新。')}</div>`;
     }
 
-    return `${pageHead('WEB RANKING', 'Web 榜单', '男频 / 女频 × 阅读榜 / 新书榜，覆盖全部分类，支持继续翻页。')}
+    const currentCat = web.categories.find(item => String(item.category_id) === String(web.category));
+    const note = `男频 / 女频 × 阅读榜 / 新书榜，覆盖全部分类，支持继续翻页。${currentCat ? `\n当前主分类：${currentCat.name}（ID ${currentCat.category_id}）。` : ''}`;
+    return `${pageHead('', 'Web 榜单', 'Web 男频 / 女频阅读榜与新书榜。', '', note)}
       ${controls}
       <div class="stage">${resultHtml}</div>`;
   }
@@ -1587,8 +1683,8 @@
     return rows.map(cat => {
       const id = String(cat.category_id);
       const active = id === String(state.cats.selectedId);
-      return `<button type="button" class="category-item${active ? ' active' : ''}" data-action="select-category" data-id="${esc(id)}" data-name="${esc(cat.name || '')}">
-        <span class="cat-name-wrap"><span class="cat-name">${esc(cat.name || '未命名')}</span><small>${esc(cat.label || '')} · ${esc(id)}</small></span>
+      return `<button type="button" class="category-item${active ? ' active' : ''}" data-action="select-category" data-id="${esc(id)}" data-name="${esc(cat.name || '')}" title="${esc(cat.label || '')} · ${esc(id)}">
+        <span class="cat-name-wrap"><span class="cat-name">${esc(cat.name || '未命名')}</span></span>
         ${active ? icon('check') : ''}
       </button>`;
     }).join('');
@@ -1774,7 +1870,7 @@
     const sidebar = `<aside class="category-sidebar">
       <section class="panel category-panel">
         <div class="cat-panel-head">
-          <div><span class="eyebrow">WEB 分类树</span><h2>选择分类</h2></div>
+          <div><h2>选择分类</h2></div>
           <button type="button" class="icon-btn" data-action="refresh-cat-tree" title="刷新分类树" aria-label="刷新分类树">${icon('refresh')}</button>
         </div>
         <div class="cat-controls">
@@ -1787,12 +1883,12 @@
             ${icon('search')}
             <input id="cat-search" type="search" placeholder="搜索分类名或 ID" value="${esc(cats.search)}" autocomplete="off">
           </div>
-          <div class="cat-list-meta"><span id="cat-list-count">${filteredCats().length} / ${cats.rows.length} 个分类</span><span class="muted">点击分类加载书目</span></div>
+          <div class="cat-list-meta"><span id="cat-list-count">${filteredCats().length} / ${cats.rows.length} 个分类</span></div>
         </div>
         <div id="cat-list" class="category-list">${categoryListHtml()}</div>
       </section>
     </aside>`;
-    return `${pageHead('CATEGORY LIBRARY', '分类书库', '按男频 / 女频分类树找书，结果读取 App 分类落地页，也可切换为 Web 书库。')}
+    return `${pageHead('', '分类书库', '按男频 / 女频分类树找书。', '', '按男频 / 女频分类树找书，结果读取 App 分类落地页，也可切换为 Web 书库。')}
       <div class="category-layout">
         ${sidebar}
         <div id="cat-result" class="category-result">${catResultHtml()}</div>
@@ -1938,9 +2034,7 @@
       : '';
     return `<section class="result-heading category-result-heading">
         <div>
-          <span class="eyebrow">APP 7.1.5+ 分类</span>
           <h2>${esc(s.selected.name || '未命名分类')}</h2>
-          <p class="muted meta-mono">${esc(s.selectedTab && s.selectedTab.tab_name || '')} · category_type ${esc(s.selected.category_type ?? '—')} · selected_items ${esc(s.selected.selected_items || s.selected.category_id || '—')}</p>
         </div>
         <div class="result-count"><strong>${books.length}</strong><span>本书</span></div>
       </section>
@@ -1952,19 +2046,30 @@
   function renderAppCatView() {
     setPageTitle('App 新分类');
     const s = state.appcat;
-    return `${pageHead('APP CATEGORY 715', 'App 7.1.5+ 新分类', '男频/女频/出版/听书/漫画/短剧/漫剧/解说 8 个 Tab；每个 Tab 有 9 个筛选维度。对应 category_new_page_715=1，分类 ID 与旧版/Web ID 不同。', `<button type="button" class="btn ghost" data-action="refresh-appcat">${icon('refresh')} 刷新分类树</button>`)}
-      <section class="panel filter-panel">
-        <div class="filter-group grow">
-          <span class="filter-label">频道 Tab</span>
-          ${appCatTabsHtml()}
-        </div>
-        <span class="muted small meta-mono">${esc((s.selectedTab && s.selectedTab.tab_name) || '')} · new_category_type ${esc(s.selectedTab ? (s.selectedTab.new_category_type ?? '') : '')}</span>
-      </section>
-      <section class="panel appcat-panel">
-        <div class="panel-heading"><div><span class="eyebrow">筛选维度</span><h2>选择分类 / 条件</h2></div></div>
-        ${appCatDimensionsHtml()}
-      </section>
-      <div class="stage">${appCatResultHtml()}</div>`;
+    const tabMeta = s.selectedTab
+      ? `当前频道：${s.selectedTab.tab_name || ''}${s.selectedTab.new_category_type != null ? ` · new_category_type ${s.selectedTab.new_category_type}` : ''}`
+      : '';
+    const selectionMeta = s.selected
+      ? `当前条件：${s.selected.name || '未命名分类'} · category_type ${s.selected.category_type ?? '—'} · selected_items ${s.selected.selected_items || s.selected.category_id || '—'}`
+      : '';
+    const note = `男频/女频/出版/听书/漫画/短剧/漫剧/解说 8 个 Tab；每个 Tab 有 9 个筛选维度。对应 category_new_page_715=1，分类 ID 与旧版/Web ID 不同。${tabMeta ? `\n${tabMeta}` : ''}${selectionMeta ? `\n${selectionMeta}` : ''}`;
+    return `${pageHead('', 'App 7.1.5+ 新分类', 'App 新分类的 8 个频道与筛选维度。', `<button type="button" class="btn ghost" data-action="refresh-appcat">${icon('refresh')} 刷新分类树</button>`, note)}
+      <div class="appcat-layout">
+        <aside class="appcat-sidebar" id="appcat-scroll" aria-label="App 新分类筛选">
+          <section>
+            <div class="appcat-tab-head">
+              <span class="filter-label">频道</span>
+            </div>
+            ${appCatTabsHtml()}
+            <button type="button" class="btn ghost appcat-jump" data-action="jump-appcat-result">${icon('arrowDown')} 跳到结果</button>
+          </section>
+          <section>
+            <div class="panel-heading"><div><h2>筛选</h2></div></div>
+            ${appCatDimensionsHtml()}
+          </section>
+        </aside>
+        <div class="appcat-result stage">${appCatResultHtml()}</div>
+      </div>`;
   }
 
   async function loadAppCatTabs(tab) {
@@ -2107,7 +2212,7 @@
       const leftovers = books.filter(book => !covered.has(String(book.book_id)));
       return `<section class="rec-section rec-depth-${depth}">
         <div class="section-heading">
-          <div><span class="section-kicker">${depth === 0 ? '推荐模块' : '子分类'}</span><h${level}>${name}</h${level}></div>
+          <div><h${level}>${name}</h${level}></div>
           <span class="section-count">${books.length} 本</span>
         </div>
         ${subs.map(sub => `<div class="rec-subsection">${renderRecModule(sub, depth + 1)}</div>`).join('')}
@@ -2116,7 +2221,7 @@
     }
     return `<section class="rec-section rec-depth-${depth}">
       <div class="section-heading">
-        <div><span class="section-kicker">${depth === 0 ? '推荐模块' : '推荐子模块'}</span><h${level}>${name}</h${level}></div>
+        <div><h${level}>${name}</h${level}></div>
         <span class="section-count">${books.length} 本</span>
       </div>
       ${bookGrid(books)}
@@ -2140,7 +2245,7 @@
         ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-rec-more" ${state.rec.loadingMore ? 'disabled' : ''}>${state.rec.loadingMore ? '加载中…' : '加载更多推荐'}</button></div>`
         : '';
       return `<section class="rec-section">
-        <div class="section-heading"><div><span class="section-kicker">按书推荐</span><h2>${title}</h2></div><span class="section-count">${books.length} 本</span></div>
+        <div class="section-heading"><div><h2>${title}</h2></div><span class="section-count">${books.length} 本</span></div>
         ${books.length ? bookGrid(books) : emptyState('没有找到相似作品', '更换基准书号后重试。')}
         ${more}
       </section>`;
@@ -2150,7 +2255,7 @@
       return `<div class="panel">${emptyState('该推荐流暂未返回书籍', '部分底部 Tab（如福利/听书/短剧）可能不含标准书籍模块，可切换其他 Tab 类型。')}</div>`;
     }
     return tabs.map(tab => `<section class="rec-tab-group">
-      <div class="rec-tab-heading"><span class="eyebrow">推荐 TAB</span><h2>${esc(tab.title || '')}</h2><span class="muted small meta-mono">tab_type ${esc(tab.tab_type)}</span></div>
+      <div class="rec-tab-heading" title="tab_type ${esc(tab.tab_type)}"><h2>${esc(tab.title || '')}</h2></div>
       ${(tab.modules || []).map(module => renderRecModule(module, 0)).join('')}
     </section>`).join('');
   }
@@ -2180,7 +2285,7 @@
       <button type="button" class="btn primary align-end" data-action="load-rec-book">查看推荐</button>` : ''}
       <button type="button" class="btn ghost align-end" data-action="refresh-rec">${icon('refresh')} 刷新</button>
     </section>`;
-    return `${pageHead('RECOMMENDATION', '推荐流', '浏览书城首页、频道推荐、新书首秀与相似作品。')}
+    return `${pageHead('', '推荐流', '书城推荐、频道推荐、新书首秀与相似作品。')}
       ${controls}
       <div class="stage">${renderRecResult()}</div>`;
   }
@@ -2270,8 +2375,8 @@
     const a = state.author;
     const controls = `<section class="panel filter-panel">
       <label class="filter-group grow">
-        <span class="filter-label">AuthorId</span>
-        <input id="author-id" type="text" inputmode="numeric" value="${esc(a.id || '')}" placeholder="从作者榜点进，或输入数字 AuthorId">
+        <span class="filter-label">作者 ID</span>
+        <input id="author-id" type="text" inputmode="numeric" value="${esc(a.id || '')}" placeholder="从作者榜点进，或输入作者 ID">
       </label>
       <button type="button" class="btn primary align-end" data-action="author-search">${icon('search')} 查看作者作品</button>
     </section>`;
@@ -2282,16 +2387,22 @@
       const books = a.result.books || [];
       const author = a.result.author || {};
       const display = a.name || (books[0] && books[0].author) || author.author_id || a.id;
+      const total = a.result.total == null ? books.length : a.result.total;
+      const resultNoteParts = [
+        `AuthorId ${author.author_id || a.id || ''}`,
+        `请求 user_id=${author.user_id || ''}`,
+        `共 ${total} 本`,
+      ];
+      if (a.result.has_more) resultNoteParts.push(`还有更多作品：next_offset=${a.result.next_offset}（API 可用 offset 续拉）。`);
       body = `<section class="rec-section">
-        <div class="section-heading"><div><span class="section-kicker">App 作者作品</span><h2>${esc(display)}</h2><p class="muted small meta-mono">AuthorId ${esc(author.author_id || '')} · 请求 user_id=${esc(author.user_id || '')} · 共 ${esc(a.result.total == null ? books.length : a.result.total)} 本</p></div><span class="section-count">${books.length} 本</span></div>
-        ${infoNotice(a.result.warning || '')}
+        <div class="section-heading"><div><h2>${esc(display)}</h2><details class="page-note"><summary>数据说明</summary><div class="page-note-body">${resultNoteParts.map(esc).join('<br>')}</div></details></div><span class="section-count">${books.length} 本</span></div>
+        ${a.result.warning ? infoNotice(a.result.warning) : ''}
         ${books.length ? bookGrid(books) : emptyState('该作者暂无可展示作品', '可回到完整榜单作者榜换一位作者。')}
-        ${a.result.has_more ? `<p class="muted small meta-mono">还有更多作品：next_offset=${esc(a.result.next_offset)}（API 可用 offset 续拉）。</p>` : ''}
       </section>`;
     } else {
-      body = `<div class="panel">${emptyState('选择或输入一位作者', '可在「完整榜单 → 作者榜」点任意作者卡片进入，或直接粘贴数字 AuthorId。')}</div>`;
+      body = `<div class="panel">${emptyState('选择或输入一位作者', '可在「完整榜单 → 作者榜」点任意作者卡片进入，或直接粘贴作者 ID。')}</div>`;
     }
-    return `${pageHead('AUTHOR', '作者作品', 'App 作者页的 author_book/get：user_id 格式是 2_<AuthorId>；从完整榜单作者榜点击作者会自动填入。', `<button type="button" class="btn ghost" data-action="open-author-rank">查看作者榜</button>`)}
+    return `${pageHead('', '作者作品', '按作者查看作品。', `<button type="button" class="btn ghost" data-action="open-author-rank">查看作者榜</button>`, 'App 作者页的 author_book/get：user_id 格式是 2_<AuthorId>；从完整榜单作者榜点击作者会自动填入。')}
       ${controls}
       <div class="stage">${body}</div>`;
   }
@@ -2299,7 +2410,7 @@
   async function loadAuthorWorks(authorId, name = '') {
     const id = String(authorId || '').replace(/^2_/, '').trim();
     if (!/^\d{6,25}$/.test(id)) {
-      toast('AuthorId 应为数字（作者榜返回的 AuthorId）', 'error');
+      toast('作者 ID 应为数字（作者榜返回的 ID）', 'error');
       return;
     }
     const seq = ++state.author.seq;
@@ -2339,8 +2450,8 @@
     setPageTitle('书荒');
     const t = state.topics;
     const detail = t.detail;
-    if (t.loading && !detail && !t.rank) return `${pageHead('BOOK TOPICS', '书荒', '书荒榜话题、书友热推榜与帖子。')}${skeletonGrid(8)}`;
-    if (t.error && !detail) return `${pageHead('BOOK TOPICS', '书荒', '书荒榜话题、书友热推榜与帖子。')}${errorNotice(t.error, t.action === 'detail' ? 'retry-topic' : 'retry-topics')}`;
+    if (t.loading && !detail && !t.rank) return `${pageHead('', '书荒', '书荒榜话题、书友热推榜与帖子。')}${skeletonGrid(8)}`;
+    if (t.error && !detail) return `${pageHead('', '书荒', '书荒榜话题、书友热推榜与帖子。')}${errorNotice(t.error, t.action === 'detail' ? 'retry-topic' : 'retry-topics')}`;
     if (t.action === 'detail' && detail) {
       const topic = detail.topic || {};
       const hotBooks = detail.hot_books || [];
@@ -2348,26 +2459,26 @@
       const postMore = t.posts && t.posts.has_more && t.posts.next_offset != null
         ? `<div class="load-more-row"><button type="button" class="btn load-more" data-action="load-topic-posts-more" ${t.postsLoading ? 'disabled' : ''}>${t.postsLoading ? '加载中…' : '加载更多帖子'}</button></div>`
         : '';
-      return `${pageHead('BOOK TOPICS', topic.title || '话题详情', '书荒话题：简介、书友热推榜与帖子；帖子分页使用 next_offset + session_id。', `<button type="button" class="btn ghost" data-action="topics-back">${icon('refresh')} 返回书荒榜</button>`)}
-        ${infoNotice(detail.warning || '')}
-        <section class="panel topic-detail">
-          <div class="section-heading"><div><span class="section-kicker meta-mono">话题 ${esc(topic.topic_id || '')}</span><h2>${esc(topic.title || '')}</h2></div><span class="section-count">讨论 ${esc(topic.comment_count == null ? '—' : topic.comment_count)}</span></div>
+      return `${pageHead('', topic.title || '话题详情', '话题简介、书友热推榜与帖子。', `<button type="button" class="btn ghost" data-action="topics-back">${icon('arrowLeft')} 返回书荒榜</button>`, '书荒话题：简介、书友热推榜与帖子；帖子分页使用 next_offset + session_id。')}
+        ${detail.warning ? infoNotice(detail.warning) : ''}
+        <section class="panel topic-detail" title="话题 ${esc(topic.topic_id || '')}">
+          <div class="section-heading"><div><h2>${esc(topic.title || '')}</h2></div><span class="section-count">讨论 ${esc(topic.comment_count == null ? '—' : topic.comment_count)}</span></div>
           <p class="topic-content">${esc(topic.content || '')}</p>
           <p class="muted small">${esc(topic.created_at || '')} · 转发 ${esc(topic.forwarded_count == null ? '—' : topic.forwarded_count)}</p>
         </section>
         <section class="rec-section">
-          <div class="section-heading"><div><span class="section-kicker">书友热推榜</span><h2>热推书单</h2></div><span class="section-count">${hotBooks.length} 本</span></div>
+          <div class="section-heading"><div><h2>热推书单</h2></div><span class="section-count">${hotBooks.length} 本</span></div>
           ${hotBooks.length ? bookGrid(hotBooks) : emptyState('暂无热推书籍', '')}
         </section>
         <section class="rec-section">
-          <div class="section-heading"><div><span class="section-kicker">帖子</span><h2>书荒讨论</h2><p class="muted small">讨论总数 ${esc((t.posts && t.posts.comment_count) == null ? '—' : t.posts.comment_count)}</p></div><span class="section-count">${posts.length} 条</span></div>
+          <div class="section-heading" title="讨论总数 ${esc((t.posts && t.posts.comment_count) == null ? '—' : t.posts.comment_count)}"><div><h2>书荒讨论</h2></div><span class="section-count">${posts.length} 条</span></div>
           ${topicPostsHtml(posts)}
           ${postMore}
         </section>`;
     }
     const topics = (t.rank && t.rank.topics) || [];
-    return `${pageHead('BOOK TOPICS', '书荒', '书荒榜 14 个话题；点话题查看简介、书友热推榜与帖子。书荒广场完整接口待后续补充。', `<button type="button" class="btn ghost" data-action="refresh-topics">${icon('refresh')} 刷新书荒榜</button>`)}
-      ${infoNotice('书荒榜是 14 个话题的名称榜，不是书籍榜；话题下各有 10 本热推书单。')}
+    return `${pageHead('', '书荒', '书荒榜话题、书友热推榜与帖子。', `<button type="button" class="btn ghost" data-action="refresh-topics">${icon('refresh')} 刷新书荒榜</button>`, `书荒榜 ${topics.length} 个话题；点话题查看简介、书友热推榜与帖子。书荒广场完整接口待后续补充。`)}
+      ${infoNotice(`书荒榜是 ${topics.length} 个话题的名称榜，不是书籍榜；话题下提供 10 本热推书单。`)}
       ${topics.length ? topicGrid(topics) : emptyState('暂无书荒话题', '')}`;
   }
 
@@ -2500,7 +2611,7 @@
       const normal = suggestions.filter(item => !(item.tag || []).includes('分类'));
       return `<section class="rec-section">
         <div class="section-heading"><div><span class="section-kicker">搜索联想</span><h2>${esc(result.query || '')}</h2></div><span class="section-count">${suggestions.length} 条</span></div>
-        ${categories.length ? `<div class="search-category-box"><p class="muted small">分类书单（App 搜索联想分类标签）：点击后走 <span class="meta-mono">search/tab + search_source_id</span>。</p><div class="suggest-list">${categories.map(item => `<button type="button" class="suggest-chip category-chip" data-action="search-category" data-query="${esc(item.name || '')}" data-source-id="${esc(item.search_source_id || '')}"><strong>${esc(item.name || '')} <small>[分类]</small></strong><small>按算法推荐的标签书单</small></button>`).join('')}</div></div>` : ''}
+        ${categories.length ? `<div class="search-category-box" title="分类书单（App 搜索联想分类标签）：点击后走 search/tab + search_source_id。"><div class="suggest-list">${categories.map(item => `<button type="button" class="suggest-chip category-chip" data-action="search-category" data-query="${esc(item.name || '')}" data-source-id="${esc(item.search_source_id || '')}"><strong>${esc(item.name || '')} <small>[分类]</small></strong></button>`).join('')}</div></div>` : ''}
         <div class="suggest-list">${normal.length
           ? normal.map(item => `<button type="button" class="suggest-chip" data-action="search-suggestion" data-query="${esc(item.name || item.keyword || '')}"><strong>${esc(item.name || item.keyword || '')}</strong><small>${esc(item.word_type_str || '')}</small></button>`).join('')
           : '<span class="muted">没有更多普通联想词。</span>'}</div>
@@ -2512,16 +2623,30 @@
       : '';
     const rows = result.selector_rows || [];
     const selected = String(s.selectedItems || '').split(',').filter(Boolean);
+    const filterNames = new Map();
+    rows.forEach(row => (row.items || []).forEach(item => {
+      filterNames.set(String(item.selector_item_id), item.name || String(item.selector_item_id));
+    }));
+    const selectedNames = selected.map(id => filterNames.get(id) || id);
     const filters = rows.length ? `<section class="panel search-filters">
-      <div class="search-filter-head"><div><span class="section-kicker">搜索筛选</span><strong>App 搜索筛选条件</strong><p class="muted small">点击切换（<span class="meta-mono">selected_items</span> 逗号拼接），同维度覆盖或叠加由服务端处理，来源：当前搜索返回的 <span class="meta-mono">selector_rows</span>。</p></div>${selected.length ? `<button type="button" class="btn ghost" data-action="clear-search-filters">清空筛选</button>` : ''}</div>
-      ${rows.map(row => `<div class="search-filter-row"><span class="search-filter-label">${esc(row.row_name || '')}</span><div class="rank-chips">${(row.items || []).map(it => `<button type="button" class="rank-chip${selected.includes(String(it.selector_item_id)) ? ' active' : ''}" data-action="toggle-search-filter" data-id="${esc(it.selector_item_id)}"><span>${esc(it.name || '')}</span></button>`).join('')}</div></div>`).join('')}
+      <div class="search-filter-head"><div><strong>筛选条件</strong><details class="page-note"><summary>说明</summary><div class="page-note-body">点击切换（selected_items 逗号拼接），同维度覆盖或叠加由服务端处理，来源：当前搜索返回的 selector_rows。</div></details></div>${selected.length ? `<button type="button" class="btn ghost" data-action="clear-search-filters">清空筛选</button>` : ''}</div>
+      ${rows.map(row => `<div class="search-filter-row"><span class="search-filter-label">${esc(row.row_name || '')}</span><div class="rank-chips">${(row.items || []).map(it => `<button type="button" class="rank-chip${selected.includes(String(it.selector_item_id)) ? ' active' : ''}" data-action="toggle-search-filter" data-id="${esc(it.selector_item_id)}" title="${esc(it.name || '')} · selected_items ${esc(it.selector_item_id)}"><span>${esc(it.name || '')}</span></button>`).join('')}</div></div>`).join('')}
     </section>` : '';
-    const categoryBadge = result.search_source_id
-      ? `<p class="muted small meta-mono">分类书单：${esc((result.category && result.category.name) || result.query || '')} · search_source_id ${esc(result.search_source_id)}（算法推荐，非严格名次榜）</p>` : '';
+    const resultNoteParts = [];
+    if (result.tab_title || result.tab_type != null) {
+      resultNoteParts.push(`搜索 Tab：${result.tab_title || ''}${result.tab_type != null ? ` · tab_type ${result.tab_type}` : ''}`);
+    }
+    if (result.search_source_id) {
+      const categoryName = (result.category && result.category.name) || result.query || '';
+      resultNoteParts.push(`分类书单：${categoryName} · search_source_id ${result.search_source_id}（算法推荐，非严格名次榜）`);
+    }
+    const resultNote = resultNoteParts.length
+      ? `<details class="page-note"><summary>数据说明</summary><div class="page-note-body">${resultNoteParts.map(esc).join('<br>')}</div></details>`
+      : '';
     return `<section class="rec-section">
-      <div class="section-heading"><div><span class="section-kicker">${result.search_source_id ? '分类书单（搜索分类联想）' : '搜索结果'}</span><h2>${esc(result.query || '')}</h2><p class="muted small meta-mono">${esc(result.tab_title || '')}${result.tab_type != null ? ` · tab_type ${esc(result.tab_type)}` : ''}</p>${categoryBadge}</div><span class="section-count">${books.length} 本</span></div>
+      <div class="section-heading"><div>${result.search_source_id ? '<span class="section-kicker">分类书单</span>' : ''}<h2>${esc(result.query || '')}</h2>${resultNote}</div><span class="section-count">${books.length} 本</span></div>
       ${filters}
-      ${selected.length ? `<p class="muted small meta-mono">当前筛选：${selected.map(esc).join(' · ')}</p>` : ''}
+      ${selected.length ? `<p class="selected-filters">当前筛选：${selectedNames.map(esc).join(' · ')}</p>` : ''}
       ${books.length ? bookGrid(books) : emptyState('没有找到书籍', '换一个关键词、筛选条件或搜索 Tab 试试。')}
       ${more}
     </section>`;
@@ -2542,7 +2667,7 @@
       <button type="button" class="btn primary align-end" data-action="do-search">${icon('search')} 搜索书籍</button>
       <button type="button" class="btn ghost align-end" data-action="do-search-suggest">搜索联想</button>
     </section>`;
-    return `${pageHead('SEARCH', '搜索', '匿名 App 搜索：联想与书籍搜索（默认 tab_type=3）；搜索结果可查看详情并加入下载队列。')}
+    return `${pageHead('', '搜索', '搜索书名、作者与分类标签。', '', '匿名 App 搜索：联想与书籍搜索（默认 tab_type=3）；搜索结果可查看详情并加入下载队列。')}
       ${controls}
       <div class="stage">${renderSearchResult()}</div>`;
   }
@@ -2656,6 +2781,11 @@
     const rangeText = (options.start != null || options.end != null)
       ? `章节 ${options.start != null ? options.start : 1}–${options.end != null ? options.end : '末章'}`
       : '整本下载';
+    const optionBits = [];
+    if (options.overwrite === true) optionBits.push('覆盖同名文件');
+    else if (options.overwrite === false) optionBits.push('保留同名文件');
+    if (options.indent === false) optionBits.push('不缩进');
+    else if (options.indent === true) optionBits.push('段落缩进');
     const progress = Math.max(0, Math.min(100, Number(job.progress) || 0));
     const itemHtml = items.map((item, index) => {
       const title = item.title || `书号 ${item.book_id}`;
@@ -2688,11 +2818,11 @@
         <div class="job-item-side">${side}</div>
       </div>`;
     }).join('');
-    return `<article class="job-card" data-status="${esc(job.status || '')}">
+    return `<article class="job-card" data-status="${esc(job.status || '')}" title="任务 ID：${esc(job.id || '')}">
       <div class="job-head">
         <div>
-          <div class="job-title-row"><h3>${esc(jobTitle(job))}</h3><code>#${esc(String(job.id).slice(0, 8))}</code></div>
-          <div class="job-sub">${formatTime(job.created_at)} 创建 · ${esc(rangeText)}${options.overwrite ? ' · 覆盖同名文件' : ''}</div>
+          <div class="job-title-row"><h3>${esc(jobTitle(job))}</h3></div>
+          <div class="job-sub">${formatTime(job.created_at)} 创建 · ${esc(rangeText)}${optionBits.length ? ` · ${esc(optionBits.join(' · '))}` : ''}</div>
         </div>
         <span class="status-badge ${esc(job.status || '')}">${esc(jobStatusLabel(job.status))}</span>
       </div>
@@ -2753,7 +2883,7 @@
       if (savedInfo.saved_at) savedBits.push(esc(formatTime(savedInfo.saved_at)));
       detail += `${detail ? ' · ' : ''}上次成功：${savedBits.join(' · ')}`;
     }
-    return `<article class="shelf-card" data-book-id="${id}">
+    return `<article class="shelf-card" data-book-id="${id}" title="书号 ${id}">
       <button type="button" class="shelf-cover cover-wrap" data-action="open-shelf-book" data-book-id="${id}" aria-label="查看《${title}》本地快照" style="--cover-hue:${coverHue(entry.title)}">
         ${safeCover(entry.cover)
           ? `<img class="cover-img" src="${esc(safeCover(entry.cover))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cover-title="${esc(entry.title || '书')}" data-cover-author="${esc(entry.author || '')}">`
@@ -2763,7 +2893,6 @@
       <div class="shelf-card-body">
         <div class="shelf-card-top">
           <div class="shelf-title-wrap">
-            <span class="eyebrow meta-mono">SAVED LOCALLY · ${id}</span>
             <h3>${title}</h3>
             <p class="shelf-author">${author}${entry.category ? ` · ${esc(entry.category)}` : ''}${entry.status ? ` · ${esc(entry.status)}` : ''}</p>
           </div>
@@ -2774,7 +2903,6 @@
           ${word ? `<span>${esc(word)}</span>` : ''}
           ${read ? `<span>${esc(read)}</span>` : ''}
           <span>收藏于 ${esc(formatTime(entry.added_at))}</span>
-          <span>书号 ${id}</span>
         </div>
         <p class="shelf-abstract">${esc(entry.abstract || '已保存元数据快照；点击“查看详情”可看本地详情与书评。')}</p>
         <div class="shelf-card-foot">
@@ -2800,19 +2928,18 @@
     if (state.shelf.loading && !state.shelf.loaded) {
       body = `<div class="shelf-grid">${Array.from({ length: 3 }).map(() => `<div class="shelf-card shelf-skeleton"><div class="skeleton-cover"></div><div class="shelf-card-body"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>`).join('')}</div>`;
     } else if (!all.length) {
-      body = `<div class="panel shelf-empty-panel">${emptyState('书架还是空的', '在任意书籍卡片或详情弹窗点“加入书架”，即可把元数据快照保存到本地书架；随后可离线保存整本 TXT，即使上游下架也仍可查看本地快照与已下载正文。', 'goto-app', '去逛逛榜单')}</div>`;
+      body = `<div class="panel shelf-empty-panel">${emptyState('书架还是空的', '点书籍右上角的书签图标即可收藏，之后可离线保存整本 TXT。', 'goto-app', '去逛逛榜单')}</div>`;
     } else if (!filtered.length) {
       body = `<div class="panel">${emptyState('没有匹配的书', `书架里没有标题/作者/简介包含“${state.shelf.query}”的书。`, 'clear-shelf-search', '清除筛选')}</div>`;
     } else {
       body = `<div class="shelf-grid">${filtered.map(shelfCardHtml).join('')}</div>`;
     }
-    return `${pageHead('LOCAL LIBRARY', '我的书架', '收藏保存在本地书架：先保存元数据快照，再按需离线保存整本 TXT。上游下架或详情失效后，本地快照仍可查看。', `<button type="button" class="btn ghost" data-action="refresh-shelf">${icon('refresh')} 刷新书架</button>`)}
+    return `${pageHead('', '我的书架', '本地保存的书籍与离线下载。', `<button type="button" class="btn ghost" data-action="refresh-shelf">${icon('refresh')} 刷新书架</button>`, '收藏保存在本地书架：先保存元数据快照，再按需离线保存整本 TXT。上游下架或详情失效后，本地快照仍可查看。本地索引 shelf.json · snapshots/（位置由启动配置决定）。')}
       <div class="shelf-toolbar panel">
         <div class="shelf-summary">
           <span class="shelf-pill"><strong>${all.length}</strong> 本收藏</span>
           <span class="shelf-pill ready"><strong>${readyCount}</strong> 本已离线全文</span>
           ${pendingCount ? `<span class="shelf-pill saving"><span class="tiny-spinner"></span> ${pendingCount} 本保存中</span>` : ''}
-          <span class="shelf-path meta-mono">本地索引 shelf.json · snapshots/（位置由启动配置决定）</span>
         </div>
         <label class="search-box shelf-search">${icon('search')}<input id="shelf-search" type="search" value="${esc(state.shelf.query)}" placeholder="搜索书架：书名 / 作者 / 分类" autocomplete="off" aria-label="搜索本地书架"></label>
       </div>
@@ -2825,8 +2952,8 @@
     const jobs = state.downloads.jobs || [];
     const content = jobs.length
       ? `<div class="jobs-list">${jobs.map(jobCardHtml).join('')}</div>`
-      : `<div class="panel">${emptyState('还没有下载任务', '在榜单、分类或推荐页点击任意书籍，再点“加入下载队列”。', 'goto-app', '去看看榜单')}</div>`;
-    return `${pageHead('DOWNLOADS', '下载任务', '后台按顺序执行整本下载，完成后可保存 TXT。', `<button type="button" class="btn ghost" data-action="refresh-downloads">${icon('refresh')} 刷新</button>`)}
+      : `<div class="panel">${emptyState('还没有下载任务', '打开任意书籍的下载区，再点「加入下载队列」。', 'goto-app', '去看看榜单')}</div>`;
+    return `${pageHead('', '下载任务', '后台下载任务与 TXT 文件。', `<button type="button" class="btn ghost" data-action="refresh-downloads">${icon('refresh')} 刷新</button>`, '后台按顺序执行整本下载，完成后可保存 TXT。')}
       ${state.downloads.error ? errorNotice(state.downloads.error, 'refresh-downloads') : ''}
       ${content}`;
   }
@@ -2874,7 +3001,8 @@
 
   function formatStat(label, value, title = '') {
     const titleAttr = title ? ` title="${esc(title)}"` : '';
-    return `<div class="stat"${titleAttr}><span>${esc(label)}</span><strong>${esc(value || '—')}</strong></div>`;
+    const valueText = value || '—';
+    return `<div class="stat"${titleAttr}><span>${esc(label)}</span><strong title="${esc(title || valueText)}">${esc(valueText)}</strong></div>`;
   }
 
   function detailTimesHtml(modal) {
@@ -2944,13 +3072,20 @@
     if (stats) {
       const bits = [];
       if (stats.score_count != null) {
-        bits.push(`${formatCount(stats.score_count)} 人点评${stats.score_text ? `（${stats.score_text}）` : ''}`);
+        const countText = `${formatCount(stats.score_count)} 人点评`;
+        const normalizedCount = countText.replace(/[\s,]/g, '');
+        const scoreText = String(stats.score_text || '').trim();
+        const extra = scoreText && scoreText.replace(/[\s,]/g, '') !== normalizedCount
+          ? `（${scoreText}）` : '';
+        bits.push(countText + extra);
+      } else if (stats.score_text) {
+        bits.push(stats.score_text);
       }
       if (stats.comment_count != null) bits.push(`${formatCount(stats.comment_count)} 条书评`);
       summary = bits.join(' · ');
     }
     if (modal.commentsSort !== 'smart') {
-      summary = summary ? `${summary} · 当前按最新发布排序` : '当前按最新发布排序（接口不返回统计）';
+      summary = summary ? `${summary} · 当前按最新发布排序` : '当前按最新发布排序（暂无统计）';
     } else if (!summary && modal.commentsLoading) {
       summary = '正在加载点评人数与书评…';
     }
@@ -2980,7 +3115,7 @@
       <div class="reviews-head">
         <div class="reviews-title">
           <h3>读者书评</h3>
-          <p>${esc(summary || '点评人数与书评列表来自匿名 App 书评接口')}</p>
+          <p>${esc(summary || '暂无点评统计')}</p>
         </div>
         ${sortButtons}
       </div>
@@ -2989,62 +3124,56 @@
     </section>`;
   }
 
-  function shelfModalBarHtml(modal) {
+  function detailActionsHtml(modal) {
     const book = modal.book || {};
     const id = String(book.book_id || '');
     const saved = isOnShelf(id);
+    const shelfTitle = saved ? '已在书架 · 点击移出' : '加入书架并保存本地快照';
+    return `<button type="button" class="detail-icon-btn shelf-toggle${saved ? ' active' : ''}" data-action="toggle-shelf" data-book-id="${esc(id)}" aria-pressed="${saved}" title="${esc(shelfTitle)}" aria-label="${esc(shelfTitle)}">${icon('bookmark')}</button>
+      <button type="button" class="detail-icon-btn" data-action="modal-jump" data-target="modal-download" title="下载" aria-label="下载">${icon('download')}</button>`;
+  }
+
+  function shelfModalBarHtml(modal) {
+    const book = modal.book || {};
+    const id = String(book.book_id || '');
+    if (!isOnShelf(id)) return '';
     const entry = shelfEntryFor(id) || modal.shelfEntry || null;
     const offline = (entry && entry.offline) || { status: 'none' };
-    const statusText = saved ? offlineLabel(entry) : '尚未收藏';
-    let actions = `<button type="button" class="btn ${saved ? 'shelf-saved' : 'primary'} shelf-toggle${saved ? ' active' : ''}" data-action="toggle-shelf" data-book-id="${esc(id)}" aria-pressed="${saved}">${icon('bookmark')}<span class="shelf-toggle-text">${saved ? '已在书架' : '加入书架'}</span></button>`;
-    let hint = '加入书架会把元数据快照保存到本地书架，之后可再离线保存整本 TXT。';
-    let buttonHint = '点击移出';
-    const previous = previousOfflineSuccess(entry);
-    const hasSavedFile = saved && offlineFileAvailable(entry);
-    if (saved) {
-      if (hasSavedFile) {
-        actions += `<a class="btn btn-sm primary" href="/api/bookshelf/${encodeURIComponent(id)}/file" download>${icon('download')} ${offline.status === 'ready' ? '下载离线 TXT' : '下载已保存 TXT'}</a>`;
-      }
-      if (offline.status === 'queued' || offline.status === 'saving') {
-        actions += `<button type="button" class="btn btn-sm" disabled><span class="tiny-spinner"></span> ${esc(statusText)}</button>`;
-        hint = hasSavedFile
-          ? '正在后台更新离线全文；上次成功保存的 TXT 仍可下载，任务不会中断。'
-          : '正在后台离线保存全文；可以关闭弹窗或切换页面，任务不会中断。';
-      } else if (offline.status !== 'ready') {
-        const label = offline.status === 'failed' || offline.status === 'stale' ? '重新离线保存' : '离线保存全文';
-        actions += `<button type="button" class="btn btn-sm ${hasSavedFile ? 'ghost' : 'primary'}" data-action="save-offline" data-book-id="${esc(id)}">${icon('download')} ${esc(label)}</button>`;
-        if (offline.status === 'failed' && offline.error) {
-          hint = hasSavedFile
-            ? `本次离线保存失败：${offline.error}。上次成功保存的 TXT 仍可下载。`
-            : `上次离线保存失败：${offline.error}。本地元数据快照仍在。`;
-        } else if (offline.status === 'stale') {
-          hint = '先前的离线 TXT 文件已不存在；本地元数据快照仍在，可重新离线保存。';
-        } else if (hasSavedFile) {
-          hint = '上次成功保存的 TXT 仍可下载；可再次更新离线全文。';
-        } else {
-          hint = '元数据快照已保存在本地；建议离线保存全文 TXT，以防作品下架后无法重新获取正文。';
-        }
-      } else {
-        hint = `离线全文已保存到本地（${offline.chapters != null ? offline.chapters + ' 章 · ' : ''}${offline.bytes != null ? (Number(offline.bytes) / 1024).toFixed(1) + ' KB' : ''}）。即使上游下架，仍可从书架取回。`;
-      }
-      actions += `<button type="button" class="btn btn-sm ghost" data-action="refresh-shelf-snapshot" data-book-id="${esc(id)}">${icon('refresh')} 更新快照</button>`;
-      actions += `<button type="button" class="btn btn-sm ghost shelf-remove" data-action="remove-shelf" data-book-id="${esc(id)}">移出书架</button>`;
-    } else {
-      buttonHint = '离线后可看全文';
+    const statusText = offlineLabel(entry);
+    const hasSavedFile = offlineFileAvailable(entry);
+    let actions = '';
+    if (hasSavedFile) {
+      actions += `<a class="shelf-offline-link" href="/api/bookshelf/${encodeURIComponent(id)}/file" download>${icon('download')} ${offline.status === 'ready' ? '下载离线 TXT' : '下载已保存 TXT'}</a>`;
     }
-    return `<div class="shelf-bar${saved ? ' saved' : ''}">
-      <div class="shelf-bar-main">
-        <div class="shelf-bar-copy">
-          <span class="shelf-bar-state ${esc((entry && entry.offline || {}).status || 'none')}">${esc(statusText)}</span>
-          <p>${esc(hint)}</p>
-        </div>
-        <div class="shelf-bar-actions">${actions}</div>
-      </div>
-      <div class="shelf-bar-foot">
-        <span>${esc(buttonHint)} · 本地数据目录由启动配置决定</span>
-        ${modal.fromShelf ? '<span class="shelf-origin-badge">当前详情来自本地快照</span>' : ''}
-      </div>
-    </div>`;
+    if (offline.status === 'queued' || offline.status === 'saving') {
+      actions += `<span class="shelf-offline-saving"><span class="tiny-spinner"></span> ${esc(statusText)}</span>`;
+    } else if (offline.status !== 'ready') {
+      const label = offline.status === 'failed' || offline.status === 'stale' ? '重新离线保存' : '离线保存全文';
+      actions += `<button type="button" class="shelf-offline-link" data-action="save-offline" data-book-id="${esc(id)}">${icon('download')} ${esc(label)}</button>`;
+    }
+    actions += `<button type="button" class="shelf-offline-link" data-action="refresh-shelf-snapshot" data-book-id="${esc(id)}">${icon('refresh')} 更新快照</button>`;
+    actions += `<button type="button" class="shelf-offline-link shelf-remove" data-action="remove-shelf" data-book-id="${esc(id)}">移出书架</button>`;
+    let hint = '';
+    if (offline.status === 'ready') {
+      const details = [];
+      if (offline.chapters != null) details.push(`${offline.chapters} 章`);
+      if (offline.bytes != null) details.push(`${(Number(offline.bytes) / 1024).toFixed(1)} KB`);
+      hint = `已保存到本地${details.length ? `（${details.join(' · ')}）` : ''}。`;
+    } else if (offline.status === 'failed') {
+      hint = offline.error
+        ? `本次离线保存失败：${offline.error}。${hasSavedFile ? '上次成功保存的 TXT 仍可下载。' : '本地元数据快照仍在。'}`
+        : '离线保存失败。';
+    } else if (offline.status === 'stale') {
+      hint = '先前的离线 TXT 文件已不存在；可重新离线保存。';
+    } else if (offline.status === 'queued' || offline.status === 'saving') {
+      hint = hasSavedFile ? '正在后台更新离线全文；上次成功保存的 TXT 仍可下载。' : '正在后台保存离线全文；可关闭弹窗，任务不会中断。';
+    } else if (hasSavedFile) {
+      hint = '上次成功保存的 TXT 仍可下载；可再次更新离线全文。';
+    } else {
+      hint = '尚未离线保存全文。';
+    }
+    return `<div class="shelf-offline-head"><span class="shelf-offline-state ${esc(offline.status || 'none')}">${esc(statusText)}</span><p>${esc(hint)}</p></div>
+      <div class="shelf-offline-actions">${actions}</div>`;
   }
 
   // The modal shell is mounted once per open. Async responses only patch the
@@ -3054,33 +3183,46 @@
 
   function modalShellHtml() {
     return `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-topbar">
-        <span class="modal-topbar-meta meta-mono" id="modal-eyebrow"></span>
-        <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">${icon('close')}</button>
+      <div class="modal-sticky-head">
+        <div class="modal-topbar">
+          <span class="modal-topbar-meta meta-mono" id="modal-eyebrow"></span>
+          <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭">${icon('close')}</button>
+        </div>
+        <nav class="modal-section-nav" aria-label="书籍详情分区">
+          <button type="button" class="modal-section-link active" data-action="modal-jump" data-target="modal-identity" aria-current="location">概览</button>
+          <button type="button" class="modal-section-link" data-action="modal-jump" data-target="modal-synopsis">简介</button>
+          <button type="button" class="modal-section-link" data-action="modal-jump" data-target="modal-metrics">数据</button>
+          <button type="button" class="modal-section-link" data-action="modal-jump" data-target="modal-download">下载</button>
+          <button type="button" class="modal-section-link" data-action="modal-jump" data-target="modal-reviews">书评</button>
+        </nav>
       </div>
-      <div class="book-detail">
+      <div class="book-detail" id="modal-identity">
         <div class="detail-cover cover-wrap" id="modal-cover"></div>
         <div class="detail-info">
+          <div class="detail-actions" id="modal-actions"></div>
           <h2 id="modal-title"></h2>
           <p class="detail-author" id="modal-author"></p>
           <div id="modal-short-name"></div>
           <div class="detail-tags" id="modal-tags"></div>
-          <div id="modal-shelf"></div>
         </div>
       </div>
-      <div class="detail-metrics-panel">
-        <div class="detail-stats" id="modal-stats"></div>
-        <div id="modal-extra"></div>
-        <div id="modal-times"></div>
-      </div>
-      <div class="detail-synopsis-wrap">
+      <div class="detail-synopsis-wrap" id="modal-synopsis">
         <h3 class="detail-section-title">作品简介</h3>
         <div class="abstract" id="modal-abstract"></div>
       </div>
-      <div class="download-form">
+      <div class="detail-metrics-panel" id="modal-metrics">
+        <div class="detail-stats" id="modal-stats"></div>
+        <div id="modal-extra"></div>
+        <div id="modal-times"></div>
+        <details class="modal-data-note">
+          <summary>数据说明</summary>
+          <div class="modal-data-note-body" id="modal-data-note"></div>
+        </details>
+      </div>
+      <div class="download-form" id="modal-download">
         <div class="form-heading">
           <h3>下载为 TXT</h3>
-          <p>加入后台下载队列，可在「下载任务」中查看进度并保存文件。章节范围留空为整本。</p>
+          <p>章节留空为整本；任务可在「下载任务」查看。</p>
         </div>
         <div class="form-fields">
           <label class="field compact-field"><span>起始章（可选）</span><input id="dl-start" type="number" min="1" step="1" placeholder="1"></label>
@@ -3090,6 +3232,7 @@
           <button type="button" class="btn primary form-submit" id="dl-submit" data-action="submit-download">${icon('download')} 加入下载队列</button>
         </div>
         <p id="dl-error" class="form-error" hidden></p>
+        <div id="modal-shelf" class="shelf-offline"></div>
       </div>
       <div id="modal-reviews"></div>
     </div>`;
@@ -3115,27 +3258,83 @@
     const stats = modal.commentsStats || {};
     const score = displayScore(book) || '—';
     const words = formatWord(book) || '—';
-    const read = formatRead(book) || '—';
+    const readFull = formatRead(book);
+    const read = formatReadStat(book) || '—';
     const chapters = detail.chapter_count != null ? `${formatCount(detail.chapter_count)} 章` : '—';
     const statsPending = modal.commentsLoading && !modal.commentsStats;
     const scoreCount = stats.score_count != null ? formatCount(stats.score_count) : (statsPending ? '…' : '—');
     const commentCount = stats.comment_count != null ? formatCount(stats.comment_count) : (statsPending ? '…' : '—');
     const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
     const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
-    setText('modal-eyebrow', `${modal.fromShelf ? '本地书架快照' : '书籍详情'} · ${book.book_id || ''}`);
+    setText('modal-eyebrow', modal.fromShelf ? '本地书架快照' : '书籍详情');
     setText('modal-title', book.title || '未命名');
     setText('modal-author', `${book.author || '未知作者'}${book.status ? ` · ${book.status}` : ''}`);
     const shortName = detail.book_short_name && String(detail.book_short_name).trim() && String(detail.book_short_name).trim() !== String(book.title || '').trim()
       ? `<p class="detail-short">别名：${esc(detail.book_short_name)}</p>` : '';
     setHtml('modal-short-name', shortName);
     setHtml('modal-tags', tagList(book).map(tag => `<span class="tag">${esc(tag)}</span>`).join(''));
-    setHtml('modal-stats', `${formatStat('评分', score)}${formatStat('点评人数', scoreCount, stats.score_text || '')}${formatStat('书评条数', commentCount)}${formatStat('字数', words)}${formatStat('在读', read)}${formatStat('章节数', chapters)}`);
+    setHtml('modal-stats', `${formatStat('评分', score)}${formatStat('点评人数', scoreCount, stats.score_text || '')}${formatStat('书评条数', commentCount)}${formatStat('字数', words)}${formatStat('在读', read, readFull)}${formatStat('章节数', chapters)}`);
     setHtml('modal-times', detailTimesHtml(modal));
     setHtml('modal-extra', detailExtraHtml(detail));
+    setHtml('modal-data-note', `<p>书籍 ID：${esc(book.book_id || '—')}</p><p>本地数据目录由启动配置决定。</p>`);
+    setHtml('modal-actions', detailActionsHtml(modal));
     setHtml('modal-shelf', shelfModalBarHtml(modal));
     setHtml('modal-reviews', reviewsSectionHtml());
     setText('modal-abstract', book.abstract || '暂无简介');
     syncModalCover(modal);
+  }
+
+  function modalScrollContainer() {
+    return modalRoot ? modalRoot.querySelector('.modal-card') : null;
+  }
+
+  function syncModalSectionNav() {
+    const card = modalScrollContainer();
+    if (!card || !modalRoot.classList.contains('open')) return;
+    const links = Array.from(modalRoot.querySelectorAll('.modal-section-link'));
+    const targets = links.map(link => document.getElementById(link.dataset.target)).filter(Boolean);
+    if (!targets.length) return;
+    const head = modalRoot.querySelector('.modal-sticky-head');
+    const offset = (head ? head.offsetHeight : 0) + 18;
+    const cardTop = card.getBoundingClientRect().top;
+    let active = targets[0];
+    targets.forEach(target => {
+      if (target.getBoundingClientRect().top - cardTop <= offset) active = target;
+    });
+    if (card.scrollTop + card.clientHeight >= card.scrollHeight - 2) {
+      active = targets[targets.length - 1];
+    }
+    links.forEach(link => {
+      const on = link.dataset.target === active.id;
+      link.classList.toggle('active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function jumpModalTo(targetId) {
+    const card = modalScrollContainer();
+    const target = document.getElementById(targetId);
+    if (!card || !target) return;
+    const head = modalRoot.querySelector('.modal-sticky-head');
+    const offset = (head ? head.offsetHeight : 0) + 14;
+    const cardTop = card.getBoundingClientRect().top;
+    const top = card.scrollTop + target.getBoundingClientRect().top - cardTop - offset;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+    modalRoot.querySelectorAll('.modal-section-link').forEach(link => {
+      const on = link.dataset.target === targetId;
+      link.classList.toggle('active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function applyInitialModalSection() {
+    const target = state.modal && state.modal.initialSection;
+    if (!target) return;
+    state.modal.initialSection = '';
+    window.requestAnimationFrame(() => jumpModalTo(target));
   }
 
   function renderModal() {
@@ -3152,6 +3351,7 @@
       modalMountedSeq = modal.seq;
     }
     updateModalRegions();
+    window.requestAnimationFrame(syncModalSectionNav);
   }
 
   function applyModalDetail(data) {
@@ -3232,6 +3432,7 @@
         state.modal.detailLoading = false;
         state.modal.commentsLoading = false;
         renderModal();
+        applyInitialModalSection();
       }
     }
   }
@@ -3285,11 +3486,13 @@
     }
     const shelfDetail = options.shelfDetail || null;
     pendingSelectFocusId = '';
+    pendingAppcatFocusKey = '';
     modalReturnFocus = document.activeElement;
     const seq = ++modalSeqCounter;
     state.modal = createModalState();
     state.modal.seq = seq;
     state.modal.book = { ...book };
+    state.modal.initialSection = options.section || '';
     modalMountedSeq = 0;
     if (shelfDetail) {
       state.modal.fromShelf = true;
@@ -3304,6 +3507,10 @@
     modalRoot.classList.add('open');
     modalRoot.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
+    window.requestAnimationFrame(() => {
+      syncModalSectionNav();
+      if (shelfDetail) applyInitialModalSection();
+    });
     const closeBtn = modalRoot.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
     if (!shelfDetail) {
@@ -3485,31 +3692,48 @@
   // 视图切换与渲染
   // -------------------------------------------------------------------------
   function setMobileNavInert(open) {
-    document.querySelectorAll('.main, .site-footer, .skip-link, #back-to-top').forEach(el => {
+    document.querySelectorAll('.main, .site-footer, .skip-link, #back-to-top, .header-top').forEach(el => {
       el.toggleAttribute('inert', open);
     });
   }
 
-  function closeMobileNav() {
-    const header = document.querySelector('.site-header');
+  function syncNavToggle(open) {
     const toggle = document.getElementById('nav-toggle');
+    if (!toggle) return;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  }
+
+  function closeMobileNav(options = {}) {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const wasOpen = header.classList.contains('nav-open');
     document.body.classList.remove('nav-open');
     setMobileNavInert(false);
-    if (!header || !header.classList.contains('nav-open')) return;
     header.classList.remove('nav-open');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    syncNavToggle(false);
+    if (wasOpen && options.restoreFocus !== false && navReturnFocus && document.contains(navReturnFocus)) {
+      navReturnFocus.focus({ preventScroll: true });
+    }
+    navReturnFocus = null;
   }
 
   function toggleMobileNav() {
     const header = document.querySelector('.site-header');
-    const toggle = document.getElementById('nav-toggle');
     if (!header) return;
     const open = !header.classList.contains('nav-open');
-    header.classList.toggle('nav-open', open);
-    document.body.classList.toggle('nav-open', open);
-    setMobileNavInert(open);
-    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) closeAllCustomSelects();
+    if (!open) {
+      closeMobileNav();
+      return;
+    }
+    navReturnFocus = document.activeElement;
+    header.classList.add('nav-open');
+    document.body.classList.add('nav-open');
+    setMobileNavInert(true);
+    syncNavToggle(true);
+    closeAllCustomSelects();
+    const closeButton = document.getElementById('nav-close');
+    if (closeButton) closeButton.focus({ preventScroll: true });
   }
 
   function closeNavMore() {
@@ -3543,11 +3767,19 @@
   function render() {
     const oldCatList = document.getElementById('cat-list');
     const savedScroll = oldCatList ? oldCatList.scrollTop : 0;
+    const oldAppcatScroll = document.getElementById('appcat-scroll');
+    const savedAppcatScroll = oldAppcatScroll ? oldAppcatScroll.scrollTop : 0;
     const activeSelect = document.activeElement && contentEl.contains(document.activeElement)
       ? document.activeElement.closest('.custom-select')
       : null;
     const activeSelectId = activeSelect ? activeSelect.dataset.selectId : '';
     if (activeSelectId) pendingSelectFocusId = activeSelectId;
+    const activeAppcatChip = document.activeElement && contentEl.contains(document.activeElement)
+      ? document.activeElement.closest('[data-action="pick-appcat-atom"]')
+      : null;
+    if (activeAppcatChip) {
+      pendingAppcatFocusKey = `${activeAppcatChip.dataset.dim}:${activeAppcatChip.dataset.atom}`;
+    }
     switch (state.view) {
       case 'app-ranks':
         contentEl.innerHTML = renderAppView();
@@ -3584,6 +3816,19 @@
     }
     const newCatList = document.getElementById('cat-list');
     if (newCatList && savedScroll) newCatList.scrollTop = savedScroll;
+    const newAppcatScroll = document.getElementById('appcat-scroll');
+    if (newAppcatScroll && savedAppcatScroll) newAppcatScroll.scrollTop = savedAppcatScroll;
+    if (pendingAppcatFocusKey && state.view === 'app-cats') {
+      const [dim, atom] = pendingAppcatFocusKey.split(':');
+      const chip = Array.from(contentEl.querySelectorAll('[data-action="pick-appcat-atom"]'))
+        .find(el => el.dataset.dim === dim && el.dataset.atom === atom);
+      if (chip) {
+        chip.focus({ preventScroll: true });
+        pendingAppcatFocusKey = '';
+      }
+    } else if (state.view !== 'app-cats') {
+      pendingAppcatFocusKey = '';
+    }
     enhanceSelects(contentEl);
     if (pendingSelectFocusId) {
       const wrapper = Array.from(contentEl.querySelectorAll('.custom-select'))
@@ -3604,6 +3849,7 @@
     if (!fromHistory) syncViewHash(view);
     closeCommandPalette(false);
     pendingSelectFocusId = '';
+    pendingAppcatFocusKey = '';
     state.view = view;
     setActiveNav(view);
     closeMobileNav();
@@ -3652,6 +3898,10 @@
         event.preventDefault();
         await commandSearch(target.dataset.query || '');
         break;
+      case 'open-command':
+        event.preventDefault();
+        openCommandPalette();
+        break;
       case 'open-book': {
         event.preventDefault();
         openBookModal(getBook(target.dataset.bookId));
@@ -3659,7 +3909,7 @@
       }
       case 'download-book': {
         event.preventDefault();
-        openBookModal(getBook(target.dataset.bookId));
+        openBookModal(getBook(target.dataset.bookId), { section: 'modal-download' });
         break;
       }
       case 'toggle-shelf':
@@ -3689,6 +3939,9 @@
         break;
       case 'close-modal':
         closeModal();
+        break;
+      case 'modal-jump':
+        jumpModalTo(target.dataset.target || '');
         break;
       case 'retry-book-detail':
         await loadModalOverview(state.modal.seq, true);
@@ -3918,6 +4171,14 @@
       case 'set-appcat-tab':
         await loadAppCatTabs(Number(target.dataset.tab));
         break;
+      case 'jump-appcat-result': {
+        const result = document.querySelector('.appcat-result');
+        if (result) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+        break;
+      }
       case 'pick-appcat-atom': {
         const di = Number(target.dataset.dim);
         const ai = Number(target.dataset.atom);
@@ -4007,7 +4268,7 @@
   async function handleChange(event) {
     const el = event.target;
     if (!el || !el.id) return;
-    if (el.id === 'app-category') {
+    if (el.id === 'app-category' || el.id === 'app-cat-select') {
       await loadAppRank(state.app.key, Number(el.value));
       return;
     }
@@ -4100,13 +4361,21 @@
     }
 
     if (themeToggle) {
+      const syncThemeLabel = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        const label = dark ? '切换到浅色主题' : '切换到深色主题';
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+      };
+      syncThemeLabel();
       themeToggle.addEventListener('click', () => {
         const isDark = document.documentElement.dataset.theme === 'dark';
         const next = isDark ? 'light' : 'dark';
         if (next === 'dark') document.documentElement.dataset.theme = 'dark';
         else delete document.documentElement.dataset.theme;
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = next === 'dark' ? '#18181A' : '#F6F6F6';
+        if (meta) meta.content = next === 'dark' ? '#0E1015' : '#F3EFE9';
+        syncThemeLabel();
         try { localStorage.setItem('fanqie-theme', next); } catch (e) {}
       });
     }
@@ -4129,6 +4398,7 @@
     }
     const navClose = document.getElementById('nav-close');
     if (navClose) navClose.addEventListener('click', closeMobileNav);
+    if (navScrim) navScrim.addEventListener('click', () => closeMobileNav());
 
     document.addEventListener('click', event => {
       if (siteHeader && siteHeader.classList.contains('nav-open') && !siteHeader.contains(event.target)) closeMobileNav();
@@ -4144,8 +4414,9 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 900) closeMobileNav();
+      if (window.innerWidth > 960) closeMobileNav();
       closeAllCustomSelects();
+      syncHeaderSearchPlaceholder();
     });
 
     document.addEventListener('error', event => {
@@ -4155,16 +4426,10 @@
       if (!holder || holder.querySelector('.cover-ph')) return;
       const ph = document.createElement('span');
       ph.className = 'cover-ph';
-      const title = document.createElement('span');
-      title.className = 'cover-title';
-      title.textContent = img.dataset.coverTitle || '书';
-      ph.appendChild(title);
-      if (img.dataset.coverAuthor) {
-        const author = document.createElement('span');
-        author.className = 'cover-author';
-        author.textContent = img.dataset.coverAuthor;
-        ph.appendChild(author);
-      }
+      const initial = document.createElement('span');
+      initial.className = 'cover-initial';
+      initial.textContent = firstChar(img.dataset.coverTitle, '书');
+      ph.appendChild(initial);
       holder.insertBefore(ph, img);
       img.remove();
     }, true);
@@ -4173,6 +4438,9 @@
       modalRoot.addEventListener('click', event => {
         if (event.target === modalRoot) closeModal();
       });
+      modalRoot.addEventListener('scroll', () => {
+        if (modalRoot.classList.contains('open')) syncModalSectionNav();
+      }, true);
     }
 
     if (contentEl) {
@@ -4250,6 +4518,28 @@
         else closeMobileNav();
         return;
       }
+      if (event.key === 'Tab' && siteHeader && siteHeader.classList.contains('nav-open')) {
+        const nav = document.getElementById('primary-nav');
+        if (nav) {
+          const focusable = Array.from(nav.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+            .filter(el => !el.disabled && el.offsetParent !== null);
+          if (focusable.length) {
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (!nav.contains(document.activeElement)) {
+              event.preventDefault();
+              first.focus();
+            } else if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }
+        return;
+      }
       if (event.key !== 'Tab' || !modalRoot || !modalRoot.classList.contains('open')) return;
       const focusable = Array.from(modalRoot.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
         .filter(el => !el.disabled && el.offsetParent !== null);
@@ -4295,6 +4585,8 @@
 
   async function init() {
     bindEvents();
+    setConnectionState(true);
+    syncHeaderSearchPlaceholder();
     const initial = getViewFromHash() || 'app-ranks';
     syncViewHash(initial, true);
     refreshJobs();
