@@ -1,0 +1,1309 @@
+100000000000000000	2	Lokio/Buffer;.writeDecimalLong
+     Lokio/internal/-Buffer;.commonWriteDecimalLong
+144115188075855871	4	Lwz8/e2;.b
+     Lwz8/e2;.d
+     Lwz8/u0;.b
+     Lwz8/u0;.c
+281475406208040961	1	Landroidx/compose/ui/graphics/vector/h;.b
+512409557603043100	1	Lkotlin/text/UStringsKt;.toULongOrNull
+576460752303423487	6	Lwz8/k2;.a
+     Lwz8/k2;.c
+     Lwz8/q2;.j
+     Lwz8/q2;.k
+     Lwz8/u1;.b
+     Lwz8/u1;.d
+585610922974906400	1	Lwz8/a2;.d
+868082074056920076	2	Lzz8/b;.b
+     Lzz8/b;.c
+922337203680477580	1	Lt76/d;.b
+922337203685477580	1	Lcom/lynx/component/svg/parser/NumberParser;.parseNumber
+1000000000000000000	2	Lokio/Buffer;.writeDecimalLong
+     Lokio/internal/-Buffer;.commonWriteDecimalLong
+1085102592571150095	2	Lokio/Buffer;.writeHexadecimalUnsignedLong
+     Lokio/internal/-Buffer;.commonWriteHexadecimalUnsignedLong
+1152921500311879680	2	Lkotlinx/serialization/protobuf/internal/ProtobufDecoder;.beginStructure
+     Lky8/k;.encodeInline
+1152921503533105152	6	Lkotlinx/coroutines/o0;.A
+     Lkotlinx/coroutines/o0;.u
+     Lkotlinx/coroutines/internal/q;.c
+     Lkotlinx/coroutines/internal/r;.a
+     Lkotlinx/coroutines/internal/r;.c
+     Lkotlinx/coroutines/internal/r;.d
+1152921504606846975	15	Lkotlinx/coroutines/channels/BufferedChannel;.A
+     Lkotlinx/coroutines/channels/BufferedChannel;.C
+     Lkotlinx/coroutines/channels/BufferedChannel;.D
+     Lkotlinx/coroutines/channels/BufferedChannel;.G
+     Lkotlinx/coroutines/channels/BufferedChannel;.c
+     Lkotlinx/coroutines/channels/BufferedChannel;.h
+1526699215303891257	1	Lorg/bouncycastle/crypto/digests/e;.h
+2270897969802886507	1	Lorg/bouncycastle/crypto/digests/f;.h
+2305843009213693951	4	Landroidx/compose/ui/spatial/RectManager;.b
+     Landroidx/compose/ui/spatial/RectManager;.j
+     Lorg/bouncycastle/crypto/digests/a;.f
+     Lorg/bouncycastle/crypto/digests/a;.g
+2334950737559900225	6	Lms/bd/c/m;.b
+     Lcom/ss/android/usergrowth/ApkUtil;.b
+     Lcom/tencent/tinker/lib/signature/ApkSigningBlockUtils;.findApkSigningBlock
+     Lcom/bytedance/android/livesdk/paas/ApkUtil;.findApkSigningBlock
+     Lsa1/b;.c
+     Lcom/bytedance/ug/sdk/yz/utils/ApkUtil;.a
+2459565876494606882	2	Lzz8/b;.b
+     Lzz8/b;.c
+3617552046287187010	6	Lms/bd/c/m;.b
+     Lcom/ss/android/usergrowth/ApkUtil;.b
+     Lcom/tencent/tinker/lib/signature/ApkSigningBlockUtils;.findApkSigningBlock
+     Lcom/bytedance/android/livesdk/paas/ApkUtil;.findApkSigningBlock
+     Lsa1/b;.c
+     Lcom/bytedance/ug/sdk/yz/utils/ApkUtil;.a
+3689348814741910323	2	Lokio/Buffer;.writeHexadecimalUnsignedLong
+     Lokio/internal/-Buffer;.commonWriteHexadecimalUnsignedLong
+4307583784117748259	1	Lcom/lynx/component/svg/parser/NumberParser;.parseNumber
+4354685564936845355	1	Lorg/bouncycastle/crypto/digests/f;.h
+4382569440205035030	3	Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.computeMeasurementJacobian
+     Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.getRotationFromGyro
+     Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.rotationFromVector
+4412443251680739328	1	Lcom/ss/texturerender/math/Quaternion;.rotateInto
+4457293557087583675	1	Lcom/bytedance/ies/tools/prefetch/ProcessManager$toSpecifiedType$2;.invoke
+4472406533493227520	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.processGyro
+4472406533629990549	5	Lcom/dragon/read/component/audio/inspire/impl/dialog/b6;.h
+     Lbn0/d;.<clinit>
+     Lcom/ss/texturerender/effect/GLSelectiveGaussianBlurFilter3;.process
+     Lcom/ss/texturerender/effect/vr/director/sensordirector/LowPassFilter;.addWeightedSample
+     Lj81/a;.<init>
+4487126258331716666	1	Landroidx/exifinterface/media/ExifInterface$f;.a
+4502148214488346440	3	Landroidx/compose/animation/core/w;.a
+     Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.computeMeasurementJacobian
+     Lcom/bytedance/kmp/hgdanmaku/engine/core/a;.b
+4505140656841198650	1	Lcom/ss/android/downloadlib/utils/DownloadProgressOptHelper;.getSecondHalfOptResultType3
+4508636818165465088	2	Ld40/c;.a
+     Ld40/c;.a
+4517329193108106637	15	Landroidx/compose/foundation/pager/a;.h0
+     Landroidx/compose/foundation/pager/s;.b
+     Luf5/f;.c
+     Luf5/y;.F1
+     Luf5/y;.i2
+     Luf5/y;.onScale
+4524193975976911956	6	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+4529812578892775424	2	Ld40/c;.a
+     Ld40/c;.a
+4530468462811676672	1	Ld40/c;.a
+4530839991990218125	1	Lcom/ss/android/downloadlib/utils/DownloadProgressOptHelper;.getSecondHalfOptResultType2
+4532020583610935537	10	Landroidx/compose/animation/a;.<clinit>
+     Lcom/dragon/read/goldcoinbox/widget/f;.N
+     Lcom/dragon/read/polaris/widget/FlipNumberView;.c
+     Lcom/lynx/tasm/behavior/ui/list/container/ListCustomScroller$SplineOverScroller;.<clinit>
+     Lcom/lynx/tasm/utils/MatrixMathUtils;.isZero
+     Lj58/d$a;.<clinit>
+4536524183238306033	6	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+4538529779012953009	2	Lcom/ss/ttvideoengine/selector/strategy/GearStrategyConfig;.parse
+     Lff2/c;.<clinit>
+4544752520089567232	1	Ld40/c;.a
+4547007121832542208	5	Lcom/byted/mgl/merge/service/model/BdpCubicBezierInterpolator;.getTForXValue
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCubicBezierInterpolator;.getTForXValue
+     Lic0/a;.getInterpolation
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCubicBezierInterpolator;.getTForXValue
+     Ls91/a;.getInterpolation
+4547007122018943789	8	Landroidx/compose/animation/core/l0;.c
+     Lss3/c;.e
+     Lcom/bytedance/helios/api/config/NetworkConfig;.<init>
+     Lcom/bytedance/helios/api/config/SampleRateConfig;.<init>
+     Lcom/bytedance/ies/bullet/service/popup/PopupFragmentConfig;.updateWithContext
+     Lp01/n;.b
+4556014321273684781	1	Lcom/ss/android/downloadlib/utils/DownloadProgressOptHelper;.getSecondHalfOptResultType1
+4562254508917369340	36	Landroidx/compose/animation/core/l0;.c
+     Landroidx/compose/foundation/pager/PagerWrapperFlingBehavior;.a
+     Landroidx/compose/ui/graphics/colorspace/Rgb;.<init>
+     Lcom/dragon/read/base/ui/util/CubicBezierInterpolator;.getXForTime
+     Lcom/android/ttcjpaysdk/thirdparty/voiceprint/record/j;.c
+     Lcom/lynx/tasm/behavior/ui/UIShadowProxy$Outline;.onDraw
+4566950262245163008	1	Ld40/c;.a
+4569063951553953530	1	Lcom/ss/android/downloadlib/utils/LamberHelper;.gsl_sf_lambert_Wm1_e
+4569365555819558681	1	Landroidx/core/graphics/ColorUtils;.XYZToColor
+4569365567241691235	1	Landroidx/compose/ui/graphics/colorspace/e;.a
+4571171282956062736	1	Landroidx/compose/ui/graphics/colorspace/Rgb;.<init>
+4571261708172110332	1	Lja4/v;.onPageScrolled
+4573567551181324026	6	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+4574144011933627449	6	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.bd09togcj02
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.gcj02tobd09
+4574367011882200843	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.<clinit>
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.<clinit>
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.<clinit>
+4575765308018524160	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/GyroBiasEstimator;.processGyroscope
+4576258758203452558	2	Landroidx/core/graphics/ColorUtils;.LABToXYZ
+     Landroidx/core/graphics/ColorUtils;.pivotXyzComponent
+4576918229175238656	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.processGyro
+4576918229304087675	28	Lcom/airbnb/lottie/opt/OptConfig;.traceUpdateAnimation
+     Le6/g;.a
+     Lcom/dragon/read/base/ssconfig/template/MinFreeHeapOpt;.<init>
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+     Lcom/dragon/read/init/tasks/QualityAsyncTasks;.run
+4578465054231988657	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4580268907426851324	2	Lcom/dragon/base/ssconfig/model/AudioObjectiveScoreConfig$Thresholds;.<init>
+     Lcom/dragon/base/ssconfig/model/AudioObjectiveScoreConfig;.a
+4580687790476533049	6	Landroidx/compose/ui/graphics/n1;.f
+     Landroidx/compose/ui/platform/GraphicsLayerOwnerLayer;.m
+     Landroidx/constraintlayout/compose/core/widgets/ConstraintWidget;.c
+     Lwv8/a1;.J
+     Lwv8/a1;.J
+     Lsw8/b;.<clinit>
+4581220067668151973	1	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+4581421828931458171	11	Lp4/a$a;.<init>
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.k
+     Lex3/b;.a
+     Lex3/y;.b
+     Lcom/facebook/cache/disk/d;.trimToMinimum
+4582228873984682964	1	Landroidx/core/content/res/CamColor;.fromJchInFrame
+4584304132692975288	7	Lme6/c$a;.c
+     Lme6/e;.K
+     Lme6/f;.K
+     Lme6/g;.K
+     Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4584663844202412625	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4585060737430373532	1	Ll28/a;.c
+4585821665623414051	1	Lcom/bytedance/salamander/anniex/n;.d
+4585925428429979648	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.<init>
+4585925428558828667	3	Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+     Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4585990280393462802	6	Landroidx/compose/ui/graphics/colorspace/f;.a
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Lsv6/b0;.e
+     Llz/n0;.d
+4586141601340942451	1	Landroidx/core/graphics/ColorUtils;.XYZToColor
+4587366580439587226	17	Landroidx/core/graphics/ColorUtils;.calculateContrast
+     Ldl0/a;.a
+     Lcom/dragon/read/component/audio/impl/ui/privilege/util/ListenPanelDiagnostics;.i
+     Lcom/dragon/read/component/shortvideo/impl/videorecod/RecordDataManager;.L
+     Lcom/dragon/read/component/biz/impl/FanQieUgConfig;.getAdIdWaitTimeMillis
+     Lwc7/d0;.b
+4587366582157574144	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/TimeFilter;.addSample
+4587673935106099715	4	Landroidx/compose/ui/graphics/colorspace/e;.a
+     Landroidx/compose/ui/graphics/colorspace/f;.a
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4588087156337016832	3	Le6/b;.b
+     Lu68/c;.d
+     Ln51/c;.b
+4588087156379966505	5	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToColor
+     Lsv6/b0;.e
+     Llz/n0;.d
+     Lcom/bytedance/salamander/anniex/n;.d
+4588188037011619604	1	Landroidx/core/graphics/ColorUtils;.XYZToColor
+4588807732320345784	12	Lcom/dragon/read/kmp/ad/impl/free/reader/ui/h;.invoke
+     Lcom/dragon/read/kmp/reader/font/FontItemMultiTypeKt;.c
+     Lcom/dragon/read/kmp/reader/font/p;.a
+     Lme6/c$a;.d
+     Lme6/e;.K
+     Lme6/f;.K
+4589708452245819884	4	Lcom/dragon/read/kmp/playletcomment/detail/g4;.Z0
+     Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lcom/dragon/read/component/shortvideo/impl/fullscreen/j;.invoke
+4589866978952703325	6	Landroidx/compose/ui/graphics/o0;.j
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Lsv6/b0;.d
+     Ll28/a;.g
+     Llz/n0;.a
+     Lcom/bytedance/salamander/anniex/n;.d
+4590241633823995264	4	Landroidx/compose/ui/graphics/colorspace/e;.a
+     Landroidx/compose/ui/graphics/colorspace/f;.a
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4590429028186199163	3	Lk97/t0;.onGlobalLayout
+     Lpf7/w;.onGlobalLayout
+     Lsd7/r0;.onGlobalLayout
+4590501085780237091	2	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4590533511697554158	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4591005488938502586	1	Ll28/a;.c
+4591155505112441421	2	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4591173398274341353	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4591870180066957722	96	Landroidx/compose/material/j7;.<init>
+     Lu/k;.<clinit>
+     Lcom/dragon/read/component/audio/impl/ui/page/fragment/AudioPlayTabFragmentV2;.<init>
+     Lcom/dragon/read/component/audio/impl/ui/page/fragment/AudioPlayTabFragmentV2;.<init>
+     Lcom/dragon/read/component/audio/impl/ui/page/uiholder/AudioPlayTabFragmentUiHolder;.<init>
+     Lcom/dragon/read/component/audio/impl/ui/page/uiholder/AudioPlayTabFragmentUiHolder;.<init>
+4591870180174331904	1	Lcom/ss/android/socialbase/downloader/core/DownloadSingleResponseHandler;.updateThrottleForInputStream
+4592590756007337001	1	Lcom/bytedance/sysoptimizer/JavaFrameInfoOpt$1;.run
+4592878986383488713	20	Lcom/dragon/read/base/share2/view/cardshare/y1;.c
+     Lcom/dragon/read/base/share2/view/z;.c
+     Lcom/dragon/read/base/util/l;.e
+     Lkn3/d;.a
+     Lcom/dragon/read/kmp/story/impl/feeds/guide/KmpStoryExitGuideDialogV2Kt$StoryExitGuideDialogContent$1$1$color$1;.invokeSuspend
+     Lcom/dragon/read/kmp/util/d;.b
+4593253685872485938	1	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+4593311331754442752	1	Lcom/android/ttcjpaysdk/thirdparty/voiceprint/ui/h;.setVolume
+4593311331947716280	2	Lcom/dragon/read/component/shortvideo/impl/fullscreen/m;.h1
+     Lc73/q;.g
+4593707648714924884	1	Ll28/a;.c
+4593743677511943848	1	Ll28/a;.c
+4593923821497038668	1	Lcom/dragon/community/shortseries/base/ui/imagefeed/ImageFeedLikeButtonKt;.<clinit>
+4594212051873190380	3	Lok4/o;.onGlobalLayout
+     Lic0/a;.<init>
+     Ls91/a;.<init>
+4594572339843380019	18	Landroidx/compose/material/j7;.<init>
+     Lcoil3/q;.invoke
+     Lu/k;.<clinit>
+     Lu/k;.<clinit>
+     Lcom/dragon/read/component/comic/impl/comic/ui/widget/e0;.<init>
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.k
+4594572340058128384	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/GyroBiasEstimator;.reset
+4594638656320670569	2	Lcom/ss/ttvideoengine/selector/strategy/GearStrategyConfig;.parse
+     Lff2/c;.<clinit>
+4595268740460959574	1	Lcom/dragon/read/kmp/community/profile/achievement/w;.<clinit>
+4595292915783759299	1	Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+4595653203753948938	3	Lcom/dragon/read/component/audio/impl/ui/page/fontsize/d;.invoke
+     Lcom/dragon/read/component/audio/impl/ui/page/fragment/l0;.invoke
+     Lwu3/h;.invoke
+4595667975560726713	1	Lcom/ss/ttm/player/AJMediaCodec;.isHisiByteVC1BlockList
+4595671218152458420	1	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+4596013491724138578	1	Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+4596373779694328218	43	Landroidx/core/content/res/ViewingConditions;.make
+     Lcoil3/q;.invoke
+     Lu/k;.<clinit>
+     Lu/k;.<clinit>
+     Lcom/dragon/read/base/ssconfig/template/VideoPowerSensitiveUserConfig;.<init>
+     Lss3/c;.e
+4596797658491256329	1	Lcom/dragon/read/kmp/community/profile/achievement/w;.<clinit>
+4596827742536767164	6	Landroidx/compose/ui/graphics/o0;.j
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Lsv6/b0;.d
+     Ll28/a;.g
+     Llz/n0;.a
+     Lcom/bytedance/salamander/anniex/n;.d
+4597094355634707496	4	Lox4/g;.s
+     Lox4/g;.w
+     Lcom/dragon/read/component/shortvideo/impl/fullscreen/r1;.k4
+     Lcom/dragon/read/component/shortvideo/impl/fullscreen/r1;.v4
+4597094355634707497	3	Lcom/bytedance/android/annie/util/ImmersedStatusBarUtils;.isLightColor
+     Lcom/bytedance/android/anniex/container/util/ImmersedStatusBarUtils;.isLightColor
+     Lcom/bytedance/sysoptimizer/JavaFrameInfoOpt$1;.run
+4597174419628082972	2	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4597454643604897137	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+4597814931575086776	2	Lcom/dragon/read/ad/immersive/ImmersiveWebActivity;.animateBottom
+     Lcom/dragon/read/ad/immersive/ImmersiveWebActivity;.onCreate
+4598355363530371236	4	Lok4/c0;.invoke
+     Lok4/c0;.invoke
+     Lok4/c0;.invoke
+     Lok4/c0;.invoke
+4598387778419258213	3	Lcom/dragon/read/kmp/detail/series/seriesdrama/g;.<clinit>
+     Leh7/l5;.<init>
+     Ljh7/d;.<init>
+4598535507515466056	1	Lcom/dragon/read/component/shortvideo/impl/fullscreen/m;.h1
+4598799759286049766	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4598818590920615058	1	Lcom/dragon/read/widget/CommonErrorView;.getMarginTop
+4598895795485655695	4	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/content/res/CamColor;.viewed
+     Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4599057925072241033	20	Lcom/dragon/read/base/share2/view/cardshare/y1;.c
+     Lcom/dragon/read/base/share2/view/z;.c
+     Lcom/dragon/read/base/util/l;.e
+     Lkn3/d;.a
+     Lcom/dragon/read/kmp/story/impl/feeds/guide/KmpStoryExitGuideDialogV2Kt$StoryExitGuideDialogContent$1$1$color$1;.invokeSuspend
+     Lcom/dragon/read/kmp/util/d;.b
+4599075939470750515	29	Lcom/dragon/read/base/ssconfig/template/VideoPowerSensitiveUserConfig;.<init>
+     Lcom/dragon/read/kmp/mine/settings/ui/k;.invoke
+     Lcom/dragon/read/kmp/playletcomment/detail/g4;.Z
+     Lcom/dragon/read/kmp/reader/extend/highlight/KmpReaderHighlightActionBarKt;.g
+     Lcom/dragon/read/kmp/story/impl/feeds/actionbar/menu/StoryMenuDialogKt$StoryMenuDialogContent$1$1$a;.emit
+     Lcom/dragon/read/pages/preview/largeimage/GifPreviewImageLayout$c;.onScroll
+4599075939685498880	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/GyroBiasEstimator;.updateGyroBias
+4599573136869612220	1	Lhz/p2;.<clinit>
+4599616371426034975	3	Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lcom/android/ttcjpaysdk/bdpay/security/loading/view/a;.<init>
+     Lcom/bytedance/sysoptimizer/JavaFrameInfoOpt$1;.run
+4599676419421066581	3	Landroidx/core/graphics/ColorUtils;.pivotXyzComponent
+     Lcom/dragon/read/widget/CommonErrorView;.getMarginTop
+     Lay7/h;.invoke
+4599717252057688074	2	Landroidx/recyclerview/widget/LinearSmoothScroller;.calculateTimeForDeceleration
+     Lcom/lynx/tasm/behavior/ui/list/container/NestedScrollContainerView$ScrollHelper;.pagingInternal
+4599796515411129795	2	Lic0/a;.<init>
+     Ls91/a;.<init>
+4599976659288850432	3	Lcc/solart/nestedceiling/widget/NestedParentScrollView;.onScrollChanged
+     Lpz7/b;.b
+     Lqz7/c;.c
+4599976659396224614	8	Lcom/dragon/read/kmp/nps/ui/m$a;.invoke
+     Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lcom/dragon/read/component/biz/impl/interactive/game/ui/gameOptions/z;.b
+     Lcom/dragon/read/component/biz/impl/interactive/game/ui/gameOptions/z;.f
+     Ll94/a;.o
+4600113568824896677	1	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+4600156803381319434	3	Lcom/dragon/read/kmp/community/profile/entry/ui/tab/storytalk/m5;.e
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lgd7/e;.exposedImageWithoutText
+4600400787512428097	1	Ld48/a;.<clinit>
+4600517091351509074	1	Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4600588652386555950	1	Lcom/dragon/read/kmp/detail/series/seriesdrama/g;.<clinit>
+4600877379321698714	35	Landroidx/compose/material/j7;.<init>
+     Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;.moveSpinner
+     Lu/k;.<clinit>
+     Lcom/dragon/read/component/audio/impl/ui/page/header/a4;.d
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+4601057523306793533	1	Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4601100757863216290	1	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+4601177619117899776	3	Le6/b;.b
+     Lu68/c;.d
+     Ln51/c;.b
+4601177619296856747	2	Landroidx/compose/ui/graphics/colorspace/e;.a
+     Landroidx/core/graphics/ColorUtils;.XYZToColor
+4601226045099301591	2	Lyq8/a;.getPlayConfig
+     Lcom/ss/videoarch/strategy/strategy/smartStrategy/StartPlayBufferStrategy;.runLocalStrategy
+4601237667291888353	186	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/content/res/ViewingConditions;.make
+     Lcom/dragon/read/base/skin/SkinGradientChangeMgr;.<clinit>
+     Lcom/dragon/read/base/ui/util/c;.<clinit>
+     Lcom/dragon/read/component/biz/impl/videocollection/VideoCollectionDeliveryFragmentImpl;.L3
+     Lcom/dragon/read/component/biz/impl/videocollection/VideoCollectionDeliveryFragmentImpl;.L3
+4601392076421969627	1	Lcom/dragon/read/widget/CommonErrorView;.getMarginTop
+4601417811276983173	3	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+     Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4601597955262077993	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+4601778099032424448	2	Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$BounceRunnable;.run
+     Lcom/scwang/smartrefresh/layout/SmartRefreshLayout$k;.run
+4601778099247172813	2	Lss3/c;.e
+     Lcom/dragon/read/appwidget/novelcontent/NovelContentKmpWidget$a;.invoke
+4601859982583922688	1	Lcom/ss/videoarch/liveplayer/VideoLiveManager;.addAesBoostSimpleKParam
+4601859982876761367	5	Landroidx/constraintlayout/widget/ConstraintAttribute;.setInterpolatedValue
+     Landroidx/vectordrawable/graphics/drawable/f;.evaluate
+     Lcom/dragon/read/widget/customtablayout/a$a;.a
+     Ls88/c;.evaluate
+     Lcy/a;.evaluate
+4602138387217362452	2	Lcom/dragon/read/social/videorecommendbook/layers/booklistlayer/VideoBookListLayer;.C
+     Lcom/dragon/read/social/videorecommendbook/layers/booklistlayer/VideoBookListLayer;.C
+4602160705557665991	1	Lcom/bytedance/android/live/livelite/LiveVerticalViewPager;.r
+4602318531202457272	5	Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lcom/android/ttcjpaysdk/thirdparty/counter/wrapper/a;.l
+     Lcom/android/ttcjpaysdk/thirdparty/counter/wrapper/j;.<init>
+     Lcom/android/ttcjpaysdk/thirdparty/counter/wrapper/l;.l
+4602326691975710087	1	Lj81/a;.<init>
+4602362270162038295	1	Lcom/dragon/read/kmp/community/profile/achievement/w;.<clinit>
+4602498675187552092	2	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.e
+     Lex3/y;.b
+4602858963157741732	2	Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4602931020751779660	1	Lcom/ss/android/ad/splash/imminent/SplashImminentSlideView;.c
+4603039107142836552	4	Lcom/bytedance/android/push/permission/boot/custom/dialog/google/k;.b
+     Lcom/bytedance/android/push/permission/boot/custom/dialog/google/m;.E0
+     Lcom/bytedance/android/push/permission/boot/custom/dialog/google/m;.b
+     Lcom/bytedance/android/push/permission/boot/custom/dialog/google/w;.b
+4603129179135383962	5	Lcom/dragon/read/reader/ai/card/AnswerCardView$initMarkdown$bookRefBehavior$1;.invoke
+     Lcom/lynx/tasm/behavior/ui/scroll/base/LynxBaseScrollViewNested;.bouncingDist2TouchDist
+     Lcom/lynx/tasm/behavior/ui/scroll/base/LynxBaseScrollViewNested;.touchDist2BouncingDist
+     Ll94/a;.o
+     Lcom/dragon/read/component/biz/impl/search/picturesearch/ecom/fragment/AnchorSearchDialogFragment$onViewCreated$1;.invoke
+4603218447055253901	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4603219251127931372	2	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+4603399395113026191	182	Lcom/dragon/read/base/skin/SkinGradientChangeMgr;.<clinit>
+     Lcom/dragon/read/base/ui/util/c;.<clinit>
+     Lcom/dragon/read/component/biz/impl/videocollection/VideoCollectionDeliveryFragmentImpl;.L3
+     Lcom/dragon/read/component/biz/impl/videocollection/VideoCollectionDeliveryFragmentImpl;.L3
+     Lcom/dragon/read/component/comic/impl/comic/ui/y;.d
+     Lcom/dragon/read/component/comic/impl/comic/ui/y;.e
+4603405206209319573	2	Lyq8/a;.getPlayConfig
+     Lcom/ss/videoarch/strategy/strategy/smartStrategy/StartPlayBufferStrategy;.runLocalStrategy
+4603462445507809378	20	Lcom/dragon/read/base/share2/view/cardshare/y1;.c
+     Lcom/dragon/read/base/share2/view/z;.c
+     Lcom/dragon/read/base/util/l;.e
+     Lkn3/d;.a
+     Lcom/dragon/read/kmp/story/impl/feeds/guide/KmpStoryExitGuideDialogV2Kt$StoryExitGuideDialogContent$1$1$color$1;.invokeSuspend
+     Lcom/dragon/read/kmp/util/d;.b
+4603489467105573601	2	Lcom/bytedance/android/push/permission/boot/custom/dialog/google/m;.E0
+     Lcom/bytedance/android/push/permission/boot/custom/dialog/google/m;.b
+4603579539098121011	24	Lcom/dragon/read/component/audio/impl/ui/overlay/j;.a
+     Lcom/dragon/read/component/audio/impl/ui/overlay/q1;.a
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+     Lcom/dragon/read/kmp/ad/impl/free/reader/ui/ReaderNoAdsUiKt$c;.invoke
+     Lcom/dragon/read/kmp/community/characterprofile/view/CharacterProfileFeedPagerKt;.<clinit>
+4603669611090668421	1	Lcom/dragon/read/story/impl/feeds/realtime/StoryInsertAnimationView;.<init>
+4603750675883961090	1	Lcom/ss/android/excitingvideo/FeedBannerAdView;.setWidth
+4603759683083215831	1	Lcom/dragon/read/kmp/nps/ui/m$a;.invoke
+4603849755075763241	3	Landroidx/core/content/res/CamColor;.distance
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+4604029899060858061	5	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.k
+     Lex3/b;.a
+     Lcom/dragon/read/social/editor/bookcard/view/BookCardResultWidget;.<init>
+     Ldv0/c;.h
+     Lcom/dragon/read/video/videoselect/result/VideoCardResultWidget;.<init>
+4604119971053405471	5	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.h
+     Lcom/dragon/read/component/audio/impl/ui/utils/MapAiSyncReadDataProvider;.g
+     Lex3/y;.b
+     Lmz7/a0;.g
+     Lcom/dragon/read/component/biz/impl/service/UIServiceImpl;.showActivityBubble
+4604210043045952881	4	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.k
+     Lex3/b;.a
+     Lid6/y;.a
+     Lcom/dragon/read/component/biz/impl/search/feed/holder/playletcomment/g0;.a
+4604390187031047700	1	Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+4604418534313441772	1	Lj81/a;.<init>
+4604480258916220928	1	Lcom/ss/android/socialbase/downloader/core/DownloadSingleResponseHandler;.updateThrottleForInputStream
+4604480259023595110	53	Lcom/dragon/read/component/download/impl/video/dialog/o;.onCreate
+     Lcom/dragon/read/component/download/impl/video/dialog/r0;.onCreate
+     Lcom/dragon/read/component/audio/impl/ui/utils/MapAiSyncReadDataProvider;.g
+     Lss3/c;.e
+     Lcom/dragon/read/component/works/impl/publish/UserWorksPublishPageKt;.c
+     Lcom/dragon/read/component/works/impl/publish/xc$a;.serialize
+4604555319017384619	3	Lcom/dragon/read/kmp/community/profile/achievement/AchievementStickerBoardKt$detectAchievementBoardGestures$2;.invokeSuspend
+     Lcom/dragon/read/kmp/community/profile/achievement/a6;.invoke
+     Lcom/dragon/read/kmp/community/profile/achievement/h4;.i3
+4604570331016142520	2	Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lcom/dragon/community/kmp_video_comment/views/g1;.b
+4604611501842497536	1	Lcom/dragon/read/component/works/impl/publish/AlbumPublishKmpMediaDelegate;.d
+4604617168452267173	6	Landroidx/compose/ui/graphics/o0;.j
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Lsv6/b0;.d
+     Ll28/a;.g
+     Llz/n0;.a
+     Lcom/bytedance/salamander/anniex/n;.d
+4604660403008689930	5	Lcom/dragon/read/component/audio/impl/ui/page/header/a4;.d
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+     Lcom/dragon/read/ug/kmp/treasurebox/ui/elements/a1;.invoke
+     Lcom/dragon/read/ug/kmp/treasurecommerce/ui/s;.invoke
+4604750475001237340	4	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/content/res/CamColor;.viewed
+     Lcom/bytedance/ies/bullet/service/popup/PopupFragmentConfig;.initHeight
+     Lcom/bytedance/salamander/anniex/u0;.<clinit>
+4604770384964829982	1	Ld48/a;.<clinit>
+4604840546993784750	1	Lcom/dragon/read/component/shortvideo/impl/seriesdetail/playletcomment/j$b;.onBind
+4605020690978879570	2	Lcom/dragon/read/ad/immersive/ImmersiveWebActivity;.animateBottom
+     Lcom/dragon/read/ad/immersive/ImmersiveWebActivity;.onCreate
+4605156763548668875	1	Ld48/a;.<clinit>
+4605200834963974390	12	Landroidx/compose/animation/v;.<clinit>
+     Landroidx/compose/foundation/k0;.<clinit>
+     Landroidx/core/widget/NestedScrollView;.<clinit>
+     Landroidx/recyclerview/widget/RecyclerView;.<clinit>
+     Ll4/b;.<clinit>
+     Lgj5/o;.<init>
+4605249457297304856	3	Lp48/b;.b
+     Lp48/c;.b
+     Lcom/ss/android/article/base/ui/multidigg/g;.setNumber
+4605275009249837182	1	Lcom/dragon/read/kmp/community/profile/achievement/w;.<clinit>
+4605340689746802753	1	Lcom/dragon/read/kmp/community/profile/achievement/w;.<clinit>
+4605380978949069210	55	Landroidx/core/view/inputmethod/EditorInfoCompat;.trimLongSurroundingText
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.e
+     Lcom/dragon/read/component/audio/impl/ui/report/AudioSuspendMonitor;.l
+     Lcom/dragon/read/ug/kmp/rewardadagain/ui/elements/f0;.<clinit>
+     Lex3/y;.b
+4605380979056443392	1	Lcom/dragon/read/reader/ui/ReaderViewLayout;.O
+4605406351341259968	3	Lcom/bytedance/android/shopping/mall/components/card/live/LiveCardLayoutCapability$onCreate$1;.invoke
+     Lcom/bytedance/android/shopping/mall/homepage/card/live/NativeLiveCard$2;.invoke
+     Lcom/bytedance/android/shopping/mall/homepage/card/live/NativeLiveCard;.onBind
+4605644889887233121	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.outOfChina
+4605651194926711439	2	Lcom/dragon/read/social/reward/bullet/BulletAnimationView;.<init>
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4605741266919258849	3	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+     Lcom/android/ttcjpaysdk/thirdparty/payagain/wrapper/PayAgainMainPanelWrapper;.<init>
+4605831338911806259	5	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.k
+     Lex3/b;.a
+     Lcom/dragon/read/polaris/video/f2;.g
+     Lrv6/b;.a
+     Lsv6/b0;.b
+4605831339126554624	2	Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$BounceRunnable;.run
+     Lcom/scwang/smartrefresh/layout/SmartRefreshLayout$k;.run
+4606011482896901079	2	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+4606101554889448489	5	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lex3/y;.b
+     Lcom/dragon/read/kmp/ad/impl/free/reader/ui/ReaderNoAdsUiKt$c;.invoke
+     Lcom/android/ttcjpaysdk/base/h5/cjjsb/abs/AbsJsbCreateCountDownWidget$CreateCountDownWidgetInput;.<init>
+     Lcom/bytedance/ies/xelement/BounceLayout;.onStopNestedScroll
+4606101554913607680	1	Lcom/android/ttcjpaysdk/thirdparty/voiceprint/ui/h;.setVolume
+4606191626881995899	2	Lea6/e;.a
+     Lwm4/h3;.a
+4606281698874543309	44	Landroidx/compose/animation/v;.<clinit>
+     Landroidx/compose/foundation/k0;.<clinit>
+     Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/content/res/ViewingConditions;.make
+     Landroidx/core/widget/NestedScrollView;.<clinit>
+     Landroidx/recyclerview/widget/RecyclerView;.<clinit>
+4606368796598620355	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4606371033243857847	2	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4606461843009961984	1	Lx08/c;.a
+4606641986844732948	4	Llx5/b;.j
+     Lkb4/v;.invoke
+     Lv94/i;.f
+     Lcom/dragon/read/util/BookUtils;.getProgressForShortStory
+4606712849170623328	4	Landroidx/compose/ui/graphics/colorspace/e;.a
+     Landroidx/compose/ui/graphics/colorspace/f;.a
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4606732058729906176	4	Lmv4/n;.subscribe
+     Lcom/lynx/smartrefresh/layout/SmartRefreshLayout$BounceRunnable;.run
+     Lcom/scwang/smartrefresh/layout/SmartRefreshLayout$k;.run
+     Lcom/ss/texturerender/effect/vr/director/sensordirector/TimeFilter;.addSample
+4606732058837280358	18	Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.d
+     Lcom/dragon/read/component/audio/impl/ui/page/voicereader/a$a;.k
+     Lex3/b;.a
+     Lex3/y;.b
+     Lcom/dragon/read/component/shortvideo/impl/videorecod/RecordDataManager;.L
+     Lcom/dragon/read/goldcoinbox/widget/GoldCoinBoxControlLayout;.G
+4606736562436907729	1	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+4606822130829827768	4	Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/UrgeUpdateAuthorPopupLayout;.a
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+     Lcom/dragon/read/social/urgeupdate/stageanim/b;.start
+4606912202822375178	2	Lcom/dragon/read/component/shortvideo/impl/videorecod/RecordDataManager;.L
+     Lcom/dragon/read/util/BookUtils;.getProgressForShortStory
+4607002274814922588	8	Liu5/c2$a;.serialize
+     Liu5/c2;.<init>
+     Liu5/c2;.<init>
+     Lcom/dragon/read/component/biz/impl/b4;.a
+     Lcom/dragon/read/component/biz/impl/bookmall/v1;.h
+     Le74/b;.f
+4607092346807469998	5	Lhb7/d;.o
+     Lza7/c;.o
+     Lwa5/k;.invoke
+     Lwa5/k;.invoke
+     Lwa5/k;.invoke
+4607146390002998444	1	Lja4/v;.onPageScrolled
+4607173411600762667	1	Lcom/bytedance/bdp/appbase/strategy/BdpAppStrategyServiceImpl;.getModelScore
+4607177915200390038	3	Lcom/dragon/read/util/BookUtils;.getProgressForLocalBook
+     Lcom/dragon/read/util/BookUtils;.getProgressForShortStory
+     Lcom/dragon/read/util/BookUtils;.getPublishProgressText
+4607182328728024861	2	Lcom/lynx/component/svg/parser/SVGAndroidRenderer;.arcTo
+     Lcom/lynx/serval/svg/utils/PathUtils;.arcTo
+4607182463836013682	2	Lcom/lynx/component/svg/parser/SVGAndroidRenderer;.arcTo
+     Lcom/lynx/serval/svg/utils/PathUtils;.arcTo
+4607186922399644778	1	Lp01/n;.b
+4607227454796291113	1	Lyq/a;.run
+4607272490792564818	1	Lr84/d;.x2
+4607317526788838523	1	Lcom/dragon/read/component/audio/inspire/impl/dialog/m5;.invoke
+4607407598781385933	6	Lb1/d;.b
+     Lcom/dragon/read/base/basescale/a;.h
+     Lcom/dragon/read/kmp/base/basescale/b;.f
+     Lcom/ss/android/adagent_core/strategy/a;.b
+     Lcom/ss/videoarch/strategy/strategy/smartStrategy/StartPlayBufferStrategy;.<clinit>
+     Ll94/i;.n
+4607430116543299584	3	Le6/b;.b
+     Lu68/c;.d
+     Ln51/c;.b
+4607430116779522785	6	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToColor
+     Lsv6/b0;.e
+     Llz/n0;.d
+     Lcom/bytedance/salamander/anniex/n;.d
+4607439123978777526	1	Landroidx/core/graphics/ColorUtils;.XYZToColor
+4607542706770207048	3	Lcom/dragon/read/goldcoinbox/widget/GoldCoinBoxControlLayout;.G
+     Lko5/a0;.y
+     Lcom/dragon/read/kmp/nps/ui/m$a;.invoke
+4607632778762754458	4	Ld57/f;.a
+     Lcom/ss/android/ad/splash/utils/SplashAdUtils;.getDefaultSplashBannerHeight
+     Lms8/b$b;.onScroll
+     Lcom/bytedance/android/anniex/scene/core/j;.<init>
+4607682818758614130	1	Landroidx/core/content/res/CamColor;.viewed
+4607857958744122982	2	Lcom/dragon/read/kmp/community/reader/n1;.a
+     Lcom/dragon/read/ui/menu/caloglayout/c;.D6
+4608083138725491507	19	Lss3/c;.e
+     Lan5/a;.f
+     Lcom/dragon/read/kmp/bookshelf/folder/q0;.invoke
+     Lcom/dragon/read/kmp/category/view/d2;.invoke
+     Lcom/dragon/read/kmp/community/characterprofile/view/CharacterProfileFeedPagerKt;.<clinit>
+     Lcom/dragon/read/kmp/community/characterprofile/view/h;.invoke
+4608114494317321134	1	Ld48/a;.<clinit>
+4608128174721765212	2	Lcom/bytedance/android/shopping/mall/homepage/card/live/NativeLiveBigCard;.onBind
+     Lcom/bytedance/android/shopping/mall/homepage/card/video/NativeVideoBigCard;.onBind
+4608195728716175770	4	Lcom/dragon/read/base/basescale/a;.g
+     Lcom/dragon/read/base/basescale/a;.h
+     Lcom/dragon/read/kmp/base/basescale/b;.e
+     Lcom/dragon/read/kmp/base/basescale/b;.f
+4608488462691954852	1	Lw17/f;.<init>
+4608533498688228557	8	Lcom/dragon/read/kmp/comic/detail/ui/z;.invoke
+     Lcom/dragon/read/kmp/share/view/f4;.invoke
+     Lcom/dragon/read/kmp/story/impl/feeds/actionbar/menu/options/readingSetting/s;.a
+     Lcom/dragon/read/ui/menu/caloglayout/c;.D6
+     Lcom/xiaomi/push/hm;.a
+     Lcom/bytedance/android/annie/util/ResUtil;.getLargeFontScale
+4608683618675807573	2	Lcom/lynx/component/svg/parser/SVGAndroidRenderer;.arcToBeziers
+     Lcom/lynx/serval/svg/utils/PathUtils;.arcToBeziers
+4608713642673323377	1	Lcom/dragon/read/component/biz/impl/bookmall/holder/comic/ComicInfiniteHolder;.G4
+4608758678669597082	2	Lcom/dragon/read/social/videorecommendbook/layers/booklistlayer/VideoBookListLayer;.C
+     Lcom/dragon/read/social/videorecommendbook/layers/booklistlayer/VideoBookListLayer;.C
+4608914572502852214	1	Lcom/dragon/read/kmp/community/profile/entry/ui/tab/creation/z;.a
+4608938822654691901	1	Lcom/dragon/read/component/biz/impl/bookmall/holder/comic/n0;.invoke
+4608983858650965606	11	Lcom/dragon/read/component/biz/lynx/view/NovelLynxInlineTextShadowNode;.appendText
+     Lcom/dragon/read/component/biz/lynx/view/NovelLynxTextShadowNode;.appendText
+     Lcom/dragon/read/ug/kmp/longsignin/ui/popup/r1;.invoke
+     Lss3/c;.e
+     Lcom/dragon/read/kmp/biz/search/aisearch/impl/ui/cards/actor/j1;.invoke
+     Lcom/dragon/read/kmp/community/template/component/u5;.a
+4609005304363476894	2	Lcom/dragon/read/kmp/search/card/z;.a
+     Lcom/dragon/read/component/biz/impl/ui/ip/SearchIpRelativeLayout$q;.s2
+4609028894647239311	6	Landroidx/core/content/res/CamColor;.distance
+     Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+     Lcom/dragon/read/reader/bookcover/view/a;.b
+     Liq2/k2;.run
+     Liq2/t2$d$a;.run
+     Liq2/t2$d$b;.run
+4609046909045748793	2	Lp48/b;.b
+     Lp48/c;.b
+4609047870845172684	1	Lcom/lynx/component/svg/parser/SVG$Length;.floatValue
+4609066577827794860	1	Lsf4/d0;.b
+4609557031775541049	1	Lcom/dragon/community/shortseries/base/audio/q;.a
+4609753056924675352	20	Lt5/n;.getPath
+     Lt5/n;.getPath
+     Lt5/n;.getPath
+     Lt5/n;.getPath
+     Lcom/dragon/read/polaris/widget/RoundProgressView;.onSizeChanged
+     Lcom/lynx/tasm/behavior/ui/shapes/BasicShape;.addLameCurveToPath
+4609884578576439706	2	Lcom/ss/android/ad/splash/utils/SplashAdUtils;.getDefaultSplashBannerHeight
+     Lcv8/a;.a
+4610064722561534525	2	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/content/res/CamColor;.viewed
+4610154794554081935	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4610199830550355640	1	Lcom/dragon/read/kmp/bookshelf/folder/j;.invoke
+4610244866546629345	1	Lorg/bouncycastle/jce/provider/BouncyCastleProvider;.<init>
+4610334938539176755	3	Lcom/dragon/read/kmp/bookshelf/followupdate/p;.invoke
+     Lcom/dragon/read/kmp/comic/detail/ui/d0;.invoke
+     Lcom/dragon/read/kmp/reader/download/DownloadButtonKt;.h
+4610653943512782165	3	Lcom/dragon/read/kmp/community/profile/achievement/AchievementStickerBoardKt$detectAchievementBoardGestures$2;.invokeSuspend
+     Lcom/dragon/read/kmp/community/profile/achievement/a6;.invoke
+     Lcom/dragon/read/kmp/community/profile/achievement/h4;.i3
+4610695226509366395	1	Lqm3/h;.b
+4610785298501913805	4	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Lcom/dragon/read/kmp/bookshelf/folder/s0;.invoke
+     Lwc6/d;.invoke
+     Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV1;.setDefaultRttMap
+4610875370494461215	1	Lcom/dragon/read/component/biz/impl/interactive/game/ui/archive/ArchiveProfileTypeContentKt;.g
+4611055514479556035	1	Lcom/ss/android/ad/splash/utils/ScreenUtils;.isFullScreenDevice
+4611057559113786861	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4611126671353668488	1	Landroidx/core/graphics/ColorUtils;.XYZToColor
+4611195990759132975	1	Lcom/dragon/read/component/biz/impl/search/aisearch/answer/o0;.g
+4611685973391391630	2	Landroidx/compose/ui/graphics/vector/i;.a
+     Landroidx/core/graphics/PathParser$b;.a
+4611686016279904256	2	Landroidx/collection/MutableOrderedSetWrapper;.addAll
+     Landroidx/collection/m0;.b
+4611686018426999999	1	Lkotlin/time/DurationKt;.toDuration
+4611686018427000000	3	Lkotlin/time/DurationKt;.durationOfNanosNormalized
+     Lkotlin/time/DurationKt;.toDuration
+     Lkotlin/time/b;.f
+4611686018427387903	16	Landroidx/collection/m0;.c
+     Landroidx/collection/m0;.d
+     Landroidx/collection/m0;.f
+     Landroidx/collection/m0;.h
+     Lkotlin/time/DurationKt;.durationOfMillisNormalized
+     Lkotlin/time/DurationKt;.toDuration
+4611798608418072166	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/SignInCommerceContentKt;.<clinit>
+4611974248803539616	1	Lcv8/a;.a
+4612136378390124954	9	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/constraintlayout/widget/ConstraintAttribute;.getValuesToInterpolate
+     Landroidx/vectordrawable/graphics/drawable/f;.evaluate
+     Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+     Lcom/dragon/read/widget/customtablayout/a$a;.a
+4612186418385984626	2	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4612361558371493478	1	Lcom/dragon/read/kmp/community/pictexteditor/t;.<clinit>
+4612519184358451446	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+4612543846927839427	1	Landroidx/core/content/res/CamColor;.viewed
+4612586738352862003	11	Landroidx/compose/ui/graphics/colorspace/f;.a
+     Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Lcom/dragon/read/ug/kmp/longsignin/ui/popup/h1;.invoke
+4612586738567610368	4	Landroidx/core/content/res/CamUtils;.linearized
+     Le6/b;.a
+     Lu68/c;.e
+     Ln51/c;.a
+4613037098315599053	2	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+     Lcom/dragon/community/shortseries/base/ui/y3;.a
+4613303445314885481	4	Landroidx/dynamicanimation/animation/SpringForce;.updateValues
+     Landroidx/dynamicanimation/animation/SpringForce;.updateValues
+     Lcom/ss/android/downloadlib/utils/LamberHelper;.<clinit>
+     Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV2;.calculateTargetBitrate
+4613487458278336102	3	Lcom/dragon/read/kmp/community/profile/entry/ui/tab/storytalk/m5;.e
+     Lcom/dragon/read/kmp/mine/sync/r0;.invoke
+     Lgd7/e;.exposedImageWithoutText
+4613667136739376811	2	Leh7/l5;.<init>
+     Ljh7/d;.<init>
+4614256656552045848	74	Landroidx/compose/ui/graphics/vector/i;.a
+     Landroidx/compose/ui/graphics/vector/i;.a
+     Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/graphics/PathParser$b;.a
+     Lcom/dragon/read/component/audio/inspire/impl/dialog/h2;.a
+     Lcom/dragon/read/component/audio/inspire/impl/dialog/k2;.invoke
+4614320624209399644	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+4614388178203810202	1	Lcom/dragon/read/kmp/bookshelf/folder/s0;.invoke
+4614479601276245823	1	Landroidx/core/graphics/ColorUtils;.XYZToColor
+4614527575335133575	1	Lcom/ss/android/ad/splash/core/ui/compliance/button/normal/BounceAdButton;.initIcon
+4615288898129284301	3	Lcom/dragon/read/kmp/biz/search/aisearch/impl/ui/cards/actor/w0;.b
+     Ljw5/i;.b
+     Lcom/dragon/read/component/biz/impl/search/feed/holder/KmpActorVideoListHolderKt;.e
+4615739258092021350	3	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/core/content/res/CamColor;.viewed
+     Lcom/dragon/read/ug/kmp/secondfloor/a0;.a
+4615986956071526728	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+4616226979759641079	1	Ld48/a;.<clinit>
+4616441819633891148	1	Lcom/dragon/read/kmp/mine/KmpKeywordBlockScreenKt$a;.invoke
+4616561165024016466	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/m;.invoke
+4616639978017495450	1	Lcom/dragon/community/base/sdk/widget/star/StarScoreCardKt;.e
+4616865157998863974	1	Lcom/dragon/read/kmp/detail/series/n0;.<clinit>
+4616955229991411384	1	Lcom/dragon/read/reader/bookcover/view/a;.b
+4616991696741409234	1	Lcom/ss/texturerender/effect/vr/director/sensordirector/SensorFusionEkf;.getRotation
+4617124114977437778	1	Lcom/dragon/read/kmp/bookshelf/folder/j;.invoke
+4617581635663582347	1	Lcom/dragon/community/shortseries/base/audio/o;.invoke
+4617653287933653811	1	Lcom/dragon/read/kmp/community/reader/n1;.b
+4617709582928995942	2	Lcom/dragon/read/ug/kmp/goldcoinbox/ui/q4$c;.invoke
+     Lcom/dragon/read/ug/kmp/goldcoinbox/ui/q4;.a
+4617765877924338074	1	Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV1;.setDefaultSigMap
+4617833431918748631	1	Lcom/dragon/read/kmp/community/characterprofile/view/CharacterProfileMessagePanelKt;.<clinit>
+4617981843889592756	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4618182460889869844	1	Lcom/dragon/read/kmp/basenovel/ui/pullblack/d;.b
+4618624531752312737	1	Lx38/m;.call
+4618753736463291947	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4618760256179416344	30	Landroidx/compose/animation/core/w;.a
+     Landroidx/compose/ui/graphics/vector/i;.a
+     Landroidx/core/graphics/PathParser$b;.a
+     Lt5/n;.getPath
+     Lss3/c;.e
+     Lcom/dragon/read/pages/video/customizelayouts/CustomizeVideoSeekBar;.<init>
+4619454727784602010	1	Lp06/c$b;.invoke
+4619724943762244239	1	Lea6/e;.a
+4619972641741749617	2	Lcom/dragon/read/kmp/bookshelf/folder/BookshelfFolderPageKt;.h
+     Lcom/dragon/read/kmp/bookshelf/folder/BookshelfFolderPageKt;.y
+4620242857719391846	1	Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV1;.setDefaultSigMap
+4620276634716597125	1	Lcom/dragon/read/kmp/basenovel/ui/pullblack/d;.b
+4620366706709144535	1	Lcom/dragon/read/kmp/bookshelf/folder/BookshelfFolderPageKt;.y
+4620389224707281388	1	Lcom/dragon/read/kmp/bookshelf/folder/BookshelfFolderPageKt;.y
+4620692795244483847	1	Landroidx/core/graphics/ColorUtils;.LABToXYZ
+4621324093086858031	1	Ld48/a;.<clinit>
+4621368757626234470	1	Lpx6/y;.<init>
+4621661491602013553	1	Lcom/dragon/read/bookmall/tab/video/m$b;.invoke
+4621718912497262526	1	Lcom/dragon/read/kmp/community/ugc/view/UgcTopicDetailPageKt;.f
+4621959855077326848	3	Lcom/dragon/read/kmp/category/view/d2;.invoke
+     Lcom/dragon/read/kmp/share/view/f4;.invoke
+     Lcom/dragon/community/kmp/publish/ui/b6;.<init>
+4622128740063353242	2	Lcom/dragon/read/ug/kmp/longsignin/ui/popup/s;.invoke
+     Lop7/u;.<clinit>
+4622269477551708570	1	Lcom/dragon/read/bookmall/tab/video/m$b;.invoke
+4622466510035406029	1	Lcom/dragon/read/reader/ad/autoread/AdAutoReadPreAccumulateLayoutKt;.b
+4622494657533077094	1	Lcom/dragon/read/kmp/community/ugc/topicPost/render/d;.b
+4622861483604025769	1	Lcom/dragon/read/component/biz/impl/search/aisearch/answer/o0;.g
+4623198344974853734	1	Lcom/dragon/read/ug/kmp/longsignin/ui/popup/s;.invoke
+4623263855806786840	2	Landroidx/compose/animation/core/w;.a
+     Lcom/bytedance/kmp/hgdanmaku/engine/core/k;.f
+4623395377458551194	1	Lcom/dragon/read/kmp/bookshelf/folder/s0;.invoke
+4623462931452961751	5	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToColor
+     Lsv6/b0;.e
+     Llz/n0;.d
+     Lcom/bytedance/salamander/anniex/n;.d
+4624141286146834432	1	Lcom/dragon/read/kmp/category/findbook/c0;.a
+4624211654891012096	1	Lcom/dragon/read/kmp/category/findbook/c0;.a
+4624282023635189760	1	Lcom/dragon/read/kmp/category/findbook/c0;.a
+4624386169376572703	1	Lcom/dragon/read/kmp/category/view/l2;.a
+4624729568848159703	1	Lcom/dragon/read/kmp/bookshelf/folder/j;.invoke
+4625174299311362540	4	Ly66/a$a;.invoke
+     Ly66/a$b;.invoke
+     Ly66/s$a;.invoke
+     Ly66/s;.f
+4625224964807170458	4	Lcom/dragon/read/kmp/detail/series/f;.<clinit>
+     Lcom/dragon/read/kmp/detail/series/n0;.<clinit>
+     Lpp7/g;.a
+     Lpp7/i;.<clinit>
+4625281259802512589	1	Lcom/dragon/read/kmp/comic/reader/ui/menu/ComicReaderMenuKt;.b
+4625337554797854720	4	Lcom/dragon/read/ug/kmp/readingstatistics/parts/statistics/j$b;.invoke
+     Lcom/dragon/read/kmp/community/chapterdiscussion/ChapterDiscussionListContentKt;.d
+     Lbz2/b0;.a
+     Lt43/h0;.a
+4625384467293973163	1	Lcom/lynx/tasm/fluency/LynxFpsTracer;.doReport
+4625421997290867917	7	Lcom/dragon/read/component/audio/impl/ui/dialog/AudioToneWishPanelKt$m;.invoke
+     Lcom/dragon/read/ug/kmp/signincommerce/ui/SignInCommerceContentKt;.g
+     Lcom/dragon/read/kmp/community/addfriend/recommend/AddFriendRecommendItemKt;.c
+     Lcom/dragon/read/kmp/community/addfriend/redcode/AddFriendRedCodeCardKt;.b
+     Lcom/dragon/read/kmp/search/actor/card/m;.a
+     Lcom/dragon/read/kmp/search/card/j1;.c
+4625527280146014997	1	Lhz/p2;.c
+4625543256710834867	1	Lcom/dragon/read/component/biz/impl/search/aisearch/answer/o0;.e
+4625619029774565376	3	Lcom/dragon/read/kmp/community/profile/achievement/m8;.<clinit>
+     Lcom/dragon/read/kmp/community/ugc/view/UgcTopicDetailPageKt;.f
+     Lcom/dragon/read/kmp/shortvideo/distribution/page/tab/o;.a
+4625647177272236442	1	Lcom/dragon/read/component/audio/impl/ui/page/container/cards/titlebar/PlayerTitleBarCardKt;.e
+4625742175076876288	1	Lcom/dragon/read/kmp/component/biz/impl/mine/x;.b
+4625776655761523343	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4625841395006166794	1	Ly66/s;.f
+4625855468755002327	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4625872357253604966	1	Lcom/dragon/read/kmp/detail/series/n0;.<clinit>
+4625999460797775872	1	Landroidx/compose/ui/graphics/colorspace/k;.<clinit>
+4626072204487069532	1	Lcom/dragon/read/kmp/category/view/l2;.a
+4626134128981945876	1	Lcom/dragon/read/kmp/comic/detail/ui/y2;.a
+4626210127225657754	17	Lcom/dragon/read/component/audio/impl/ui/dialog/AudioToneWishPanelKt;.i
+     Lcom/dragon/read/component/audio/inspire/impl/dialog/h7$a;.invoke
+     Lcom/dragon/read/ug/kmp/treasurecommerce/ui/f;.a
+     Lcom/dragon/read/kmp/common_feed/staggeredfeed/holder/KmpStaggeredNpsDialogKt$a;.invoke
+     Lcom/dragon/read/kmp/common_feed/staggeredfeed/holder/m7;.invoke
+     Lcom/dragon/read/kmp/community/addfriend/page/j;.c
+4626252348472164352	1	Lcom/bytedance/android/shopping/api/mall/feed/card/DeliveryCard;.<init>
+4626362123713081508	1	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+4626463454704697344	1	Lcom/dragon/read/kmp/detail/album/ui/AlbumDetailHeaderKt;.d
+4626491602202368410	1	Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV1;.setDefaultSigMap
+4626519749700039475	1	Lpp7/i;.<clinit>
+4626588415808819263	2	Lhz/p2;.<clinit>
+     Lhz/p2;.d
+4626716782183736934	1	Lcom/dragon/read/component/audio/impl/ui/page/noveladaptation/NoveAdaptationComponentKt$a;.invoke
+4626739300181873787	1	Lpp7/i;.<clinit>
+4626998257160447590	4	Lcom/dragon/read/component/audio/impl/ui/dialog/AudioToneWishPanelKt;.g
+     Lcom/dragon/read/kmp/audio/history/k2;.d
+     Lcom/dragon/read/kmp/community/addfriend/recommend/AddFriendRecommendItemKt;.c
+     Lcom/dragon/read/kmp/search/actor/card/m;.a
+4627037663657187082	1	Lpp7/g;.a
+4627110847151131853	1	Lcom/dragon/community/kmp/multilevel/ui/CommentContentViewKt;.a
+4627490838369691238	1	Lpp7/i;.<clinit>
+4627589354611539968	1	Lcom/dragon/read/kmp/community/reader/EpubBookCoverCommentPagerKt;.<clinit>
+4627645649606882099	1	Lpp7/i;.<clinit>
+4627786387095237427	3	Lcom/dragon/read/component/audio/impl/ui/dialog/m3;.b
+     Lcom/dragon/read/component/audio/inspire/impl/dialog/h7$a;.invoke
+     Lcom/dragon/read/ug/kmp/treasurecommerce/ui/TreasureCommerceContentKt$b;.invoke
+4628321189550987674	1	Lcom/dragon/read/ug/kmp/common/ui/m8;.c
+4628329633800288993	2	Landroidx/core/content/res/CamColor;.viewed
+     Landroidx/core/content/res/CamColor;.viewed
+4628490074537014067	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4628758350102165097	1	Ld48/a;.<clinit>
+4629033321242065633	1	Lcom/dragon/read/kmp/category/view/l2;.a
+4629716883223007461	1	Lcom/dragon/read/kmp/component/biz/impl/gamecenter/pendant/h;.a
+4629770785681047552	2	Lcom/dragon/read/kmp/category/findbook/c0;.a
+     Lcom/dragon/read/ug/kmp/goldcoinbox/ui/u1;.invoke
+4629775852230628344	1	Lcom/dragon/read/kmp/mine/KmpKeywordBlockScreenKt$a;.invoke
+4629841154425225216	1	Lvd0/e;.h
+4629874751137707912	1	Lcom/dragon/read/component/biz/impl/search/aisearch/answer/o0;.g
+4629888062230094047	1	Ljd0/i$a;.run
+4629911523169402880	1	Lcom/dragon/read/kmp/category/view/e2$a;.invoke
+4630052260657758208	2	Lcom/dragon/read/component/audio/impl/ui/page/skipheadtail/r;.b
+     Lcom/dragon/read/kmp/category/findbook/c0;.a
+4630122629401935872	6	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.gcj02towgs84
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.wgs84togcj02
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.gcj02towgs84
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.wgs84togcj02
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.gcj02towgs84
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.wgs84togcj02
+4630333735634468864	1	Lcom/dragon/read/kmp/component/download/impl/s5;.a
+4630755948099534848	1	Lcom/dragon/read/kmp/category/view/e2$a;.invoke
+4630924833085561242	1	Lcom/dragon/read/ug/kmp/dividegoldcoin/ui/DivideGoldCoinSignInContentKt;.c
+4631051496825081037	1	Lcom/dragon/read/ug/kmp/treasurecommerce/ui/TreasureCommerceContentKt;.b
+4631230937122734080	1	Lcom/dragon/read/kmp/category/findbook/c0;.a
+4631357741599742231	1	Lcom/dragon/read/kmp/mine/KmpKeywordBlockScreenKt$a;.invoke
+4631530004285489152	3	Landroidx/cardview/widget/e;.<clinit>
+     Lxh7/p0;.c
+     Ld98/a;.<clinit>
+4631599021137723297	1	Ld48/a;.<clinit>
+4631600373029666816	1	Luv2/e;.a
+4631832589885453107	1	Lp06/c$b;.invoke
+4632163322983088128	1	Lnl6/q$a;.invoke
+4632444797959798784	1	Lcom/dragon/community/kmp/publish/ui/VoiceCommentRecordPanelKt;.i
+4632565814967862350	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.<clinit>
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.<clinit>
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.<clinit>
+4632755811202040433	1	Lcom/dragon/read/component/biz/impl/search/aisearch/answer/o0;.g
+4633007747913220096	1	Lcom/dragon/read/kmp/community/profile/entry/ui/header/a2;.<clinit>
+4633053783145661124	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.outOfChina
+4633260481411531256	2	Lcom/lynx/tasm/utils/MatrixMathUtils;.decomposeMatrix
+     Lcom/ttreader/tttext/g;.d
+4633711435354996736	2	Lcom/dragon/read/kmp/component/download/impl/s5;.a
+     Lcom/dragon/read/kmp/component/download/impl/s5;.a
+4633781804099174400	1	Lxh7/p0;.c
+4633852172843352064	1	Lcom/dragon/read/component/audio/impl/ui/page/skipheadtail/r;.b
+4633992910331707392	1	Landroidx/dynamicanimation/animation/SpringForce;.setValueThreshold
+4634156444089534796	1	Landroidx/core/content/res/ViewingConditions;.<clinit>
+4634239200936329216	1	Lcom/dragon/read/ug/kmp/newusersignin/ui/popup/NewUserSevenDaySignInKmpPopupKt;.d
+4634274385308418048	1	Lp7/r;.c
+4634309569680506880	1	Lcom/dragon/read/component/audio/inspire/impl/dialog/KmpAudioDayFreePanelContentKt$b;.invoke
+4634312102955297276	1	Lry8/b;.toString
+4634506602164204339	1	Lcom/dragon/read/component/shortvideo/impl/moredialog/kmp/k1;.<clinit>
+4634556609163377992	2	Lcom/ss/ttvideoengine/selector/strategy/GearStrategyConfig;.parse
+     Lff2/c;.<clinit>
+4634626229029306368	1	Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV1;.setDefaultRttMap
+4634767247992638407	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.outOfChina
+4634942888378105856	1	Lnl6/q$a;.invoke
+4634978072750194688	1	Lxh7/p0;.c
+4634986868843216896	1	Lcom/dragon/read/kmp/category/findbook/c0;.a
+4635083625866461184	1	Lcom/dragon/read/kmp/category/view/e2$a;.invoke
+4635256732977138237	2	Lcom/dragon/read/ug/kmp/rewardadagain/ui/elements/f0;.e
+     Lcom/dragon/read/ug/kmp/sleep/v;.<clinit>
+4635277139912949760	1	Lcom/dragon/read/kmp/community/profile/entry/ui/tab/storytalk/r6;.<clinit>
+4635447432273859707	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4635505838331527168	1	Lnl6/q$a;.invoke
+4635681760191971328	2	Lcom/dragon/base/ssconfig/model/AudioObjectiveScoreConfig$Thresholds;.<init>
+     Lcom/dragon/base/ssconfig/model/AudioObjectiveScoreConfig;.a
+4636033603912859648	15	Landroidx/compose/animation/core/u$a;.<init>
+     Landroidx/exifinterface/media/ExifInterface;.setLatLong
+     Lt5/n;.getPath
+     Lxh7/p0;.c
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.isValidLatLng
+     Lcom/dragon/read/widget/pickerview/CustomizedWheelView;.onDraw
+4636103972657037312	1	Lxh7/p0;.c
+4636244710145392640	1	Lcom/ss/ttvideoengine/log/PortraitNetworkScore$NetworkQualityAlgorithmV1;.setDefaultRttMap
+4636385447633747968	1	Lcom/dragon/read/pages/splash/d3;.subscribe
+4636388754964724318	2	Landroidx/core/graphics/ColorUtils;.LABToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToLAB
+4636526185122103296	1	Lp7/r;.c
+4636631738238369792	2	Lcom/dragon/read/kmp/category/view/e2$a;.invoke
+     Lcom/dragon/read/kmp/component/download/impl/s5;.a
+4636666922610458624	1	Lcom/dragon/read/reader/pub/g;.update
+4636807660098813952	1	Lcom/dragon/read/polaris/tools/j$b;.<clinit>
+4636821733847649485	1	Lpp7/g;.a
+4636878028842991616	3	Lj67/e;.updateTheme
+     Ll67/m1;.updateTheme
+     Lq67/f;.m4
+4637089135075524608	7	Lxh7/p0;.c
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.gcj02towgs84
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.wgs84togcj02
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.gcj02towgs84
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.wgs84togcj02
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.gcj02towgs84
+4637159503819702272	1	Lxh7/p0;.c
+4637362376909166477	2	Landroidx/core/graphics/ColorUtils;.LABToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToLAB
+4637440978796412928	1	Lcom/dragon/read/widget/ScaleBookCover;.setSquareParams
+4637963818565652972	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4638637247447433216	1	Lkotlin/ranges/RangesKt___RangesKt;.toByteExactOrNull
+4638890574926472806	1	Lpp7/g;.a
+4638953906796232704	1	Lxh7/p0;.c
+4639053643935792916	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.outOfChina
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.outOfChina
+4639146717155279503	1	Lcom/dragon/read/kmp/similarbook/SimilarBookLandingContentKt;.a
+4639374360042694246	1	Lcom/dragon/read/ug/kmp/signincommerce/ui/SignInCommerceContentKt;.<clinit>
+4639481672377565184	7	Lxh7/p0;.c
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.transformlng
+     Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.mapBandwidthQuality
+     Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.significantlyOutsideCurrentBand
+     Lcom/ss/texturerender/effect/vr/GLPanoramaFilter;.updateRenderParam
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.transformlng
+4639516856749654016	1	Lxh7/p0;.c
+4639587225493831680	1	Lov7/s;.onBindViewHolder
+4639895088749608960	1	Ll10/e;.a
+4640009437958897664	1	Lxh7/p0;.c
+4640044622330986496	1	Lxh7/p0;.c
+4640068078579045717	1	Lcom/bytedance/ies/xelement/video/pro/LynxVideoUI;.<init>
+4640484426982096896	1	Lhd7/n0;.e
+4640537203540230144	40	Landroidx/core/content/res/CamColor;.fromColorInViewingConditions
+     Landroidx/exifinterface/media/ExifInterface;.setLatLong
+     Lcom/dragon/read/base/ssconfig/model/SeriesAdConfig;.<init>
+     Lcom/dragon/read/kmp/community/characterentry/i0;.invoke
+     Lcom/dragon/read/kmp/community/pictexteditor/PicTextEditorPageLayersKt$observeFirstPageSwipeBack$1$1$1;.invokeSuspend
+     Lcom/dragon/read/kmp/community/profile/achievement/AchievementStickerBoardKt;.h
+4640572387912318976	1	Lxh7/p0;.c
+4640998118814593843	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4641064969121562624	1	Lxh7/p0;.c
+4641100153493651456	1	Lxh7/p0;.c
+4641381628470362112	1	Lfc5/k;.invoke
+4641592734702895104	1	Lxh7/p0;.c
+4641627919074983936	1	Lxh7/p0;.c
+4641663103447072768	5	Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRBankCardActivity;.updateView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRIDCardActivity;.newInitScanView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRIDCardOptActivity;.newInitScanTipsView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRIdentityActivity;.newInitScanView
+     Lcom/android/ttcjpaysdk/ocr/view/OCRCodeView;.<init>
+4641944578423783424	1	Lcom/android/ttcjpaysdk/ocr/utils/h;.c
+4642120500284227584	1	Lxh7/p0;.c
+4642155684656316416	1	Lxh7/p0;.c
+4642314014330716160	1	Lcom/dragon/community/kmp/publish/ui/VoiceCommentRecordPanelKt;.h
+4642466362661860803	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4642683450237648896	1	Lxh7/p0;.c
+4642937833247851151	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643000109586448384	2	Lcom/dragon/base/ssconfig/model/AudioObjectiveScoreConfig$Thresholds;.<init>
+     Lcom/dragon/base/ssconfig/model/AudioObjectiveScoreConfig;.a
+4643066256205975388	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643176031446892544	26	Landroidx/core/graphics/ColorUtils;.RGBToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToColor
+     Ld6/f;.a
+     Ld6/l;.a
+     Ld6/p;.a
+     Lcom/dragon/read/kmp/util/d;.b
+4643179550098849792	1	Lcom/ss/videoarch/liveplayer/VideoLiveManager;.addAesBoostSimpleKParam
+4643187642289681859	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643239363316652442	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643369545493381120	1	Lcom/dragon/read/kmp/community/profile/achievement/v1;.invoke
+4643394174553843302	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643434108816164127	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643457506423603200	1	Lxh7/p0;.c
+4643475098609647616	1	Lxh7/p0;.c
+4643494801858017362	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643559013337079480	1	Lcom/dragon/read/kmp/community/characterprofile/view/i9;.invoke
+4643633428284047360	1	Lcom/dragon/read/ug/kmp/templatepopup/immersiveactivity/ImmersiveActivityTemplateParser$a;.i
+4643721389214269440	1	Lxh7/p0;.c
+4643738981400313856	1	Lxh7/p0;.c
+4643844534516580352	1	Lcom/dragon/read/kmp/community/profile/achievement/v1;.invoke
+4643985272004935680	8	Lxh7/p0;.c
+     Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.transformlng
+     Lcom/ss/android/downloadlib/custominstall/CustomInstallPrepareFragment;.initView
+     Lcom/ss/android/downloadlib/custominstall/CustomInstaller;.checkSup
+     Lfx8/a;.<init>
+     Lcom/bytedance/android/anniex/salamander/b;.a
+4644002864190980096	1	Lxh7/p0;.c
+4644213970423513088	1	Lcom/dragon/read/kmp/community/profile/achievement/v1;.invoke
+4644460261028134912	6	Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRBankCardActivity;.updateView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRIDCardActivity;.newInitScanView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRIDCardOptActivity;.newInitScanTipsView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRIdentityActivity;.newInitScanView
+     Lcom/android/ttcjpaysdk/ocr/activity/CJPayOCRPassportActivity;.newInitScanView
+     Lcom/android/ttcjpaysdk/ocr/view/OCRCodeView;.<init>
+4644513037586268160	1	Lxh7/p0;.c
+4644530629772312576	1	Lxh7/p0;.c
+4644688959446712320	1	Lcom/dragon/read/kmp/community/profile/achievement/v1;.invoke
+4644776920376934400	1	Lxh7/p0;.c
+4644794512562978816	1	Lxh7/p0;.c
+4645005618795511808	1	Lcom/dragon/read/kmp/share/business/videodetailposter/a;.b
+4645040803167600640	9	Lhx3/m;.a
+     Lxh7/p0;.c
+     Lcom/dragon/read/widget/OnSwipeListener;.onFling
+     Lcom/lynx/component/svg/parser/SVGAndroidRenderer;.arcTo
+     Lcom/lynx/serval/svg/utils/PathUtils;.arcTo
+     Lcom/relax/relaxframework/RelaxFrameworkKt;.<clinit>
+4645304685958266880	6	Lcom/bytedance/android/annie/container/dialog/AnnieDialog;.di
+     Lcom/bytedance/android/anniex/container/i;.adaptVoSizeParamOnPadOrFoldScreen
+     Lcom/bytedance/android/anniex/container/i;.updateVoSizeParam
+     Lcom/bytedance/android/anniex/lite/container/AnnieXFlowPopupContainer;.adaptVoSizeParamOnPadOrFoldScreen
+     Lcom/bytedance/android/anniex/lite/container/AnnieXFlowPopupContainer;.updateVoSizeParam
+     Lcom/bytedance/bdp/serviceapi/hostimpl/ui/util/WindowAdapterUtil;.getScreenAvailableWidthByResizeable
+4647503709213818880	6	Landroidx/core/graphics/ColorUtils;.LABToXYZ
+     Landroidx/core/graphics/ColorUtils;.XYZToLAB
+     Lcom/relax/relaxframework/RelaxFrameworkKt;.<clinit>
+     Lcom/ss/android/downloadlib/custominstall/CustomInstallPrepareFragment;.initView
+     Lcj0/o;.b
+     Lcom/dragon/community/kmp/audio/h;.invoke
+4647538893585907712	4	Lcom/dragon/read/base/ssconfig/model/TtsOptConfig;.<init>
+     Lrx3/k0$a;.serialize
+     Lrx3/k0;.<init>
+     Lrx3/k0;.<init>
+4648049066981195776	2	Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.mapBandwidthQuality
+     Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.significantlyOutsideCurrentBand
+4648137027911417856	2	Lcom/bytedance/frameworks/baselib/network/connectionclass/ConnectionClassManager;.mapBandwidthQuality
+     Lcom/bytedance/frameworks/baselib/network/connectionclass/ConnectionClassManager;.significantlyOutsideCurrentBand
+4648488871632306176	2	Lcom/dragon/read/kmp/comic/reader/ui/viewport/ComicReaderOverscroll$release$1;.invokeSuspend
+     Lcom/bytedance/android/anniex/salamander/b;.b
+4649808285585637376	3	Lcom/relax/relaxframework/RelaxFrameworkKt$initRpxRatio$1$1;.invoke
+     Lcom/relax/relaxframework/RelaxFrameworkKt$initRpxRatio$1$2$1;.invoke
+     Lcom/relax/relaxframework/RelaxFrameworkKt;.getPlatformLength
+4650353643353014272	1	Lcom/bytedance/bdp/serviceapi/hostimpl/ui/util/WindowAdapterUtil;.getScreenAvailableWidthByResizeable
+4650538361306480640	1	Lcom/bytedance/apm/trace/fps/RealFpsTracer$b;.run
+4651156726645941862	2	Landroidx/core/graphics/ColorUtils;.LABToXYZ
+     Landroidx/core/graphics/ColorUtils;.pivotXyzComponent
+4652007308841189376	97	Landroidx/compose/animation/core/j1;.a
+     Landroidx/compose/animation/core/l0;.c
+     Landroidx/compose/animation/f0;.e
+     Landroidx/compose/animation/u;.a
+     Landroidx/dynamicanimation/animation/SpringForce;.updateValues
+     Lcom/bytedance/dataplatform/ExperimentManager;.getExperimentValue
+4652765092255052595	1	Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4652996869306187776	1	Lcom/bytedance/android/annie/service/appruntime/AppRunTimeInfoCache;.getRestMemory
+4654311885213007872	4	Landroidx/dynamicanimation/animation/SpringForce;.<init>
+     Landroidx/dynamicanimation/animation/SpringForce;.<init>
+     Ldw3/o;.invoke
+     Lcom/ss/videoarch/strategy/strategy/smartStrategy/GetRetryBufferStrategy;.runLocalStrategy
+4656510908468559872	5	Lcom/lynx/tasm/behavior/ui/list/LynxSnapHelper;.calculateEffectiveFlingDistance
+     Lcom/lynx/tasm/behavior/ui/scroll/utils/ScrollSnapHelper;.calculateEffectiveFlingDistance
+     Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.mapBandwidthQuality
+     Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.significantlyOutsideCurrentBand
+     Lcom/bytedance/ug/sdk/kmp/novel/base/monitor/k;.a
+4658815484840378368	1	Lcom/bytedance/ies/xbridge/ui/model/XShowToastMethodParamModel$Companion;.convert
+4660134898793709568	2	Landroidx/exifinterface/media/ExifInterface;.convertDecimalDegree
+     Landroidx/exifinterface/media/ExifInterface;.convertRationalLatLonToDouble
+4661669817026084864	1	Lcj0/o;.b
+4662219572839972864	1	Lcom/dragon/read/component/biz/impl/help/f;.<init>
+4663319084467748864	1	Lkq1/d;.l
+4663868840281636864	1	Lss3/c;.e
+4665518107723300864	1	Lcom/ss/ttvideoengine/selector/shift/SpeedShiftSelector;.initShifts
+4666723172467343360	46	Lcom/dragon/read/component/audio/impl/ui/detail/r2$a;.onBind
+     Lcom/dragon/read/component/audio/impl/ui/detail/widgets/x0;.i
+     Lqs3/m;.u
+     Lss3/c;.e
+     Lcom/dragon/read/kmp/community/forum/page/ForumCharacterPaneKt;.f
+     Lcom/dragon/read/kmp/community/profile/entry/ui/header/a2;.f
+4671226772094713856	1	Lcom/dragon/read/component/biz/impl/help/f;.<init>
+4674736138332667904	1	Lkotlin/ranges/RangesKt___RangesKt;.toShortExactOrNull
+4677104761256804352	1	Lcom/facebook/imagepipeline/producers/j0$a;.onResponse
+4678479150791524352	5	Lcom/xiaomi/push/service/bd;.a
+     Le40/a;.k
+     Le40/d;.k
+     Ly30/j;.f
+     Lcom/bytedance/ug/sdk/kmp/ug/performance/e0;.b
+4679239875398991872	2	Lcom/ss/ttvideoengine/utils/SessionIDGenerator;.generateTrackID
+     Lcom/ss/ttvideoengine/utils/TTHelper;.genTrackID
+4680673776000565248	2	Lcom/dragon/read/component/biz/impl/search/feed/holder/KmpVipSearchBannerHolder$bindContent$2$1;.invokeSuspend
+     Lcom/dragon/read/component/biz/impl/search/feed/holder/KmpVipSearchBannerHolder;.h0
+4681608360884174848	2	Lcom/ss/android/union_core/model/MUnionAdModel;.setInterstitialAdResponseInfo
+     Lcom/ss/android/union_core/model/MUnionNativeAdModel;.getPrice
+4692539705487523840	1	Lcom/ss/android/socialbase/downloader/service/DownloadGlobalThrottleService;.getGlobalThrottleSpeed
+4693401172847886336	1	Lcom/bytedance/lynx/service/network/LynxHttpService;.getRequestTimeoutMs
+4696837146684686336	20	Lcom/dragon/read/component/audio/impl/ui/privilege/util/ListenPanelDiagnostics;.j
+     Lcom/dragon/read/cyber/d$a;.a
+     Lcom/dragon/read/cyber/d$a;.onFailed
+     Lcom/dragon/read/cyber/d;.c
+     Lcom/dragon/read/ug/kmp/componentlibrary/immersiveactivity/ImmersiveActivityContentKt;.b
+     Lcom/dragon/read/ug/kmp/dividegoldcoin/ui/DivideGoldCoinMigratedComponentsKt;.a
+4698549017569656832	1	Lcom/dragon/read/pages/video/VideoReporter;.t
+4704985352480227328	5	Lcom/dragon/read/polaris/taskmanager/c;.a
+     Lcom/ss/android/socialbase/appdownloader/AppDownloader;.setMinResumeFailedIntervalTime
+     Lcom/ss/android/socialbase/appdownloader/AppDownloader;.setMinResumeUnInstallIntervalTime
+     Lcom/ss/android/socialbase/appdownloader/impls/DefaultDownloadLaunchHandler;.notifyInPausedResume
+     Lcom/ss/android/socialbase/appdownloader/impls/DefaultDownloadLaunchHandler;.doLaunchResume
+4708606599395016704	3	Lcom/byted/mgl/merge/service/model/BdpCoordinateTransformUtil;.<clinit>
+     Lcom/bytedance/bdp/service/plug/map/model/BdpCoordinateTransformUtil;.<clinit>
+     Lcom/bytedance/minigame/serviceapi/defaults/map/model/BdpCoordinateTransformUtil;.<clinit>
+4711630319722168320	5	Landroidx/exifinterface/media/ExifInterface;.convertDecimalDegree
+     Lcom/dragon/read/kmp/reader/extend/highlight/k0;.a
+     Lcom/dragon/read/reader/utils/h2;.a
+     Lcom/dragon/read/ug/kmp/componentlibrary/immersiveactivity/ImmersiveActivityContentKt;.b
+     Lcom/dragon/read/ug/kmp/dividegoldcoin/ui/DivideGoldCoinMigratedComponentsKt;.a
+4725570615333879808	1	Lnd5/j1;.b
+4726483228775415808	1	Lob7/a;.invoke
+4726483295884279808	10	Lcom/dragon/read/kmp/community/forum/page/ForumCharacterPaneKt;.f
+     Lcom/dragon/read/kmp/reader/bookcover/epub/e1;.a
+     Lcom/dragon/read/kmp/reader/detail/m4;.d
+     Lcom/dragon/read/kmp/reader/detail/m4;.i
+     Loe6/a;.c
+     Lcom/dragon/read/pages/detail/BookDetailHelper;.i
+4741671816358002688	1	Lcom/lynx/tasm/animation/keyframe/LynxKeyframeAnimator;.isAnimationExpired
+4741671816366391296	17	Lkm3/s;.b
+     Lcom/dragon/read/component/audio/impl/ui/privilege/util/ListenPanelDiagnostics$b;.<init>
+     Lcom/ss/ttm/player/VsyncTimeHelper;.updateDefaultDisplayRefreshRateParams
+     Lcom/dragon/read/kmp/basenovel/ui/widget/staggered/BoundedLazyLayoutPrefetchScheduler;.f
+     Lcom/dragon/read/kmp/community/pictexteditor/bgm/f1;.invoke
+     Lzy5/b0;.update
+4742290407612743680	1	Lcom/dragon/read/component/biz/impl/NsAdImpl;.initCard
+4746794007244308480	19	Lns7/a;.i
+     Lcom/dragon/read/goldcoinbox/control/g0;.h
+     Lfq5/l;.run
+     Lyn5/a;.a
+     Lyn5/b;.a
+     Lcom/dragon/read/kmp/comic/bookshelf/guidance/p;.b
+4786511204640096256	1	Lcom/dragon/read/ug/kmp/dividegoldcoin/viewmodel/DivideGoldCoinTaskPageViewModel;.x3
+4845873199050653695	8	Lvs7/u;.a
+     Lvs7/u;.b
+     Lcom/dragon/read/cyber/hostability/y;.g
+     Lcom/dragon/read/kmp/comic/download/storage/t;.invoke
+     Lcom/dragon/read/kmp/comic/reader/feedback/h;.c
+     Lcom/dragon/read/kmp/community/forum/page/o2;.a
+4890909195324358655	1	Lcom/dragon/read/reader/ad/naturalflow/ui/NaturalFlowDynamicLine;.e1
+5167115440072839076	1	Lorg/bouncycastle/crypto/digests/e;.h
+5183643170566569984	3	Lcom/bytedance/frameworks/baselib/network/connectionclass/ConnectionClassManager;.significantlyOutsideCurrentBand
+     Lcom/ss/android/socialbase/downloader/network/NetTrafficManagerImpl;.significantlyOutsideCurrentBand
+     Lcom/ss/ttvideoengine/selector/BestResolution;.findByNetLevel
+5545529020109919103	2	Lsp0/b;.a
+     Lsp0/b;.a
+5840696475078001361	1	Lorg/bouncycastle/crypto/digests/f;.h
+6004236491646042112	1	Lrh6/l0;.h
+6148914691236517205	3	Lokio/Buffer;.writeHexadecimalUnsignedLong
+     Lokio/internal/-Buffer;.commonWriteHexadecimalUnsignedLong
+     Lzz8/b;.b
+6213183329068386817	1	Lul3/a;.<init>
+6620516959819538809	1	Lorg/bouncycastle/crypto/digests/f;.h
+6703327493505422087	1	Lcom/dragon/read/component/audio/inspire/impl/adder/KmpTtsPrivilegeAdder;.b
+6825868665112494095	2	Lcom/dragon/read/reader/paid/PaidChapterLine;.O0
+     Lix6/p;.g
+6914906572011339784	1	Le54/d6;.Z3
+7011478717935386631	5	Lcom/dragon/read/kmp/common_feed/staggeredfeed/helper/h;.c
+     Lcom/dragon/read/kmp/community/authorspeak/item/f0;.c
+     Lcom/dragon/read/kmp/community/forum/page/ForumFeedRepository;.a
+     Lcom/dragon/read/kmp/community/forum/page/m5;.d
+     Ly44/m0;.d
+7025948416286921516	2	Lcom/dragon/read/component/audio/inspire/impl/adder/KmpTtsPrivilegeAdder;.a
+     Lcom/dragon/read/component/audio/inspire/impl/consumer/d;.d
+7026654500215608108	1	Lcom/dragon/read/component/audio/inspire/impl/consumer/d;.d
+7098235271900037133	5	Lcom/dragon/read/bookmall/tab/delegate/BookMallRankLandingDelegate$2;.b
+     Lcom/dragon/read/bookmall/tab/delegate/c;.invoke
+     Lcom/dragon/read/component/biz/impl/bookmall/fragments/BookMallChannelFragment;.Xi
+     Lcom/dragon/read/component/biz/impl/bookmall/fragments/b;.onClick
+     Lcom/dragon/read/component/biz/impl/bookmall/fragments/g;.accept
+7105036623409894663	1	Lorg/bouncycastle/crypto/digests/e;.h
+7205122517910945847	2	Lcom/dragon/read/component/biz/impl/bookmall/holder/staggeredinfinite/publish/c;.k
+     Lt64/h;.g
+7294257141911650341	1	Lcom/dragon/read/component/shortvideo/impl/datacenter/RecommendDataCenter;.E
+7317577253510971454	1	Lb54/i;.c
+7319425294417264667	1	Lb54/i;.d
+7319809168590766142	1	Lcom/dragon/read/component/shortvideo/impl/datacenter/RecommendDataCenter;.E
+7361633933886226441	1	Lh44/d;.d
+7382082826524442686	1	Lcom/dragon/read/component/biz/impl/bookmall/holder/n4;.onChildAttachedToWindow
+7410312006177144894	1	La77/m0;.e
+7436329637833083697	1	Lorg/bouncycastle/crypto/digests/e;.h
+7488760575002935358	1	Lcom/dragon/read/component/shortvideo/impl/datacenter/RecommendDataCenter;.E
+7552889385243394110	1	Lh44/d;.d
+7571453529408159806	1	Ln94/m;.a
+7640891576956012808	1	Lorg/bouncycastle/crypto/digests/f;.h
+9187343241974906880	3	Landroidx/compose/ui/graphics/m1;.toString
+     Landroidx/compose/ui/node/NodeCoordinator;.c2
+     Lf0/e;.<clinit>
+9205357640488583168	65	La1/i;.c
+     Landroidx/compose/foundation/AndroidEdgeEffectOverscrollEffect;.b
+     Landroidx/compose/foundation/MagnifierNode;.e2
+     Landroidx/compose/foundation/e2$a;.c
+     Landroidx/compose/foundation/e2;.a
+     Landroidx/compose/foundation/gestures/DragGestureDetectorKt$detectDragGestures$13;.invokeSuspend
+9218868437227405311	141	Landroidx/compose/animation/core/l0;.c
+     Landroidx/dynamicanimation/animation/SpringForce;.<init>
+     Landroidx/dynamicanimation/animation/SpringForce;.<init>
+     Landroidx/dynamicanimation/animation/SpringForce;.init
+     Lcom/dragon/read/base/ssconfig/model/EcomPrefetchConfig;.passesShowThreshold$ad_impl_fanqieRelease
+     Lcom/dragon/read/component/audio/inspire/impl/action/KmpListenDurationExchangeHandler;.a
+9223367638808264704	5	Lkotlinx/coroutines/scheduling/CoroutineScheduler$Worker;.tryAcquireCpuPermit
+     Lkotlinx/coroutines/scheduling/CoroutineScheduler;.getAvailableCpuPermits
+     Lkotlinx/coroutines/scheduling/CoroutineScheduler;.tryAcquireCpuPermit
+     Lkotlinx/coroutines/scheduling/CoroutineScheduler;.availableCpuPermits
+     Lkotlinx/coroutines/scheduling/CoroutineScheduler;.toString
+9223372034707292159	43	Landroidx/collection/m0;.d
+     Landroidx/collection/m0;.d
+     Landroidx/collection/m0;.d
+     Landroidx/collection/m0;.d
+     Landroidx/compose/foundation/AndroidEdgeEffectOverscrollEffect;.b
+     Landroidx/compose/foundation/MagnifierNode;.e2
+9223372036853727231	1	Lcom/dragon/read/kmp/community/template/model/PagedTextTemplateKt$captureImages$2;.invokeSuspend
+9223372036854765807	2	Lcom/dragon/read/component/audio/impl/voice/readersync/data/VoiceReaderMatchRepository;.h
+     Lcom/dragon/read/component/audio/impl/voice/readersync/data/VoiceReaderMatchRepository;.e
+9223372036854770807	1	Lcom/dragon/read/component/audio/impl/voice/readersync/data/VoiceReaderMatchRepository;.h
+9223372036854775707	1	Lhf4/j;.b
+9223372036854775806	3	Ltb6/f;.<init>
+     Lcom/lynx/tasm/LynxEventEmitter;.sendMultiTouchEvent
+     Lcom/lynx/tasm/LynxEventEmitter;.sendTouchEvent
+9223372036854775807	601	Lal0/q;.a
+     Landroidx/compose/animation/core/l0;.c
+     Landroidx/compose/animation/core/x3;.c
+     Landroidx/compose/foundation/lazy/layout/b$b;.a
+     Landroidx/compose/foundation/pager/PagerState;.<init>
+     Landroidx/compose/runtime/snapshots/SnapshotIdSet;.o

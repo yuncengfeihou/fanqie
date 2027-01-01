@@ -1,0 +1,10 @@
+# Local-only reverse-engineering evidence for this audit.
+# Large decoded/decompiled artifacts and screenshots containing UGC stay out of git.
+decoded/
+src/
+__pycache__/
+*.pyc
+*.png
+hits_forum.txt
+keyword_hits.txt
+summary.json

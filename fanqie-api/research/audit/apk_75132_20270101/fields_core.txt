@@ -1,0 +1,525 @@
+
+CLASS Lcom/dragon/read/rpc/xianning/model/CategoryTabType$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType$Companion$1; INSTANCE [static]
+
+CLASS Lcom/dragon/read/rpc/xianning/model/CategoryTabType$a; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/xianning/model/CategoryTabType; extends Ljava/lang/Enum;
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; All [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; AudioBook [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; FemaleNovel [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; MaleNovel [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; Novel [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; Publish [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; ShortSeries [static]
+  F Lcom/dragon/read/rpc/xianning/model/CategoryTabType; Video [static]
+  F I value 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType$Companion$1; INSTANCE [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType$a; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; extends Ljava/lang/Enum;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; AudioBook [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; FemaleNovel [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; MaleNovel [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; Novel [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; Publish [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; ShortSeries [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CategoryTabType; Video [static]
+  F I value 
+
+CLASS Lcom/dragon/read/rpc/model/CategoryTabType$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lcom/dragon/read/rpc/model/CategoryTabType$Companion$1; INSTANCE [static]
+
+CLASS Lcom/dragon/read/rpc/model/CategoryTabType$a; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/CategoryTabType; extends Ljava/lang/Enum;
+  F Lcom/dragon/read/rpc/model/CategoryTabType; All [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; AudioBook [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; FemaleNovel [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; MaleNovel [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; Novel [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; Publish [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; ShortSeries [static]
+  F Lcom/dragon/read/rpc/model/CategoryTabType; Video [static]
+  F I value 
+
+CLASS Lcom/dragon/read/rpc/model/GetBookMallCellChangeRequest$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetBookMallCellChangeRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetBookMallCellChangeRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetBookMallCellChangeRequest; extends Ljava/lang/Object;
+  F Ljava/lang/String; absoluteInnerBookList 
+  F Ljava/lang/String; aiConvUserId 
+  F Ljava/lang/String; aiConversationId 
+  F Ljava/lang/String; aiParam 
+  F Ljava/lang/String; aiScene 
+  F Lcom/dragon/read/rpc/model/BookAlbumAlgoType; algoType 
+  F I appLaunchTimes 
+  F Lcom/dragon/read/rpc/model/AppMode; appMode 
+  F J authorId 
+  F Lcom/dragon/read/rpc/model/AuthorLandpageReqType; authorLandpageReqType 
+  F Ljava/lang/String; backgroundSelectedItems 
+  F Ljava/lang/String; bizConfigCtxInfos 
+  F J bookCommentId 
+  F Ljava/lang/String; bookGroupId 
+  F Ljava/lang/String; bookId 
+  F Lcom/dragon/read/rpc/model/ReadingBookType; bookType 
+  F Lcom/dragon/read/rpc/model/BottomTabBarItemType; bottomTabType 
+  F Ljava/lang/String; cardList 
+  F J categoryId 
+  F Ljava/lang/String; celebrityUserId 
+  F Lcom/dragon/read/rpc/model/Gender; cellGender 
+  F J cellId 
+  F Ljava/lang/String; cellName 
+  F J cellSubId 
+  F Lcom/dragon/read/rpc/model/CellChangeScene; changeType 
+  F Ljava/lang/String; characterId 
+  F Ljava/lang/String; classicTabStyle 
+  F Ljava/lang/String; clickedContent 
+  F Ljava/lang/String; clientInfo 
+  F Lcom/dragon/read/rpc/model/ClientReqType; clientReqType 
+  F Lcom/dragon/read/rpc/model/ClientTemplate; clientTemplate 
+  F I coldStartSession 
+  F I currentChapterNum 
+  F Lcom/dragon/read/rpc/model/DeviceLevel; deviceLevel 
+  F Z disableDiggStat 
+  F Ljava/lang/String; dislikeInfos 
+  F J ecomCategoryId 
+  F Ljava/lang/String; ecomFeedImpressionParams 
+  F Ljava/lang/String; ecomFeedPostBack 
+  F J ecomImpressionStartTime 
+  F Ljava/lang/String; ecomPageName 
+  F J ecomRefreshType 
+  F J ecomSortBy 
+  F Ljava/lang/String; extraParams 
+  F I feedRecommendMode 
+  F Ljava/lang/String; filterGroupIds 
+  F Ljava/lang/String; filterIds 
+  F Ljava/util/List; firstScreenImpressionGids 
+  F Ljava/lang/String; forceFilterIds 
+  F Ljava/lang/String; forumId 
+  F I forumPayloadVersion 
+  F I forumSwitchClosed 
+  F Lcom/dragon/read/rpc/model/Gender; genderListType 
+  F I genre 
+  F I genreType 
+  F Ljava/lang/String; idolIdList 
+  F Lcom/dragon/read/rpc/model/IdolReqType; idolReqType 
+  F J idolTagId 
+  F Ljava/util/List; imageShrinkDatas 
+  F Ljava/lang/String; imageShrinkDatasStr 
+  F Ljava/lang/String; immersiveConsumedBookId 
+  F J innerAlgo 
+  F Ljava/lang/String; innerBookList 
+  F J innerCategoryId 
+  F Ljava/lang/String; innerScoreList 
+  F Z isHorizontalScreen 
+  F J itemId 
+  F Ljava/lang/String; lastDynamicCoverOffset 
+  F Ljava/util/List; lastImpressionRecTags 
+  F Ljava/lang/String; lastOffsetParams 
+  F Ljava/lang/String; lastSearchQuery 
+  F J limit 
+  F Ljava/lang/String; loreTabStyle 
+  F Ljava/lang/String; mediaId 
+  F Lcom/dragon/read/rpc/model/NewUserRecommendStrategy; newUserRecommendStrategy 
+  F Ljava/lang/String; novelFilterRoomIds 
+  F Ljava/util/Map; npsInsertRank 
+  F Ljava/lang/String; npsInsertRankJson 
+  F J offset 
+  F Ljava/lang/String; orderType 
+  F I padColumnCover 
+  F I padColumnDetail 
+  F I page 
+  F J pageEntryTime 
+  F Ljava/lang/String; panelSelectedItems 
+  F J planId 
+  F J postId 
+  F Ljava/lang/String; previousConsumeStat 
+  F Ljava/lang/String; query 
+  F Lcom/dragon/read/rpc/model/RankListPeriod; rankListPeriod 
+  F Ljava/lang/String; rankListStyleParam 
+  F Lcom/dragon/read/rpc/model/RankListStyleType; rankListStyleType 
+  F Ljava/lang/String; rankListSubTabTypeList 
+  F J rankSubInfoId 
+  F Lcom/dragon/read/rpc/model/SubInfoType; rankSubInfoType 
+  F Ljava/lang/String; rankVersion 
+  F Ljava/lang/String; reader1colStrategyParamsForRecommend 
+  F Ljava/lang/String; readerSingleColFreqParam 
+  F Z readerSingleColFromIpStrategy 
+  F Ljava/lang/String; recFilterInfoList 
+  F Ljava/lang/String; recentImprGid 
+  F Ljava/lang/String; recommendExtra 
+  F Ljava/lang/String; recommendSessionId 
+  F Ljava/lang/String; refreshActionInfo 
+  F J relatedBookId 
+  F Ljava/lang/String; relatedBookIds 
+  F Ljava/lang/String; reqSource 
+  F Ljava/lang/String; screenWidthPx 
+  F I searchTabType 
+  F Ljava/lang/String; selectedItems 
+  F Ljava/lang/String; selectedItemsV2 
+  F Ljava/lang/String; selectorInfo 
+  F Ljava/lang/String; seriesId 
+  F Ljava/lang/String; sessionId 
+  F Ljava/lang/String; sessionUuid 
+  F Lcom/dragon/read/rpc/model/ShowType; showType 
+  F Ljava/lang/String; sourceGroupIds 
+  F Lcom/dragon/read/rpc/model/GetPlanSourceScene; sourceScene 
+  F Ljava/lang/String; sourceSearchQuery 
+  F I sourceTabType 
+  F Lcom/dragon/read/rpc/model/RankListSubTabType; specificSubTabType 
+  F Lcom/dragon/read/rpc/model/SSTimorTabType; sstimorTab 
+  F Ljava/lang/String; stickIds 
+  F Ljava/lang/String; stickInfos 
+  F Ljava/lang/String; stickInfosV2 
+  F Ljava/lang/String; stickTopicIds 
+  F Ljava/lang/String; streamCount 
+  F I subGenre 
+  F Ljava/lang/String; subSelectedItems 
+  F J subTagId 
+  F Z supportGenderList 
+  F I tabType 
+  F Ljava/lang/String; tabVersion 
+  F J tagId 
+  F I totalChapterNum 
+  F Ljava/lang/String; ugTaskParams 
+  F Lcom/dragon/read/rpc/model/UnlimitedShortSeriesChangeType; unlimitedSelectorChangeType 
+  F Ljava/lang/String; versionTag 
+  F I videoTabColdStart 
+  F Ljava/lang/String; videoTypePreferencesStr 
+  F Ljava/lang/String; webPageKey 
+  F J webPageVersionCode 
+
+CLASS Lcom/dragon/read/rpc/model/GetNewCategoryFrontPageRequest$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetNewCategoryFrontPageRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetNewCategoryFrontPageRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetNewCategoryFrontPageRequest; extends Ljava/lang/Object;
+  F S categoryNewPage715 
+  F Lcom/dragon/read/rpc/model/CategoryTabType; categoryTab 
+  F S categoryTabV2 
+  F S distinctStyle 
+  F S lastChooseTabV2 
+  F Lcom/dragon/read/rpc/model/CategoryTabType; lastChoseTab 
+  F S needHot 
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; newCategoryTab 
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; newCategoryType 
+  F Ljava/lang/String; reqScene 
+  F Ljava/lang/String; source 
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; subCategoryTab 
+
+CLASS Lcom/dragon/read/rpc/model/GetNewCategoryLandingPageRequest$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetNewCategoryLandingPageRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetNewCategoryLandingPageRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetNewCategoryLandingPageRequest; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/BookAlbumAlgoType; algoType 
+  F Ljava/lang/String; bookStatus 
+  F J categoryId 
+  F S categoryNewPage715 
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; categoryType 
+  F Lcom/dragon/read/rpc/model/ClientReqType; clientReqType 
+  F Ljava/lang/String; creationFinishTime 
+  F Ljava/lang/String; frontPageSelectedCategory 
+  F Lcom/dragon/read/rpc/model/GenreTypeEnum; genreType 
+  F Z isMergedLandingPage 
+  F Ljava/lang/String; lastUpdateTime 
+  F J limit 
+  F Z noNeedAllTag 
+  F J offset 
+  F Ljava/lang/String; pageVersion 
+  F Ljava/lang/String; publishTime 
+  F Lcom/dragon/read/rpc/model/Gender; queryGender 
+  F Ljava/lang/String; region 
+  F Ljava/lang/String; selectedItemFromFrontPage 
+  F Ljava/lang/String; selectedItems 
+  F Ljava/lang/String; selectedOrder 
+  F Ljava/lang/String; sessionId 
+  F Ljava/lang/String; sortBy 
+  F Ljava/lang/String; source 
+  F Ljava/lang/String; subCategoryId 
+  F Ljava/lang/String; subGenre 
+  F Ljava/lang/String; wordNumber 
+  F Ljava/lang/String; year 
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryFilterTabType$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType$Companion$1; INSTANCE [static]
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryFilterTabType$a; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; extends Ljava/lang/Enum;
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Classic [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Comic [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; DynamicComic [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Knowledge [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Novel [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Novel_Female [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Novel_Male [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Unknown [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Video [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; Voice [static]
+  F I value 
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryFrontPageRule$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/NewCategoryFrontPageRule$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryFrontPageRule$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryFrontPageRule; extends Ljava/lang/Object;
+  F Ljava/util/Map; categoyTabDic 
+  F Lcom/dragon/read/rpc/model/CategoryTabType; choose 
+  F S chooseV2 
+  F Ljava/util/List; dim 
+  F Ljava/util/List; enTab 
+  F Ljava/util/List; tab 
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryLandingPageRule$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/NewCategoryLandingPageRule$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryLandingPageRule$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryLandingPageRule; extends Ljava/lang/Object;
+  F Ljava/util/List; bookStatus 
+  F Ljava/util/List; creationFinishTime 
+  F Ljava/util/List; lastUpdateTime 
+  F Ljava/util/List; publishTime 
+  F Ljava/util/List; region 
+  F Ljava/util/List; sortBy 
+  F Ljava/lang/String; sortChoose 
+  F Ljava/util/List; subCategory 
+  F Ljava/util/List; subGenre 
+  F Ljava/util/List; wordType 
+  F Ljava/util/List; year 
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryTabType$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType$Companion$1; INSTANCE [static]
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryTabType$a; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/NewCategoryTabType; extends Ljava/lang/Enum;
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; All [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Audio [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Classic [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Comic [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; DynamicComic [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Female [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Knowledge [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Male [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Novel [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Publish [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; ShortSeries [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Unknown [static]
+  F Lcom/dragon/read/rpc/model/NewCategoryTabType; Video [static]
+  F I value 
+
+CLASS Lcom/bytedance/kmp/reading/model/GetBookMallCellChangeRequest$a; extends Ljava/lang/Object;
+  F Lcom/bytedance/kmp/reading/model/GetBookMallCellChangeRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/bytedance/kmp/reading/model/GetBookMallCellChangeRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/bytedance/kmp/reading/model/GetBookMallCellChangeRequest; extends Ljava/lang/Object;
+  F Ljava/lang/String; absoluteInnerBookList 
+  F Ljava/lang/String; aiConvUserId 
+  F Ljava/lang/String; aiConversationId 
+  F Ljava/lang/String; aiParam 
+  F Ljava/lang/String; aiScene 
+  F Lcom/dragon/read/rpc/model/BookAlbumAlgoType; algoType 
+  F I appLaunchTimes 
+  F Lcom/dragon/read/rpc/model/AppMode; appMode 
+  F J authorId 
+  F Lcom/dragon/read/rpc/model/AuthorLandpageReqType; authorLandpageReqType 
+  F Ljava/lang/String; backgroundSelectedItems 
+  F Ljava/lang/String; bizConfigCtxInfos 
+  F J bookCommentId 
+  F Ljava/lang/String; bookGroupId 
+  F Ljava/lang/String; bookId 
+  F Lcom/dragon/read/rpc/model/ReadingBookType; bookType 
+  F Lcom/dragon/read/rpc/model/BottomTabBarItemType; bottomTabType 
+  F Ljava/lang/String; cardList 
+  F J categoryId 
+  F Ljava/lang/String; celebrityUserId 
+  F Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/Gender; cellGender 
+  F J cellId 
+  F Ljava/lang/String; cellName 
+  F J cellSubId 
+  F Lcom/dragon/read/rpc/model/CellChangeScene; changeType 
+  F Ljava/lang/String; characterId 
+  F Ljava/lang/String; classicTabStyle 
+  F Ljava/lang/String; clickedContent 
+  F Ljava/lang/String; clientInfo 
+  F Lcom/dragon/read/rpc/model/ClientReqType; clientReqType 
+  F Lcom/dragon/read/rpc/model/ClientTemplate; clientTemplate 
+  F I coldStartSession 
+  F I currentChapterNum 
+  F Lcom/dragon/read/rpc/model/DeviceLevel; deviceLevel 
+  F Z disableDiggStat 
+  F Ljava/lang/String; dislikeInfos 
+  F J ecomCategoryId 
+  F Ljava/lang/String; ecomFeedImpressionParams 
+  F Ljava/lang/String; ecomFeedPostBack 
+  F J ecomImpressionStartTime 
+  F Ljava/lang/String; ecomPageName 
+  F J ecomRefreshType 
+  F J ecomSortBy 
+  F Ljava/lang/String; extraParams 
+  F I feedRecommendMode 
+  F Ljava/lang/String; filterGroupIds 
+  F Ljava/lang/String; filterIds 
+  F Ljava/util/List; firstScreenImpressionGids 
+  F Ljava/lang/String; forceFilterIds 
+  F Ljava/lang/String; forumId 
+  F I forumPayloadVersion 
+  F I forumSwitchClosed 
+  F Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/Gender; genderListType 
+  F I genre 
+  F I genreType 
+  F Ljava/lang/String; idolIdList 
+  F Lcom/dragon/read/rpc/model/IdolReqType; idolReqType 
+  F J idolTagId 
+  F Ljava/util/List; imageShrinkDatas 
+  F Ljava/lang/String; imageShrinkDatasStr 
+  F Ljava/lang/String; immersiveConsumedBookId 
+  F J innerAlgo 
+  F Ljava/lang/String; innerBookList 
+  F J innerCategoryId 
+  F Ljava/lang/String; innerScoreList 
+  F Z isHorizontalScreen 
+  F J itemId 
+  F Ljava/lang/String; lastDynamicCoverOffset 
+  F Ljava/util/List; lastImpressionRecTags 
+  F Ljava/lang/String; lastOffsetParams 
+  F Ljava/lang/String; lastSearchQuery 
+  F J limit 
+  F Ljava/lang/String; loreTabStyle 
+  F Ljava/lang/String; mediaId 
+  F Lcom/dragon/read/rpc/model/NewUserRecommendStrategy; newUserRecommendStrategy 
+  F Ljava/lang/String; novelFilterRoomIds 
+  F Ljava/util/Map; npsInsertRank 
+  F Ljava/lang/String; npsInsertRankJson 
+  F J offset 
+  F Ljava/lang/String; orderType 
+  F I padColumnCover 
+  F I padColumnDetail 
+  F I page 
+  F J pageEntryTime 
+  F Ljava/lang/String; panelSelectedItems 
+  F J planId 
+  F J postId 
+  F Ljava/lang/String; previousConsumeStat 
+  F Ljava/lang/String; query 
+  F Lcom/dragon/read/rpc/model/RankListPeriod; rankListPeriod 
+  F Ljava/lang/String; rankListStyleParam 
+  F Lcom/dragon/read/rpc/model/RankListStyleType; rankListStyleType 
+  F Ljava/lang/String; rankListSubTabTypeList 
+  F J rankSubInfoId 
+  F Lcom/dragon/read/rpc/model/SubInfoType; rankSubInfoType 
+  F Ljava/lang/String; rankVersion 
+  F Ljava/lang/String; reader1colStrategyParamsForRecommend 
+  F Ljava/lang/String; readerSingleColFreqParam 
+  F Z readerSingleColFromIpStrategy 
+  F Ljava/lang/String; recFilterInfoList 
+  F Ljava/lang/String; recentImprGid 
+  F Ljava/lang/String; recommendExtra 
+  F Ljava/lang/String; recommendSessionId 
+  F Ljava/lang/String; refreshActionInfo 
+  F J relatedBookId 
+  F Ljava/lang/String; relatedBookIds 
+  F Ljava/lang/String; reqSource 
+  F Ljava/lang/String; screenWidthPx 
+  F I searchTabType 
+  F Ljava/lang/String; selectedItems 
+  F Ljava/lang/String; selectedItemsV2 
+  F Ljava/lang/String; selectorInfo 
+  F Ljava/lang/String; seriesId 
+  F Ljava/lang/String; sessionId 
+  F Ljava/lang/String; sessionUuid 
+  F Lcom/bytedance/kmp/reading/model/ShowType; showType 
+  F Ljava/lang/String; sourceGroupIds 
+  F Lcom/dragon/read/rpc/model/GetPlanSourceScene; sourceScene 
+  F Ljava/lang/String; sourceSearchQuery 
+  F I sourceTabType 
+  F Lcom/dragon/read/rpc/model/RankListSubTabType; specificSubTabType 
+  F Lcom/dragon/read/rpc/model/SSTimorTabType; sstimorTab 
+  F Ljava/lang/String; stickIds 
+  F Ljava/lang/String; stickInfos 
+  F Ljava/lang/String; stickInfosV2 
+  F Ljava/lang/String; stickTopicIds 
+  F Ljava/lang/String; streamCount 
+  F I subGenre 
+  F Ljava/lang/String; subSelectedItems 
+  F J subTagId 
+  F Z supportGenderList 
+  F I tabType 
+  F Ljava/lang/String; tabVersion 
+  F J tagId 
+  F I totalChapterNum 
+  F Ljava/lang/String; ugTaskParams 
+  F Lcom/dragon/read/rpc/model/UnlimitedShortSeriesChangeType; unlimitedSelectorChangeType 
+  F Ljava/lang/String; versionTag 
+  F I videoTabColdStart 
+  F Ljava/lang/String; videoTypePreferencesStr 
+  F Ljava/lang/String; webPageKey 
+  F J webPageVersionCode 
+
+CLASS Lcom/bytedance/kmp/reading/model/GetNewCategoryLandingPageRequest$a; extends Ljava/lang/Object;
+  F Lcom/bytedance/kmp/reading/model/GetNewCategoryLandingPageRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/bytedance/kmp/reading/model/GetNewCategoryLandingPageRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/bytedance/kmp/reading/model/GetNewCategoryLandingPageRequest; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/BookAlbumAlgoType; algoType 
+  F Ljava/lang/String; bookStatus 
+  F J categoryId 
+  F S categoryNewPage715 
+  F Lcom/dragon/read/rpc/model/NewCategoryFilterTabType; categoryType 
+  F Lcom/dragon/read/rpc/model/ClientReqType; clientReqType 
+  F Ljava/lang/String; creationFinishTime 
+  F Ljava/lang/String; frontPageSelectedCategory 
+  F Lcom/dragon/read/rpc/model/GenreTypeEnum; genreType 
+  F Z isMergedLandingPage 
+  F Ljava/lang/String; lastUpdateTime 
+  F J limit 
+  F Z noNeedAllTag 
+  F J offset 
+  F Ljava/lang/String; pageVersion 
+  F Ljava/lang/String; publishTime 
+  F Lcom/bytedance/kmp/reading/model/api_virtual_ssrpcapi/Gender; queryGender 
+  F Ljava/lang/String; region 
+  F Ljava/lang/String; selectedItemFromFrontPage 
+  F Ljava/lang/String; selectedItems 
+  F Ljava/lang/String; selectedOrder 
+  F Ljava/lang/String; sessionId 
+  F Ljava/lang/String; sortBy 
+  F Ljava/lang/String; source 
+  F Ljava/lang/String; subCategoryId 
+  F Ljava/lang/String; subGenre 
+  F Ljava/lang/String; wordNumber 
+  F Ljava/lang/String; year 
+
+CLASS Lcom/bytedance/kmp/reading/model/NewCategoryFrontPageRule$a; extends Ljava/lang/Object;
+  F Lcom/bytedance/kmp/reading/model/NewCategoryFrontPageRule$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/bytedance/kmp/reading/model/NewCategoryFrontPageRule$b; extends Ljava/lang/Object;
+
+CLASS Lcom/bytedance/kmp/reading/model/NewCategoryFrontPageRule; extends Ljava/lang/Object;
+  F Ljava/util/Map; categoyTabDic 
+  F Lcom/dragon/read/rpc/model/CategoryTabType; choose 
+  F S chooseV2 
+  F Ljava/util/List; dim 
+  F Ljava/util/List; enTab 
+  F Ljava/util/List; tab 

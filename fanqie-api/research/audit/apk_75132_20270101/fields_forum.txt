@@ -1,0 +1,723 @@
+
+CLASS Lcom/dragon/read/rpc/model/UgcForumData$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/UgcForumData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/UgcForumData$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/UgcForumData; extends Ljava/lang/Object;
+  F Ljava/util/List; activityBanner 
+  F Ljava/lang/String; authorName 
+  F Ljava/lang/String; color 
+  F Ljava/lang/String; cover 
+  F Z deleted 
+  F Ljava/lang/String; description 
+  F I discussionCount 
+  F Lcom/dragon/read/rpc/model/EnterMsg; enterMsg 
+  F Ljava/lang/String; forumId 
+  F Ljava/lang/String; forumName 
+  F Ljava/lang/String; genre 
+  F I joinCount 
+  F I last2UpdateCount 
+  F J lastUpdateTime 
+  F Z notAllowedAddBook 
+  F I postCount 
+  F J readTimeMs 
+  F J readUv 
+  F Ljava/lang/String; relativeId 
+  F Lcom/dragon/read/rpc/model/UgcRelativeType; relativeType 
+  F Ljava/util/Map; reportParam 
+  F Ljava/lang/String; schema 
+  F I showPV 
+  F Ljava/util/List; tagIds 
+  F Ljava/lang/String; tagTopicId 
+  F Ljava/util/List; tags 
+  F Ljava/lang/String; title 
+  F Ljava/lang/String; titleSuffix 
+  F Ljava/util/List; topic 
+  F I topicCount 
+  F I totalCount 
+  F Ljava/util/List; userInfo 
+  F Lcom/dragon/read/rpc/model/UserRelationType; userRelationType 
+
+CLASS Lcom/dragon/read/rpc/model/UgcForumDataCopy$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/UgcForumDataCopy$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/UgcForumDataCopy$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/UgcForumDataCopy; extends Ljava/lang/Object;
+  F Ljava/lang/String; color 
+  F Ljava/lang/String; cover 
+  F Z deleted 
+  F Ljava/lang/String; forumId 
+  F I joinCount 
+  F Z notAllowedAddBook 
+  F Ljava/util/List; outshowContent 
+  F I postCount 
+  F Ljava/lang/String; relativeId 
+  F Lcom/dragon/read/rpc/model/UgcRelativeTypeCopy; relativeType 
+  F Ljava/lang/String; schema 
+  F Ljava/util/Map; searchHighLight 
+  F Ljava/lang/String; title 
+  F Ljava/util/List; topic 
+  F I topicCount 
+  F Ljava/util/List; userInfo 
+  F Lcom/dragon/read/rpc/model/UserRelationType; userRelationType 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ApiBookInfo; extends Ljava/lang/Object;
+  F Ljava/lang/String; aliasName 
+  F Ljava/lang/String; allBookshelfCount 
+  F Z audioEnableRandomPlay 
+  F Ljava/lang/String; audioThumbUri 
+  F Ljava/lang/String; audioThumbUrlHd 
+  F Ljava/lang/String; author 
+  F Ljava/lang/String; authorId 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CommentUserStrInfo; authorInfo 
+  F Ljava/lang/String; authorizeType 
+  F Ljava/lang/String; avatarUrl 
+  F Ljava/lang/String; backColorDominate 
+  F Ljava/lang/String; bgThumbUri 
+  F Ljava/lang/String; bookAbstract 
+  F Ljava/lang/String; bookAbstractV2 
+  F Ljava/lang/String; bookId 
+  F Ljava/lang/String; bookName 
+  F J bookNameGid 
+  F Ljava/lang/String; bookNameIndex 
+  F Ljava/lang/String; bookOnlyTts 
+  F Ljava/lang/String; bookShortName 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/BookStyleConfig; bookStyleConfig 
+  F Ljava/lang/String; bookType 
+  F Ljava/lang/String; bookshelfThumbUrl 
+  F Ljava/lang/String; cardTips 
+  F Ljava/lang/String; category 
+  F Ljava/lang/String; categorySchema 
+  F Ljava/util/Map; categoryV2Map 
+  F Ljava/lang/String; chapterNumber 
+  F Ljava/lang/String; characterThumbUri 
+  F J coinPrice 
+  F Ljava/lang/String; colorAudioDominate 
+  F Ljava/lang/String; colorDominate 
+  F Ljava/lang/String; completeCategory 
+  F Ljava/lang/String; content 
+  F Ljava/util/List; contents 
+  F Ljava/lang/String; copyrightInfo 
+  F Ljava/lang/String; createTime 
+  F Ljava/lang/String; creationStatus 
+  F Ljava/lang/String; cssUrl 
+  F Ljava/lang/String; dataRate 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ComicReadMode; defaultComicMode 
+  F Ljava/lang/String; detailPageThumbUrl 
+  F Ljava/lang/String; detailSubInfo 
+  F Ljava/lang/String; diggCnt 
+  F Ljava/lang/String; diggTime 
+  F Ljava/lang/String; directorySubInfo 
+  F J disableReaderFeature 
+  F Ljava/lang/String; exclusive 
+  F Ljava/lang/String; expandThumbUrl 
+  F Ljava/util/Map; extra 
+  F Ljava/lang/String; firstChapterGroupId 
+  F Ljava/lang/String; firstChapterItemId 
+  F Ljava/lang/String; firstChapterTitle 
+  F Ljava/lang/String; firstOnlineTime 
+  F Ljava/lang/String; flightUserSelected 
+  F Ljava/lang/String; gender 
+  F Ljava/lang/String; genre 
+  F Ljava/lang/String; genreType 
+  F I hasAddBookshelf 
+  F Z hasMatchAudioBooks 
+  F Z haveSttResource 
+  F Z hideCreationStatus 
+  F Z hideListenBall 
+  F Z highlightCreationStatus 
+  F Ljava/util/List; highlightSecondaryInfos 
+  F Z highlightUpdateTag 
+  F Ljava/lang/String; horizThumbUrl 
+  F Ljava/lang/String; hotTags 
+  F Ljava/lang/String; iconTag 
+  F Ljava/util/List; idolData 
+  F I idolHasDetailPage 
+  F Ljava/lang/String; inBookshelf 
+  F I indexInBooklist 
+  F Ljava/lang/String; isChaseBook 
+  F Ljava/lang/String; isEbook 
+  F Z isFixPoster 
+  F Ljava/lang/String; isLaobai 
+  F Z isPlatformOngoing 
+  F Z isPubPay 
+  F Ljava/lang/String; isTest 
+  F Z isToufangSucai 
+  F Ljava/util/List; itemList 
+  F Ljava/util/List; itemNames 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/BookMallItemSource; itemSource 
+  F Z jumpListenWhileReading 
+  F Ljava/lang/String; keepPublishDays 
+  F Ljava/lang/String; label 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/HotSearchTagLabelTypeEnum; labelType 
+  F Ljava/util/List; landpageInfoList 
+  F Ljava/lang/String; lastChapterGroupId 
+  F Ljava/lang/String; lastChapterItemId 
+  F Ljava/lang/String; lastChapterTitle 
+  F Ljava/lang/String; lastChapterUpdateTime 
+  F Ljava/lang/String; lastPublishTime 
+  F Ljava/lang/String; latestListenItemId 
+  F Ljava/lang/String; latestListenTime 
+  F Ljava/lang/String; latestReadItemId 
+  F Ljava/lang/String; latestReadTime 
+  F Ljava/lang/String; lengthType 
+  F Ljava/lang/String; listenBookshelfName 
+  F Ljava/lang/String; listenCount 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/LongPressAction; longPressAction 
+  F Ljava/util/List; mainActors 
+  F J mediaDuration 
+  F Ljava/lang/String; mediaId 
+  F Ljava/lang/String; mediaName 
+  F Ljava/lang/String; mediaUrl 
+  F Ljava/lang/String; newWxcardStyle 
+  F Ljava/lang/String; novelTextType 
+  F Ljava/lang/String; opTag 
+  F Ljava/lang/String; optimumEdition 
+  F Ljava/util/List; originalAuthorIds 
+  F Ljava/util/List; originalAuthorInfos 
+  F Ljava/util/List; originalAuthorNames 
+  F Ljava/lang/String; originalBookName 
+  F Ljava/util/Map; paraMatchInfos 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/PubPayType; payType 
+  F Ljava/lang/String; pdfEpubBookid 
+  F Ljava/lang/String; pictureExtInfo 
+  F Ljava/lang/String; platform 
+  F Ljava/lang/String; platformBookId 
+  F Ljava/lang/String; posterId 
+  F Ljava/lang/String; price 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcPrivacyType; privacyType 
+  F Ljava/lang/String; productId 
+  F Ljava/lang/String; productSchema 
+  F Ljava/lang/String; pureCategoryTags 
+  F Ljava/util/List; quoteDataList 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/RankMarkType; rankMark 
+  F Ljava/lang/String; rankScore 
+  F Ljava/lang/String; ranklistRecommendReason 
+  F Ljava/lang/String; readCntFallbackSubText 
+  F Ljava/lang/String; readCntFallbackText 
+  F Ljava/lang/String; readCntFallbackThreshold 
+  F Ljava/lang/String; readCntShortSubText 
+  F Ljava/lang/String; readCntSubText 
+  F Ljava/lang/String; readCntText 
+  F Ljava/lang/String; readCntV2 
+  F Ljava/lang/String; readCount 
+  F Ljava/lang/String; readCountAll 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ReadCountShowStrategy; readCountShowStrategy 
+  F Ljava/lang/String; readPageProgress 
+  F Ljava/lang/String; readProgress 
+  F Ljava/lang/String; readStatus 
+  F Ljava/lang/String; readingGiftPermission 
+  F Ljava/lang/String; recommendCount 
+  F Ljava/lang/String; recommendGroupId 
+  F Ljava/lang/String; recommendInfo 
+  F Ljava/util/List; recommendReasonList 
+  F Ljava/lang/String; recommendReasonStatement 
+  F Ljava/util/List; recommendTagInfo 
+  F Ljava/util/List; recommendTags 
+  F Ljava/lang/String; relatePostId 
+  F Ljava/lang/String; relatePostSchema 
+  F Ljava/lang/String; relatedAudioBookids 
+  F Ljava/util/List; relatedAudioInfos 
+  F Ljava/lang/String; relatedBookids 
+  F Ljava/lang/String; relatedComicBookids 
+  F Ljava/lang/String; relatedNovelBookid 
+  F Ljava/lang/String; reputationThumbUri 
+  F Ljava/lang/String; role 
+  F Ljava/lang/String; score 
+  F Ljava/util/Map; searchHighLight 
+  F Ljava/lang/String; searchResultId 
+  F Ljava/util/List; searchSubDocs 
+  F Ljava/lang/String; secondChapterItemId 
+  F Ljava/util/List; secondaryInfoList 
+  F Ljava/util/List; secondaryInfos 
+  F Ljava/lang/String; serialCount 
+  F Ljava/lang/String; shareCode 
+  F Ljava/lang/String; shelfCntHistory 
+  F Z showPrice 
+  F Ljava/lang/String; showToast 
+  F Z showVipTag 
+  F Ljava/lang/String; source 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/SquarePicStyle; squarePicStyle 
+  F Ljava/lang/String; subAbstract 
+  F Ljava/lang/String; subGenre 
+  F Ljava/lang/String; subInfo 
+  F Ljava/lang/String; subTitle 
+  F Ljava/util/List; subTitleExtraList 
+  F Z tagStrengthen 
+  F Ljava/lang/String; tags 
+  F Ljava/lang/String; thumbPic 
+  F Ljava/lang/String; thumbSignature 
+  F Ljava/lang/String; thumbUri 
+  F Ljava/lang/String; thumbUrl 
+  F Ljava/lang/String; thumbUrl114 
+  F Ljava/lang/String; title 
+  F Ljava/util/List; titlePageTags 
+  F Ljava/lang/String; tomatoBookStatus 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/VideoTagInfo; topRightIcon 
+  F Ljava/util/List; topicData 
+  F Ljava/lang/String; totalPrice 
+  F Ljava/lang/String; ttsStatus 
+  F Ljava/lang/String; ttsType 
+  F Ljava/lang/String; type 
+  F Ljava/lang/String; updateStatus 
+  F Ljava/lang/String; updateTag 
+  F Ljava/lang/String; updateText 
+  F Ljava/lang/String; useSquarePic 
+  F Ljava/lang/String; userDigg 
+  F Ljava/lang/String; userRecommendReason 
+  F Z validInCnRegion 
+  F Ljava/lang/String; visibilityInfo 
+  F Ljava/lang/String; wordNumber 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/BookForumCategoryRankData$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/BookForumCategoryRankData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/BookForumCategoryRankData$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/BookForumCategoryRankData; extends Ljava/lang/Object;
+  F Ljava/util/List; forumRankList 
+  F J rankNumber 
+  F Ljava/lang/String; rankText 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescData$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescData$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescData; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/AuthorInfo; authorInfo 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumBasicStyle; basicStyle 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/EnterMsg; enterMsg 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumFeatureStyle; featureStyle 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumData; forum 
+  F Ljava/util/List; forumTabList 
+  F Z hasMore 
+  F Ljava/util/List; highlightIcon 
+  F Z isFold 
+  F Ljava/util/List; mixedData 
+  F Ljava/lang/String; nextOffset 
+  F Ljava/util/List; postData 
+  F Ljava/util/List; scrollBar 
+  F Ljava/lang/String; sessionData 
+  F Ljava/lang/String; sessionId 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle; style 
+  F Ljava/util/List; topic 
+  F Ljava/util/List; topicGuideData 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/NovelComment; userComment 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle$Companion$1; INSTANCE [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle$a; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle; extends Ljava/lang/Enum;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle; Default [static]
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumDescDataStyle; WithFold [static]
+  F I value 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumPostComment$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumPostComment$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumPostComment$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumPostComment; extends Ljava/lang/Object;
+  F Ljava/util/List; comment 
+  F I count 
+  F Z hasMore 
+  F I nextOffset 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumUserInfo$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumUserInfo$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumUserInfo$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumUserInfo; extends Ljava/lang/Object;
+  F I finishedItemNumber 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumData$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumData$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumData; extends Ljava/lang/Object;
+  F Ljava/util/List; activityBanner 
+  F Ljava/lang/String; authorName 
+  F Ljava/lang/String; color 
+  F Ljava/lang/String; cover 
+  F Z deleted 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/EnterMsg; enterMsg 
+  F Ljava/lang/String; forumId 
+  F Ljava/lang/String; forumName 
+  F Ljava/lang/String; genre 
+  F I joinCount 
+  F I last2UpdateCount 
+  F J lastUpdateTime 
+  F Z notAllowedAddBook 
+  F I postCount 
+  F J readTimeMs 
+  F J readUv 
+  F Ljava/lang/String; relativeId 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcRelativeType; relativeType 
+  F Ljava/lang/String; schema 
+  F Ljava/util/List; tagIds 
+  F Ljava/util/List; tags 
+  F Ljava/lang/String; title 
+  F Ljava/lang/String; titleSuffix 
+  F Ljava/util/List; topic 
+  F I topicCount 
+  F I totalCount 
+  F Ljava/util/List; userInfo 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UserRelationType; userRelationType 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumDataCopy$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumDataCopy$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumDataCopy$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumDataCopy; extends Ljava/lang/Object;
+  F Ljava/lang/String; color 
+  F Ljava/lang/String; cover 
+  F Z deleted 
+  F Ljava/lang/String; forumId 
+  F I joinCount 
+  F Z notAllowedAddBook 
+  F Ljava/util/List; outshowContent 
+  F I postCount 
+  F Ljava/lang/String; relativeId 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcRelativeTypeCopy; relativeType 
+  F Ljava/lang/String; schema 
+  F Ljava/util/Map; searchHighLight 
+  F Ljava/lang/String; title 
+  F Ljava/util/List; topic 
+  F I topicCount 
+  F Ljava/util/List; userInfo 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UserRelationType; userRelationType 
+
+CLASS Lcom/dragon/read/rpc/model/ApiBookInfo$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ApiBookInfo$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ApiBookInfo$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ApiBookInfo; extends Ljava/lang/Object;
+  F D aiVideoAspectRatio 
+  F Ljava/lang/String; aliasName 
+  F Ljava/lang/String; allBookshelfCount 
+  F Z audioEnableRandomPlay 
+  F Z audioIconControl 
+  F Ljava/lang/String; audioThumbUri 
+  F Ljava/lang/String; audioThumbUrlHd 
+  F Ljava/lang/String; author 
+  F Ljava/lang/String; authorId 
+  F Lcom/dragon/read/rpc/model/CommentUserStrInfo; authorInfo 
+  F Ljava/lang/String; authorizeType 
+  F Ljava/lang/String; avatarUrl 
+  F Ljava/lang/String; backColorDominate 
+  F Ljava/lang/String; bgThumbUri 
+  F Ljava/lang/String; bookAbstract 
+  F Ljava/lang/String; bookAbstractV2 
+  F J bookCommentCount 
+  F Ljava/lang/String; bookId 
+  F Ljava/lang/String; bookName 
+  F J bookNameGid 
+  F Ljava/lang/String; bookNameIndex 
+  F Ljava/lang/String; bookOnlyTts 
+  F Ljava/lang/String; bookShortName 
+  F Lcom/dragon/read/rpc/model/BookStyleConfig; bookStyleConfig 
+  F Ljava/lang/String; bookType 
+  F Lcom/dragon/read/rpc/model/BookPeakVoteInfo; bookVoteInfo 
+  F Ljava/lang/String; bookshelfThumbUrl 
+  F Lcom/dragon/read/rpc/model/CardStyle; cardStyle 
+  F Ljava/lang/String; cardTips 
+  F Ljava/lang/String; category 
+  F Ljava/lang/String; categorySchema 
+  F Ljava/util/Map; categoryV2Map 
+  F Ljava/lang/String; chapterNumber 
+  F Ljava/lang/String; characterThumbUri 
+  F J coinPrice 
+  F Ljava/lang/String; colorAudioDominate 
+  F Ljava/lang/String; colorDominate 
+  F Ljava/lang/String; completeCategory 
+  F Ljava/lang/String; content 
+  F Ljava/lang/String; contentClassificationTag 
+  F Ljava/util/List; contents 
+  F Ljava/lang/String; copyrightInfo 
+  F Ljava/lang/String; createTime 
+  F Ljava/lang/String; creationStatus 
+  F Ljava/lang/String; cssUrl 
+  F Ljava/lang/String; dataRate 
+  F Lcom/dragon/read/rpc/model/ComicReadMode; defaultComicMode 
+  F Ljava/lang/String; detailPageThumbUrl 
+  F Ljava/lang/String; detailSubInfo 
+  F Lcom/dragon/read/rpc/model/BookDianfengRankLabel; dianfengRankLabel 
+  F Ljava/lang/String; diggCnt 
+  F Ljava/lang/String; diggTime 
+  F Ljava/lang/String; directorySubInfo 
+  F J disableReaderFeature 
+  F Ljava/lang/String; exclusive 
+  F Ljava/lang/String; expandThumbUrl 
+  F Ljava/util/Map; extra 
+  F Ljava/lang/String; firstChapterGroupId 
+  F Ljava/lang/String; firstChapterItemId 
+  F Ljava/lang/String; firstChapterTitle 
+  F Ljava/lang/String; firstOnlineTime 
+  F Ljava/lang/String; flightUserSelected 
+  F Ljava/lang/String; gender 
+  F Ljava/lang/String; genre 
+  F Ljava/lang/String; genreType 
+  F I hasAddBookshelf 
+  F Z hasMatchAudioBooks 
+  F Z hasReadBefore 
+  F Z haveSttResource 
+  F Z hideCreationStatus 
+  F Z hideListenBall 
+  F Z highlightCreationStatus 
+  F Ljava/util/List; highlightSecondaryInfos 
+  F Z highlightUpdateTag 
+  F Ljava/lang/String; horizThumbUrl 
+  F Ljava/lang/String; hotTags 
+  F Ljava/lang/String; iconTag 
+  F Ljava/util/List; idolData 
+  F I idolHasDetailPage 
+  F Ljava/lang/String; inBookshelf 
+  F I indexInBooklist 
+  F Ljava/lang/String; isChaseBook 
+  F Ljava/lang/String; isEbook 
+  F Z isFixPoster 
+  F Ljava/lang/String; isLaobai 
+  F Z isPlatformOngoing 
+  F Z isPubPay 
+  F Ljava/lang/String; isTest 
+  F Z isToufangSucai 
+  F Z isTtsHighlight 
+  F Lcom/dragon/read/rpc/model/ApiItemInfo; itemInfo 
+  F Ljava/util/List; itemList 
+  F Ljava/util/List; itemNames 
+  F Lcom/dragon/read/rpc/model/ItemShowTypeEnum; itemShowType 
+  F Lcom/dragon/read/rpc/model/BookMallItemSource; itemSource 
+  F Z jumpListenWhileReading 
+  F Ljava/lang/String; jumpUrl 
+  F Ljava/lang/String; keepPublishDays 
+  F Ljava/lang/String; label 
+  F Lcom/dragon/read/rpc/model/HotSearchTagLabelTypeEnum; labelType 
+  F Ljava/util/List; landingRankListRecommendReasonList 
+  F Ljava/util/List; landpageInfoList 
+  F Ljava/lang/String; lastChapterGroupId 
+  F Ljava/lang/String; lastChapterItemId 
+  F Ljava/lang/String; lastChapterTitle 
+  F Ljava/lang/String; lastChapterUpdateTime 
+  F Ljava/lang/String; lastPublishTime 
+  F Ljava/lang/String; latestListenItemId 
+  F Ljava/lang/String; latestListenTime 
+  F Ljava/lang/String; latestReadItemId 
+  F Ljava/lang/String; latestReadTime 
+  F Ljava/lang/String; lengthType 
+  F Ljava/lang/String; listenBookshelfName 
+  F Ljava/lang/String; listenCount 
+  F Lcom/dragon/read/rpc/model/LongPressAction; longPressAction 
+  F Ljava/util/List; mainActors 
+  F J mediaDuration 
+  F Ljava/lang/String; mediaId 
+  F Ljava/lang/String; mediaName 
+  F Ljava/lang/String; mediaUrl 
+  F Ljava/lang/String; newWxcardStyle 
+  F Ljava/lang/String; novelTextType 
+  F Ljava/lang/String; opTag 
+  F Ljava/lang/String; optimumEdition 
+  F Ljava/util/List; originalAuthorIds 
+  F Ljava/util/List; originalAuthorInfos 
+  F Ljava/util/List; originalAuthorNames 
+  F Ljava/lang/String; originalBookName 
+  F Ljava/util/Map; paraMatchInfos 
+  F Lcom/dragon/read/rpc/model/PubPayType; payType 
+  F Ljava/lang/String; pdfEpubBookid 
+  F Ljava/lang/String; pictureExtInfo 
+  F Ljava/lang/String; platform 
+  F Ljava/lang/String; platformBookId 
+  F Lcom/dragon/read/rpc/model/UgcPostData; postData 
+  F Ljava/lang/String; posterId 
+  F Ljava/lang/String; price 
+  F Lcom/dragon/read/rpc/model/UgcPrivacyType; privacyType 
+  F Ljava/lang/String; productId 
+  F Ljava/lang/String; productSchema 
+  F Ljava/lang/String; pureCategoryTags 
+  F Ljava/lang/String; qualityRate 
+  F Ljava/util/List; quoteDataList 
+  F Z rankListFirstOn 
+  F I rankListRaisedRank 
+  F Lcom/dragon/read/rpc/model/RankMarkType; rankMark 
+  F Ljava/lang/String; rankScore 
+  F Ljava/lang/String; ranklistRecommendReason 
+  F Ljava/lang/String; rawAlias 
+  F Ljava/lang/String; rawBookName 
+  F Ljava/lang/String; readCntFallbackSubText 
+  F Ljava/lang/String; readCntFallbackText 
+  F Ljava/lang/String; readCntFallbackThreshold 
+  F Ljava/lang/String; readCntShortSubText 
+  F Ljava/lang/String; readCntSubText 
+  F Ljava/lang/String; readCntText 
+  F Ljava/lang/String; readCntV2 
+  F Ljava/lang/String; readCount 
+  F Ljava/lang/String; readCountAll 
+  F Lcom/dragon/read/rpc/model/ReadCountShowStrategy; readCountShowStrategy 
+  F Ljava/lang/String; readPageProgress 
+  F Ljava/lang/String; readProgress 
+  F Ljava/lang/String; readStatus 
+  F Ljava/lang/String; readingGiftPermission 
+  F Lcom/dragon/read/rpc/model/ApiItemInfo; readingItemInfo 
+  F Ljava/lang/String; recommendCount 
+  F Ljava/lang/String; recommendGroupId 
+  F Ljava/lang/String; recommendInfo 
+  F Ljava/util/List; recommendReasonList 
+  F Ljava/lang/String; recommendReasonStatement 
+  F Ljava/lang/String; recommendStoryCoverId 
+  F Ljava/util/List; recommendTagInfo 
+  F Ljava/util/List; recommendTags 
+  F Lcom/dragon/read/rpc/model/RedcandleTagInfo; redcandleTagInfo 
+  F Ljava/lang/String; relatePostId 
+  F Ljava/lang/String; relatePostSchema 
+  F Ljava/lang/String; relatedAudioBookids 
+  F Ljava/util/List; relatedAudioInfos 
+  F Ljava/lang/String; relatedBookids 
+  F Ljava/lang/String; relatedComicBookids 
+  F Ljava/lang/String; relatedNovelBookid 
+  F I replyCnt 
+  F Ljava/lang/String; reputationThumbUri 
+  F Ljava/lang/String; reputationThumbUrl 
+  F Ljava/lang/String; role 
+  F Ljava/lang/String; score 
+  F Ljava/util/Map; searchHighLight 
+  F Ljava/lang/String; searchResultId 
+  F Ljava/util/List; searchSubDocs 
+  F Ljava/lang/String; secondChapterItemId 
+  F Ljava/util/List; secondaryInfoList 
+  F Ljava/util/List; secondaryInfos 
+  F Ljava/lang/String; serialCount 
+  F Ljava/lang/String; shareCode 
+  F Ljava/lang/String; shelfCntHistory 
+  F Z showPrice 
+  F I showPv 
+  F Ljava/lang/String; showToast 
+  F Z showVipTag 
+  F Ljava/lang/String; source 
+  F Lcom/dragon/read/rpc/model/SquarePicStyle; squarePicStyle 
+  F Ljava/lang/String; subAbstract 
+  F Ljava/lang/String; subGenre 
+  F Ljava/lang/String; subInfo 
+  F Ljava/lang/String; subTitle 
+  F Ljava/util/List; subTitleExtraList 
+  F Z tagStrengthen 
+  F Ljava/lang/String; tags 
+  F Ljava/lang/String; thumbPic 
+  F Ljava/lang/String; thumbSignature 
+  F Ljava/lang/String; thumbUri 
+  F Ljava/lang/String; thumbUrl 
+  F Ljava/lang/String; thumbUrl114 
+  F Ljava/lang/String; title 
+  F Ljava/util/List; titlePageTags 
+  F Ljava/lang/String; tomatoBookStatus 
+  F Lcom/dragon/read/rpc/model/VideoTagInfo; topRightIcon 
+  F Ljava/util/List; topicData 
+  F Ljava/lang/String; totalPrice 
+  F Ljava/lang/String; ttsHighlightPosterUrl 
+  F Ljava/lang/String; ttsStatus 
+  F Ljava/lang/String; ttsType 
+  F Ljava/lang/String; type 
+  F Ljava/lang/String; updateStatus 
+  F Ljava/lang/String; updateTag 
+  F Ljava/lang/String; updateText 
+  F Ljava/lang/String; useSquarePic 
+  F Ljava/lang/String; userDigg 
+  F Ljava/lang/String; userRecommendReadDurationText 
+  F Ljava/lang/String; userRecommendReason 
+  F Z validInCnRegion 
+  F Ljava/lang/String; visibilityInfo 
+  F Ljava/lang/String; wordNumber 
+
+CLASS Lcom/dragon/read/rpc/model/BookForumCategoryRankData$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/BookForumCategoryRankData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/BookForumCategoryRankData$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/BookForumCategoryRankData; extends Ljava/lang/Object;
+  F Ljava/util/List; forumRankList 
+  F J rankNumber 
+  F Ljava/lang/String; rankText 
+
+CLASS Lcom/dragon/read/rpc/model/ForumDescData$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ForumDescData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumDescData$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumDescData; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/AuthorInfo; authorInfo 
+  F Lcom/dragon/read/rpc/model/ForumBasicStyle; basicStyle 
+  F Lcom/dragon/read/rpc/model/ApiBookInfo; bookInfo 
+  F Lcom/dragon/read/rpc/model/EnterMsg; enterMsg 
+  F Lcom/dragon/read/rpc/model/ForumFeatureStyle; featureStyle 
+  F Lcom/dragon/read/rpc/model/UgcForumData; forum 
+  F Ljava/util/List; forumTabList 
+  F Z hasMore 
+  F Ljava/util/List; highlightIcon 
+  F Z isFold 
+  F Ljava/util/List; mixedData 
+  F Ljava/lang/String; nextOffset 
+  F Ljava/util/List; postData 
+  F Ljava/util/List; scrollBar 
+  F Ljava/lang/String; sessionData 
+  F Ljava/lang/String; sessionId 
+  F Lcom/dragon/read/rpc/model/ForumDescDataStyle; style 
+  F Ljava/util/List; topic 
+  F Ljava/util/List; topicGuideData 
+  F Lcom/dragon/read/rpc/model/NovelComment; userComment 
+
+CLASS Lcom/dragon/read/rpc/model/ForumDescDataStyle$Companion$1; extends Lkotlin/jvm/internal/Lambda;
+  F Lcom/dragon/read/rpc/model/ForumDescDataStyle$Companion$1; INSTANCE [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumDescDataStyle$a; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumDescDataStyle; extends Ljava/lang/Enum;
+  F Lcom/dragon/read/rpc/model/ForumDescDataStyle; Default [static]
+  F Lcom/dragon/read/rpc/model/ForumDescDataStyle; WithFold [static]
+  F I value 
+
+CLASS Lcom/dragon/read/rpc/model/ForumPostComment$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ForumPostComment$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumPostComment$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumPostComment; extends Ljava/lang/Object;
+  F Ljava/util/List; comment 
+  F I count 
+  F Z hasMore 
+  F I nextOffset 
+  F Lcom/dragon/read/rpc/model/CommentQueryType; nextPageType 
+  F Ljava/util/List; scrollBar 
+
+CLASS Lcom/dragon/read/rpc/model/ForumUserInfo$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ForumUserInfo$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumUserInfo$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumUserInfo; extends Ljava/lang/Object;
+  F I finishedItemNumber 

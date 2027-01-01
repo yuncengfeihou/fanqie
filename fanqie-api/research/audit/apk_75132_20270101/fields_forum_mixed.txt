@@ -1,0 +1,117 @@
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumBannerData$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumBannerData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumBannerData$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumBannerData; extends Ljava/lang/Object;
+  F Ljava/util/List; forumBanner 
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumMixedData$a; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumMixedData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumMixedData$b; extends Ljava/lang/Object;
+
+CLASS Lreadersaas/com/dragon/read/saas/rpc/model/ForumMixedData; extends Ljava/lang/Object;
+  F Lreadersaas/com/dragon/read/saas/rpc/model/AuthorInfo; authorInfo 
+  F I count 
+  F Ljava/util/List; data 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/UgcForumData; forum 
+  F Z hasMore 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/ForumTab; highlightTab 
+  F Lreadersaas/com/dragon/read/saas/rpc/model/CompatiableOffset; nextOffset 
+  F Ljava/lang/String; sessionId 
+  F Ljava/util/List; tabs 
+  F Ljava/util/List; treeTabs 
+
+CLASS Lcom/dragon/read/rpc/model/ForumBannerData$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ForumBannerData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumBannerData$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumBannerData; extends Ljava/lang/Object;
+  F Ljava/util/List; forumBanner 
+
+CLASS Lcom/dragon/read/rpc/model/ForumMixedData$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ForumMixedData$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumMixedData$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumMixedData; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/AuthorInfo; authorInfo 
+  F I count 
+  F Ljava/util/List; data 
+  F Lcom/dragon/read/rpc/model/UgcForumData; forum 
+  F Z hasMore 
+  F Lcom/dragon/read/rpc/model/ForumTab; highlightTab 
+  F Lcom/dragon/read/rpc/model/CompatiableOffset; nextOffset 
+  F Ljava/lang/String; sessionId 
+  F Ljava/util/List; tabs 
+  F Ljava/util/List; treeTabs 
+
+CLASS Lcom/dragon/read/rpc/model/ForumMixedFilter$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/ForumMixedFilter$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/ForumMixedFilter$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/ForumMixedFilter; extends Ljava/lang/Object;
+  F Z shouldFilterChapter 
+
+CLASS Lcom/dragon/read/rpc/model/GetForumBannerRequest$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetForumBannerRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetForumBannerRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetForumBannerRequest; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/SourcePageType; sourceType 
+
+CLASS Lcom/dragon/read/rpc/model/GetForumBannerResponse$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetForumBannerResponse$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetForumBannerResponse$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetForumBannerResponse; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/UgcApiERR; code 
+  F Lcom/dragon/read/rpc/model/ForumBannerData; data 
+  F Ljava/lang/String; message 
+
+CLASS Lcom/dragon/read/rpc/model/GetForumMixedDataRequest$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetForumMixedDataRequest$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetForumMixedDataRequest$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetForumMixedDataRequest; extends Ljava/lang/Object;
+  F I count 
+  F Lcom/dragon/read/rpc/model/UgcRelativeType; dataType 
+  F Ljava/lang/String; forumBookId 
+  F Ljava/lang/String; forumId 
+  F Lcom/dragon/read/rpc/model/ForumMixedFilter; forumMixedFilter 
+  F Ljava/lang/String; itemId 
+  F Z needStoryContent 
+  F Lcom/dragon/read/rpc/model/CompatiableOffset; offset 
+  F Ljava/lang/String; sessionId 
+  F Lcom/dragon/read/rpc/model/CommentSortType; sort 
+  F Lcom/dragon/read/rpc/model/SourcePageType; sourceType 
+  F Lcom/dragon/read/rpc/model/TabType; subTabType 
+  F Lcom/dragon/read/rpc/model/TabType; tabType 
+  F Ljava/lang/String; tabValue 
+  F Ljava/util/List; topIds 
+
+CLASS Lcom/dragon/read/rpc/model/GetForumMixedDataResponse$a; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/GetForumMixedDataResponse$a; a [static]
+  F Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor; descriptor [static]
+
+CLASS Lcom/dragon/read/rpc/model/GetForumMixedDataResponse$b; extends Ljava/lang/Object;
+
+CLASS Lcom/dragon/read/rpc/model/GetForumMixedDataResponse; extends Ljava/lang/Object;
+  F Lcom/dragon/read/rpc/model/UgcApiERR; code 
+  F Lcom/dragon/read/rpc/model/ForumMixedData; data 
+  F Ljava/lang/String; message 
