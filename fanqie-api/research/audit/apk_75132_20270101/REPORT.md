@@ -150,12 +150,41 @@
    响应 `data`：`forum`、`other_forum`、`fan_ranklist_schema`、`has_wiki`、`is_book_completed`、`fans_club_data`、`book_user_info`、`author`、`book_info`、`character_module`、`fan_rank_avatars`。
    `forum` 还包含 `topic`（3 条公告：写本小说赚稿费、推书活动、书圈运营官报名）。
 
-3. 帖子流：`POST /reading/ugc/forum/get_mixed/v1`（Lynx 模板）或原生 `POST /reading/ugc/forum/get_mixed/v:version/`
+3. 帖子流（**真机修正**）：`GET /reading/bookapi/bookmall/cell/change/v:version/`，不是 `forum/get_mixed`。
 
-   - 请求模型 `GetForumMixedDataRequest`：`forumId`、`forumBookId`、`count`、`dataType`（`UgcRelativeType`）、`forumMixedFilter`、`itemId`、`needStoryContent`、`offset`（`CompatiableOffset`）、`sessionId`、`sort`（`CommentSortType`）、`sourceType`（`SourcePageType`）、`subTabType`/`tabType`（`TabType`）、`tabValue`、`topIds`。
-   - 响应模型 `ForumMixedData`：`data`（帖子列表）、`forum`、`tabs`、`treeTabs`、`highlightTab`、`hasMore`、`nextOffset`、`sessionId`、`count`、`authorInfo`。
-   - 列表 tab 与 `TabType` 的对应（静态推断，待帖子流抓包确认）：综合=`Default(0)`、最热=`Hot(1)`、最新=`New(2)`；具体请求里用 `tabType`/`subTabType` 还是 `sort` 组合尚未拿到真机值。
-   - **限制**：帖子流请求未进入本次 mitmproxy 抓包，因为书圈是 Lynx 模板自己的网络栈；路由与模型来自模板 JS（`/reading/ugc/forum/get_mixed/v1`）和 APK 的 `KmpUgcApiService`/`GetForumMixedDataRequest`。要拿真机参数值需要 Frida 或抓 Lynx 内部请求。
+   真机样例（`forum_id=7623738292332204825`，书名“罪名不朽”）：
+
+   ```
+   cell_id=7011478717935386631
+   from=forum_double_col
+   algo_type=710
+   tab_type=54
+   selected_items=recommend_common
+   source_tab_type=0
+   forum_id=7623738292332204825
+   offset=0
+   limit=10
+   change_type=1
+   client_template=12
+   ```
+
+   顶部 tab 与二级 tab 的 `tab_type` / `selected_items`（真机）：
+
+   | 位置 | 标签 | tab_type | selected_items |
+   |---|---|---|---|
+   | 顶部 | 推荐（默认） | 54 | 二级 tab 决定 |
+   | 顶部 | 创作 | 50 | 无 |
+   | 顶部 | 作者下场 | 51 | 无 |
+   | 推荐下二级 | 综合 | 54 | `recommend_common` |
+   | 推荐下二级 | 最热 | 54 | `recommend_hot` |
+   | 推荐下二级 | 最新 | 54 | `recommend_create_time` |
+
+   - 请求里**没有单独的 `sort` 字段**；排序/筛选由 `selected_items` 表达。
+   - 二级 tab 的 `tab_type` 都是 54；顶部“创作/作者下场”改用 50/51，`selected_items` 为空。
+   - 首屏“推荐/综合”可能直接由 `forum/detail` 或缓存给出；下拉刷新/切换后重新请求时使用 `tab_type=54&selected_items=recommend_common`。
+   - 模板 JS 的 `Mu` 表与 `tabs_fallback_hierarchy_hot` 也写有 `recommend_common`/`recommend_hot`/`recommend_create_time`，与真机一致。
+   - **静态模型保留**：`GetForumMixedDataRequest`（`forum/get_mixed`）的字段仍可用于旧/其他页面：`forumId`、`forumBookId`、`count`、`dataType`（`UgcRelativeType`）、`forumMixedFilter`、`itemId`、`needStoryContent`、`offset`（`CompatiableOffset`）、`sessionId`、`sort`（`CommentSortType`）、`sourceType`（`SourcePageType`）、`subTabType`/`tabType`（`TabType`）、`tabValue`、`topIds`。但 7.5.1.32 当前单本书书圈帖子流**没有**走这个接口；不要把它当作当前书圈取数。
+   - **抓包方式**：Frida 对 Java 层 `XRequestMethod`/`XBridge`/`UgcApiService`/`LynxHttpService` 的 hook 未命中（书圈是 Lynx 原生网络栈）；最终用 mitmproxy reverse + 系统 CA + iptables DNAT 捕获到上述真实请求。日志在 `.cache/app_capture_75132/requests_forum.jsonl`（本地，不入库）。
 
 ### 4.3 书圈广场（真机抓包）
 
@@ -177,19 +206,22 @@
 |---|---|---|---|
 | 广场（社区广场） | `KmpCommunitySquareActivity` | `bookmall/tab`（`from=community_square`） | 综合 / 书荒 / 讨论 / 创作 |
 | 书圈广场 | `ForumSquareActivity` | `forum/square`、`forum/square_cell` | 全部圈子 / 我订阅的 / 最近浏览 |
-| 单本书的书圈 | `ForumActivity` | `forum/desc`、`forum/detail`、`forum/get_mixed` | 综合 / 最热 / 最新 |
+| 单本书的书圈 | `ForumActivity` | `forum/desc`、`forum/detail`、`bookmall/cell/change`（`from=forum_double_col`） | 推荐（综合/最热/最新）/ 创作 / 作者下场 |
 
 ## 5. 7.5.1.32 真机抓包确认
 
 - 设备：MuMu 12 模拟器 `127.0.0.1:16448`，Android 12；安装 `com.dragon.read` 7.5.1.32（versionCode 75132）。另一台 `127.0.0.1:7555` 保持 7.4.9.32。
 - 抓包：mitmproxy 12.3.2，端口 18080；`adb reverse tcp:18080 tcp:18080` + `http_proxy=127.0.0.1:18080`；测试机用 bind mount 把 mitmproxy CA 临时装进系统 CA 存储（新 APK 只信任系统 CA，不信任用户 CA）。
-- 原始日志：`.cache/app_capture_75132/requests.jsonl`（本地，不入库）。
+- 二次补抓（书圈帖子流）：系统 HTTP 代理抓不到 Lynx 原生网络栈；改用 `adb reverse tcp:18081 tcp:18081` + 临时系统 CA（bind mount）+ iptables DNAT（`api5-normal-sinfonlinea.fqnovel.com` → `127.0.0.1:18081`）+ mitmproxy reverse。
+- 原始日志：`.cache/app_capture_75132/requests.jsonl`（首轮，本地，不入库）；`.cache/app_capture_75132/requests_forum.jsonl`（二次补抓，本地，不入库）。
 - 已确认的关键请求：
   - `GET /reading/bookapi/bookmall/cell/change/v1/`：榜单，cell_id=7098235271900037133，小说 11 项
   - `GET /reading/bookapi/new_category/front/v:version/`：分类，6 个 tab、男生 4 维度
   - `GET /reading/bookapi/bookmall/tab/v:version/`（`from=community_square`）：广场 4 tab 与 bookstore_id
   - `GET /reading/ugc/forum/desc/v:version/`、`GET /reading/ugc/forum/detail/v:version/`：书圈头部
+  - `GET /reading/bookapi/bookmall/cell/change/v:version/`（`from=forum_double_col`，`cell_id=7011478717935386631`）：书圈帖子流，`tab_type` 54/50/51 + `selected_items`
   - `GET /reading/ugc/forum/square/v:version/`、`POST /reading/ugc/forum/square_cell/v:version/`：书圈广场
+  - 7.5.1.32 当前书圈帖子流未出现 `forum/get_mixed`；该路由仅保留为旧/其他页面模型。
 - 请求带 `version_code=75132`、`version_name=7.5.1.32`；UA 为 `com.dragon.read/75132 (Linux; U; Android 12; zh_CN_#Hans; 23127PN0CC; Build/V417IR;tt-ok/3.12.13.20)`。抓包 addon 只保留了 UA/Content-Type，未记录签名头（`x-argus` 等），因此这里不对签名头作断言。
 
 ## 6. 对产品设计的直接含义
@@ -198,8 +230,8 @@
 2. 新 App 当前榜单不含高分/人气/口碑/热评/热搜；这些属于旧 65 层，不应再作为“新 App 榜单”的默认项。
 3. 分类用 `new_category/front`；7.5.1.32 当前是 6 个频道 tab，男生已确认只有 热门/主题/角色/情节 4 个维度（女生 tab 未单独抓包，预计同结构，待确认），不要沿用 7.4.9.32 的 9 维度或 Web 分类树作为默认。
 4. 广场单独作为“社区”模块：综合 / 书荒 / 讨论 / 创作；讨论下有推书求书 / 剧情讨论 / 图片视频；本次抓包确认取数是 `bookmall/tab`（`from=community_square`），未见 `feed/cell_view`。
-5. 书圈是独立的“书圈”体系：单本书 `forum/desc` + `forum/detail` + `forum/get_mixed`；书圈广场 `forum/square` + `forum/square_cell`。它和“广场”不是同一个模块，但都值得保留。
-6. 下一步改接口/前端时，应按本报告的真机参数实现，并保留现有数据字段；不要在未验证前把 `forum/get_mixed` 的帖子流参数写死。
+5. 书圈是独立的“书圈”体系：单本书 `forum/desc` + `forum/detail` + `bookmall/cell/change`（`from=forum_double_col`，`tab_type` 54/50/51，`selected_items` = `recommend_common`/`recommend_hot`/`recommend_create_time`）；书圈广场 `forum/square` + `forum/square_cell`。7.5.1.32 当前书圈帖子流未使用 `forum/get_mixed`；它仅保留为旧/其他页面模型。书圈和“广场”不是同一个模块，但都值得保留。
+6. 下一步改接口/前端时，按本报告的真机参数实现；书圈不要再按 `forum/get_mixed` 的 `tabType=0/1/2` 写死，改为 `bookmall/cell/change` 的 `tab_type` + `selected_items`；保留现有字段。
 
 ## 7. 本次产出文件
 
